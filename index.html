@@ -134,6 +134,12 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pgrp.unc{border-left-color:var(--acc);border-style:dashed;border-left-style:solid}
 .pgrp.unc .pcat{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .unchint{padding:8px 12px 0;font-size:13px;color:var(--acc);font-weight:600}
+.links{display:grid;gap:6px}.links .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.links input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;color:var(--ink);width:100%}.links .lx{min-width:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}.links .ladd{justify-self:start;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:14px;color:var(--ink)}
+.plinks{display:flex;flex-wrap:wrap;gap:6px}.plinks .plink{margin-top:5px}
+.wchip.open{padding-left:8px;background:#f5b800;color:#3b2a00}.wpick button.q{padding-left:12px}.wpick button.q.on{border-color:#d99a00;background:color-mix(in srgb,#f5b800 30%,var(--card))}
+.ohint{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5b800 26%,var(--card));border:2px solid #e0a400;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;font-size:15px}.ohint .ic{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:#f5b800;color:#3b2a00;display:grid;place-items:center;font-weight:800;font-size:22px}.ohint b{font-size:16px}.ohint .names{font-size:14px;color:var(--mute)}.ohint>*:not(.ic){grid-column:2}.ohint button{justify-self:start;margin-top:4px}
+li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-mix(in srgb,#f5b800 9%,transparent)}
+#packCount .ow{display:inline-block;margin-left:4px;min-width:18px;padding:0 5px;border-radius:9px;background:#f5b800;color:#3b2a00;font-weight:800}
 .pgrp .plist{padding:0 12px}
 .pgrp .pit:last-child{border-bottom:0}
 .plist{list-style:none;margin:0;padding:0}
@@ -308,7 +314,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pal{display:flex;flex-wrap:wrap;gap:8px}
 .pal button{width:36px;height:36px;border-radius:50%;border:2px solid #0002;background:var(--c);padding:0}
 .pal button.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
-.avgrid button{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:2px solid transparent;background:var(--bg);font-size:13px;font-weight:600}
+.avgrid button{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:2px solid transparent;background:var(--bg);font-size:13px;font-weight:600;min-width:0;overflow:hidden;text-align:center;overflow-wrap:anywhere;hyphens:auto;line-height:1.15}
 .avgrid button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
 .avgrid button:hover{border-color:var(--line)}
 .names button{display:flex;align-items:center;gap:12px}
@@ -342,7 +348,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div id="tripStats">
       <div class="kpis"><div><b id="kDays">–</b>Tage</div><div><b id="kStops">0</b>Halte</div><div><b id="kKm">0</b>km</div><div><b id="kNights">0</b>Nächte</div><div><b id="kSug">0</b>Vorschläge</div></div>
       <div class="mix" id="mix"></div><div class="mixl" id="mixl"></div>
-      <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden>Trip-Einstellungen</button><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps">Google Maps ↗</a></div>
+      <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden>Trip-Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps">Google Maps ↗</a></div>
     </div>
   </header>
   <nav class="tabs" id="tabs"><button data-tab="route" class="on">Route</button><button data-tab="pack">Packliste<small id="packCount"></small></button><button data-tab="crew">Crew<small id="crewCount"></small></button><button data-tab="info">Info</button></nav>
@@ -375,6 +381,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
     <section id="vPack" hidden>
       <div class="prio" id="pPrio"></div>
+      <div id="pOpenHint"></div>
       <div class="pprog"><div><b id="pDone">0</b> von <span id="pAll">0</span> eingepackt</div><div class="bar"><span id="pBar" style="width:0"></span></div><div class="meta">Abhaken gilt nur für dich – jeder hakt seine eigene Liste ab.</div></div>
       <form class="padd" id="pAdd" novalidate>
         <input id="pText" maxlength="80" placeholder="Was muss mit? z. B. Regenjacke" aria-label="Neuer Eintrag">
@@ -382,7 +389,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <select id="pCat" class="full" aria-label="Kategorie"></select>
         <div class="lbl">Wer bringt es mit?</div>
         <div class="wpick full" id="pWho" role="group" aria-label="Wer bringt es mit?"></div>
-        <input id="pLink" class="full" type="text" autocomplete="url" inputmode="url" maxlength="400" placeholder="Link (optional), z. B. zur App im Store: https://…" aria-label="Link">
+        <div class="links full" id="pLinks"></div>
         <label class="pprio" id="pPrioL"><input type="checkbox" id="pIsPrio"> Auf die Prioritätsliste (ganz wichtig)</label>
       </form>
       <div class="pfil" id="pFil" role="group" aria-label="Packliste filtern"></div>
@@ -456,7 +463,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <h2 id="peT">Eintrag bearbeiten</h2>
     <label>Was?<input id="peText" maxlength="80" required></label>
     <label>Kategorie<select id="peCat"></select></label>
-    <label>Link (optional)<input id="peLink" type="text" autocomplete="url" inputmode="url" maxlength="400" placeholder="https://…"></label>
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Links (optional)</div><div class="links" id="peLinks"></div></div>
     <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Wer bringt es mit?</div><div class="wpick" id="peWho"></div></div>
     <label class="pprio" id="pePrioL" style="display:flex"><input type="checkbox" id="pePrio"> Auf der Prioritätsliste</label>
     <div class="ferr" id="peErr"></div>
@@ -641,10 +648,11 @@ function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:Strin
   for(const c of Array.isArray(p.comments)?p.comments:[]){if(c&&c.text&&c.t)o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:String(c.t).slice(0,40),who:String(c.who||'').slice(0,30),text:String(c.text).slice(0,800),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)})}
   for(const k of Array.isArray(p.pack)?p.pack:[]){if(!k||!k.text)continue;const c0=PCMAP[k.cat]||k.cat;
     const whos=(Array.isArray(k.whos)?k.whos:k.who?[k.who]:[]).map(x=>String(x).slice(0,30)).filter(Boolean).slice(0,30);
-    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],link:/^https:\/\/\S+$/.test(k.link||'')?String(k.link).slice(0,400):'',by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
+    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],links:[...new Set([...(Array.isArray(k.links)?k.links:[]),k.link].filter(v=>typeof v==='string'&&/^https:\/\/\S+$/.test(v)).map(v=>v.slice(0,400)))].slice(0,6),by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
   return o}
 const TK=HOST?'nordwaerts-host-trips':'nordwaerts-trips';
 if(HOST)try{localStorage.setItem('nordwaerts-is-host','1')}catch(e){}
+let ASHOST=false;if(!HOST)try{ASHOST=localStorage.getItem('nordwaerts-is-host')==='1'}catch(e){}
 let T=store.get(TK,null);
 if(!T||!Array.isArray(T.trips)){T={trips:[],cur:null};
   const old=store.get(HOST?'nordwaerts-host-plan':'nordwaerts-plan',null);
@@ -655,7 +663,7 @@ const LOCAL=T.trips;
 let P=T.trips.find(t=>t.id===T.cur)||null;
 let view=P?'trip':'trips',tab='route';
 const NAMES=store.get('nordwaerts-names',{});
-const myName=()=>HOST?HOSTNAME:(P&&NAMES[P.id])||store.get('nordwaerts-name','');
+const myName=()=>HOST||ASHOST?HOSTNAME:(P&&NAMES[P.id])||store.get('nordwaerts-name','');
 let me=myName();
 const FILT=store.get('nordwaerts-filter',{});
 let F=null;
@@ -840,7 +848,7 @@ map.on('click',async e=>{if(viaFor&&HOST){const s=viaFor===BLIND?nearestLeg(e.la
 $('fRoles').insertAdjacentHTML('beforeend',Object.entries(ROLES).map(([k,[n,c]])=>'<label style="--c:'+c+'"><input type="radio" name="role" value="'+k+'"><span class="dot">'+ic(k)+'</span>'+n+'</label>').join(''));
 function openForm(f){if(!P)return;form=f;const R=route(),s=f.src||{},ed=f.kind==='edit',acc=f.kind==='accept';
   $('dT').textContent=ed?(s.sug?'Vorschlag bearbeiten':'Punkt bearbeiten'):acc?'Vorschlag übernehmen':HOST?'Neuer Punkt':'Zwischenstopp vorschlagen';
-  $('dSub').textContent=acc?'Vorschlag von '+(s.by||'jemandem')+'. Prüfe die Angaben und wähle die Position in der Route.':HOST?'':'Dein Vorschlag geht mit deinem Link an '+(P.host||'den Host')+'. Er prüft ihn und nimmt ihn in die Route auf.';
+  $('dSub').textContent=acc?'Vorschlag von '+(s.by||'jemandem')+'. Prüfe die Angaben und wähle die Position in der Route.':HOST?'':(FB?'Dein Vorschlag erscheint sofort bei '+(P.host||'dem Host'):'Dein Vorschlag geht mit deinem Link an '+(P.host||'den Host'))+'. Er prüft ihn und nimmt ihn in die Route auf.';
   $('fName').value=s.name||f.name||'';$('fDesc').value=s.desc??f.desc??'';$('fN').value=s.nights||'';$('fErr').textContent='';
   let pre='';if(f.kind==='new'){const last=R[R.length-1],sp=last&&span(last);pre=sp?sp[1]:(P.start||'')}
   $('fArr').value=s.arr||pre||'';$('fDep').value=s.dep||'';
@@ -939,53 +947,62 @@ const chk=()=>P?(CHK[P.id]||(CHK[P.id]={})):{};
 let pFilter='all',addWhos=[],editWhos=[],pEdit=null;
 const STARSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ROLES.goal[2]+'"/></svg>';
 const people=()=>[P.host||HOSTNAME,...P.crew.filter(n=>n!==(P.host||HOSTNAME))];
-const forMe=k=>!k.whos.length||k.whos.includes(me);
+const OPEN='?',isOpen=k=>k.whos.includes(OPEN);
+const forMe=k=>!k.whos.length||k.whos.includes(me)||isOpen(k);
+const linkLbl=u=>{const h=u.replace(/^https:\/\/(www\.)?/,'').split('/')[0].toLowerCase();return h==='apps.apple.com'||h==='itunes.apple.com'?' App Store (iPhone)':h==='play.google.com'?' Google Play (Android)':h.slice(0,40)};
+function linkBox(box,arr){const a=arr.length?arr:[''];$(box).innerHTML=a.map((v,i)=>'<div class="lrow"><input type="text" autocomplete="url" inputmode="url" maxlength="400" value="'+esc(v)+'" placeholder="'+(i?'Weiterer Link, z. B. Google Play: https://…':'Link (optional), z. B. App Store: https://…')+'" aria-label="Link '+(i+1)+'"><button type="button" class="lx" data-lx="'+i+'" aria-label="Link entfernen"'+(a.length<2&&!v?' hidden':'')+'>✕</button></div>').join('')+(a.length<6?'<button type="button" class="ladd" data-ladd>+ weiteren Link</button>':'')}
+const linkVals=box=>[...$(box).querySelectorAll('input')].map(i=>i.value);
+function readLinks(box){const o=[];for(const i of $(box).querySelectorAll('input')){const v=normLink(i.value);if(v===null){i.focus();return null}if(v&&!o.includes(v))o.push(v)}return o}
+for(const b of['pLinks','peLinks'])$(b).addEventListener('click',e=>{const a=e.target.closest('[data-ladd]'),x=e.target.closest('[data-lx]');if(!a&&!x)return;const v=linkVals(b);
+  if(a){v.push('');linkBox(b,v);const ins=$(b).querySelectorAll('input');ins[ins.length-1].focus()}else{v.splice(+x.dataset.lx,1);linkBox(b,v)}});
 const canEdit=k=>HOST||k.by===me;
-function whoChips(k){return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+'</span>').join(''):'<span class="wchip all">Alle</span>')+'</span>'}
+function whoChips(k){if(isOpen(k))return'<span class="whos"><span class="wchip open">? Wer bringt’s mit?</span></span>';return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+'</span>').join(''):'<span class="wchip all">Alle</span>')+'</span>'}
 function pRow(k,c,big){const done=!!c[k.id],cid='pk_'+esc(k.id)+(big?'b':'');
-  return'<li class="'+(big?'':'pit ')+(done?'done':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+esc(k.text)+whoChips(k)+(k.link?'<a class="plink" href="'+esc(k.link)+'" target="_blank" rel="noopener">Link öffnen ↗ <span>'+esc(k.link.replace(/^https:\/\/(www\.)?/,'').split('/')[0].slice(0,40))+'</span></a>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
+  return'<li class="'+(big?'':'pit ')+(done?'done':'')+(isOpen(k)?' unassigned':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+esc(k.text)+whoChips(k)+(k.links.length?'<span class="plinks">'+k.links.map(u=>'<a class="plink" href="'+esc(u)+'" target="_blank" rel="noopener">'+(k.links.length>1?'':'Link öffnen ')+'↗ <span>'+esc(linkLbl(u))+'</span></a>').join('')+'</span>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
     (HOST?'<button type="button" class="star'+(k.prio?' on':'')+'" data-star="'+esc(k.id)+'" aria-pressed="'+k.prio+'" aria-label="'+(k.prio?'Von der Prioritätsliste nehmen':'Auf die Prioritätsliste setzen')+'" title="'+(k.prio?'Auf der Prioritätsliste':'Auf die Prioritätsliste')+'">'+STARSVG+'</button>':'')+
     (canEdit(k)?'<button type="button" class="ed" data-pedit="'+esc(k.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button>':'')+'</span></li>'}
-function wpick(box,sel){$(box).innerHTML='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="">Alle</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+'</button>').join('')}
-function togW(arr,w){if(!w)return[];const i=arr.indexOf(w);if(i<0)arr.push(w);else arr.splice(i,1);return arr}
+function wpick(box,sel){$(box).innerHTML='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="">Alle</button><button type="button" class="q'+(sel.includes(OPEN)?' on':'')+'" data-w="?" aria-pressed="'+sel.includes(OPEN)+'" title="Steht noch nicht fest">? Noch offen</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+'</button>').join('')}
+function togW(arr,w){if(!w)return[];if(w===OPEN)return arr.includes(OPEN)?[]:[OPEN];arr=arr.filter(x=>x!==OPEN);const i=arr.indexOf(w);if(i<0)arr.push(w);else arr.splice(i,1);return arr}
 function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=mine.filter(k=>c[k.id]).length;
   $('pDone').textContent=done;$('pAll').textContent=mine.length;$('pBar').style.width=(mine.length?done/mine.length*100:0)+'%';
   wpick('pWho',addWhos);$('pTpl').hidden=!HOST;$('pPrioL').hidden=!HOST;
-  const pr=items.filter(k=>k.prio);
+  const pr=items.filter(k=>k.prio&&(pFilter!=='who'||isOpen(k)));
   $('pPrio').innerHTML='<h3>'+STARSVG.replace('<svg','<svg class="i" style="fill:#ffd34d;stroke:#fff"')+'Auf keinen Fall vergessen</h3>'+(pr.length?'<ul>'+pr.map(k=>pRow(k,c,true)).join('')+'</ul>':'<div class="empty2">'+(HOST?'Noch leer. Markier wichtige Sachen mit dem Stern oder setz beim Hinzufügen den Haken „Prioritätsliste“.':'Der Host hat hier noch nichts eingetragen.')+'</div>');
   const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
-  if(!['all','open','mine','unc'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
-  $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
-  const pass=k=>pFilter==='all'||(pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
+  const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
+  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">?</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)).join(' · ')+(opn.length>4?' · …':'')+'</span><span>Klärt, wer '+(opn.length===1?'sie':'sie')+' mitbringt'+(HOST?' – dann über ✎ zuordnen.':' – sag '+esc(P.host||'dem Host')+' Bescheid oder schreib es in die Gruppe.')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle Sachen zeigen</button>':'<button class="ok" data-pf="who">Nur diese zeigen</button>')+'</div>':'';
+  $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','? Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
+  const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#d8432b';
     h+='<section class="pgrp'+(cat?'':' unc')+'" style="--c:'+col+'"><div class="pcat"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span>'+(cat||'Ohne Kategorie')+'<span class="n">'+it.filter(k=>c[k.id]).length+' / '+it.length+'</span></div>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></section>'}
   $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein'+(HOST?' oder nimm unten die Vorlage.':'.'))+'</div>';
-  $('packCount').textContent=mine.length?' '+done+'/'+mine.length:''}
+  $('packCount').innerHTML=(mine.length?' '+done+'/'+mine.length:'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">?'+opn.length+'</span>':'')}
+$('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFil').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 $('pWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;addWhos=togW(addWhos,b.dataset.w);wpick('pWho',addWhos)};
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
 function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
   if(!t){toast('Schreib zuerst, was mitmuss – z. B. „Regenjacke“');$('pText').focus();return}
-  const link=normLink($('pLink').value);if(link===null){toast('Der Link sieht nicht richtig aus – er muss mit https:// beginnen');$('pLink').focus();return}
-  const cat=$('pCat').value,prio=HOST&&$('pIsPrio').checked,id=nid('k');P.pack.push({id,text:t,cat,whos:addWhos.slice(),prio,link,by:me,byUid:FB?FB.uid:'',u:Date.now()});$('pLink').value='';
+  const links=readLinks('pLinks');if(links===null){toast('Ein Link sieht nicht richtig aus – er muss mit https:// beginnen');return}
+  const cat=$('pCat').value,prio=HOST&&$('pIsPrio').checked,id=nid('k');P.pack.push({id,text:t,cat,whos:addWhos.slice(),prio,links,by:me,byUid:FB?FB.uid:'',u:Date.now()});linkBox('pLinks',[]);
   $('pText').value='';$('pIsPrio').checked=false;addWhos=[];if(!prio&&pFilter!=='all')pFilter='all';save();
   const el=document.querySelector('[data-chk="'+id+'"]');const li=el&&el.closest('li');if(li){li.classList.add('flash');li.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>li.classList.remove('flash'),2200)}
-  toast(prio?'Auf die Prioritätsliste gesetzt':!cat?'Eingetragen – noch ohne Kategorie':HOST?'Eingetragen':'Eingetragen – geht mit deinem Link an '+(P.host||'den Host'))}
-$('pAdd').addEventListener('submit',addPack);
+  toast(prio?'Auf die Prioritätsliste gesetzt':!cat?'Eingetragen – noch ohne Kategorie':HOST||FB?'Eingetragen':'Eingetragen – geht mit deinem Link an '+(P.host||'den Host'))}
+$('pAdd').addEventListener('submit',addPack);linkBox('pLinks',[]);
 const onChk=e=>{const id=e.target.dataset.chk;if(!id)return;const c=chk();if(e.target.checked)c[id]=1;else delete c[id];store.set('nordwaerts-checks',CHK);renderPack()};
 const onPClick=e=>{const st=e.target.closest('[data-star]');if(st&&HOST){const k=P.pack.find(x=>x.id===st.dataset.star);if(k){k.prio=!k.prio;k.u=Date.now();save();toast(k.prio?'Auf die Prioritätsliste gesetzt':'Von der Prioritätsliste genommen')}return}
   const ed=e.target.closest('[data-pedit]');if(ed){const k=P.pack.find(x=>x.id===ed.dataset.pedit);if(k&&canEdit(k))openPe(k)}};
 for(const id of['pList','pPrio']){$(id).addEventListener('change',onChk);$(id).addEventListener('click',onPClick)}
 $('pFil').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack()}};
-function openPe(k){pEdit=k.id;editWhos=k.whos.slice();$('peText').value=k.text;$('peLink').value=k.link;$('peCat').innerHTML='<option value="">– Ohne Kategorie –</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');$('peCat').value=k.cat;
+function openPe(k){pEdit=k.id;editWhos=k.whos.slice();$('peText').value=k.text;linkBox('peLinks',k.links);$('peCat').innerHTML='<option value="">– Ohne Kategorie –</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');$('peCat').value=k.cat;
   wpick('peWho',editWhos);$('pePrio').checked=k.prio;$('pePrioL').hidden=!HOST;$('peDel').hidden=!HOST;$('peErr').textContent='';$('peDlg').classList.add('show');setTimeout(()=>$('peText').focus(),30)}
 $('peWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;editWhos=togW(editWhos,b.dataset.w);wpick('peWho',editWhos)};
 $('peNo').onclick=()=>$('peDlg').classList.remove('show');
 $('peForm').onsubmit=e=>{e.preventDefault();const k=P.pack.find(x=>x.id===pEdit);if(!k)return;const t=$('peText').value.trim().slice(0,80);if(!t){$('peErr').textContent='Bitte etwas eintragen.';return}
-  const link=normLink($('peLink').value);if(link===null){$('peErr').textContent='Der Link muss mit https:// beginnen.';return}
-  k.text=t;k.link=link;k.cat=$('peCat').value;k.whos=editWhos.slice();if(HOST)k.prio=$('pePrio').checked;k.u=Date.now();$('peDlg').classList.remove('show');save();toast('Gespeichert')};
+  const links=readLinks('peLinks');if(links===null){$('peErr').textContent='Ein Link stimmt nicht – er muss mit https:// beginnen.';return}
+  k.text=t;k.links=links;k.cat=$('peCat').value;k.whos=editWhos.slice();if(HOST)k.prio=$('pePrio').checked;k.u=Date.now();$('peDlg').classList.remove('show');save();toast('Gespeichert')};
 $('peDel').onclick=()=>{const k=P.pack.find(x=>x.id===pEdit);if(!k||!HOST)return;P.pack=P.pack.filter(x=>x!==k);P.gone.push(k.id);$('peDlg').classList.remove('show');save();toast('Eintrag gelöscht')};
-$('pTpl').onclick=()=>{if(!HOST)return;const have=new Set(P.pack.map(k=>k.text.toLowerCase()));let n=0;for(const[cat,t,pr]of PTPL)if(!have.has(t.toLowerCase())){P.pack.push({id:nid('k'),text:t,cat,whos:[],prio:!!pr,by:me,u:Date.now()});n++}save();toast(n+' Einträge aus der Vorlage hinzugefügt')};
+$('pTpl').onclick=()=>{if(!HOST)return;const have=new Set(P.pack.map(k=>k.text.toLowerCase()));let n=0;for(const[cat,t,pr]of PTPL)if(!have.has(t.toLowerCase())){P.pack.push({id:nid('k'),text:t,cat,whos:[],prio:!!pr,links:[],by:me,byUid:FB?FB.uid:'',u:Date.now()});n++}save();toast(n+' Einträge aus der Vorlage hinzugefügt')};
 $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);renderPack()}};
 
 /* ---------- Trip-Übersicht und Einstellungen ---------- */
@@ -1024,13 +1041,13 @@ function render(){
   routeL.clearLayers();pinL.clearLayers();
   const tv=view==='trips'||!P;
   $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('allTrips').hidden=tv;
-  $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||tv;
+  $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||ASHOST||tv;
   $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',viaFor===BLIND);$('blindBtn').textContent=viaFor===BLIND?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
   if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Nordwärts – Reiseplaner';
     $('vRoute').hidden=$('vPack').hidden=$('vCrew').hidden=$('vInfo').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
   $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info')renderInfo();
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  $('setBtn').hidden=!HOST;$('shareBtn').textContent=HOST?'Teilen':'An '+(P.host||'Host')+' schicken';$('shareBtn').hidden=!HOST&&!!FB;
+  $('setBtn').hidden=!HOST;$('crewView').hidden=!(HOST&&FB);if(HOST&&FB)$('crewView').href='index.html?trip='+encodeURIComponent(P.id);$('shareBtn').textContent=HOST?'Teilen':'An '+(P.host||'Host')+' schicken';$('shareBtn').hidden=!HOST&&!!FB;
   const R=route(),SG=sugs().sort((a,b)=>(a.u||0)-(b.u||0)),cc=id=>P.comments.filter(c=>c.t===id).length;
   const per={};let total=0,html='',fk=0,fs=0,fl=0,undated=0,outside=0;const fb=[];
   R.forEach((s,i)=>{const n=cc(s.id),sp=span(s),vis=inF(sp),out=sp&&P.start&&P.end&&(sp[0]<P.start||sp[1]>P.end);if(!sp)undated++;if(out)outside++;if(F&&vis){fs++;fb.push([s.lat,s.lng])}
@@ -1087,7 +1104,7 @@ function avRender(){const val=avPick?avPick+'|'+avCol:'';$('avBig').innerHTML=av
 function openAv(){if(!P||!me)return;const a=avParse(P.av[me]);avPick=a?a.k:'';avCol=a?a.c:'';avRender();$('avDlg').classList.add('show')}
 $('avGrid').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;avPick=b.dataset.av;if(!avCol)avCol=AVATARS[avPick][1];avRender()};
 $('avPal').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;avCol=b.dataset.col;avRender()};
-$('avOk').onclick=()=>{if(avPick&&P){const v=avPick+'|'+(avCol||AVATARS[avPick][1]);P.av[me]=v;store.set('nordwaerts-avatar',v);save();if(!HOST)toast('Profilbild gespeichert – es geht mit deinem nächsten Link an '+(P.host||'den Host'))}$('avDlg').classList.remove('show')};
+$('avOk').onclick=()=>{if(avPick&&P){const v=avPick+'|'+(avCol||AVATARS[avPick][1]);P.av[me]=v;store.set('nordwaerts-avatar',v);save();if(!HOST)toast(FB?'Profilbild gespeichert – alle sehen es jetzt':'Profilbild gespeichert – es geht mit deinem nächsten Link an '+(P.host||'den Host'))}$('avDlg').classList.remove('show')};
 $('avNo').onclick=()=>$('avDlg').classList.remove('show');
 function renderCrew(){const host=P.host||HOSTNAME,people=[host,...P.crew.filter(n=>n!==host)];
   const st=n=>({sg:P.stops.filter(s=>s.by===n&&(s.sug||n!==host)).length,cm:P.comments.filter(c=>c.who===n).length,br:P.pack.filter(k=>k.whos.includes(n)).length,pk:P.pack.filter(k=>k.by===n).length});
@@ -1101,13 +1118,14 @@ $('crewEdit').onclick=()=>openTripDlg(P);
 const SENT=store.get('nordwaerts-sent',{}),HELLO=store.get('nordwaerts-hello',{});
 function unsentCount(){if(HOST||!P||FB)return 0;const t=SENT[P.id]||0;return P.stops.filter(s=>s.sug&&s.by===me&&s.u>t).length+P.comments.filter(c=>c.who===me&&c.at>t).length+P.pack.filter(k=>k.by===me&&k.u>t).length}
 function renderHello(){const h=$('hello');if(view!=='trip'||!P||HOST){h.innerHTML='';return}let html='';
+  if(ASHOST){h.innerHTML='<div class="welcome"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden „'+esc(P.title)+'“ – ohne Blindpunkte und Host-Werkzeuge. Du machst hier als „'+esc(HOSTNAME)+'“ mit: Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-hgo>Zur Host-Seite</button></div></div>';return}
   if(!HELLO[P.id]&&me)html+='<div class="welcome"><b>Willkommen, '+esc(me)+'!</b><span>'+esc(P.host||'Der Host')+' plant „'+esc(P.title)+'“. Du kannst Zwischenstopps vorschlagen, kommentieren und die Packliste mitgestalten. '+(avParse(P.av[me])?'':'Such dir zuerst ein Profilbild aus – daran erkennen die anderen, was von dir kommt.')+'</span><div class="row">'+(avParse(P.av[me])?'':'<button class="ok" data-hav>Profilbild wählen</button>')+'<button class="no" data-hinfo>So funktioniert’s</button><button class="no" data-hx>Ausblenden</button></div></div>';
   const n=unsentCount();if(n)html+='<div class="unsent"><span><b>'+n+' neue'+(n===1?'r Beitrag':' Beiträge')+'</b> von dir, '+(n===1?'den ':'die ')+esc(P.host||'der Host')+' noch nicht hat.</span><button class="ok" data-hsend>An '+esc(P.host||'den Host')+' schicken</button></div>';
   h.innerHTML=html}
 $('hello').onclick=e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.hav!==undefined)openAv();else if(t.dataset.hinfo!==undefined){tab='info';render()}else if(t.dataset.hx!==undefined){HELLO[P.id]=1;store.set('nordwaerts-hello',HELLO);renderHello()}else if(t.dataset.hsend!==undefined)$('shareBtn').click()};
+  if(t.dataset.hgo!==undefined){location.href=location.href.split('#')[0].split('?')[0].replace(/(index\.html)?$/,'host.html');return}if(t.dataset.hav!==undefined)openAv();else if(t.dataset.hinfo!==undefined){tab='info';render()}else if(t.dataset.hx!==undefined){HELLO[P.id]=1;store.set('nordwaerts-hello',HELLO);renderHello()}else if(t.dataset.hsend!==undefined)$('shareBtn').click()};
 function renderInfo(){const host=esc(P.host||HOSTNAME);let h='<div class="info">';
-  if(HOST){h+='<h3>Du bist Host von „'+esc(P.title)+'“</h3><ul class="yes"><li><span><b>Route planen:</b> Halte setzen, Reihenfolge ändern, Verkehrsmittel wählen, Daten innerhalb des Trip-Zeitraums eintragen.</span></li><li><span><b>Wegpunkte:</b> Unter jedem Abschnitt „+ Wegpunkt“ – die Strecke führt dann über diese Punkte. Nur du siehst sie.</span></li><li><span><b>Vorschläge prüfen:</b> Vorschläge der anderen übernehmen oder verwerfen.</span></li><li><span><b>Packliste:</b> Einträge bearbeiten und löschen, mit dem Stern auf die Prioritätsliste setzen, Personen zuordnen.</span></li><li><span><b>Crew:</b> Mitreisende in den Trip-Einstellungen eintragen.</span></li></ul>'+
+  if(HOST){h+='<h3>Du bist Host von „'+esc(P.title)+'“</h3><ul class="yes"><li><span><b>Route planen:</b> Halte setzen, Reihenfolge ändern, Verkehrsmittel wählen, Daten innerhalb des Trip-Zeitraums eintragen.</span></li><li><span><b>Blindpunkte:</b> „◇ Blindpunkt“ auf der Karte oder eine Linie antippen – die Strecke führt dann über diese Punkte und wird neu berechnet. Nur du siehst sie.</span></li><li><span><b>Zurück:</b> „↶“ auf der Karte (oder Strg+Z) macht deine letzten Änderungen an Punkten rückgängig.</span></li>'+(FB?'<li><span><b>Crew-Ansicht:</b> Oben „Crew-Ansicht ↗“ zeigt dir die Seite so, wie die Mitreisenden sie sehen – dort kannst du auch selbst als Crew mitmachen.</span></li>':'')+'<li><span><b>Vorschläge prüfen:</b> Vorschläge der anderen übernehmen oder verwerfen.</span></li><li><span><b>Packliste:</b> Einträge bearbeiten und löschen, mit dem Stern auf die Prioritätsliste setzen, Personen zuordnen.</span></li><li><span><b>Crew:</b> Mitreisende in den Trip-Einstellungen eintragen.</span></li></ul>'+
     (FB?'<h3>So tauscht ihr euch aus</h3><ul class="steps"><li><span>„Teilen“ – den Link einmal in eure Gruppe schicken.</span></li><li><span>Die anderen wählen Namen und Profilbild, schlagen vor, kommentieren und ergänzen die Packliste.</span></li><li><span>Alles erscheint bei allen automatisch – kein Hin- und Herschicken mehr.</span></li></ul>':'<h3>So tauscht ihr euch aus</h3><ul class="steps"><li><span>„Teilen“ – Link kopieren und in eure Gruppe schicken.</span></li><li><span>Die anderen wählen Namen und Profilbild, schlagen vor, kommentieren und ergänzen die Packliste.</span></li><li><span>Sie schicken dir ihren Link zurück. Du fügst ihn unter „Teilen“ ein und übernimmst.</span></li><li><span>Nach Änderungen schickst du wieder einen neuen Link.</span></li></ul>')}
   else{h+='<h3>Das kannst du</h3><ul class="yes"><li><span><b>Route ansehen</b> mit Daten, Verkehrsmitteln und echten Strecken – auch nur für einzelne Tage.</span></li><li><span><b>Zwischenstopps vorschlagen:</b> „+ Vorschlag setzen“ oder über die Suche. Deine Vorschläge kannst du bearbeiten oder zurückziehen.</span></li><li><span><b>Kommentieren:</b> Halt antippen und unten schreiben.</span></li><li><span><b>Packliste:</b> deine Sachen abhaken (gilt nur für dich), neue Einträge hinzufügen und deine eigenen bearbeiten.</span></li><li><span><b>Profilbild</b> wählen – über das kleine Bild oben links.</span></li><li><span><b>Karte erkunden:</b> Orte, Restaurants, Bahnhöfe und mehr suchen, Satellitenbild ansehen.</span></li></ul>'+
     '<h3>Das macht '+host+'</h3><ul class="no2"><li><span>Die Route selbst ändern: Halte, Reihenfolge, Verkehrsmittel, Daten.</span></li><li><span>Vorschläge in die Route übernehmen.</span></li><li><span>Einträge der Packliste löschen und die Prioritätsliste pflegen.</span></li><li><span>Einträge anderer bearbeiten.</span></li></ul>'+
@@ -1115,7 +1133,7 @@ function renderInfo(){const host=esc(P.host||HOSTNAME);let h='<div class="info">
   $('vInfo').innerHTML=h+'</div>'}
 
 /* ---------- Name ---------- */
-function askName(){if(HOST||!P)return;const names=P.crew||[];
+function askName(){if(HOST||ASHOST||!P)return;const names=P.crew||[];
   $('nNames').innerHTML=names.map(n=>'<button type="button" data-n="'+esc(n)+'">'+avHtml(avOf(n),n,34)+esc(n)+'</button>').join('');
   $('nameForm').style.display=names.length?'none':'grid';$('nIn').value=me;
   $('nP').textContent=names.length?'Wähle deinen Namen für „'+P.title+'“. Danach suchst du dir ein Profilbild aus – daran erkennen die anderen, was von dir kommt.':'Der Host hat noch keine Namen eingetragen. Trag deinen Namen ein:';
@@ -1224,7 +1242,7 @@ $('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
 /* ---------- Start ---------- */
 (async()=>{let fbok=null;try{fbok=await loadFB()}catch(e){toast('Die gemeinsame Datenbank konnte nicht geladen werden – lokaler Modus.')}
   if(fbok){FB=fbok;T={trips:[],cur:store.get('nordwaerts-cur',null)};P=null;view='trips';render();setStatus('Verbinde mit der gemeinsamen Datenbank …');
-    if(!HOST&&store.get('nordwaerts-is-host',0))$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Du bist der Host</b><span>Diese Seite ist für die Mitreisenden. Verwalte deine Trips auf der Host-Seite.</span><div class="row"><button class="ok" data-gohost>Zur Host-Seite</button></div></div>');
+    if(!HOST&&store.get('nordwaerts-is-host',0))$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden die Seite – ohne Blindpunkte und ohne Host-Werkzeuge. Du machst hier als „'+esc(HOSTNAME)+'“ mit. Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost>Zur Host-Seite</button></div></div>');
     FB.auth.onAuthStateChanged(u=>{if(!u){if(HOST){setStatus('');showLogin()}else FB.auth.signInAnonymously().catch(e=>setStatus('Anmeldung fehlgeschlagen: '+(e.code||e.message)+' – ist „Anonym“ in Firebase aktiviert?'));return}
       if(HOST&&u.isAnonymous){FB.auth.signOut();return}
       FB.uid=u.uid;$('loginDlg').classList.remove('show');startSync()});
