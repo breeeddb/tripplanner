@@ -101,7 +101,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .legi{font-size:13px;color:var(--mute);padding:6px 0}.legi b{color:var(--ink);font-weight:600}
 .warn2{color:var(--acc)}
 .lnum{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:5px 12px 5px 6px;border-radius:10px;background:var(--c);color:#fff;font-weight:700;font-size:15px}
-.lnum .mic{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#ffffff33;font-size:11px;font-weight:800;letter-spacing:.02em}
+.lnum .mic{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:#ffffff33}
 .lnum .tt{font-weight:600;opacity:.95}
 .lpop b{font:700 18px "Barlow Condensed",sans-serif}.lpop .meta{display:block;margin-top:2px}.lpop .lnum{font-size:14px}
 .empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px;list-style:none}
@@ -173,6 +173,10 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 .wpick{display:flex;flex-wrap:wrap;gap:6px}
 .wpick button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 4px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
 .wpick button.all{padding-left:12px}
+.wpick .n{font-size:12px;font-weight:800;padding:1px 6px;border-radius:9px;background:var(--ink);color:var(--bg);margin-left:-2px}
+.qty{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.qty .lb{margin-right:4px}.stp{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}.stp button{width:40px;height:38px;border:0;background:transparent;font-size:20px;font-weight:700;color:var(--ink)}.stp button:disabled{opacity:.3}.stp b{min-width:30px;text-align:center;font-size:16px}
+.wdist{flex-basis:100%;display:grid;gap:6px;margin-top:4px;padding:10px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.wdist .row{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}.wdist .row .nm{flex:1;display:flex;align-items:center;gap:6px;min-width:0}.wdist .stp button{width:34px;height:32px}.wdist .sum{font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.wdist .sum.fine{color:#1f8a5c}.wdist .sum.bad{color:#a86f00}.wdist .sum button{min-height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px}
+.qn{display:inline-block;margin-right:4px;padding:0 6px;border-radius:7px;background:var(--ink);color:var(--bg);font-size:.85em;font-weight:800}
 .wpick button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 .padd .full{grid-column:1/-1}
 .padd .lbl{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
@@ -388,6 +392,7 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
         <input id="pText" maxlength="80" placeholder="Was muss mit? z. B. Regenjacke" aria-label="Neuer Eintrag">
         <button class="ok" type="submit" id="pAddBtn">Hinzufügen</button>
         <select id="pCat" class="full" aria-label="Kategorie"></select>
+        <div class="qty full" id="pQty"></div>
         <div class="lbl">Wer bringt es mit?</div>
         <div class="wpick full" id="pWho" role="group" aria-label="Wer bringt es mit?"></div>
         <div class="links full" id="pLinks"></div>
@@ -465,6 +470,7 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
     <label>Was?<input id="peText" maxlength="80" required></label>
     <label>Kategorie<select id="peCat"></select></label>
     <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Links (optional)</div><div class="links" id="peLinks"></div></div>
+    <div class="qty" id="peQty"></div>
     <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Wer bringt es mit?</div><div class="wpick" id="peWho"></div></div>
     <label class="pprio" id="pePrioL" style="display:flex"><input type="checkbox" id="pePrio"> Auf der Prioritätsliste</label>
     <div class="ferr" id="peErr"></div>
@@ -537,6 +543,16 @@ const ROLES={
  wc:['Öffentliche Toilette','#00897b','M2 8l1.8 8 2.2-6 2.2 6L10 8M21 9.2a4 4 0 1 0 0 5.6']};
 const ic=r=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ROLES[r]||ROLES.stop)[2]+'"/></svg>';
 const rc=r=>(ROLES[r]||ROLES.stop)[1],rn=r=>(ROLES[r]||ROLES.stop)[0];
+const MIC={
+train:'<rect x="5" y="2.5" width="14" height="14.5" rx="3.5"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4"/><circle cx="9" cy="13.5" r=".9" fill="currentColor"/><circle cx="15" cy="13.5" r=".9" fill="currentColor"/>',
+bus:'<rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 11h16M7.5 18v2.5M16.5 18v2.5M8 6.5h8"/><circle cx="8" cy="14.5" r=".9" fill="currentColor"/><circle cx="16" cy="14.5" r=".9" fill="currentColor"/>',
+car:'<path d="M3.5 16.5V13l2-5a2 2 0 0 1 1.9-1.3h9.2A2 2 0 0 1 18.5 8l2 5v3.5"/><path d="M3.5 13h17M3.5 16.5h1.5M9.5 16.5h5M19 16.5h1.5"/><circle cx="7.3" cy="16.8" r="2"/><circle cx="16.7" cy="16.8" r="2"/>',
+ferry:'<path d="M3.5 13.5h17l-2.3 4.5H5.8z"/><path d="M6.5 13.5V9h11v4.5M10 9V5.5h4V9"/><path d="M2.5 21c1.6 0 1.6-1 3.2-1s1.6 1 3.2 1 1.6-1 3.1-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.1 1"/>',
+bike:'<circle cx="5.8" cy="16" r="3.6"/><circle cx="18.2" cy="16" r="3.6"/><path d="M5.8 16 9.5 9h6.5l2.2 7M9.5 9l3 7H5.8M15 6h3"/>',
+walk:'<circle cx="13.5" cy="4" r="1.9" fill="currentColor" stroke="none"/><path d="M10.5 21.5l2.2-6.5-2.6-3 1-4.3 3 2.3 3 .8M10.1 12l-1.8 3.2-2.3.9M12.7 15l2.3 6.5"/>',
+flight:'<path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'
+};
+const micSvg=m=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(MIC[m]||MIC.train)+'</svg>';
 const MODES={train:['Zug','#d8432b'],bus:['Bus','#1d8a7a'],car:['Auto','#7a52b3'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a'],flight:['Flug','#7d8a90']};
 /* Profilbilder: eigene Zeichnungen, Motiv hell auf dunkler Farbe und dunkel auf heller Farbe */
 const AF='fill="currentColor"',AB='style="fill:var(--b)"',AS='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
@@ -652,7 +668,7 @@ function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:Strin
   for(const c of Array.isArray(p.comments)?p.comments:[]){if(c&&c.text&&c.t)o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:String(c.t).slice(0,40),who:String(c.who||'').slice(0,30),text:String(c.text).slice(0,800),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)})}
   for(const k of Array.isArray(p.pack)?p.pack:[]){if(!k||!k.text)continue;const c0=PCMAP[k.cat]||k.cat;
     const whos=(Array.isArray(k.whos)?k.whos:k.who?[k.who]:[]).map(x=>String(x).slice(0,30)).filter(Boolean).slice(0,30);
-    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],links:[...(Array.isArray(k.links)?k.links:[]),k.link].map(v=>typeof v==='string'?{u:v,n:''}:v&&typeof v==='object'?{u:String(v.u||''),n:String(v.n||'').trim().slice(0,40)}:null).filter((v,i,a)=>v&&/^https:\/\/\S+$/.test(v.u)&&a.findIndex(w=>w&&w.u===v.u)===i).map(v=>({u:v.u.slice(0,400),n:v.n})).slice(0,6),by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
+    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],qty:Math.min(99,Math.max(1,Math.round(+k.qty||1))),cnt:Object.fromEntries([...new Set(whos)].filter(n=>n!=='?'&&k.cnt&&k.cnt[n]!=null).map(n=>[n,Math.min(99,Math.max(1,Math.round(+k.cnt[n]||1)))])),links:[...(Array.isArray(k.links)?k.links:[]),k.link].map(v=>typeof v==='string'?{u:v,n:''}:v&&typeof v==='object'?{u:String(v.u||''),n:String(v.n||'').trim().slice(0,40)}:null).filter((v,i,a)=>v&&/^https:\/\/\S+$/.test(v.u)&&a.findIndex(w=>w&&w.u===v.u)===i).map(v=>({u:v.u.slice(0,400),n:v.n})).slice(0,6),by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
   return o}
 const TK=HOST?'nordwaerts-host-trips':'nordwaerts-trips';
 if(HOST)try{localStorage.setItem('nordwaerts-is-host','1')}catch(e){}
@@ -954,10 +970,13 @@ $('dTo').onchange=()=>{const a=$('dFrom').value,b=$('dTo').value;if(okD(b))setF(
 /* ---------- Packliste ---------- */
 $('pCat').innerHTML='<option value="">Kategorie wählen …</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');
 const chk=()=>P?(CHK[P.id]||(CHK[P.id]={})):{};
-let pFilter='all',addWhos=[],editWhos=[],pEdit=null;
+let pFilter='all',pEdit=null;
+const PST={pWho:{whos:[],cnt:{},qty:1},peWho:{whos:[],cnt:{},qty:1}};
 const STARSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ROLES.goal[2]+'"/></svg>';
 const people=()=>[P.host||HOSTNAME,...P.crew.filter(n=>n!==(P.host||HOSTNAME))];
-const OPEN='?',isOpen=k=>k.whos.includes(OPEN);
+const OPEN='?',named=w=>w.filter(n=>n!==OPEN),cntOf=(k,n)=>k.qty>1?(k.cnt&&k.cnt[n])||1:k.qty;
+const leftOf=k=>!k.whos.length?0:k.whos.includes(OPEN)?k.qty:Math.max(0,k.qty-named(k.whos).reduce((a,n)=>a+cntOf(k,n),0));
+const isOpen=k=>leftOf(k)>0;
 const forMe=k=>!k.whos.length||k.whos.includes(me)||isOpen(k);
 const linkLbl=u=>{const h=u.replace(/^https:\/\/(www\.)?/,'').split('/')[0].toLowerCase();return h==='apps.apple.com'||h==='itunes.apple.com'?' App Store (iPhone)':h==='play.google.com'?' Google Play (Android)':h.slice(0,40)};
 function linkBox(box,arr){const a=arr.length?arr:[{u:'',n:''}];$(box).innerHTML=a.map((v,i)=>'<div class="lrow"><input class="ln" type="text" maxlength="40" value="'+esc(v.n)+'" placeholder="Name, z. B. App iPhone" aria-label="Name von Link '+(i+1)+'"><input class="lu" type="text" autocomplete="url" inputmode="url" maxlength="400" value="'+esc(v.u)+'" placeholder="'+(i?'Weiterer Link: https://…':'Link (optional): https://…')+'" aria-label="Link '+(i+1)+'"><button type="button" class="lx" data-lx="'+i+'" aria-label="Link entfernen"'+(a.length<2&&!v.u&&!v.n?' hidden':'')+'>✕</button></div>').join('')+(a.length<6?'<button type="button" class="ladd" data-ladd>+ weiteren Link</button>':'')}
@@ -966,22 +985,42 @@ function readLinks(box){const o=[];for(const r of $(box).querySelectorAll('.lrow
 for(const b of['pLinks','peLinks'])$(b).addEventListener('click',e=>{const a=e.target.closest('[data-ladd]'),x=e.target.closest('[data-lx]');if(!a&&!x)return;const v=linkVals(b);
   if(a){v.push('');linkBox(b,v);const ins=$(b).querySelectorAll('.ln');ins[ins.length-1].focus()}else{v.splice(+x.dataset.lx,1);linkBox(b,v)}});
 const canEdit=k=>HOST||k.by===me;
-function whoChips(k){if(isOpen(k))return'<span class="whos"><span class="wchip open">? Wer bringt’s mit?</span></span>';return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+'</span>').join(''):'<span class="wchip all">Alle</span>')+'</span>'}
+function whoChips(k){if(k.whos.includes(OPEN))return'<span class="whos"><span class="wchip open">? '+(k.qty>1?k.qty+'× noch offen – wer bringt’s mit?':'Wer bringt’s mit?')+'</span></span>';const l=leftOf(k);
+  return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+(k.qty>1?' · '+cntOf(k,n)+'×':'')+'</span>').join('')+(l?'<span class="wchip open">? '+l+'× noch offen</span>':''):'<span class="wchip all">Alle'+(k.qty>1?' · je '+k.qty+'×':'')+'</span>')+'</span>'}
 function pRow(k,c,big){const done=!!c[k.id],cid='pk_'+esc(k.id)+(big?'b':'');
-  return'<li class="'+(big?'':'pit ')+(done?'done':'')+(isOpen(k)?' unassigned':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+esc(k.text)+whoChips(k)+(k.links.length?'<span class="plinks">'+k.links.map(l=>'<a class="plink" href="'+esc(l.u)+'" target="_blank" rel="noopener" title="'+esc(l.u)+'">↗ <span>'+esc(l.n||linkLbl(l.u).trim())+'</span></a>').join('')+'</span>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
+  return'<li class="'+(big?'':'pit ')+(done?'done':'')+(isOpen(k)?' unassigned':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+(k.qty>1?'<span class="qn">'+k.qty+'×</span>':'')+esc(k.text)+whoChips(k)+(k.links.length?'<span class="plinks">'+k.links.map(l=>'<a class="plink" href="'+esc(l.u)+'" target="_blank" rel="noopener" title="'+esc(l.u)+'">↗ <span>'+esc(l.n||linkLbl(l.u).trim())+'</span></a>').join('')+'</span>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
     (HOST?'<button type="button" class="star'+(k.prio?' on':'')+'" data-star="'+esc(k.id)+'" aria-pressed="'+k.prio+'" aria-label="'+(k.prio?'Von der Prioritätsliste nehmen':'Auf die Prioritätsliste setzen')+'" title="'+(k.prio?'Auf der Prioritätsliste':'Auf die Prioritätsliste')+'">'+STARSVG+'</button>':'')+
     (canEdit(k)?'<button type="button" class="ed" data-pedit="'+esc(k.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button>':'')+'</span></li>'}
-function wpick(box,sel){$(box).innerHTML='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="">Alle</button><button type="button" class="q'+(sel.includes(OPEN)?' on':'')+'" data-w="?" aria-pressed="'+sel.includes(OPEN)+'" title="Steht noch nicht fest">? Noch offen</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+'</button>').join('')}
-function togW(arr,w){if(!w)return[];if(w===OPEN)return arr.includes(OPEN)?[]:[OPEN];arr=arr.filter(x=>x!==OPEN);const i=arr.indexOf(w);if(i<0)arr.push(w);else arr.splice(i,1);return arr}
+function fixCnt(st){const ns=named(st.whos);if(st.qty<=1){st.cnt={};return}const c={};ns.forEach(n=>c[n]=Math.max(1,st.cnt[n]||0));let sum=ns.reduce((a,n)=>a+c[n],0);
+  while(sum>st.qty){const m=ns.reduce((a,n)=>c[n]>c[a]?n:a,ns[0]);if(c[m]<=1)break;c[m]--;sum--}st.cnt=c}
+const stSum=st=>named(st.whos).reduce((a,n)=>a+(st.cnt[n]||1),0);
+function wpick(box){const st=PST[box],sel=st.whos,ns=named(sel),multi=st.qty>1;
+  let h='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="" title="Jeder bringt es für sich mit">Alle'+(multi?' (je '+st.qty+'×)':'')+'</button><button type="button" class="q'+(sel.includes(OPEN)?' on':'')+'" data-w="?" aria-pressed="'+sel.includes(OPEN)+'" title="Steht noch nicht fest">? Noch offen</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+(multi&&sel.includes(n)?'<span class="n">'+(st.cnt[n]||1)+'×</span>':'')+'</button>').join('');
+  if(multi&&ns.length){const sum=stSum(st),l=st.qty-sum;
+    h+='<div class="wdist">'+ns.map(n=>'<div class="row"><span class="nm">'+avHtml(avOf(n),n,24)+esc(n)+'</span><span class="stp"><button type="button" data-cm="'+esc(n)+'" aria-label="Weniger"'+((st.cnt[n]||1)<=1?' disabled':'')+'>−</button><b>'+(st.cnt[n]||1)+'</b><button type="button" data-cp="'+esc(n)+'" aria-label="Mehr"'+(l<=0?' disabled':'')+'>+</button></span></div>').join('')+
+      '<div class="sum '+(l===0?'fine':'bad')+'"><span>'+(l===0?'✓ Alle '+st.qty+' verteilt':l>0?'? Noch '+l+' von '+st.qty+' offen':'Mehr Personen als Stück ('+sum+' für '+st.qty+')')+'</span>'+(ns.length>1?'<button type="button" data-split>Gleichmäßig aufteilen</button>':'')+'</div></div>'}
+  $(box).innerHTML=h;const q=box==='pWho'?'pQty':'peQty';
+  $(q).innerHTML='<span class="lb">Anzahl</span><span class="stp"><button type="button" data-q="-1" aria-label="Weniger"'+(st.qty<=1?' disabled':'')+'>−</button><b>'+st.qty+'</b><button type="button" data-q="1" aria-label="Mehr"'+(st.qty>=99?' disabled':'')+'>+</button></span>'+(st.qty>1?'<span class="meta">Stück – unten auf Personen aufteilen</span>':'')}
+function onWho(box,e){const st=PST[box],b=e.target.closest('[data-w],[data-cm],[data-cp],[data-split],[data-q]');if(!b)return;const d=b.dataset;
+  if(d.q!=null){const old=st.qty,nq=Math.min(99,Math.max(1,old+(+d.q))),ns=named(st.whos);if(ns.length===1&&(st.cnt[ns[0]]||1)===old)st.cnt[ns[0]]=nq;st.qty=nq;fixCnt(st)}
+  else if(d.w!=null){const w=d.w;if(!w)st.whos=[];else if(w===OPEN)st.whos=st.whos.includes(OPEN)?[]:[OPEN];else{st.whos=st.whos.filter(x=>x!==OPEN);const i=st.whos.indexOf(w);
+    if(i<0){const l=st.qty-stSum(st);st.whos.push(w);st.cnt[w]=l>0?l:1}else{st.whos.splice(i,1);delete st.cnt[w]}}fixCnt(st)}
+  else if(d.cm!=null){st.cnt[d.cm]=Math.max(1,(st.cnt[d.cm]||1)-1)}
+  else if(d.cp!=null){if(st.qty-stSum(st)>0)st.cnt[d.cp]=(st.cnt[d.cp]||1)+1}
+  else if(d.split!=null){const ns=named(st.whos),b0=Math.floor(st.qty/ns.length);let x=st.qty-b0*ns.length;ns.forEach(n=>{st.cnt[n]=Math.max(1,b0+(x-->0?1:0))});fixCnt(st)}
+  wpick(box)}
+$('pWho').addEventListener('click',e=>onWho('pWho',e));$('pQty').addEventListener('click',e=>onWho('pWho',e));
+$('peWho').addEventListener('click',e=>onWho('peWho',e));$('peQty').addEventListener('click',e=>onWho('peWho',e));
+const packFields=st=>({whos:st.whos.slice(),qty:st.qty,cnt:st.qty>1?{...st.cnt}:{}});
 function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=mine.filter(k=>c[k.id]).length;
   $('pDone').textContent=done;$('pAll').textContent=mine.length;$('pBar').style.width=(mine.length?done/mine.length*100:0)+'%';
-  wpick('pWho',addWhos);$('pTpl').hidden=!HOST;$('pPrioL').hidden=!HOST;
+  wpick('pWho');$('pTpl').hidden=!HOST;$('pPrioL').hidden=!HOST;
   const pr=items.filter(k=>k.prio&&(pFilter!=='who'||isOpen(k)));
   $('pPrio').innerHTML='<h3>'+STARSVG.replace('<svg','<svg class="i" style="fill:#ffd34d;stroke:#fff"')+'Auf keinen Fall vergessen</h3>'+(pr.length?'<ul>'+pr.map(k=>pRow(k,c,true)).join('')+'</ul>':'<div class="empty2">'+(HOST?'Noch leer. Markier wichtige Sachen mit dem Stern oder setz beim Hinzufügen den Haken „Prioritätsliste“.':'Der Host hat hier noch nichts eingetragen.')+'</div>');
   const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
   const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
-  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">?</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)).join(' · ')+(opn.length>4?' · …':'')+'</span><span>Klärt, wer '+(opn.length===1?'sie':'sie')+' mitbringt'+(HOST?' – dann über ✎ zuordnen.':' – sag '+esc(P.host||'dem Host')+' Bescheid oder schreib es in die Gruppe.')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle Sachen zeigen</button>':'<button class="ok" data-pf="who">Nur diese zeigen</button>')+'</div>':'';
+  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">?</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span><span>Klärt, wer '+(opn.length===1?'sie':'sie')+' mitbringt'+(HOST?' – dann über ✎ zuordnen.':' – sag '+esc(P.host||'dem Host')+' Bescheid oder schreib es in die Gruppe.')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle Sachen zeigen</button>':'<button class="ok" data-pf="who">Nur diese zeigen</button>')+'</div>':'';
   $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','? Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#d8432b';
@@ -989,13 +1028,12 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein'+(HOST?' oder nimm unten die Vorlage.':'.'))+'</div>';
   $('packCount').innerHTML=(mine.length?' '+done+'/'+mine.length:'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">?'+opn.length+'</span>':'')}
 $('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFil').scrollIntoView({block:'nearest',behavior:'smooth'})}};
-$('pWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;addWhos=togW(addWhos,b.dataset.w);wpick('pWho',addWhos)};
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
 function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
   if(!t){toast('Schreib zuerst, was mitmuss – z. B. „Regenjacke“');$('pText').focus();return}
   const links=readLinks('pLinks');if(links===null){toast('Ein Link fehlt oder sieht nicht richtig aus – er muss mit https:// beginnen');return}
-  const cat=$('pCat').value,prio=HOST&&$('pIsPrio').checked,id=nid('k');P.pack.push({id,text:t,cat,whos:addWhos.slice(),prio,links,by:me,byUid:FB?FB.uid:'',u:Date.now()});linkBox('pLinks',[]);
-  $('pText').value='';$('pIsPrio').checked=false;addWhos=[];if(!prio&&pFilter!=='all')pFilter='all';save();
+  const cat=$('pCat').value,prio=HOST&&$('pIsPrio').checked,id=nid('k');P.pack.push({id,text:t,cat,...packFields(PST.pWho),prio,links,by:me,byUid:FB?FB.uid:'',u:Date.now()});linkBox('pLinks',[]);
+  $('pText').value='';$('pIsPrio').checked=false;PST.pWho={whos:[],cnt:{},qty:1};if(!prio&&pFilter!=='all')pFilter='all';save();
   const el=document.querySelector('[data-chk="'+id+'"]');const li=el&&el.closest('li');if(li){li.classList.add('flash');li.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>li.classList.remove('flash'),2200)}
   toast(prio?'Auf die Prioritätsliste gesetzt':!cat?'Eingetragen – noch ohne Kategorie':HOST||FB?'Eingetragen':'Eingetragen – geht mit deinem Link an '+(P.host||'den Host'))}
 $('pAdd').addEventListener('submit',addPack);linkBox('pLinks',[]);
@@ -1010,15 +1048,14 @@ const onPClick=e=>{const st=e.target.closest('[data-star]');if(st&&HOST){const k
   const ed=e.target.closest('[data-pedit]');if(ed){const k=P.pack.find(x=>x.id===ed.dataset.pedit);if(k&&canEdit(k))openPe(k)}};
 for(const id of['pList','pPrio']){$(id).addEventListener('change',onChk);$(id).addEventListener('click',onPClick)}
 $('pFil').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack()}};
-function openPe(k){pEdit=k.id;editWhos=k.whos.slice();$('peText').value=k.text;linkBox('peLinks',k.links);$('peCat').innerHTML='<option value="">– Ohne Kategorie –</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');$('peCat').value=k.cat;
-  wpick('peWho',editWhos);$('pePrio').checked=k.prio;$('pePrioL').hidden=!HOST;$('peDel').hidden=!HOST;$('peErr').textContent='';$('peDlg').classList.add('show');setTimeout(()=>$('peText').focus(),30)}
-$('peWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;editWhos=togW(editWhos,b.dataset.w);wpick('peWho',editWhos)};
+function openPe(k){pEdit=k.id;PST.peWho={whos:k.whos.slice(),cnt:{...k.cnt},qty:k.qty};$('peText').value=k.text;linkBox('peLinks',k.links);$('peCat').innerHTML='<option value="">– Ohne Kategorie –</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');$('peCat').value=k.cat;
+  wpick('peWho');$('pePrio').checked=k.prio;$('pePrioL').hidden=!HOST;$('peDel').hidden=!HOST;$('peErr').textContent='';$('peDlg').classList.add('show');setTimeout(()=>$('peText').focus(),30)}
 $('peNo').onclick=()=>$('peDlg').classList.remove('show');
 $('peForm').onsubmit=e=>{e.preventDefault();const k=P.pack.find(x=>x.id===pEdit);if(!k)return;const t=$('peText').value.trim().slice(0,80);if(!t){$('peErr').textContent='Bitte etwas eintragen.';return}
   const links=readLinks('peLinks');if(links===null){$('peErr').textContent='Ein Link stimmt nicht – er muss mit https:// beginnen.';return}
-  k.text=t;k.links=links;k.cat=$('peCat').value;k.whos=editWhos.slice();if(HOST)k.prio=$('pePrio').checked;k.u=Date.now();$('peDlg').classList.remove('show');save();toast('Gespeichert')};
+  k.text=t;k.links=links;k.cat=$('peCat').value;Object.assign(k,packFields(PST.peWho));if(HOST)k.prio=$('pePrio').checked;k.u=Date.now();$('peDlg').classList.remove('show');save();toast('Gespeichert')};
 $('peDel').onclick=()=>{const k=P.pack.find(x=>x.id===pEdit);if(!k||!HOST)return;P.pack=P.pack.filter(x=>x!==k);P.gone.push(k.id);$('peDlg').classList.remove('show');save();toast('Eintrag gelöscht')};
-$('pTpl').onclick=()=>{if(!HOST)return;const have=new Set(P.pack.map(k=>k.text.toLowerCase()));let n=0;for(const[cat,t,pr]of PTPL)if(!have.has(t.toLowerCase())){P.pack.push({id:nid('k'),text:t,cat,whos:[],prio:!!pr,links:[],by:me,byUid:FB?FB.uid:'',u:Date.now()});n++}save();toast(n+' Einträge aus der Vorlage hinzugefügt')};
+$('pTpl').onclick=()=>{if(!HOST)return;const have=new Set(P.pack.map(k=>k.text.toLowerCase()));let n=0;for(const[cat,t,pr]of PTPL)if(!have.has(t.toLowerCase())){P.pack.push({id:nid('k'),text:t,cat,whos:[],qty:1,cnt:{},prio:!!pr,links:[],by:me,byUid:FB?FB.uid:'',u:Date.now()});n++}save();toast(n+' Einträge aus der Vorlage hinzugefügt')};
 $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);renderPack()}};
 
 /* ---------- Trip-Übersicht und Einstellungen ---------- */
@@ -1074,10 +1111,10 @@ function render(){
       if(F&&lv){fk+=r.km;fl++;fb.push(...r.pts.filter((_,k)=>k%20===0),r.pts[r.pts.length-1])}
       const dashed=m==='ferry'||m==='flight'||!r.real,op=lv?1:.15;
       L.polyline(r.pts,{color:'#fff',weight:8,opacity:.85*op,interactive:false}).addTo(routeL);
-      const pop='<div class="lpop"><b>'+esc(s.name)+' → '+esc(nx.name)+'</b>'+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic">'+esc(MODES[m][0].slice(0,3).toUpperCase())+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+'<span class="meta">'+MODES[m][0]+' · '+fmt(r.km)+' km'+(ls?' · '+spanTxt(ls):'')+'</span><span class="meta">'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+'</span>'+(HOST?'<button class="ok" data-viahere="'+esc(s.id)+'">◇ Blindpunkt hier einfügen</button>':'')+'</div>';
+      const pop='<div class="lpop"><b>'+esc(s.name)+' → '+esc(nx.name)+'</b>'+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic" title="'+MODES[m][0]+'">'+micSvg(m)+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+'<span class="meta">'+MODES[m][0]+' · '+fmt(r.km)+' km'+(ls?' · '+spanTxt(ls):'')+'</span><span class="meta">'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+'</span>'+(HOST?'<button class="ok" data-viahere="'+esc(s.id)+'">◇ Blindpunkt hier einfügen</button>':'')+'</div>';
       L.polyline(r.pts,{color:'#000',weight:18,opacity:0}).on('click',e=>{lineLL=e.latlng}).bindPopup(pop).bindTooltip((s.num?s.num+' · ':'')+MODES[m][0]+' · '+fmt(r.km)+' km',{sticky:true}).addTo(routeL);
       L.polyline(r.pts,{color:c,weight:4.5,opacity:op,dashArray:dashed?'8 7':null,interactive:false}).addTo(routeL);
-      if(lv)html+='<li class="leg" style="--c:'+c+'"><span class="rail'+(dashed?' dash':'')+'"></span><div>'+(HOST?'<div class="modes">'+Object.entries(MODES).map(([k,[nm,col]])=>'<button class="m'+(k===m?' on':'')+'" style="--c:'+col+'" data-mode="'+k+'" data-id="'+esc(s.id)+'">'+nm+'</button>').join('')+'</div>':'')+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic">'+esc(MODES[m][0].slice(0,3).toUpperCase())+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+'<div class="legi">'+(HOST?'':'<b style="color:'+c+'">'+MODES[m][0]+'</b> · ')+(ls?'<span class="when">'+spanTxt(ls)+'</span> · ':'')+'<b>'+fmt(r.km)+' km</b> · '+(r.warn?'<span class="warn2">'+r.note+'</span>':r.note)+'<br>'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+(HOST?'<div class="modes" style="margin-top:4px"><button class="m" style="--c:#10242b" data-leg="'+esc(s.id)+'">'+(s.num||s.tdep?'Nummer &amp; Zeiten ändern':'+ '+esc((NUMLBL[m]||NUMLBL.train)[0])+(m==='walk'||m==='bike'||m==='car'?'':' &amp; Zeiten'))+'</button><button class="m'+(viaFor===s.id?' on':'')+'" style="--c:#10242b" data-via="'+esc(s.id)+'">'+(viaFor===s.id?'Fertig':'◇ Blindpunkt')+'</button>'+(s.via.length?'<button class="m" data-viaclr="'+esc(s.id)+'">'+s.via.length+' Blindpunkt'+(s.via.length>1?'e':'')+' entfernen</button>':'')+'</div>':'')+'</div></div></li>';
+      if(lv)html+='<li class="leg" style="--c:'+c+'"><span class="rail'+(dashed?' dash':'')+'"></span><div>'+(HOST?'<div class="modes">'+Object.entries(MODES).map(([k,[nm,col]])=>'<button class="m'+(k===m?' on':'')+'" style="--c:'+col+'" data-mode="'+k+'" data-id="'+esc(s.id)+'">'+nm+'</button>').join('')+'</div>':'')+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic" title="'+MODES[m][0]+'">'+micSvg(m)+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+'<div class="legi">'+(HOST?'':'<b style="color:'+c+'">'+MODES[m][0]+'</b> · ')+(ls?'<span class="when">'+spanTxt(ls)+'</span> · ':'')+'<b>'+fmt(r.km)+' km</b> · '+(r.warn?'<span class="warn2">'+r.note+'</span>':r.note)+'<br>'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+(HOST?'<div class="modes" style="margin-top:4px"><button class="m" style="--c:#10242b" data-leg="'+esc(s.id)+'">'+(s.num||s.tdep?'Nummer &amp; Zeiten ändern':'+ '+esc((NUMLBL[m]||NUMLBL.train)[0])+(m==='walk'||m==='bike'||m==='car'?'':' &amp; Zeiten'))+'</button><button class="m'+(viaFor===s.id?' on':'')+'" style="--c:#10242b" data-via="'+esc(s.id)+'">'+(viaFor===s.id?'Fertig':'◇ Blindpunkt')+'</button>'+(s.via.length?'<button class="m" data-viaclr="'+esc(s.id)+'">'+s.via.length+' Blindpunkt'+(s.via.length>1?'e':'')+' entfernen</button>':'')+'</div>':'')+'</div></div></li>';
     if(HOST&&lv)s.via.forEach((v,vi)=>{L.marker(v,{draggable:true,zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="via" style="--c:'+MODES[s.mode][1]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip('Blindpunkt – nur für dich sichtbar. Ziehen zum Verschieben.',{direction:'top'}).bindPopup('<div class="vpop"><b>Blindpunkt</b><span class="meta">Nur für dich sichtbar. Die Strecke führt hier entlang. Zum Verschieben ziehen.</span><button class="rm" data-viadel="'+esc(s.id)+'|'+vi+'">Blindpunkt entfernen</button></div>').on('dragend',ev=>{const ll=ev.target.getLatLng();s.via[vi]=[+ll.lat.toFixed(5),+ll.lng.toFixed(5)];s.u=Date.now();save()}).addTo(pinL)});}
     const isSel=sel===s.id;
     L.marker([s.lat,s.lng],{draggable:HOST,opacity:vis?1:.3,icon:pinIcon(s.role,i+1,false,isSel),zIndexOffset:isSel?1000:0}).bindTooltip(s.name,{direction:'top',offset:[0,-18]}).on('click',()=>openSheet(s.id)).on('dragend',ev=>{const ll=ev.target.getLatLng();s.lat=+ll.lat.toFixed(5);s.lng=+ll.lng.toFixed(5);s.u=Date.now();save()}).addTo(pinL)});
