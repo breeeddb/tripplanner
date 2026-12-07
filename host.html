@@ -134,7 +134,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pgrp.unc{border-left-color:var(--acc);border-style:dashed;border-left-style:solid}
 .pgrp.unc .pcat{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 .unchint{padding:8px 12px 0;font-size:13px;color:var(--acc);font-weight:600}
-.links{display:grid;gap:6px}.links .lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.links input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;color:var(--ink);width:100%}.links .lx{min-width:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}.links .ladd{justify-self:start;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:14px;color:var(--ink)}
+.links{display:grid;gap:6px}.links .lrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:6px}@media(max-width:480px){.links .lrow{grid-template-columns:minmax(0,1fr) auto}.links .lu{grid-column:1;grid-row:2}.links .lx{grid-row:span 2}}.links input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;color:var(--ink);width:100%}.links .lx{min-width:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}.links .ladd{justify-self:start;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:14px;color:var(--ink)}
 .plinks{display:flex;flex-wrap:wrap;gap:6px}.plinks .plink{margin-top:5px}
 .wchip.open{padding-left:8px;background:#f5b800;color:#3b2a00}.wpick button.q{padding-left:12px}.wpick button.q.on{border-color:#d99a00;background:color-mix(in srgb,#f5b800 30%,var(--card))}
 .ohint{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5b800 26%,var(--card));border:2px solid #e0a400;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;font-size:15px}.ohint .ic{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:#f5b800;color:#3b2a00;display:grid;place-items:center;font-weight:800;font-size:22px}.ohint b{font-size:16px}.ohint .names{font-size:14px;color:var(--mute)}.ohint>*:not(.ic){grid-column:2}.ohint button{justify-self:start;margin-top:4px}
@@ -191,6 +191,7 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 
 /* Karte */
 .mapbox{position:relative}
+body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}#fsBtn{display:grid;place-items:center;color:var(--ink)}
 #map{position:absolute;inset:0;background:var(--sea)}
 .leaflet-container{background:var(--sea);font:inherit}
 .st-gray .leaflet-tile-pane .base{filter:grayscale(1) contrast(1.08) brightness(1.04)}
@@ -481,6 +482,9 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
     <div class="btns"><button type="button" class="rm" id="tDel">Trip löschen</button><button type="button" class="no" id="tNo">Abbrechen</button><button class="ok" type="submit" id="tOk">Speichern</button></div>
   </form>
 </div>
+<div class="dlg" id="chkDlg" role="dialog" aria-modal="true" aria-labelledby="ckT">
+  <div class="box"><h2 id="ckT">Schon eingepackt?</h2><p id="ckP"></p><div class="btns"><button type="button" class="no" id="ckNo">Noch nicht</button><button type="button" class="ok" id="ckOk">Ja, eingepackt</button></div></div>
+</div>
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
   <form class="box" id="form" novalidate>
     <h2 id="dT">Neuer Halt</h2>
@@ -648,7 +652,7 @@ function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:Strin
   for(const c of Array.isArray(p.comments)?p.comments:[]){if(c&&c.text&&c.t)o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:String(c.t).slice(0,40),who:String(c.who||'').slice(0,30),text:String(c.text).slice(0,800),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)})}
   for(const k of Array.isArray(p.pack)?p.pack:[]){if(!k||!k.text)continue;const c0=PCMAP[k.cat]||k.cat;
     const whos=(Array.isArray(k.whos)?k.whos:k.who?[k.who]:[]).map(x=>String(x).slice(0,30)).filter(Boolean).slice(0,30);
-    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],links:[...new Set([...(Array.isArray(k.links)?k.links:[]),k.link].filter(v=>typeof v==='string'&&/^https:\/\/\S+$/.test(v)).map(v=>v.slice(0,400)))].slice(0,6),by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
+    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],links:[...(Array.isArray(k.links)?k.links:[]),k.link].map(v=>typeof v==='string'?{u:v,n:''}:v&&typeof v==='object'?{u:String(v.u||''),n:String(v.n||'').trim().slice(0,40)}:null).filter((v,i,a)=>v&&/^https:\/\/\S+$/.test(v.u)&&a.findIndex(w=>w&&w.u===v.u)===i).map(v=>({u:v.u.slice(0,400),n:v.n})).slice(0,6),by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
   return o}
 const TK=HOST?'nordwaerts-host-trips':'nordwaerts-trips';
 if(HOST)try{localStorage.setItem('nordwaerts-is-host','1')}catch(e){}
@@ -703,6 +707,12 @@ if(P)F=FILT[P.id]&&okD(FILT[P.id][0])?FILT[P.id]:null;
 /* ---------- Karte und Stile ---------- */
 const map=L.map('map',{zoomSnap:.5,zoomControl:false,worldCopyJump:true}).setView([58,12],4);
 L.control.zoom({position:'topright'}).addTo(map);
+const FSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',FSO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const fsCtl=L.control({position:'topright'});fsCtl.onAdd=()=>{const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<a href="#" role="button" id="fsBtn" title="Karte im Vollbild" aria-label="Karte im Vollbild">'+FSI+'</a>';L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();setFs(!document.body.classList.contains('fs'))};return d};fsCtl.addTo(map);
+function setFs(on){document.body.classList.toggle('fs',on);const b=$('fsBtn');b.innerHTML=on?FSO:FSI;b.title=on?'Vollbild beenden':'Karte im Vollbild';b.setAttribute('aria-label',b.title);
+  try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
+  setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),350)}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFs(false)});
 const CA='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende © <a href="https://carto.com/attributions">CARTO</a>';
 const STY={
  osm:{n:'Karte',p:'linear-gradient(135deg,#f3f3f1,#dcdcda 55%,#c9ced3)',gray:1,l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Karte © Esri, HERE, Garmin, © OpenStreetMap-Mitwirkende',className:'base'})},
@@ -950,15 +960,15 @@ const people=()=>[P.host||HOSTNAME,...P.crew.filter(n=>n!==(P.host||HOSTNAME))];
 const OPEN='?',isOpen=k=>k.whos.includes(OPEN);
 const forMe=k=>!k.whos.length||k.whos.includes(me)||isOpen(k);
 const linkLbl=u=>{const h=u.replace(/^https:\/\/(www\.)?/,'').split('/')[0].toLowerCase();return h==='apps.apple.com'||h==='itunes.apple.com'?' App Store (iPhone)':h==='play.google.com'?' Google Play (Android)':h.slice(0,40)};
-function linkBox(box,arr){const a=arr.length?arr:[''];$(box).innerHTML=a.map((v,i)=>'<div class="lrow"><input type="text" autocomplete="url" inputmode="url" maxlength="400" value="'+esc(v)+'" placeholder="'+(i?'Weiterer Link, z. B. Google Play: https://…':'Link (optional), z. B. App Store: https://…')+'" aria-label="Link '+(i+1)+'"><button type="button" class="lx" data-lx="'+i+'" aria-label="Link entfernen"'+(a.length<2&&!v?' hidden':'')+'>✕</button></div>').join('')+(a.length<6?'<button type="button" class="ladd" data-ladd>+ weiteren Link</button>':'')}
-const linkVals=box=>[...$(box).querySelectorAll('input')].map(i=>i.value);
-function readLinks(box){const o=[];for(const i of $(box).querySelectorAll('input')){const v=normLink(i.value);if(v===null){i.focus();return null}if(v&&!o.includes(v))o.push(v)}return o}
+function linkBox(box,arr){const a=arr.length?arr:[{u:'',n:''}];$(box).innerHTML=a.map((v,i)=>'<div class="lrow"><input class="ln" type="text" maxlength="40" value="'+esc(v.n)+'" placeholder="Name, z. B. App iPhone" aria-label="Name von Link '+(i+1)+'"><input class="lu" type="text" autocomplete="url" inputmode="url" maxlength="400" value="'+esc(v.u)+'" placeholder="'+(i?'Weiterer Link: https://…':'Link (optional): https://…')+'" aria-label="Link '+(i+1)+'"><button type="button" class="lx" data-lx="'+i+'" aria-label="Link entfernen"'+(a.length<2&&!v.u&&!v.n?' hidden':'')+'>✕</button></div>').join('')+(a.length<6?'<button type="button" class="ladd" data-ladd>+ weiteren Link</button>':'')}
+const linkVals=box=>[...$(box).querySelectorAll('.lrow')].map(r=>({u:r.querySelector('.lu').value,n:r.querySelector('.ln').value}));
+function readLinks(box){const o=[];for(const r of $(box).querySelectorAll('.lrow')){const i=r.querySelector('.lu'),v=normLink(i.value),n=r.querySelector('.ln').value.trim().slice(0,40);if(v===null){i.focus();return null}if(!v&&n){i.focus();return null}if(v&&!o.some(x=>x.u===v))o.push({u:v,n})}return o}
 for(const b of['pLinks','peLinks'])$(b).addEventListener('click',e=>{const a=e.target.closest('[data-ladd]'),x=e.target.closest('[data-lx]');if(!a&&!x)return;const v=linkVals(b);
-  if(a){v.push('');linkBox(b,v);const ins=$(b).querySelectorAll('input');ins[ins.length-1].focus()}else{v.splice(+x.dataset.lx,1);linkBox(b,v)}});
+  if(a){v.push('');linkBox(b,v);const ins=$(b).querySelectorAll('.ln');ins[ins.length-1].focus()}else{v.splice(+x.dataset.lx,1);linkBox(b,v)}});
 const canEdit=k=>HOST||k.by===me;
 function whoChips(k){if(isOpen(k))return'<span class="whos"><span class="wchip open">? Wer bringt’s mit?</span></span>';return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+'</span>').join(''):'<span class="wchip all">Alle</span>')+'</span>'}
 function pRow(k,c,big){const done=!!c[k.id],cid='pk_'+esc(k.id)+(big?'b':'');
-  return'<li class="'+(big?'':'pit ')+(done?'done':'')+(isOpen(k)?' unassigned':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+esc(k.text)+whoChips(k)+(k.links.length?'<span class="plinks">'+k.links.map(u=>'<a class="plink" href="'+esc(u)+'" target="_blank" rel="noopener">'+(k.links.length>1?'':'Link öffnen ')+'↗ <span>'+esc(linkLbl(u))+'</span></a>').join('')+'</span>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
+  return'<li class="'+(big?'':'pit ')+(done?'done':'')+(isOpen(k)?' unassigned':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+esc(k.text)+whoChips(k)+(k.links.length?'<span class="plinks">'+k.links.map(l=>'<a class="plink" href="'+esc(l.u)+'" target="_blank" rel="noopener" title="'+esc(l.u)+'">↗ <span>'+esc(l.n||linkLbl(l.u).trim())+'</span></a>').join('')+'</span>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
     (HOST?'<button type="button" class="star'+(k.prio?' on':'')+'" data-star="'+esc(k.id)+'" aria-pressed="'+k.prio+'" aria-label="'+(k.prio?'Von der Prioritätsliste nehmen':'Auf die Prioritätsliste setzen')+'" title="'+(k.prio?'Auf der Prioritätsliste':'Auf die Prioritätsliste')+'">'+STARSVG+'</button>':'')+
     (canEdit(k)?'<button type="button" class="ed" data-pedit="'+esc(k.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button>':'')+'</span></li>'}
 function wpick(box,sel){$(box).innerHTML='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="">Alle</button><button type="button" class="q'+(sel.includes(OPEN)?' on':'')+'" data-w="?" aria-pressed="'+sel.includes(OPEN)+'" title="Steht noch nicht fest">? Noch offen</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+'</button>').join('')}
@@ -983,13 +993,19 @@ $('pWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;addWhos=
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
 function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
   if(!t){toast('Schreib zuerst, was mitmuss – z. B. „Regenjacke“');$('pText').focus();return}
-  const links=readLinks('pLinks');if(links===null){toast('Ein Link sieht nicht richtig aus – er muss mit https:// beginnen');return}
+  const links=readLinks('pLinks');if(links===null){toast('Ein Link fehlt oder sieht nicht richtig aus – er muss mit https:// beginnen');return}
   const cat=$('pCat').value,prio=HOST&&$('pIsPrio').checked,id=nid('k');P.pack.push({id,text:t,cat,whos:addWhos.slice(),prio,links,by:me,byUid:FB?FB.uid:'',u:Date.now()});linkBox('pLinks',[]);
   $('pText').value='';$('pIsPrio').checked=false;addWhos=[];if(!prio&&pFilter!=='all')pFilter='all';save();
   const el=document.querySelector('[data-chk="'+id+'"]');const li=el&&el.closest('li');if(li){li.classList.add('flash');li.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>li.classList.remove('flash'),2200)}
   toast(prio?'Auf die Prioritätsliste gesetzt':!cat?'Eingetragen – noch ohne Kategorie':HOST||FB?'Eingetragen':'Eingetragen – geht mit deinem Link an '+(P.host||'den Host'))}
 $('pAdd').addEventListener('submit',addPack);linkBox('pLinks',[]);
-const onChk=e=>{const id=e.target.dataset.chk;if(!id)return;const c=chk();if(e.target.checked)c[id]=1;else delete c[id];store.set('nordwaerts-checks',CHK);renderPack()};
+let ckId=null;
+const onChk=e=>{const id=e.target.dataset.chk;if(!id)return;const c=chk();
+  if(e.target.checked){e.target.checked=false;const k=P.pack.find(x=>x.id===id);ckId=id;$('ckP').textContent='„'+(k?k.text:'')+'“ als eingepackt abhaken?';$('chkDlg').classList.add('show');setTimeout(()=>$('ckOk').focus(),30);return}
+  delete c[id];store.set('nordwaerts-checks',CHK);renderPack()};
+$('ckOk').onclick=()=>{$('chkDlg').classList.remove('show');if(!ckId||!P)return;const c=chk();c[ckId]=1;store.set('nordwaerts-checks',CHK);const id=ckId;ckId=null;renderPack();const k=P.pack.find(x=>x.id===id);toast('„'+(k?k.text:'')+'“ ist eingepackt ✓')};
+$('ckNo').onclick=()=>{$('chkDlg').classList.remove('show');ckId=null};
+$('chkDlg').addEventListener('click',e=>{if(e.target.id==='chkDlg'){$('chkDlg').classList.remove('show');ckId=null}});
 const onPClick=e=>{const st=e.target.closest('[data-star]');if(st&&HOST){const k=P.pack.find(x=>x.id===st.dataset.star);if(k){k.prio=!k.prio;k.u=Date.now();save();toast(k.prio?'Auf die Prioritätsliste gesetzt':'Von der Prioritätsliste genommen')}return}
   const ed=e.target.closest('[data-pedit]');if(ed){const k=P.pack.find(x=>x.id===ed.dataset.pedit);if(k&&canEdit(k))openPe(k)}};
 for(const id of['pList','pPrio']){$(id).addEventListener('change',onChk);$(id).addEventListener('click',onPClick)}
@@ -1142,7 +1158,7 @@ function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.s
 $('nNames').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n)};
 $('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nIn').value.trim().slice(0,30);if(n)setMe(n)};
 $('nameBtn').onclick=askName;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='nameDlg'&&d.id!=='loginDlg'){d.classList.remove('show');if(d.id==='dlg')form=null}}));
 
 /* ---------- Gemeinsame Datenbank (Firebase) ---------- */
