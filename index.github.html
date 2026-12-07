@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="de" data-page="crew" data-host="Schmül">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordwärts – Reiseplaner</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Nordwärts – eigener Reiseplaner für mehrere Trips.
+   Karte: CARTO Voyager (OpenStreetMap-Daten), Satellit: Esri World Imagery, Gelände: OpenTopoMap, Bahnlinien: OpenRailwayMap,
+   Suche: Photon (komoot) / Nominatim, Routen: BRouter (Zug, Rad, Fuß) und OSRM (Auto, Bus). */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0c1d23);--ink:light-dark(#10242b,#e9eff0);--mute:light-dark(#5d6d72,#97aab0);--line:light-dark(#e3dccb,#21404a);--card:light-dark(#fff,#12282f);--sea:light-dark(#cfe0e4,#0f2a33);--head:#0f2f39;--acc:#d8432b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:430px minmax(0,1fr);height:100dvh}
+.panel{display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.mast{background:var(--head);color:#f3efe4;padding:16px 20px 16px}
+.who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#b9cdd2;margin-bottom:8px}
+.who b{color:#fff}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff}
+.lnk{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:14px;min-height:32px;padding:0 4px}
+.back{background:none;border:0;color:#b9cdd2;font-size:14px;font-weight:600;padding:0;min-height:32px}
+.back:hover{color:#fff}
+.mast h1{margin:2px 0 0;font-size:36px;line-height:1.05;font-weight:700}
+.tdates{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:15px;color:#dfe9ec}
+.tdates b{font-weight:600;color:#fff}
+.tdates .warn{color:#ffb4a5}
+.kpis{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px}
+.kpis div{font-size:13px;color:#b9cdd2}.kpis b{display:block;font:700 26px/1 "Barlow Condensed",sans-serif;color:#fff}
+.mix{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:12px;background:#ffffff1a}
+.mix span{display:block;height:100%}
+.mixl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:#b9cdd2}
+.mixl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.mbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mbtn{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--bg);padding:0 12px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;min-height:46px;white-space:nowrap;padding:0 10px;border:0;background:none;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.tabs small{font-weight:500;margin-left:4px}
+.scroll{overflow-y:auto;flex:1;padding:8px 16px 40px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 8px}
+.sec h2{margin:0;font-size:22px;font-weight:700}
+.count{font:600 13px Barlow,sans-serif;background:var(--acc);color:#fff;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.meta{font-size:13px;color:var(--mute)}
+.banner{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line));border-radius:12px;padding:12px;margin-top:10px;font-size:14px;display:grid;gap:8px}
+.banner .row{display:flex;gap:6px;flex-wrap:wrap}
+[hidden]{display:none!important}
+
+/* Trip-Übersicht */
+.trips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.trip{display:grid;grid-template-columns:8px minmax(0,1fr);gap:0 14px;padding:14px 14px 14px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%}
+.trip:hover{border-color:var(--acc)}
+.trip .band{border-radius:0 4px 4px 0;background:var(--c)}
+.trip h3{margin:0;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.trip .meta{margin-top:4px}
+.trip .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.trip .bar span{display:block;height:100%;background:var(--c)}
+.newtrip{min-height:52px;border-radius:14px;border:1.5px dashed var(--line);background:none;font-weight:600;font-size:16px;color:var(--mute);width:100%}
+.newtrip:hover{border-color:var(--acc);color:var(--acc)}
+
+/* Reisetage */
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:58px;min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;align-content:center;padding:6px 0;font-size:12px;color:var(--mute);line-height:1.2}
+.day b{font:700 20px/1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.day i{display:flex;gap:2px;height:6px;margin-top:3px}.day i u{width:5px;height:5px;border-radius:50%;background:var(--acc);text-decoration:none}
+.day.on{background:var(--acc);border-color:var(--acc);color:#fff}.day.on b{color:#fff}.day.on i u{background:#fff}
+.day.mid{background:color-mix(in srgb,var(--acc) 18%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.drange{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.drange label{display:grid;gap:2px;font-size:12px;font-weight:600;color:var(--mute)}
+.drange input{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--card);padding:4px 8px;font-size:16px}
+.dsum{font-size:14px;margin-top:8px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--acc) 10%,var(--card));display:none}
+.dsum.show{display:block}.dsum b{font-weight:600}
+.dhint{font-size:14px;color:var(--mute);padding:4px 0 6px}
+.when{font-weight:600;color:var(--ink)}
+.out{color:var(--acc);font-weight:600}
+
+/* Route */
+.tl{list-style:none;margin:0;padding:0}
+.stop{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 0}
+.ic{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;justify-self:center;position:relative}
+.ic small{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--ink);color:var(--bg);font:700 11px/18px Barlow,sans-serif;text-align:center;padding:0 4px}
+.stop h3,.sug h3{margin:0;font-size:17px;font-weight:600;line-height:1.25;cursor:pointer}
+.ord{display:flex;gap:2px}
+.ib{min-width:34px;min-height:34px;border:1px solid var(--line);background:var(--card);border-radius:8px;font-size:14px;padding:0 8px}
+.ib:disabled{opacity:.35;cursor:default}
+.leg{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;padding:2px 0}
+.rail{justify-self:center;width:5px;border-radius:3px;background:var(--c);min-height:44px}
+.rail.dash{background:repeating-linear-gradient(var(--c) 0 6px,transparent 6px 11px)}
+.modes{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}
+.m{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500}
+.m.on{background:var(--c);border-color:var(--c);color:#fff}
+.legi{font-size:13px;color:var(--mute);padding:6px 0}.legi b{color:var(--ink);font-weight:600}
+.warn2{color:var(--acc)}
+.lnum{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 2px;padding:5px 12px 5px 6px;border-radius:10px;background:var(--c);color:#fff;font-weight:700;font-size:15px}
+.lnum .mic{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#ffffff33;font-size:11px;font-weight:800;letter-spacing:.02em}
+.lnum .tt{font-weight:600;opacity:.95}
+.lpop b{font:700 18px "Barlow Condensed",sans-serif}.lpop .meta{display:block;margin-top:2px}.lpop .lnum{font-size:14px}
+.empty{padding:16px;border:1.5px dashed var(--line);border-radius:12px;color:var(--mute);font-size:15px;list-style:none}
+.sugs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sug{display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 10px;padding:10px;border-radius:12px;background:var(--card);border:1.5px dashed var(--line)}
+.sug .ic{background:var(--card);color:var(--c);border:2px dashed var(--c)}
+.sact{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ok{min-height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--acc);color:#fff;font-weight:600;font-size:14px}
+.no{min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:none;font-weight:600;font-size:14px}
+.cc{font-size:12px;color:var(--mute);margin-left:6px;white-space:nowrap}
+.gl{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:600;color:light-dark(#1f5fbf,#8fb8ff);text-decoration:none}
+.gl:hover{text-decoration:underline}
+.credit{font-size:12px;color:var(--mute);margin-top:28px;line-height:1.5}
+.credit a{color:inherit}
+
+/* Packliste */
+.pprog{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-top:12px}
+.pprog b{font:700 24px/1 "Barlow Condensed",sans-serif}
+.pprog .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pprog .bar span{display:block;height:100%;background:#1f8a5c}
+.padd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:12px}
+.plink{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:5px;padding:4px 10px;border-radius:8px;background:color-mix(in srgb,#1f5fbf 12%,transparent);color:light-dark(#1f5fbf,#8fb8ff);font-size:13px;font-weight:600;text-decoration:none;max-width:100%}
+.plink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prio .plink{background:#ffffff2e;color:#fff}
+.padd input,.padd select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.padd .two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pgrp{margin-top:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;border-left:6px solid var(--c)}
+.pcat{display:flex;align-items:center;gap:10px;padding:10px 12px;background:color-mix(in srgb,var(--c) 14%,var(--card));font:700 19px/1.1 "Barlow Condensed",sans-serif}
+.pcat .dot{width:28px;height:28px}.pcat .dot svg.i{width:16px;height:16px}
+.pcat span.n{margin-left:auto;font:600 13px Barlow,sans-serif;color:var(--mute)}
+.pgrp.unc{border-left-color:var(--acc);border-style:dashed;border-left-style:solid}
+.pgrp.unc .pcat{background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.unchint{padding:8px 12px 0;font-size:13px;color:var(--acc);font-weight:600}
+.pgrp .plist{padding:0 12px}
+.pgrp .pit:last-child{border-bottom:0}
+.plist{list-style:none;margin:0;padding:0}
+.pit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pit .whos,.prio .whos{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.wchip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:1px 8px 1px 2px;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.wchip.all{padding-left:8px}
+.prio .wchip{background:#ffffff2e;color:#fff}
+.pacts{display:flex;align-items:center}
+.ed{border:0;background:none;min-width:36px;min-height:36px;font-size:16px;color:var(--mute);border-radius:8px}
+.ed:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.prio .ed{color:#fff}
+.pit input{width:22px;height:22px;accent-color:#1f8a5c}
+.pit label{cursor:pointer;line-height:1.3}
+.flash{animation:flash 2.2s ease-out}@keyframes flash{0%,40%{background:color-mix(in srgb,#f5b800 45%,transparent)}100%{background:transparent}}
+.pit.done label{color:var(--mute);text-decoration:line-through}
+.pit .whoc{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);margin-left:6px;white-space:nowrap}
+.x2{border:0;background:none;color:var(--mute);min-width:34px;min-height:34px;font-size:18px}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prio{margin-top:12px;border-radius:16px;background:linear-gradient(135deg,#d8432b,#b8321e);color:#fff;padding:14px 14px 10px;box-shadow:0 6px 18px #d8432b40}
+.prio h3{margin:0 0 6px;font:700 22px/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px}
+.prio h3 svg.i{width:22px;height:22px}
+.prio .meta{color:#ffe1da}
+.prio ul{list-style:none;margin:6px 0 0;padding:0}
+.prio li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ffffff38}
+.prio li:first-child{border-top:0}
+.prio input{width:26px;height:26px;accent-color:#fff}
+.prio label{font-size:18px;font-weight:600;cursor:pointer;line-height:1.25}
+.prio li.done label{text-decoration:line-through;opacity:.7}
+.prio .x2{color:#fff}
+.wpick{display:flex;flex-wrap:wrap;gap:6px}
+.wpick button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 4px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.wpick button.all{padding-left:12px}
+.wpick button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.padd .full{grid-column:1/-1}
+.padd .lbl{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--mute);margin-top:4px}
+.prio .empty2{font-size:14px;color:#ffe1da;padding:4px 0 6px}
+.star{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);padding:0}
+.star svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.star.on{background:#f5b800;border-color:#d99a00;color:#5a3d00}.star.on svg{fill:currentColor}
+.star:hover{border-color:#d99a00;color:#b07800}
+.prio .star{border-color:#ffffff80;background:#ffffff26;color:#fff}.prio .star.on{background:#ffd34d;border-color:#fff;color:#5a3d00}
+.pfil{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}
+.pfil button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;white-space:nowrap}
+.pfil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pfil small{font-weight:500;opacity:.75;margin-left:4px}
+.pprio{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;grid-column:1/-1}
+.pprio input{width:20px;height:20px;accent-color:var(--acc)}
+
+/* Karte */
+.mapbox{position:relative}
+#map{position:absolute;inset:0;background:var(--sea)}
+.leaflet-container{background:var(--sea);font:inherit}
+.st-gray .leaflet-tile-pane .base{filter:grayscale(1) contrast(1.08) brightness(1.04)}
+@media (prefers-color-scheme:dark){.st-gray .leaflet-tile-pane .base{filter:grayscale(1) invert(.9) contrast(.9) brightness(.95)}}
+.poi{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 1px 4px #0005;display:grid;place-items:center}
+.poi svg.i{width:13px;height:13px}
+.via{width:16px;height:16px;transform:rotate(45deg);background:#fff;border:3px solid var(--c);box-shadow:0 1px 4px #0006;border-radius:3px}
+.pp b{font-size:15px}.pp .meta{display:block;margin-top:2px}.pp a{color:light-dark(#1f5fbf,#8fb8ff)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px 8px}
+.cats button{display:inline-flex!important;width:auto!important;align-items:center;gap:6px;min-height:36px!important;padding:0 12px 0 6px!important;border-radius:18px!important;border:1px solid var(--line)!important;background:var(--card)!important;font-size:14px;font-weight:600}
+.cats .dot{width:24px;height:24px}
+.bar2{position:absolute;z-index:1000;top:12px;left:12px;right:60px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.bar2>*{pointer-events:auto}
+.srch{position:relative;flex:1 1 260px;max-width:460px}
+.srch input{width:100%;min-height:46px;border-radius:23px;border:1px solid var(--line);background:var(--card);padding:0 18px;font-size:16px;box-shadow:0 2px 10px #0002}
+.res{position:absolute;top:52px;left:0;right:0;background:var(--card);border-radius:14px;box-shadow:0 8px 30px #0003;max-height:55vh;overflow:auto;display:none;padding:6px}
+.res.show{display:block}
+.res button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:9px;min-height:44px}
+.res button:hover,.res button:focus,.res button.hl{background:var(--bg)}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res .rh{font-size:12px;font-weight:600;color:var(--mute);padding:6px 12px 2px}
+.pbtn{min-height:46px;padding:0 18px;border-radius:23px;border:0;background:var(--acc);color:#fff;font-weight:600;box-shadow:0 2px 10px #0003}
+.pbtn.on{background:var(--ink);color:var(--bg)}
+.styles{position:absolute;z-index:1000;left:12px;bottom:26px;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;max-width:calc(100% - 70px)}
+.sty{display:flex;background:var(--card);border-radius:14px;box-shadow:0 2px 10px #0003;padding:4px;gap:4px}
+.sty button{border:0;background:none;border-radius:10px;padding:4px;display:grid;gap:3px;justify-items:center;font-size:12px;font-weight:600;width:70px}
+.sty button span{display:block;width:60px;height:40px;border-radius:7px;background:var(--p);border:2px solid transparent}
+.sty button.on span{border-color:var(--acc)}
+.sty button.on{color:var(--acc)}
+.tog{display:flex;flex-direction:column;gap:2px;background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0003;padding:6px 10px;font-size:13px;font-weight:600}
+.tog label{display:flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--acc)}
+.hint{position:absolute;z-index:1000;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;font-size:15px;max-width:90%}
+.hint.show{display:block}
+.pin{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 7px #0006;display:grid;place-items:center;position:relative}
+.pin small{position:absolute;right:-7px;top:-7px;min-width:18px;height:18px;border-radius:9px;background:var(--head);color:#fff;border:1.5px solid #fff;font:700 11px/15px Barlow,sans-serif;text-align:center;padding:0 3px}
+.pin.s{background:#fff;color:var(--c);border:2.5px dashed var(--c)}
+.pin.s small{background:var(--acc)}
+.pin.sel{box-shadow:0 0 0 4px var(--acc),0 2px 7px #0006}
+.tpin{width:16px;height:16px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px #0006}
+.found{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent)}
+.leaflet-tooltip{font:600 13px Barlow,sans-serif}
+.legend{position:absolute;z-index:1000;right:12px;bottom:110px;width:max-content;max-width:calc(100vw - 24px);background:var(--card);border-radius:12px;box-shadow:0 2px 10px #0002;font-size:13px}
+.legend summary{cursor:pointer;padding:8px 12px;font-weight:600;min-height:36px}
+.legend ul{list-style:none;margin:0;padding:0 12px 10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;width:min(320px,calc(100vw - 48px))}
+.legend li{display:flex;align-items:center;gap:6px}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;flex:none}
+.dot svg.i{width:13px;height:13px}
+
+.sheet{position:absolute;z-index:1100;right:12px;top:70px;bottom:12px;width:min(380px,calc(100% - 24px));background:var(--card);border-radius:16px;box-shadow:0 10px 40px #0005;display:none;flex-direction:column;overflow:hidden}
+.sheet.show{display:flex}
+.shd{padding:16px 16px 12px;background:var(--c);color:#fff;position:relative}
+.shd .role{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:#ffffff2a;padding:3px 10px 3px 6px;border-radius:12px}
+.shd h2{margin:8px 40px 0 0;font-size:30px;line-height:1.05;font-weight:700;overflow-wrap:anywhere}
+.shd .meta{color:#ffffffd0;margin-top:4px}
+.x{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff2a;color:#fff;font-size:20px;line-height:1}
+.sbody{overflow-y:auto;padding:14px 16px 16px;flex:1}
+.sbody h4{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--mute)}
+.desc{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.desc.none{color:var(--mute);font-style:italic}
+.sbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.glinks{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px}
+.cm{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cm li{background:var(--bg);border-radius:12px;padding:8px 12px}
+.cm b{font-size:14px}.cm time{font-size:12px;color:var(--mute);margin-left:6px}
+.cm p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.cm .del{float:right;border:0;background:none;color:var(--mute);font-size:13px;min-height:28px}
+.cform{display:flex;gap:6px;margin-top:10px;align-items:flex-end}
+.cform textarea{flex:1;min-height:44px;max-height:140px;resize:vertical;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:16px}
+
+.dlg{position:fixed;inset:0;z-index:3000;background:#0009;display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.show{display:flex}
+.box{background:var(--card);border-radius:18px;padding:22px;width:min(500px,100%);max-height:92dvh;overflow:auto;display:grid;gap:12px;box-shadow:0 12px 40px #0006}
+.box h2{margin:0;font-size:28px;line-height:1.1}
+.box p{margin:0;color:var(--mute);font-size:15px}
+.box label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.box input,.box select,.box textarea{font-size:16px;min-height:44px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:400}
+.box textarea{min-height:90px;resize:vertical}
+.ferr{color:var(--acc);font-size:14px;font-weight:600}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;border:0;padding:0;margin:0}
+.roles legend{font-size:14px;font-weight:600;margin-bottom:4px}
+.roles label{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:1.5px solid var(--line);border-radius:12px;font-size:13px;font-weight:500;cursor:pointer;text-align:center}
+.roles input{position:absolute;opacity:0;width:1px;height:1px}
+.roles .dot{width:30px;height:30px}
+.roles label:has(input:checked){border-color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);background:color-mix(in srgb,var(--c) 20%,transparent);font-weight:600}
+.roles label:has(input:focus-visible){outline:3px solid var(--acc)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.btns .ok,.btns .no{min-height:44px}
+.btns .rm{margin-right:auto;color:var(--acc);background:none;border:0;font-weight:600;min-height:44px}
+.av{display:inline-grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;flex:none;vertical-align:middle;font-weight:700;line-height:1}
+.av svg{overflow:visible}
+.av.none{background:light-dark(#d9d4c6,#2d4a52);color:light-dark(#5d6d72,#b4c4c8)}
+.whoav{margin-right:6px}
+.info h3{margin:18px 0 6px;font:700 20px "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px}
+.info ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.info li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.35}
+.info li b{font-weight:600}
+.info .yes li::before{content:"✓";color:#1f8a5c;font-weight:800;font-size:17px;text-align:center}
+.info .no2 li::before{content:"✕";color:var(--acc);font-weight:800;font-size:15px;text-align:center}
+.info .steps{counter-reset:st}.info .steps li::before{counter-increment:st;content:counter(st);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/22px Barlow,sans-serif;text-align:center}
+.welcome{margin-top:12px;border-radius:14px;padding:14px;background:color-mix(in srgb,#1f8a5c 12%,var(--card));border:1px solid color-mix(in srgb,#1f8a5c 40%,var(--line));display:grid;gap:8px;font-size:15px}
+.welcome b{font:700 20px "Barlow Condensed",sans-serif}
+.welcome .row{display:flex;gap:6px;flex-wrap:wrap}
+.unsent{margin-top:12px;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,#f5b800 22%,var(--card));border:1px solid #d99a00;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.unsent b{font-weight:600}
+.crew{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mate{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.mate h3{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mate .tag{font-family:Barlow,sans-serif}
+.mate .tag.me{background:var(--ink);color:var(--bg)}
+.mate .stats{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:2px}
+.mate .stats b{color:var(--ink)}
+.mate.away{opacity:.75}
+.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+.avprev{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;background:var(--bg)}
+.avprev b{font:700 22px "Barlow Condensed",sans-serif}
+.avh{margin:4px 0 -4px;font-size:13px;font-weight:600;color:var(--mute)}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal button{width:36px;height:36px;border-radius:50%;border:2px solid #0002;background:var(--c);padding:0}
+.pal button.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
+.avgrid button{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:2px solid transparent;background:var(--bg);font-size:13px;font-weight:600}
+.avgrid button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--bg))}
+.avgrid button:hover{border-color:var(--line)}
+.names button{display:flex;align-items:center;gap:12px}
+.names{display:grid;gap:8px}
+.names button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:18px;font-weight:600;text-align:left;padding:0 16px}
+.names button:hover{border-color:var(--acc)}
+.share{display:grid;gap:10px}
+.share .row{display:flex;gap:8px}
+.share .row input{flex:1}
+.toast{position:fixed;z-index:4000;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;display:none;max-width:90%}
+.toast.show{display:block}
+@media(max-width:1099px){.app{grid-template-columns:360px minmax(0,1fr)}.mast h1{font-size:30px}.kpis{gap:14px}.kpis b{font-size:23px}.sty button{width:60px}.sty button span{width:52px;height:34px}}
+@media(max-width:699px){.app{grid-template-columns:1fr;grid-template-rows:min(62vh,560px) auto;height:auto}.mapbox{order:-1;min-height:340px}.panel{border-right:0;overflow:visible}.scroll{overflow:visible}.mast h1{font-size:30px}
+.sheet{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:80dvh;border-radius:18px 18px 0 0}
+.legend{bottom:auto;top:118px;right:8px}
+.styles{left:8px;bottom:22px;gap:4px;max-width:calc(100% - 16px)}.sty{padding:3px;gap:2px}.sty button{width:50px;font-size:11px;padding:3px}.sty button span{width:42px;height:28px}
+.tog{flex-direction:row;flex-wrap:wrap;gap:0 10px;padding:4px 8px;font-size:12px}.tog label{min-height:30px}
+.bar2{left:8px;right:52px;top:8px;gap:6px}.srch{flex-basis:100%}.srch input{min-height:42px}.pbtn{min-height:40px;padding:0 14px;font-size:15px}
+.hint{top:auto;bottom:90px}}
+@media(max-width:420px){.box{padding:16px;border-radius:14px}.dlg{padding:8px}.mast{padding:14px 14px}.scroll{padding:8px 12px 32px}.kpis{gap:12px}.kpis b{font-size:21px}.tabs{padding:0 4px}.tabs button{font-size:15px}.avgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.mate{grid-template-columns:44px minmax(0,1fr);}.mate>button,.mate>span:last-child{grid-column:1/-1;justify-self:start}.mate .av{width:44px!important;height:44px!important}.pit{gap:8px}.star{width:34px;height:34px}.drange{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="panel">
+  <header class="mast">
+    <div class="who"><span id="meAv"></span><span>Du planst als <b id="meName">…</b></span><span class="tag" id="meTag" hidden>Host</span><button class="lnk" id="nameBtn">Name wechseln</button><button class="lnk" id="logoutBtn" hidden>Abmelden</button></div>
+    <button class="back" id="allTrips">← Alle Trips</button>
+    <h1 id="title">Nordwärts</h1>
+    <div class="tdates" id="tdates"></div>
+    <div id="tripStats">
+      <div class="kpis"><div><b id="kDays">–</b>Tage</div><div><b id="kStops">0</b>Halte</div><div><b id="kKm">0</b>km</div><div><b id="kNights">0</b>Nächte</div><div><b id="kSug">0</b>Vorschläge</div></div>
+      <div class="mix" id="mix"></div><div class="mixl" id="mixl"></div>
+      <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden>Trip-Einstellungen</button><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps">Google Maps ↗</a></div>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs"><button data-tab="route" class="on">Route</button><button data-tab="pack">Packliste<small id="packCount"></small></button><button data-tab="crew">Crew<small id="crewCount"></small></button><button data-tab="info">Info</button></nav>
+  <div class="scroll" id="scroll">
+    <div id="banner"></div><div id="hello"></div>
+
+    <section id="vTrips" hidden>
+      <div class="sec"><h2>Deine Trips</h2></div>
+      <ul class="trips" id="tripList"></ul>
+      <div style="margin-top:12px" id="newTripWrap"><button class="newtrip" id="newTrip">+ Neuen Trip planen</button></div>
+    </section>
+
+    <section id="vRoute">
+      <div class="sec"><h2>Reisetage</h2><button class="ib" id="dAll" hidden>Alle Tage</button></div>
+      <div class="days" id="days" role="group" aria-label="Reisetage"></div>
+      <div class="drange"><label>Von<input type="date" id="dFrom"></label><label>Bis<input type="date" id="dTo"></label></div>
+      <div class="dsum" id="dsum"></div>
+      <div class="sec"><h2>Route</h2><button class="ib" id="fitBtn">Ganze Route</button></div>
+      <ol class="tl" id="tl"></ol>
+      <div class="sec"><h2>Vorschläge<span class="count" id="sugCount" hidden></span></h2><span class="meta">aus geteilten Links</span></div>
+      <ul class="sugs" id="sugs"></ul>
+    </section>
+
+    <section id="vInfo" hidden></section>
+
+    <section id="vCrew" hidden>
+      <div class="sec"><h2>Mitreisende</h2><button class="ib" id="crewEdit" hidden>Namen bearbeiten</button></div>
+      <ul class="crew" id="crewList"></ul>
+    </section>
+
+    <section id="vPack" hidden>
+      <div class="prio" id="pPrio"></div>
+      <div class="pprog"><div><b id="pDone">0</b> von <span id="pAll">0</span> eingepackt</div><div class="bar"><span id="pBar" style="width:0"></span></div><div class="meta">Abhaken gilt nur für dich – jeder hakt seine eigene Liste ab.</div></div>
+      <form class="padd" id="pAdd" novalidate>
+        <input id="pText" maxlength="80" placeholder="Was muss mit? z. B. Regenjacke" aria-label="Neuer Eintrag">
+        <button class="ok" type="submit" id="pAddBtn">Hinzufügen</button>
+        <select id="pCat" class="full" aria-label="Kategorie"></select>
+        <div class="lbl">Wer bringt es mit?</div>
+        <div class="wpick full" id="pWho" role="group" aria-label="Wer bringt es mit?"></div>
+        <input id="pLink" class="full" type="text" autocomplete="url" inputmode="url" maxlength="400" placeholder="Link (optional), z. B. zur App im Store: https://…" aria-label="Link">
+        <label class="pprio" id="pPrioL"><input type="checkbox" id="pIsPrio"> Auf die Prioritätsliste (ganz wichtig)</label>
+      </form>
+      <div class="pfil" id="pFil" role="group" aria-label="Packliste filtern"></div>
+      <div id="pList"></div>
+      <div class="ptools"><button class="no" id="pTpl">Vorlage für Interrail einfügen</button><button class="no" id="pReset">Alle Haken entfernen</button></div>
+    </section>
+
+    <p class="credit">Karte © Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Satellit © Esri, Maxar, Earthstar Geographics · Gelände © OpenTopoMap (CC-BY-SA) · Bahnlinien © OpenRailwayMap · Suche: Photon (komoot), Nominatim · Routen: BRouter, OSRM</p>
+  </div>
+</aside>
+
+<section class="mapbox" aria-label="Karte">
+  <div id="map"></div>
+  <div class="bar2">
+    <div class="srch"><input id="q" placeholder="Ort, Adresse, Restaurant, Bahnhof suchen …" aria-label="Ort suchen" autocomplete="off"><div class="res" id="res"></div></div>
+    <button class="pbtn" id="pinBtn">+ Punkt setzen</button>
+  </div>
+  <div class="styles">
+    <div class="sty" id="sty" role="group" aria-label="Kartenstil"></div>
+    <div class="tog"><label><input type="checkbox" id="tPoi" checked> Orte &amp; Lokale</label><label><input type="checkbox" id="tRail"> Bahnlinien</label><label><input type="checkbox" id="tLbl" checked> Namen auf Satellit</label></div>
+  </div>
+  <details class="legend" id="legend"><summary>Symbole</summary><ul id="legendL"></ul></details>
+  <div class="hint" id="hint">Tippe auf die Karte, um den Punkt zu setzen</div>
+  <aside class="sheet" id="sheet" aria-live="polite"></aside>
+</section>
+</div>
+
+<div class="dlg" id="nameDlg" role="dialog" aria-modal="true" aria-labelledby="nT">
+  <div class="box">
+    <h2 id="nT">Wer bist du?</h2>
+    <p id="nP">Wähle deinen Namen.</p>
+    <div class="names" id="nNames"></div>
+    <form id="nameForm" style="display:none;gap:10px"><label>Dein Name<input id="nIn" maxlength="30" required></label><div class="btns"><button class="ok" type="submit">Los geht's</button></div></form>
+  </div>
+</div>
+<div class="dlg" id="avDlg" role="dialog" aria-modal="true" aria-labelledby="aT">
+  <div class="box">
+    <h2 id="aT">Wähl dein Profilbild</h2>
+    <p>Dein Profilbild zeigt den anderen auf einen Blick, von wem Vorschläge, Kommentare und Packlisten-Einträge stammen. Es erscheint in der Crew-Übersicht und überall, wo du etwas beiträgst. Du kannst es jederzeit über das kleine Bild oben links ändern.</p>
+    <div class="avprev"><span id="avBig"></span><div><b id="avName">–</b><div class="meta">Motiv und Farbe frei kombinierbar</div></div></div>
+    <h4 class="avh">Farbe</h4>
+    <div class="pal" id="avPal" role="radiogroup" aria-label="Farbe"></div>
+    <h4 class="avh">Motiv</h4>
+    <div class="avgrid" id="avGrid"></div>
+    <div class="btns"><button class="no" id="avNo" type="button">Später</button><button class="ok" id="avOk" type="button">Speichern</button></div>
+  </div>
+</div>
+<div class="dlg" id="loginDlg" role="dialog" aria-modal="true" aria-labelledby="liT">
+  <form class="box" id="loginForm" novalidate>
+    <h2 id="liT">Host-Anmeldung</h2>
+    <p>Melde dich mit deinem Host-Konto an. Nur damit kannst du Routen, Trips und die Packliste verwalten.</p>
+    <label>E-Mail<input id="liMail" type="email" autocomplete="username" required></label>
+    <label>Passwort<input id="liPw" type="password" autocomplete="current-password" required></label>
+    <div class="ferr" id="liErr"></div>
+    <div class="btns"><button class="ok" type="submit">Anmelden</button></div>
+  </form>
+</div>
+<div class="dlg" id="legDlg" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <form class="box" id="legForm" novalidate>
+    <h2 id="lgT">Verbindung</h2>
+    <p id="lgSub"></p>
+    <label><span id="lgNumL">Nummer</span><input id="lgNum" maxlength="40"></label>
+    <div class="three"><label>Abfahrt<input id="lgDep" type="time"></label><label>Ankunft<input id="lgArr" type="time"></label></div>
+    <div class="btns"><button type="button" class="rm" id="lgClr">Leeren</button><button type="button" class="no" id="lgNo">Abbrechen</button><button class="ok" type="submit">Speichern</button></div>
+  </form>
+</div>
+<div class="dlg" id="peDlg" role="dialog" aria-modal="true" aria-labelledby="peT">
+  <form class="box" id="peForm" novalidate>
+    <h2 id="peT">Eintrag bearbeiten</h2>
+    <label>Was?<input id="peText" maxlength="80" required></label>
+    <label>Kategorie<select id="peCat"></select></label>
+    <label>Link (optional)<input id="peLink" type="text" autocomplete="url" inputmode="url" maxlength="400" placeholder="https://…"></label>
+    <div><div style="font-size:14px;font-weight:600;margin-bottom:6px">Wer bringt es mit?</div><div class="wpick" id="peWho"></div></div>
+    <label class="pprio" id="pePrioL" style="display:flex"><input type="checkbox" id="pePrio"> Auf der Prioritätsliste</label>
+    <div class="ferr" id="peErr"></div>
+    <div class="btns"><button type="button" class="rm" id="peDel">Löschen</button><button type="button" class="no" id="peNo">Abbrechen</button><button class="ok" type="submit">Speichern</button></div>
+  </form>
+</div>
+<div class="dlg" id="tripDlg" role="dialog" aria-modal="true" aria-labelledby="tT">
+  <form class="box" id="tripForm" novalidate>
+    <h2 id="tT">Neuer Trip</h2>
+    <label>Name des Trips<input id="tName" required maxlength="80" placeholder="z. B. Lofoten 2027"></label>
+    <div class="three"><label>Erster Tag<input id="tStart" type="date" required></label><label>Letzter Tag<input id="tEnd" type="date" required></label></div>
+    <p id="tInfo"></p>
+    <label>Mitreisende (ein Name pro Zeile)<textarea id="tCrew" placeholder="Robin&#10;Jonas&#10;Mira"></textarea></label>
+    <div class="ferr" id="tErr"></div>
+    <div class="btns"><button type="button" class="rm" id="tDel">Trip löschen</button><button type="button" class="no" id="tNo">Abbrechen</button><button class="ok" type="submit" id="tOk">Speichern</button></div>
+  </form>
+</div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dT">
+  <form class="box" id="form" novalidate>
+    <h2 id="dT">Neuer Halt</h2>
+    <p id="dSub"></p>
+    <label>Überschrift<input id="fName" required maxlength="80"></label>
+    <fieldset class="roles" id="fRoles"><legend>Was ist hier geplant?</legend></fieldset>
+    <label>Beschreibung<textarea id="fDesc" maxlength="1500" placeholder="Was machen wir dort? Unterkunft, Zeiten, Kosten, Link …"></textarea></label>
+    <div class="three">
+      <label>Ankunft<input id="fArr" type="date"></label>
+      <label>Abreise<input id="fDep" type="date"></label>
+      <label>Nächte<input id="fN" type="number" min="0" max="60" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <p id="fRange"></p>
+    <label id="posL">Wohin damit?<select id="fPos"></select></label>
+    <div class="ferr" id="fErr"></div>
+    <div class="btns"><button type="button" class="rm" id="fDel">Löschen</button><button type="button" class="no" id="fNo">Abbrechen</button><button class="ok" type="submit" id="fOk">Speichern</button></div>
+  </form>
+</div>
+<div class="dlg" id="shareDlg" role="dialog" aria-modal="true" aria-labelledby="sT">
+  <div class="box share">
+    <h2 id="sT">Teilen</h2>
+    <p id="shareTxt"></p>
+    <label>Link zu diesem Trip<div class="row"><input id="shareUrl" readonly><button class="ok" id="copyBtn" type="button">Kopieren</button></div></label>
+    <div class="row" style="flex-wrap:wrap;gap:8px"><a class="ok" id="waBtn" hidden target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Per WhatsApp senden</a><button class="no" id="saveFile" type="button">Als Datei speichern</button><label class="no" style="display:inline-flex;align-items:center;cursor:pointer">Datei laden<input type="file" id="loadFile" accept=".json,application/json" hidden></label></div>
+    <label><span id="pasteL">Link einfügen</span><textarea id="pasteIn" placeholder="Link hier einfügen …"></textarea></label>
+    <div class="btns"><button class="no" id="sNo" type="button">Schließen</button><button class="ok" id="pasteGo" type="button">Einfügen</button></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+const HOST=document.documentElement.dataset.page==='host';
+const HOSTNAME=(document.documentElement.dataset.host||'Host').trim().slice(0,30)||'Host';
+/* ---------- Grunddaten ---------- */
+const ROLES={
+ start:['Start','#1f8a5c','M5 21V4M5 4h11l-2 4 2 4H5'],
+ stop:['Zwischenstopp','#6b7f8a','M3 12h5M16 12h5M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
+ transfer:['Umstieg','#2b4fbf','M8 3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM5 10h14M8 21l2-4M16 21l-2-4'],
+ stay:['Aufenthalt','#6a4fb3','M3 19V6M3 14h18v5M7 14v-2a2 2 0 0 1 2-2h3v4M14 10h4a3 3 0 0 1 3 3v1'],
+ goal:['Ziel','#d8432b','M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'],
+ hike:['Wanderung','#8a6a1c','M3 20l6-11 4 6 2-3 6 8z'],
+ beach:['Strand','#1aa0c8','M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.3 5 0M8 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
+ sight:['Sehenswert','#e08a00','M4 8h3l2-3h6l2 3h3v11H4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
+ food:['Essen','#c2185b','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2.5 2-2.5 8 0 9v9'],
+ museum:['Museum','#7b3f61','M3 9l9-5 9 5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18'],
+ camp:['Campingplatz','#5d8a2b','M2 20h20M12 4L3 20M12 4l9 16M12 20l-3.5-7M12 20l3.5-7'],
+ wc:['Öffentliche Toilette','#00897b','M2 8l1.8 8 2.2-6 2.2 6L10 8M21 9.2a4 4 0 1 0 0 5.6']};
+const ic=r=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ROLES[r]||ROLES.stop)[2]+'"/></svg>';
+const rc=r=>(ROLES[r]||ROLES.stop)[1],rn=r=>(ROLES[r]||ROLES.stop)[0];
+const MODES={train:['Zug','#d8432b'],bus:['Bus','#1d8a7a'],car:['Auto','#7a52b3'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a'],flight:['Flug','#7d8a90']};
+/* Profilbilder: eigene Zeichnungen, Motiv hell auf dunkler Farbe und dunkel auf heller Farbe */
+const AF='fill="currentColor"',AB='style="fill:var(--b)"',AS='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+const AVATARS={
+ // Tiere
+ sheep:['Schaf','#8d6e63',`<g ${AF}><circle cx="13" cy="25" r="6"/><circle cx="19" cy="19" r="6.5"/><circle cx="27" cy="18.5" r="6.5"/><circle cx="33" cy="24" r="6"/><circle cx="18" cy="29" r="6"/><circle cx="27" cy="29.5" r="6"/><rect x="14" y="32" width="3.4" height="9" rx="1.7"/><rect x="20" y="33" width="3.4" height="8" rx="1.7"/><rect x="26" y="33" width="3.4" height="8" rx="1.7"/><rect x="31" y="32" width="3.4" height="9" rx="1.7"/></g><ellipse cx="38.5" cy="21" rx="5.6" ry="7" transform="rotate(25 38.5 21)" ${AF} stroke="var(--b)" stroke-width="2.4"/><ellipse cx="34.5" cy="16" rx="3.6" ry="1.7" transform="rotate(-30 34.5 16)" ${AF} stroke="var(--b)" stroke-width="1.6"/><circle cx="40" cy="19.5" r="1.3" ${AB}/>`],
+ goat:['Ziege','#a0522d',`<g ${AF}><ellipse cx="21" cy="27" rx="12" ry="7.5"/><rect x="12" y="31" width="3" height="11" rx="1.5"/><rect x="27" y="31" width="3" height="11" rx="1.5"/><path d="M29 24l6-9 6 2 1 6-7 3z"/><path d="M36 22l2 9-4-4z"/><path d="M35.5 15c-1-5-4.5-8-9-8.5 3.5 2 5.5 5 6 9.5z"/><path d="M8 24c-3-1-4-3-3.5-5 1.5 1.5 3 2.5 5 3z"/></g><circle cx="38.6" cy="18.4" r="1.3" ${AB}/>`],
+ cow:['Kuh','#6d4c41',`<g ${AF}><path d="M6 12c0 4 3 7 8 7l1-4c-4 0-6-1-9-3zM42 12c0 4-3 7-8 7l-1-4c4 0 6-1 9-3z"/><ellipse cx="9" cy="21" rx="5" ry="2.6" transform="rotate(-20 9 21)"/><ellipse cx="39" cy="21" rx="5" ry="2.6" transform="rotate(20 39 21)"/><path d="M14 15h20l-1 15H15z"/><ellipse cx="24" cy="34" rx="11" ry="8"/></g><ellipse cx="24" cy="35" rx="8" ry="5" ${AB}/><g ${AF}><ellipse cx="20.5" cy="35" rx="1.8" ry="2.3"/><ellipse cx="27.5" cy="35" rx="1.8" ry="2.3"/></g><g ${AB}><circle cx="19" cy="23" r="1.8"/><circle cx="29" cy="23" r="1.8"/><path d="M20 15h6l-2 4z"/></g>`],
+ moose:['Elch','#6b4f3a',`<g ${AF}><path d="M17 17c-6 0-11-4-12-11 2 3 3 4 5 4 0-2 0-4 1-6 1 3 2 4 3 5 1-2 1-4 2-5 1 3 1 6 2 8 2 1 2 3 1 5zM31 17c6 0 11-4 12-11-2 3-3 4-5 4 0-2 0-4-1-6-1 3-2 4-3 5-1-2-1-4-2-5-1 3-1 6-2 8-2 1-2 3-1 5z"/><path d="M17 17h14l-2 9 2 10c0 4-3 7-7 7s-7-3-7-7l2-10z"/><ellipse cx="14" cy="22" rx="4" ry="2" transform="rotate(25 14 22)"/><ellipse cx="34" cy="22" rx="4" ry="2" transform="rotate(-25 34 22)"/></g><g ${AB}><circle cx="20.5" cy="23.5" r="1.4"/><circle cx="27.5" cy="23.5" r="1.4"/><ellipse cx="21.5" cy="39" rx="1.2" ry="1.6"/><ellipse cx="26.5" cy="39" rx="1.2" ry="1.6"/></g>`],
+ fox:['Fuchs','#e65100',`<path d="M8 5l10 10h12l10-10 1 17-17 21L7 22z" ${AF}/><path d="M11 10l5 5-4.5 3zM37 10l-5 5 4.5 3z" ${AB}/><path d="M7 22l17 21 17-21-9 5-8 2-8-2z" ${AB}/><g ${AB}><ellipse cx="18" cy="22" rx="2.4" ry="1.6" transform="rotate(20 18 22)"/><ellipse cx="30" cy="22" rx="2.4" ry="1.6" transform="rotate(-20 30 22)"/></g><circle cx="24" cy="39.5" r="2.4" ${AF}/>`],
+ bear:['Bär','#5d4037',`<g ${AF}><circle cx="12" cy="13" r="5.5"/><circle cx="36" cy="13" r="5.5"/><circle cx="24" cy="26" r="15"/></g><g ${AB}><circle cx="12" cy="13" r="2.5"/><circle cx="36" cy="13" r="2.5"/><ellipse cx="24" cy="32" rx="7" ry="5.5"/><circle cx="18" cy="23" r="1.9"/><circle cx="30" cy="23" r="1.9"/></g><g ${AF}><ellipse cx="24" cy="30" rx="3" ry="2.2"/><path d="M24 32v3M21 35c1.5 1 4.5 1 6 0" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`],
+ whale:['Wal','#2a64c9',`<g ${AF}><path d="M4 26c0-8 9-12 20-12 9 0 14 5 15 9 2-3 4-5 7-6-1 3-2 6-2 9 0 3 1 6 2 9-3-1-5-3-7-6-2 5-8 8-17 8C11 37 4 33 4 26z"/></g><path d="M9 30c4 3 12 4 20 1" ${AS} stroke-width="1.8" style="stroke:var(--b)"/><circle cx="13" cy="24" r="1.6" ${AB}/><path d="M18 11c0-3 0-5-2-7M18 11c0-3 1-5 3-6M18 11c-1-2-3-3-5-3" ${AS} stroke-width="2"/>`],
+ puffin:['Papageitaucher','#37474f',`<g ${AF}><ellipse cx="22" cy="28" rx="11" ry="14"/><circle cx="24" cy="15" r="8"/><path d="M14 40l-2 4h6zM26 40l-1 4h6z"/></g><ellipse cx="23" cy="31" rx="7" ry="9" ${AB}/><ellipse cx="26" cy="15" rx="4.6" ry="4.2" ${AB}/><path d="M31 12c6 0 9 3 9 5 0 2-3 4-9 3z" fill="#f47b20" stroke="var(--b)" stroke-width="1"/><circle cx="26.5" cy="14" r="1.4" ${AF}/>`],
+ fish:['Fisch','#00897b',`<g ${AF}><path d="M6 24c5-9 18-11 28-4l8-7v22l-8-7C24 35 11 33 6 24z"/></g><circle cx="13.5" cy="22" r="2" ${AB}/><path d="M21 17c2 4 2 10 0 14" ${AS} stroke-width="1.8" style="stroke:var(--b)"/>`],
+ bird:['Möwe','#5f7d8c',`<path d="M4 20c6-4 12-4 20 5 8-9 14-9 20-5-6 0-12 3-20 12C16 23 10 20 4 20z" ${AF}/>`],
+ dog:['Hund','#8d6e63',`<g ${AF}><path d="M10 10c-4 2-5 10-3 16l7-4 1-10zM38 10c4 2 5 10 3 16l-7-4-1-10z"/><path d="M15 10h18l2 14c0 10-5 17-11 17s-11-7-11-17z"/></g><g ${AB}><circle cx="19" cy="21" r="2"/><circle cx="29" cy="21" r="2"/><ellipse cx="24" cy="32" rx="6" ry="5"/></g><ellipse cx="24" cy="29.5" rx="3" ry="2.2" ${AF}/>`],
+ // Fahrzeuge
+ train:['Zug','#d8432b',`<g ${AF}><path d="M13 5h22a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5z"/><path d="M14 38l-5 7h4l4-5h14l4 5h4l-5-7z"/></g><g ${AB}><rect x="12" y="10" width="24" height="11" rx="2"/><circle cx="15" cy="29" r="2.6"/><circle cx="33" cy="29" r="2.6"/><rect x="19" y="27" width="10" height="3" rx="1.5"/></g>`],
+ car:['Auto','#7a52b3',`<g ${AF}><path d="M4 30v-5c0-2 1-3 3-3.5l5-1 5-7c1-1.5 2-2 4-2h9c2 0 3 .5 4.5 2l5.5 7 3 .5c1.5.3 2 1.5 2 3V30c0 1.5-1 2.5-2.5 2.5H6.5C5 32.5 4 31.5 4 30z"/></g><g ${AB}><path d="M15 20.5l4.5-6c.5-.7 1-.9 2-.9H24v6.9zM27 13.6h3.5c1 0 1.6.3 2.2 1l4.3 5.9H27z"/><circle cx="13" cy="32.5" r="6"/><circle cx="35" cy="32.5" r="6"/></g><g ${AF}><circle cx="13" cy="32.5" r="4"/><circle cx="35" cy="32.5" r="4"/></g><g ${AB}><circle cx="13" cy="32.5" r="1.5"/><circle cx="35" cy="32.5" r="1.5"/></g>`],
+ bus:['Bus','#1d8a7a',`<g ${AF}><rect x="3" y="10" width="42" height="24" rx="4"/></g><g ${AB}><rect x="7" y="14" width="7" height="8" rx="1.5"/><rect x="16.5" y="14" width="7" height="8" rx="1.5"/><rect x="26" y="14" width="7" height="8" rx="1.5"/><rect x="36" y="14" width="6" height="14" rx="1.5"/><circle cx="12" cy="35" r="5.5"/><circle cx="34" cy="35" r="5.5"/></g><g ${AF}><circle cx="12" cy="35" r="3.6"/><circle cx="34" cy="35" r="3.6"/></g>`],
+ camper:['Wohnmobil','#c88a00',`<g ${AF}><path d="M4 12h28c2 0 3 1 4 2.5l5 8.5c1.5.5 3 1.5 3 3.5V32c0 1.5-1 2.5-2.5 2.5h-38C4 34.5 3 33.5 3 32V13c0-.5.5-1 1-1z"/></g><g ${AB}><rect x="7" y="16" width="9" height="7" rx="1.5"/><rect x="19" y="16" width="6" height="12" rx="1"/><path d="M29 16h4l4.5 7H29z"/><circle cx="12" cy="35" r="5.5"/><circle cx="35" cy="35" r="5.5"/></g><g ${AF}><circle cx="12" cy="35" r="3.6"/><circle cx="35" cy="35" r="3.6"/></g>`],
+ ship:['Schiff','#2a64c9',`<g ${AF}><path d="M3 28h42l-6 10H9z"/><rect x="12" y="18" width="22" height="9" rx="1"/><rect x="25" y="9" width="6" height="9"/></g><g ${AB}><circle cx="17" cy="22.5" r="1.8"/><circle cx="22.5" cy="22.5" r="1.8"/><circle cx="28" cy="22.5" r="1.8"/><rect x="25" y="11.5" width="6" height="2"/></g><path d="M4 43c3 2 6 2 9 0s6-2 9 0 6 2 9 0 6-2 9 0" ${AS} stroke-width="2.2"/>`],
+ sailboat:['Segelboot','#1aa0c8',`<g ${AF}><path d="M23 5v26H8z"/><path d="M26 9v22h13z"/><path d="M5 33h38l-5 7H10z"/></g><path d="M4 44c3 2 6 2 9 0s6-2 9 0 6 2 9 0 6-2 9 0" ${AS} stroke-width="2.2"/>`],
+ kayak:['Kajak','#e08a00',`<g ${AF}><path d="M3 30c8-4 34-4 42 0-8 4-34 4-42 0z"/><circle cx="24" cy="19" r="4"/><path d="M19 30c0-5 2-7 5-7s5 2 5 7z"/></g><path d="M8 38L40 14" ${AS} stroke-width="2.4"/><g ${AF}><ellipse cx="8" cy="38" rx="2.5" ry="4.5" transform="rotate(53 8 38)"/><ellipse cx="40" cy="14" rx="2.5" ry="4.5" transform="rotate(53 40 14)"/></g>`],
+ plane:['Flugzeug','#7d8a90',`<path d="M24 3c2 0 3 2 3 5v11l17 9v4l-17-5v10l5 4v3l-8-2-8 2v-3l5-4V27L4 32v-4l17-9V8c0-3 1-5 3-5z" ${AF}/>`],
+ bike:['Fahrrad','#c88a00',`<g ${AS} stroke-width="3"><circle cx="11" cy="31" r="7.5"/><circle cx="37" cy="31" r="7.5"/><path d="M11 31l8-14h13l5 14M19 17l6 14 7-14M17 13h6M30 12h4l-2 5"/></g>`],
+ // Natur & Draußen
+ tent:['Zelt','#5d8a2b',`<path d="M24 6L3 40h42z" ${AF}/><path d="M24 20l-7 20h14z" ${AB}/><path d="M24 6v-3M2 40h44" ${AS} stroke-width="2.4"/>`],
+ mountain:['Berg','#5f7d8c',`<path d="M2 42L19 10l9 16 5-8 13 24z" ${AF}/><path d="M19 10l-5.6 10.6 2.8-1.6 2.8 2.6 2.6-2.6 2.9 1.4zM33 18l-3.2 5 1.8-.6 1.4 1.4 1.4-1.4 1.8.6z" ${AB}/>`],
+ sea:['Meer','#1aa0c8',`<g ${AS} stroke-width="3.2"><path d="M3 15c4-3 7-3 10.5 0s7 3 10.5 0 7-3 10.5 0 7 3 10.5 0"/><path d="M3 25c4-3 7-3 10.5 0s7 3 10.5 0 7-3 10.5 0 7 3 10.5 0"/><path d="M3 35c4-3 7-3 10.5 0s7 3 10.5 0 7-3 10.5 0 7 3 10.5 0"/></g>`],
+ sun:['Sonne','#e08a00',`<circle cx="24" cy="24" r="9" ${AF}/><g ${AS} stroke-width="3.2"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.9 9.9l4.2 4.2M33.9 33.9l4.2 4.2M9.9 38.1l4.2-4.2M33.9 14.1l4.2-4.2"/></g>`],
+ moon:['Mond','#3949ab',`<path d="M33 8a17 17 0 1 0 7 26A15 15 0 0 1 33 8z" ${AF}/><g ${AF}><circle cx="38" cy="10" r="1.6"/><circle cx="42" cy="19" r="1.2"/></g>`],
+ star:['Stern','#f2c230',`<path d="M24 4l5.9 12.3 13.4 1.9-9.8 9.3 2.4 13.3L24 34.5l-11.9 6.3 2.4-13.3-9.8-9.3 13.4-1.9z" ${AF}/>`],
+ aurora:['Nordlicht','#1f8a5c',`<g ${AS} stroke-width="3.4"><path d="M4 30c6-14 10-20 14-6s8 8 12-4 10-10 14-2"/><path d="M4 38c6-10 10-14 14-4s8 6 12-3 10-7 14-1" opacity=".6"/></g><g ${AF}><circle cx="10" cy="8" r="1.6"/><circle cx="24" cy="6" r="1.3"/><circle cx="38" cy="10" r="1.6"/></g>`],
+ snow:['Schneeflocke','#1aa0c8',`<g ${AS} stroke-width="3"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20M19 7l5 5 5-5M19 41l5-5 5 5M7 20l7-2-2-7M41 28l-7 2 2 7M7 28l7 2-2 7M41 20l-7-2 2-7"/></g>`],
+ tree:['Tanne','#1f8a5c',`<path d="M24 3l9 12h-5l9 11h-6l10 12H7l10-12h-6l9-11h-5z" ${AF}/><rect x="21" y="38" width="6" height="7" rx="1" ${AF}/>`],
+ flower:['Blume','#c2185b',`<g ${AF}><circle cx="24" cy="12" r="6"/><circle cx="34" cy="19" r="6"/><circle cx="30" cy="30" r="6"/><circle cx="18" cy="30" r="6"/><circle cx="14" cy="19" r="6"/></g><circle cx="24" cy="22" r="5" ${AB}/><path d="M24 34v11" ${AS} stroke-width="3"/>`],
+ mushroom:['Pilz','#d8432b',`<path d="M4 24C4 13 13 6 24 6s20 7 20 18z" ${AF}/><g ${AB}><circle cx="15" cy="15" r="2.8"/><circle cx="27" cy="12" r="2.4"/><circle cx="35" cy="19" r="2.6"/><circle cx="22" cy="20" r="2"/></g><path d="M17 24h14l1 16c0 2-3 4-8 4s-8-2-8-4z" ${AF}/>`],
+ fire:['Lagerfeuer','#e65100',`<path d="M24 4c5 7 11 11 11 19a11 11 0 0 1-22 0c0-5 3-8 5-10 0 4 2 6 4 6 0-5-2-9 2-15z" ${AF}/><path d="M24 22c2 3 4 5 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-4 0-6z" ${AB}/><path d="M6 44l36-6M6 38l36 6" ${AS} stroke-width="3.4"/>`],
+ cabin:['Hütte','#a0522d',`<path d="M24 5L3 23h5v20h32V23h5z" ${AF}/><g ${AB}><rect x="20" y="29" width="8" height="14"/><rect x="11" y="27" width="6" height="6"/><rect x="31" y="27" width="6" height="6"/></g><rect x="32" y="8" width="5" height="9" ${AF}/>`],
+ lighthouse:['Leuchtturm','#d8432b',`<g ${AF}><path d="M18 14h12l3 30H15z"/><rect x="17" y="6" width="14" height="6" rx="1"/><path d="M20 6l4-4 4 4z"/></g><g ${AB}><path d="M17.2 22h13.6l.6 5H16.6zM16 34h16l.5 4h-17z"/><rect x="21" y="7.5" width="6" height="3"/></g><path d="M33 8l10-3M33 11h10M15 8L5 5M15 11H5" ${AS} stroke-width="2.2"/>`],
+ // Ausrüstung
+ backpack:['Rucksack','#8a6a1c',`<path d="M19 9a5 5 0 0 1 10 0v2h-3V9a2 2 0 0 0-4 0v2h-3z" ${AF}/><path d="M13 18a8 8 0 0 1 8-8h6a8 8 0 0 1 8 8v22a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z" ${AF}/><path d="M9 22h4v14H9a2 2 0 0 1-2-2V24a2 2 0 0 1 2-2zM39 22h-4v14h4a2 2 0 0 0 2-2V24a2 2 0 0 0-2-2z" ${AF}/><path d="M13 22c4 3 18 3 22 0" fill="none" stroke="var(--b)" stroke-width="2.2"/><rect x="17" y="28" width="14" height="10" rx="2.5" ${AB}/><rect x="21.5" y="30.5" width="5" height="2.4" rx="1.2" ${AF}/>`],
+ compass:['Kompass','#c2185b',`<circle cx="24" cy="24" r="20" ${AF}/><circle cx="24" cy="24" r="16" ${AB}/><path d="M31 15l-5 11-9 7 5-11z" ${AF}/><circle cx="24" cy="24" r="2" ${AB}/>`],
+ boot:['Wanderschuh','#6d4c41',`<path d="M12 4h12v18l14 6c4 2 6 5 6 9v3H6v-6c0-3 1-5 3-7V8c0-2 1-4 3-4z" ${AF}/><g ${AB}><path d="M14 10h7M14 15h7M14 20h7" stroke="var(--b)" stroke-width="2" stroke-linecap="round"/><rect x="6" y="37" width="38" height="2.5"/></g>`],
+ camera:['Kamera','#37474f',`<path d="M6 14h8l3-5h14l3 5h8a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V17a3 3 0 0 1 3-3z" ${AF}/><circle cx="24" cy="26" r="9" ${AB}/><circle cx="24" cy="26" r="5.5" ${AF}/><circle cx="38" cy="19" r="1.8" ${AB}/>`],
+ guitar:['Gitarre','#a0522d',`<g transform="rotate(40 24 24)"><circle cx="24" cy="34" r="9.5" ${AF}/><circle cx="24" cy="23" r="7" ${AF}/><rect x="22.2" y="2" width="3.6" height="17" ${AF}/><rect x="20.5" y="-1" width="7" height="5.5" rx="1.5" ${AF}/><circle cx="24" cy="27.5" r="3.2" ${AB}/><rect x="20" y="36" width="8" height="2" rx="1" ${AB}/><path d="M23 4v32M25 4v32" stroke="var(--b)" stroke-width=".6"/></g>`],
+};
+const AVVB={"sheep":[5.42,5.15,42.7],"goat":[2.87,3.93,40.63],"cow":[1.77,4.77,44.47],"moose":[2.94,2.44,42.12],"fox":[3.48,3.48,41.04],"bear":[4.24,4.49,39.53],"whale":[1.24,-3.26,47.52],"puffin":[5.52,5.52,39.96],"fish":[4.56,4.56,38.88],"bird":[2.4,3.12,43.2],"dog":[4.56,6.06,38.88],"train":[2.4,3.4,43.2],"car":[2.36,2.86,44.28],"bus":[1.32,2.57,45.36],"camper":[1.36,4.11,44.28],"ship":[0.13,2.88,47.74],"sailboat":[0.44,2.19,46.12],"kayak":[-0.08,1.92,48.16],"plane":[1.86,1.36,44.28],"bike":[0.24,1.49,47.52],"tent":[-1.06,-3.56,50.11],"mountain":[0.24,2.24,47.52],"sea":[-0.41,0.59,48.82],"sun":[0.67,0.67,46.66],"moon":[7.98,5.34,36.72],"star":[3.16,1.56,41.69],"aurora":[0.56,-1.16,46.87],"snow":[0.78,0.78,46.44],"tree":[1.32,1.32,45.36],"flower":[1.32,2.82,45.36],"mushroom":[2.4,3.4,43.2],"fire":[0.56,0.56,46.87],"cabin":[1.32,1.32,45.36],"lighthouse":[0.13,-0.87,47.74],"backpack":[2.94,2.44,42.12],"compass":[2.4,2.4,43.2],"boot":[4.48,1.48,41.04],"camera":[1.32,1.32,45.36],"guitar":[0.76,-3.11,50.01]};
+const AVPAL=['#d8432b','#e65100','#e08a00','#f2c230','#8fd16a','#1f8a5c','#00897b','#1aa0c8','#2b4fbf','#3949ab','#6a4fb3','#c2185b','#f4a6b8','#8d6e63','#5f7d8c','#10242b','#f3efe4','#ffffff'];
+function lum(h){const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const fgFor=bg=>lum(bg)>.4?'#10242b':'#ffffff';
+const avParse=v=>{const[k,c]=String(v||'').split('|');return AVATARS[k]?{k,c:AVPAL.includes(c)?c:AVATARS[k][1]}:null};
+const avHtml=(val,name,sz)=>{const a=avParse(val);sz=sz||28;if(!a)return'<span class="av none" style="width:'+sz+'px;height:'+sz+'px;font-size:'+Math.round(sz*.45)+'px" aria-hidden="true">'+esc((name||'?').trim().charAt(0).toUpperCase()||'?')+'</span>';
+  return'<span class="av" style="--c:'+a.c+';--b:'+a.c+';color:'+fgFor(a.c)+';width:'+sz+'px;height:'+sz+'px'+(lum(a.c)>.85?';box-shadow:inset 0 0 0 1px #0002':'')+'" title="'+esc(AVATARS[a.k][0])+'" aria-hidden="true"><svg viewBox="'+(AVVB[a.k]?AVVB[a.k].join(' ')+' '+AVVB[a.k][2]:'0 0 48 48')+'" width="'+Math.round(sz*.66)+'" height="'+Math.round(sz*.66)+'">'+AVATARS[a.k][2]+'</svg></span>'};
+const avOf=n=>P&&P.av?P.av[n]:'';
+const avSmall=n=>'<span class="whoav">'+avHtml(avOf(n),n,18)+'</span>';
+const NUMLBL={train:['Zugnummer','z. B. ICE 1234 oder SJ 94'],bus:['Bus / Linie','z. B. Linie 300 oder FlixBus 041'],ferry:['Fähre','z. B. Bodø–Moskenes 08:00, MS Lofoten'],flight:['Flugnummer','z. B. SK 4105'],car:['Auto','z. B. Mietwagen, Kennzeichen'],bike:['Rad',''],walk:['Weg','z. B. Wanderweg-Nr.']};
+const TCOL=['#d8432b','#2b4fbf','#1f8a5c','#6a4fb3','#e08a00','#1aa0c8','#c2185b','#5d8a2b'];
+const PCATS=['Dokumente','Kleidung','Übernachtung','Ausrüstung','Elektronik','Hygiene & Gesundheit','Lebensmittel','Gemeinsam','Sonstiges'];
+const PCI={Dokumente:['#2b4fbf','M6 3h9l5 5v13H6zM15 3v5h5M9 13h8M9 17h8'],Kleidung:['#c2185b','M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-1 2-2.5 3-4 3s-3-1-4-3z'],'Übernachtung':['#6a4fb3','M3 19V6M3 14h18v5M7 14v-2a2 2 0 0 1 2-2h3v4M14 10h4a3 3 0 0 1 3 3v1'],'Ausrüstung':['#8a6a1c','M7 8a5 5 0 0 1 10 0v12H7zM10 5V3h4v2M7 13h10'],Elektronik:['#00897b','M7 8h10v11H7zM10 4v4M14 4v4M10 13h4'],'Hygiene & Gesundheit':['#1aa0c8','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],Lebensmittel:['#e08a00','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2.5 2-2.5 8 0 9v9'],Gemeinsam:['#1f8a5c','M5 11a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13 11a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5'],Sonstiges:['#5f7d8c','M5 12h.01M12 12h.01M19 12h.01']};
+const pcIc=c=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(PCI[c]||['','M12 8v5M12 16h.01M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0'])[1]+'"/></svg>';
+const PCMAP={'Technik':'Elektronik','Essen & Trinken':'Lebensmittel'};
+const PTPL=[['Dokumente','Personalausweis oder Reisepass',1],['Dokumente','Interrail-Pass in der App, Reservierungen',1],['Dokumente','Krankenversicherungskarte (EHIC)'],['Dokumente','Bank- oder Kreditkarte'],
+ ['Kleidung','Regenjacke'],['Kleidung','Warmer Pulli oder Fleece'],['Kleidung','Funktionsshirts'],['Kleidung','Wanderhose'],['Kleidung','Mütze und dünne Handschuhe'],['Kleidung','Badesachen'],['Kleidung','Wanderschuhe'],
+ ['Übernachtung','Schlafsack'],['Übernachtung','Isomatte'],['Übernachtung','Hüttenschlafsack'],['Übernachtung','Mikrofaser-Handtuch'],['Übernachtung','Schlafmaske'],['Übernachtung','Ohrstöpsel für den Nachtzug'],
+ ['Ausrüstung','Tagesrucksack'],['Ausrüstung','Trinkflasche'],['Ausrüstung','Sonnenbrille'],['Ausrüstung','Taschenmesser'],
+ ['Elektronik','Handy und Ladekabel'],['Elektronik','Powerbank'],['Elektronik','Kopfhörer'],['Elektronik','Kamera'],
+ ['Hygiene & Gesundheit','Kulturbeutel'],['Hygiene & Gesundheit','Mückenschutz'],['Hygiene & Gesundheit','Sonnencreme'],['Hygiene & Gesundheit','Blasenpflaster'],['Hygiene & Gesundheit','Persönliche Medikamente'],
+ ['Lebensmittel','Snacks für lange Zugfahrten'],['Lebensmittel','Müsliriegel'],
+ ['Gemeinsam','Erste-Hilfe-Set'],['Gemeinsam','Kartenspiel'],['Gemeinsam','Mehrfachsteckdose']];
+let FB=null;
+const SEED={id:'lofoten',title:'Nordwärts zu den Lofoten',start:'',end:'',host:HOSTNAME,crew:[],pack:[],gone:[],comments:[],stops:[
+ {id:'smxat5mptbdlx',name:'Start der Tour',lat:49.71788,lng:11.05937,role:'start',mode:'train',nights:1,desc:'Start der Tour bei Robin.',by:'Schmül',order:1,u:1},
+ {id:'smxatalyl4arb',name:'Vom RE auf den ICE',lat:49.45389,lng:11.07795,role:'transfer',mode:'train',nights:0,desc:'Umstieg vom RE auf den ersten ICE',by:'Schmül',order:2,u:1},
+ {id:'smxatf8djl4jf',name:'Letzter stop vor Dänemark',lat:53.55097,lng:9.9931,role:'transfer',mode:'train',nights:0,desc:'Wir decken uns ein letztes Mal in Deutschland mit Lebensmitteln und Norddeutscher Luft ein, bevor es in den hohen Norden geht.',by:'Schmül',order:3,u:1},
+ {id:'smxatiidv6xvs',name:'Erste Runde Kopenhagen',lat:55.67604,lng:12.56596,role:'transfer',mode:'train',nights:0,desc:'Auf der Hinfahrt nur ein Umstieg, was auf der Rückfahrt?',by:'Schmül',order:4,u:1},
+ {id:'smxatlmqwegnf',name:'Über den Öresund',lat:55.6061,lng:13.00097,role:'transfer',mode:'train',nights:0,desc:'',by:'Schmül',order:5,u:1},
+ {id:'smxatmyymq991',name:'Snaltaget nach Nassjö',lat:57.65222,lng:14.70209,role:'transfer',mode:'train',nights:0,desc:'',by:'Schmül',order:6,u:1},
+ {id:'smxawy716patn',name:'Regio',lat:57.42869,lng:15.08148,role:'transfer',mode:'car',nights:0,desc:'',by:'Schmül',order:7,u:1},
+ {id:'smxax34ckzmvn',name:'Fackelträger Schweden',lat:57.43148,lng:15.24907,role:'stay',mode:'train',nights:2,desc:'',by:'Schmül',order:8,u:1}]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('de-DE');
+const when=t=>{try{return new Date(t).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return''}};
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3800)}
+const okD=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+const addD=(x,n)=>{const d=new Date(x+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00Z')-new Date(a+'T12:00:00Z'))/864e5);
+const dFmt=(x,o)=>new Date(x+'T12:00:00Z').toLocaleDateString('de-DE',{timeZone:'UTC',...o});
+const dS=x=>dFmt(x,{weekday:'short',day:'2-digit',month:'2-digit'}),dL=x=>dFmt(x,{weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit'});
+const dRange=(a,b)=>a===b?dL(a):dFmt(a,{day:'2-digit',month:'2-digit'})+' – '+dFmt(b,{day:'2-digit',month:'2-digit',year:'numeric'});
+function span(x){let a=okD(x.arr)?x.arr:null,b=okD(x.dep)?x.dep:null;if(a&&!b)b=x.nights?addD(a,x.nights):a;if(!a&&b)a=b;return a?[a,b<a?a:b]:null}
+function legSpan(A,B){const a=span(A),b=span(B),f=a?a[1]:b?b[0]:null;if(!f)return null;const t=b?b[0]:f;return[f,t<f?f:t]}
+const spanTxt=(sp,long)=>!sp?'':sp[0]===sp[1]?(long?dL:dS)(sp[0]):(long?dL:dS)(sp[0])+' – '+(long?dL:dS)(sp[1]);
+const GM='https://www.google.com/maps/';
+const gmView=(la,lo,z,sat)=>GM+'@?api=1&map_action=map&center='+(+la).toFixed(5)+','+(+lo).toFixed(5)+'&zoom='+Math.max(3,Math.min(21,Math.round(z)))+'&basemap='+(sat?'satellite':'roadmap');
+const gmPlace=(la,lo)=>GM+'search/?api=1&query='+(+la).toFixed(5)+','+(+lo).toFixed(5);
+const GTM={train:'transit',bus:'transit',ferry:'transit',car:'driving',walk:'walking',bike:'bicycling'};
+const gmDir=(pts,mode)=>{const o=pts[0],d=pts[pts.length-1],w=pts.slice(1,-1).slice(0,9);return GM+'dir/?api=1&origin='+o.lat+','+o.lng+'&destination='+d.lat+','+d.lng+(w.length?'&waypoints='+w.map(x=>x.lat+','+x.lng).join('%7C'):'')+(GTM[mode]&&!(w.length&&GTM[mode]==='transit')?'&travelmode='+GTM[mode]:'')};
+const ext=(href,t)=>'<a class="gl" href="'+esc(href)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
+
+/* ---------- Zustand: mehrere Trips ---------- */
+function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:String(p.title||'Neuer Trip').slice(0,80),start:okD(p.start)?p.start:'',end:okD(p.end)?p.end:'',host:String(p.host||'').slice(0,30),
+  av:Object.fromEntries(Object.entries(p.av&&typeof p.av==='object'?p.av:{}).filter(([k,v])=>avParse(v)).map(([k,v])=>[String(k).slice(0,30),v]).slice(0,40)),
+  crew:(Array.isArray(p.crew)?p.crew:[]).map(x=>String(x).trim().slice(0,30)).filter(Boolean).slice(0,30),gone:(Array.isArray(p.gone)?p.gone:[]).map(String).slice(-800),stops:[],comments:[],pack:[]};
+  if(o.start&&o.end&&o.end<o.start)o.end=o.start;
+  for(const s of Array.isArray(p.stops)?p.stops:[]){if(!s||!s.name||!isFinite(s.lat)||!isFinite(s.lng))continue;
+    o.stops.push({id:String(s.id||nid('s')).slice(0,40),name:String(s.name).slice(0,80),lat:+s.lat,lng:+s.lng,role:ROLES[s.role]?s.role:'stop',mode:MODES[s.mode]?s.mode:'train',nights:Math.max(0,+s.nights||0),desc:String(s.desc||'').slice(0,1500),by:String(s.by||'').slice(0,30),order:s.order==null||s.sug?null:+s.order,sug:!!s.sug||s.order==null,arr:okD(s.arr)?s.arr:'',dep:okD(s.dep)?s.dep:'',num:String(s.num||'').slice(0,40),tdep:/^\d{2}:\d{2}$/.test(s.tdep||'')?s.tdep:'',tarr:/^\d{2}:\d{2}$/.test(s.tarr||'')?s.tarr:'',byUid:String(s.byUid||'').slice(0,64),via:(Array.isArray(s.via)?s.via:[]).map(v=>Array.isArray(v)?v:v&&typeof v==='object'?[v.la,v.lo]:null).filter(v=>v&&isFinite(v[0])&&isFinite(v[1])).slice(0,25).map(v=>[+(+v[0]).toFixed(5),+(+v[1]).toFixed(5)]),u:+s.u||0})}
+  for(const c of Array.isArray(p.comments)?p.comments:[]){if(c&&c.text&&c.t)o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:String(c.t).slice(0,40),who:String(c.who||'').slice(0,30),text:String(c.text).slice(0,800),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)})}
+  for(const k of Array.isArray(p.pack)?p.pack:[]){if(!k||!k.text)continue;const c0=PCMAP[k.cat]||k.cat;
+    const whos=(Array.isArray(k.whos)?k.whos:k.who?[k.who]:[]).map(x=>String(x).slice(0,30)).filter(Boolean).slice(0,30);
+    o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],link:/^https:\/\/\S+$/.test(k.link||'')?String(k.link).slice(0,400):'',by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
+  return o}
+const TK=HOST?'nordwaerts-host-trips':'nordwaerts-trips';
+if(HOST)try{localStorage.setItem('nordwaerts-is-host','1')}catch(e){}
+let T=store.get(TK,null);
+if(!T||!Array.isArray(T.trips)){T={trips:[],cur:null};
+  const old=store.get(HOST?'nordwaerts-host-plan':'nordwaerts-plan',null);
+  if(old&&Array.isArray(old.stops))T.trips.push({...old,id:'lofoten',host:old.host||(HOST?HOSTNAME:'')});else if(HOST)T.trips.push(SEED);
+  T.cur=T.trips[0]?T.trips[0].id:null}
+T.trips=T.trips.map(cleanTrip);if(HOST)T.trips.forEach(t=>t.host=HOSTNAME);
+const LOCAL=T.trips;
+let P=T.trips.find(t=>t.id===T.cur)||null;
+let view=P?'trip':'trips',tab='route';
+const NAMES=store.get('nordwaerts-names',{});
+const myName=()=>HOST?HOSTNAME:(P&&NAMES[P.id])||store.get('nordwaerts-name','');
+let me=myName();
+const FILT=store.get('nordwaerts-filter',{});
+let F=null;
+const CHK=store.get('nordwaerts-checks',{});
+let pinMode=false,form=null,sel=null,fitted=false,fitDays=false,incoming=null;
+const persist=()=>{if(FB)store.set('nordwaerts-cur',T.cur);else store.set(TK,T)};
+const save=()=>{persist();if(FB&&P)syncTrip(P);render()};
+const route=()=>P?P.stops.filter(s=>!s.sug).sort((a,b)=>a.order-b.order):[];
+const sugs=()=>P?P.stops.filter(s=>s.sug):[];
+const byId=id=>P&&P.stops.find(s=>s.id===id);
+const inTrip=d=>!P||!P.start||!P.end||!d||(d>=P.start&&d<=P.end);
+const tripDays=t=>t.start&&t.end?dDiff(t.start,t.end)+1:0;
+const tcol=t=>TCOL[Math.max(0,T.trips.indexOf(t))%TCOL.length];
+function openTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;P=t;T.cur=id;view='trip';sel=null;fitted=false;
+  F=FILT[id]&&okD(FILT[id][0])?FILT[id]:null;me=myName();persist();render();
+  if(!HOST&&(!me||(P.crew.length&&!P.crew.includes(me))))askName()}
+function showTrips(){view='trips';sel=null;fitted=false;render()}
+if(P)F=FILT[P.id]&&okD(FILT[P.id][0])?FILT[P.id]:null;
+
+/* ---------- Karte und Stile ---------- */
+const map=L.map('map',{zoomSnap:.5,zoomControl:false,worldCopyJump:true}).setView([58,12],4);
+L.control.zoom({position:'topright'}).addTo(map);
+const CA='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende © <a href="https://carto.com/attributions">CARTO</a>';
+const STY={
+ osm:{n:'Karte',p:'linear-gradient(135deg,#f3f3f1,#dcdcda 55%,#c9ced3)',gray:1,l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Karte © Esri, HERE, Garmin, © OpenStreetMap-Mitwirkende',className:'base'})},
+ sat:{n:'Satellit',p:'linear-gradient(135deg,#3d4b2c,#6b6a45 45%,#1f3b4d)',l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Satellit © Esri, Maxar, Earthstar Geographics',className:'base'}),sat:true},
+ topo:{n:'Gelände',p:'linear-gradient(135deg,#e8e2c8,#b8cfa0 50%,#d9c3a0)',l:()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap (CC-BY-SA), © OpenStreetMap-Mitwirkende',className:'base'})}};
+let style=store.get('nordwaerts-style','osm');if(!STY[style])style='osm';
+let base=null,tileErr=0;
+const satLbl=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,opacity:.8}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})]);
+const rail=L.tileLayer('https://{s}.tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png',{subdomains:'abc',maxZoom:19,opacity:.85,attribution:'Bahnlinien © OpenRailwayMap'});
+function setStyle(k){style=k;store.set('nordwaerts-style',k);if(base)base.remove();tileErr=0;base=STY[k].l().addTo(map);base.bringToBack();
+  map.getContainer().classList.toggle('st-gray',!!STY[k].gray);
+  base.on('tileerror',()=>{if(++tileErr===8)toast('Kartenbilder laden nicht. Prüfe die Internetverbindung oder wähle einen anderen Kartenstil.')});
+  if(STY[k].sat&&$('tLbl').checked)satLbl.addTo(map);else satLbl.remove();
+  $('sty').innerHTML=Object.entries(STY).map(([key,v])=>'<button class="'+(key===k?'on':'')+'" data-sty="'+key+'" aria-pressed="'+(key===k)+'"><span style="--p:'+v.p+'"></span>'+v.n+'</button>').join('');
+  $('tLbl').parentElement.style.display=STY[k].sat?'':'none'}
+$('sty').onclick=e=>{const b=e.target.closest('[data-sty]');if(b)setStyle(b.dataset.sty)};
+$('tLbl').onchange=()=>setStyle(style);
+$('tRail').checked=store.get('nordwaerts-rail',false);
+$('tRail').onchange=()=>{store.set('nordwaerts-rail',$('tRail').checked);$('tRail').checked?rail.addTo(map):rail.remove()};
+if($('tRail').checked)rail.addTo(map);
+setStyle(style);
+const routeL=L.layerGroup().addTo(map),pinL=L.layerGroup().addTo(map),foundL=L.layerGroup().addTo(map);
+$('legendL').innerHTML=Object.entries(ROLES).map(([k,[n,c]])=>'<li><span class="dot" style="--c:'+c+'">'+ic(k)+'</span>'+n+'</li>').join('')+'<li><span class="dot" style="--c:#fff;color:#999;border:2px dashed #999"></span>Vorschlag</li>';
+
+/* ---------- Orte & Lokale: Restaurants, Bahnhöfe, Sehenswürdigkeiten, Freizeit … aus OpenStreetMap ---------- */
+const PG={
+ food:['Essen & Trinken','#c2185b',ROLES.food[2],'nwr["amenity"~"^(restaurant|cafe|fast_food|bar|pub|biergarten|ice_cream)$"]'],
+ shop:['Einkaufen','#8d6e63','M3 4h2l2.5 11h11l2-8H6.5M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01','nwr["shop"~"^(supermarket|bakery|convenience|outdoor|sports|deli|greengrocer)$"]'],
+ transport:['Bahnhof & Verkehr','#2b4fbf',ROLES.transfer[2],'nwr["railway"~"^(station|halt)$"];nwr["amenity"~"^(bus_station|ferry_terminal|bicycle_rental|fuel)$"]'],
+ sight:['Sehenswürdigkeit','#e08a00',ROLES.sight[2],'nwr["tourism"~"^(attraction|viewpoint|artwork|zoo|theme_park)$"];nwr["historic"]["name"]'],
+ museum:['Museum & Kultur','#7b3f61',ROLES.museum[2],'nwr["tourism"="museum"];nwr["amenity"~"^(theatre|cinema|arts_centre)$"]'],
+ stay:['Unterkunft','#6a4fb3',ROLES.stay[2],'nwr["tourism"~"^(hotel|hostel|guest_house|alpine_hut|chalet|motel)$"]'],
+ camp:['Camping & Picknick','#5d8a2b',ROLES.camp[2],'nwr["tourism"~"^(camp_site|caravan_site|picnic_site)$"]'],
+ leisure:['Freizeit','#1d8a7a','M12 3l6 9h-4l5 7H5l5-7H6zM12 19v3','nwr["leisure"~"^(park|playground|swimming_pool|water_park|sports_centre|beach_resort|marina|nature_reserve)$"]["name"];nwr["sport"]["name"]["leisure"]'],
+ nature:['Natur & Gipfel','#8a6a1c',ROLES.hike[2],'nwr["natural"~"^(peak|beach|waterfall|cave_entrance)$"]["name"]'],
+ service:['Toilette & Service','#00897b',ROLES.wc[2],'nwr["amenity"~"^(toilets|drinking_water|pharmacy|atm|shower)$"]']};
+const PGK={restaurant:'food',cafe:'food',fast_food:'food',bar:'food',pub:'food',biergarten:'food',ice_cream:'food',supermarket:'shop',bakery:'shop',convenience:'shop',outdoor:'shop',sports:'shop',deli:'shop',greengrocer:'shop',station:'transport',halt:'transport',bus_station:'transport',ferry_terminal:'transport',bicycle_rental:'transport',fuel:'transport',attraction:'sight',viewpoint:'sight',artwork:'sight',zoo:'sight',theme_park:'sight',museum:'museum',theatre:'museum',cinema:'museum',arts_centre:'museum',hotel:'stay',hostel:'stay',guest_house:'stay',alpine_hut:'stay',chalet:'stay',motel:'stay',camp_site:'camp',caravan_site:'camp',picnic_site:'camp',park:'leisure',playground:'leisure',swimming_pool:'leisure',water_park:'leisure',sports_centre:'leisure',beach_resort:'leisure',marina:'leisure',nature_reserve:'leisure',peak:'nature',beach:'nature',waterfall:'nature',cave_entrance:'nature',toilets:'service',drinking_water:'service',pharmacy:'service',atm:'service',shower:'service'};
+const PKIND={restaurant:'Restaurant',cafe:'Café',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',biergarten:'Biergarten',ice_cream:'Eisdiele',supermarket:'Supermarkt',bakery:'Bäckerei',convenience:'Kiosk',outdoor:'Outdoor-Laden',sports:'Sportgeschäft',station:'Bahnhof',halt:'Haltepunkt',bus_station:'Busbahnhof',ferry_terminal:'Fähranleger',bicycle_rental:'Fahrradverleih',fuel:'Tankstelle',attraction:'Sehenswürdigkeit',viewpoint:'Aussichtspunkt',artwork:'Kunstwerk',zoo:'Zoo',theme_park:'Freizeitpark',museum:'Museum',theatre:'Theater',cinema:'Kino',hotel:'Hotel',hostel:'Hostel',guest_house:'Pension',alpine_hut:'Hütte',camp_site:'Campingplatz',caravan_site:'Wohnmobilplatz',picnic_site:'Picknickplatz',park:'Park',playground:'Spielplatz',swimming_pool:'Schwimmbad',water_park:'Badeland',sports_centre:'Sportzentrum',marina:'Hafen',nature_reserve:'Naturschutzgebiet',peak:'Gipfel',beach:'Strand',waterfall:'Wasserfall',toilets:'Toilette',drinking_water:'Trinkwasser',pharmacy:'Apotheke',atm:'Geldautomat',shower:'Dusche'};
+const PG2ROLE={food:'food',shop:'stop',transport:'transfer',sight:'sight',museum:'museum',stay:'stay',camp:'camp',leisure:'sight',nature:'hike',service:'wc'};
+const pgIc=g=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PG[g][2]+'"/></svg>';
+const poiL=L.layerGroup().addTo(map);let poiCtl,poiT,poiKey='',poiData=[];
+function poiOf(e){const t=e.tags||{};let v=null;for(const k of['amenity','shop','railway','tourism','leisure','natural','historic']){if(t[k]&&PGK[t[k]]){v=t[k];break}}
+  if(!v&&t.historic)v='attraction';if(!v)return null;const g=PGK[v]||'sight',la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)return null;
+  return{id:e.type+e.id,name:t.name||t['name:de']||PKIND[v]||'',kind:PKIND[v]||v,g,lat:la,lng:lo,addr:[t['addr:street']&&(t['addr:street']+(t['addr:housenumber']?' '+t['addr:housenumber']:'')),t['addr:city']].filter(Boolean).join(', '),hours:t.opening_hours||'',web:t.website||t['contact:website']||'',cuisine:t.cuisine||''}}
+async function overpass(body,signal){const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(body),signal});if(!r.ok)throw 0;return(await r.json()).elements||[]}
+function bboxStr(b){return b.getSouth().toFixed(4)+','+b.getWest().toFixed(4)+','+b.getNorth().toFixed(4)+','+b.getEast().toFixed(4)}
+function poiPopup(x){return'<div class="pp"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.kind)+(x.cuisine?' · '+esc(x.cuisine.replace(/;/g,', ')):'')+'</span>'+(x.addr?'<span class="meta">'+esc(x.addr)+'</span>':'')+(x.hours?'<span class="meta">Öffnungszeiten: '+esc(x.hours)+'</span>':'')+(/^https:\/\//.test(x.web)?'<span class="meta"><a href="'+esc(x.web)+'" target="_blank" rel="noopener">Webseite ↗</a></span>':'')+(P?'<button class="ok" style="margin-top:8px" data-addpoi="'+esc(x.id)+'">'+(HOST?'Als Punkt übernehmen':'Vorschlagen')+'</button>':'')+'</div>'}
+const poiIdx=new Map();
+function drawPoi(list){poiL.clearLayers();for(const x of list){poiIdx.set(x.id,x);L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="poi" style="--c:'+PG[x.g][1]+'">'+pgIc(x.g)+'</div>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:-500}).bindTooltip(x.name,{direction:'top',offset:[0,-10]}).bindPopup(poiPopup(x)).addTo(poiL)}}
+function loadPoi(){clearTimeout(poiT);if(!$('tPoi').checked||map.getZoom()<14.5){poiL.clearLayers();poiKey='';return}
+  poiT=setTimeout(async()=>{const b=map.getBounds().pad(.15),key=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(v=>v.toFixed(2)).join(',')+'|'+(map.getZoom()>=16?1:0);if(key===poiKey)return;poiKey=key;
+    try{poiCtl&&poiCtl.abort();poiCtl=new AbortController();const bb=bboxStr(b),hi=map.getZoom()>=16;
+      const q='[out:json][timeout:20];('+Object.entries(PG).filter(([g])=>hi||g!=='service').map(([,v])=>v[3].split(';').map(c=>c+'('+bb+');').join('')).join('')+');out center 500;';
+      poiData=(await overpass(q,poiCtl.signal)).map(poiOf).filter(x=>x&&x.name);drawPoi(poiData)}catch(e){if(e&&e.name==='AbortError')return;poiKey=''}},600)}
+map.on('moveend',loadPoi);$('tPoi').onchange=loadPoi;
+map.on('popupopen',e=>{const el=e.popup.getElement();const b=el&&el.querySelector('[data-addpoi]');if(b)b.onclick=()=>{const x=poiIdx.get(b.dataset.addpoi);if(!x)return;map.closePopup();openForm({kind:'new',lat:+x.lat.toFixed(5),lng:+x.lng.toFixed(5),name:x.name,role:PG2ROLE[x.g]||'stop',desc:[x.kind,x.addr,x.hours?'Öffnungszeiten: '+x.hours:''].filter(Boolean).join('\n')})}});
+async function nearby(g){$('res').innerHTML='<div class="rh">'+esc(PG[g][0])+' in der Nähe</div><div class="rh" style="font-weight:400">Suche …</div>';$('res').classList.add('show');
+  if(map.getZoom()<11){$('res').innerHTML='<div class="rh">'+esc(PG[g][0])+'</div><div class="rh" style="font-weight:400">Zoom näher an einen Ort heran, dann suche ich dort.</div>';return}
+  try{const b=map.getBounds(),bb=bboxStr(b),c=map.getCenter();const q='[out:json][timeout:20];('+PG[g][3].split(';').map(x=>x+'('+bb+');').join('')+');out center 300;';
+    const list=(await overpass(q)).map(poiOf).filter(x=>x&&x.name).sort((a,d)=>kmBetween(c,a)-kmBetween(c,d)).slice(0,40);
+    list.forEach(x=>poiIdx.set(x.id,x));sHits=list.map(x=>({name:x.name,sub:[x.kind,x.addr].filter(Boolean).join(' · ')+' · '+(kmBetween(c,x)<1?Math.round(kmBetween(c,x)*1000)+' m':kmBetween(c,x).toFixed(1).replace('.',',')+' km'),lat:x.lat,lng:x.lng,kind:'',poi:x.id}));
+    $('res').innerHTML='<div class="rh">'+esc(PG[g][0])+' im Kartenausschnitt</div>'+(sHits.length?sHits.map((x,i)=>'<button data-k="hit" data-i="'+i+'">'+esc(x.name)+'<small>'+esc(x.sub)+'</small></button>').join(''):'<div class="rh" style="font-weight:400">Hier nichts gefunden. Verschieb die Karte oder zoom heraus.</div>');
+    if($('tPoi').checked){drawPoi(list.concat(poiData.filter(p=>!list.some(l=>l.id===p.id))))}}catch(e){$('res').innerHTML='<div class="rh" style="font-weight:400">Die Suche ist gerade nicht erreichbar. Versuch es gleich nochmal.</div>'}}
+const catChips=()=>'<div class="rh">In der Nähe suchen</div><div class="cats">'+Object.entries(PG).map(([g,v])=>'<button data-cat="'+g+'"><span class="dot" style="--c:'+v[1]+'">'+pgIc(g)+'</span>'+v[0]+'</button>').join('')+'</div>';
+
+/* ---------- Routen: echte Strecken aus OpenStreetMap ---------- */
+const RC=store.get('nordwaerts-routes',{});
+const rkey=(a,b,m)=>m+'|'+[a,...(a.via||[]).map(v=>({lat:v[0],lng:v[1]})),b].map(p=>(+p.lat).toFixed(4)+','+(+p.lng).toFixed(4)).join('|');
+const legPts=(a,b)=>[{lat:a.lat,lng:a.lng},...(a.via||[]).map(v=>({lat:v[0],lng:v[1]})),{lat:b.lat,lng:b.lng}];
+const kmBetween=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+function arc(a,b){const pts=[],dx=b.lng-a.lng,dy=b.lat-a.lat,c=[(a.lat+b.lat)/2-dx*.09,(a.lng+b.lng)/2+dy*.18];for(let t=0;t<=1.001;t+=.05)pts.push([(1-t)**2*a.lat+2*(1-t)*t*c[0]+t*t*b.lat,(1-t)**2*a.lng+2*(1-t)*t*c[1]+t*t*b.lng]);return pts}
+function thin(pts,max){if(pts.length<=max)return pts;const st=pts.length/max,o=[];for(let i=0;i<pts.length;i+=st)o.push(pts[Math.floor(i)]);o.push(pts[pts.length-1]);return o}
+const queue=[],busy=new Set();let running=false;
+async function fetchRoute(pts,m){
+  if(m==='car'||m==='bus'){const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p.lng+','+p.lat).join(';')+'?overview=full&geometries=geojson');if(!r.ok)throw 0;const j=await r.json();const t=j.routes&&j.routes[0];if(!t)throw 0;return{pts:t.geometry.coordinates.map(c=>[c[1],c[0]]),km:t.distance/1000}}
+  const prof={train:'rail',bike:'trekking',walk:'hiking-mountain'}[m];
+  const r=await fetch('https://brouter.de/brouter?lonlats='+pts.map(p=>p.lng+','+p.lat).join('%7C')+'&profile='+prof+'&alternativeidx=0&format=geojson');
+  if(!r.ok)throw 0;const j=await r.json();const f=j.features&&j.features[0];if(!f)throw 0;
+  return{pts:f.geometry.coordinates.map(c=>[c[1],c[0]]),km:(+f.properties['track-length']||0)/1000}}
+async function pump(){if(running)return;running=true;
+  while(queue.length){const[k,pts,m]=queue.shift();try{const r=await fetchRoute(pts,m);RC[k]={p:thin(r.pts.map(x=>[+x[0].toFixed(5),+x[1].toFixed(5)]),600),km:r.km,ok:1}}catch(e){RC[k]={fail:Date.now()}}
+    busy.delete(k);store.set('nordwaerts-routes',RC);render();await new Promise(r=>setTimeout(r,400))}
+  running=false}
+function leg(a,b,m,noFetch){const k=rkey(a,b,m),L3=legPts(a,b);let straight=0;for(let i=1;i<L3.length;i++)straight+=kmBetween(L3[i-1],L3[i]);
+  const arcs=()=>{const o=[];for(let i=1;i<L3.length;i++)o.push(...arc(L3[i-1],L3[i]));return o};
+  if(m==='flight')return{pts:arcs(),km:straight,real:false,note:'Flugbogen'};
+  if(m==='ferry')return{pts:L3.length>2?L3.map(p=>[p.lat,p.lng]):arcs(),km:straight*1.05,real:false,note:'Fährstrecke'+(L3.length>2?' über Wegpunkte':', ungefähr')};
+  const c=RC[k];if(c&&c.ok)return{pts:c.p,km:c.km,real:true,note:m==='train'?'echte Bahnstrecke':m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg'};
+  if(!noFetch&&!(c&&c.fail&&Date.now()-c.fail<3e5)&&!busy.has(k)){busy.add(k);queue.push([k,L3,m]);setTimeout(pump,0)}
+  return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:busy.has(k)?'Strecke wird berechnet …':'Keine Strecke gefunden – Luftlinie',warn:!busy.has(k)}}
+
+/* ---------- Suche ---------- */
+let sTimer,sCtl,sHits=[],sIdx=-1,foundHit=null;
+$('q').addEventListener('input',()=>{clearTimeout(sTimer);const q=$('q').value.trim();if(q.length<2){$('res').innerHTML=catChips();$('res').classList.add('show');return}renderRes(q,null);sTimer=setTimeout(()=>search(q),350)});
+$('q').addEventListener('focus',()=>{if($('q').value.trim().length<2){$('res').innerHTML=catChips();$('res').classList.add('show')}});
+$('q').addEventListener('keydown',e=>{const bs=[...$('res').querySelectorAll('button[data-k]')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;sIdx=(sIdx+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('hl',i===sIdx));bs[sIdx].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();const b=bs[sIdx>=0?sIdx:0];if(b)b.click()}});
+async function search(q){try{sCtl&&sCtl.abort();sCtl=new AbortController();const c=map.getCenter();
+  let r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lang=de&limit=10&lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3),{signal:sCtl.signal});
+  let hits=[];if(r.ok){const j=await r.json();hits=(j.features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;return{name:p.name||[p.street,p.housenumber].filter(Boolean).join(' ')||q,sub:[p.street&&p.name&&p.name!==p.street?p.street+(p.housenumber?' '+p.housenumber:''):'',p.postcode,p.city&&p.city!==p.name?p.city:'',p.state,p.country].filter(Boolean).join(', '),lat:g[1],lng:g[0],kind:p.osm_value||'',ext:p.extent}})}
+  if(!hits.length){r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=de&limit=8&q='+encodeURIComponent(q),{signal:sCtl.signal});if(r.ok){const j=await r.json();hits=j.map(h=>({name:h.name||h.display_name.split(',')[0],sub:h.display_name,lat:+h.lat,lng:+h.lon,kind:h.type}))}}
+  if($('q').value.trim()===q)renderRes(q,hits)}catch(e){if(e.name!=='AbortError')renderRes(q,[])}}
+const KIND={city:'Stadt',town:'Stadt',village:'Dorf',hamlet:'Weiler',station:'Bahnhof',halt:'Haltepunkt',beach:'Strand',peak:'Gipfel',museum:'Museum',camp_site:'Campingplatz',toilets:'Toilette',restaurant:'Restaurant',cafe:'Café',hotel:'Hotel',house:'Haus',residential:'Straße',ferry_terminal:'Fährhafen',island:'Insel',attraction:'Sehenswürdigkeit',viewpoint:'Aussichtspunkt',bus_stop:'Bushaltestelle'};
+function renderRes(q,hits){const ql=q.toLowerCase(),own=(P?P.stops:[]).filter(s=>(s.name+' '+s.desc).toLowerCase().includes(ql)).slice(0,5);sHits=hits||[];sIdx=-1;
+  let h='';if(own.length)h+='<div class="rh">Punkte in diesem Trip</div>'+own.map(s=>'<button data-k="own" data-id="'+esc(s.id)+'">'+esc(s.name)+'<small>'+esc(rn(s.role))+(s.sug?' · Vorschlag':'')+'</small></button>').join('');
+  h+='<div class="rh">Orte und Adressen</div>'+(hits==null?'<div class="rh" style="font-weight:400">Suche …</div>':hits.length?hits.map((x,i)=>'<button data-k="hit" data-i="'+i+'">'+esc(x.name)+'<small>'+esc([KIND[x.kind],x.sub].filter(Boolean).join(' · '))+'</small></button>').join(''):'<div class="rh" style="font-weight:400">Nichts gefunden. Anders schreiben oder Punkt direkt auf die Karte setzen.</div>');
+  $('res').innerHTML=h+catChips();$('res').classList.add('show')}
+$('res').onclick=e=>{const cb=e.target.closest('[data-cat]');if(cb){nearby(cb.dataset.cat);return}const b=e.target.closest('button[data-k]');if(!b)return;$('res').classList.remove('show');$('q').blur();
+  if(b.dataset.k==='own'){const s=byId(b.dataset.id);if(s){map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),12),{duration:.7});openSheet(s.id)}return}
+  const x=sHits[+b.dataset.i];if(!x)return;foundL.clearLayers();foundHit=x;
+  if(x.poi){const p=poiIdx.get(x.poi);map.flyTo([x.lat,x.lng],Math.max(map.getZoom(),16),{duration:.8});L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="found"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(foundL).bindPopup(poiPopup(p)).openPopup();return}
+  const mk=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="found"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(foundL);
+  mk.bindPopup('<b>'+esc(x.name)+'</b><br><span class="meta">'+esc(x.sub||'')+'</span>'+(P?'<br><button class="ok" style="margin-top:8px" data-addfound>'+(HOST?'Als Punkt übernehmen':'Als Vorschlag übernehmen')+'</button>':'')).openPopup();
+  if(x.ext&&x.ext.length===4)map.flyToBounds([[x.ext[1],x.ext[0]],[x.ext[3],x.ext[2]]],{duration:.8,maxZoom:16});else map.flyTo([x.lat,x.lng],15,{duration:.8})};
+map.getContainer().addEventListener('click',e=>{if(e.target.closest('[data-addfound]')&&foundHit){map.closePopup();openForm({kind:'new',lat:+foundHit.lat.toFixed(5),lng:+foundHit.lng.toFixed(5),name:foundHit.name,role:guessRole(foundHit.kind)});foundL.clearLayers()}});
+const guessRole=k=>({station:'transfer',halt:'transfer',ferry_terminal:'transfer',beach:'beach',peak:'hike',museum:'museum',camp_site:'camp',toilets:'wc',restaurant:'food',cafe:'food',hotel:'stay',guest_house:'stay',hostel:'stay',attraction:'sight',viewpoint:'sight'})[k]||'stop';
+document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('res').classList.remove('show')});
+
+/* ---------- Punkte setzen ---------- */
+let viaFor=null;
+function setVia(id){viaFor=id;if(id){setPin(false);$('hint').textContent='Tippe auf die Karte, wo die Strecke entlangführen soll';$('hint').classList.add('show');map.getContainer().style.cursor='crosshair'}else{$('hint').textContent='Tippe auf die Karte, um den Punkt zu setzen';$('hint').classList.remove('show');map.getContainer().style.cursor=''}render()}
+function addVia(s,lat,lng){const R=route(),nx=R[R.indexOf(s)+1];if(!nx)return;const seq=[[s.lat,s.lng],...s.via,[nx.lat,nx.lng]];let best=1,bd=Infinity;
+  const d=(p,q)=>kmBetween({lat:p[0],lng:p[1]},{lat:q[0],lng:q[1]});for(let i=1;i<seq.length;i++){const c=d(seq[i-1],[lat,lng])+d([lat,lng],seq[i])-d(seq[i-1],seq[i]);if(c<bd){bd=c;best=i}}
+  s.via.splice(best-1,0,[+lat.toFixed(5),+lng.toFixed(5)]);s.u=Date.now();save()}
+function setPin(on){if(on&&viaFor)setVia(null);if(on&&!P){toast('Wähle zuerst einen Trip aus');return}pinMode=on;$('pinBtn').classList.toggle('on',on);$('pinBtn').textContent=on?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('hint').classList.toggle('show',on);map.getContainer().style.cursor=on?'crosshair':''}
+$('pinBtn').onclick=()=>setPin(!pinMode);
+map.on('click',async e=>{if(viaFor&&HOST){const s=byId(viaFor);if(s)addVia(s,e.latlng.lat,e.latlng.lng);toast('Wegpunkt gesetzt – die Strecke wird neu berechnet');return}if(!pinMode){closeSheet();return}setPin(false);const lat=+e.latlng.lat.toFixed(5),lng=+e.latlng.lng.toFixed(5);
+  openForm({kind:'new',lat,lng,name:''});
+  try{const r=await fetch('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng+'&lang=de');const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;
+    if(p&&form&&form.kind==='new'&&!$('fName').value){$('fName').value=p.name||[p.street,p.housenumber].filter(Boolean).join(' ')||p.city||'';$('fName').select()}}catch(err){}});
+$('fRoles').insertAdjacentHTML('beforeend',Object.entries(ROLES).map(([k,[n,c]])=>'<label style="--c:'+c+'"><input type="radio" name="role" value="'+k+'"><span class="dot">'+ic(k)+'</span>'+n+'</label>').join(''));
+function openForm(f){if(!P)return;form=f;const R=route(),s=f.src||{},ed=f.kind==='edit',acc=f.kind==='accept';
+  $('dT').textContent=ed?(s.sug?'Vorschlag bearbeiten':'Punkt bearbeiten'):acc?'Vorschlag übernehmen':HOST?'Neuer Punkt':'Zwischenstopp vorschlagen';
+  $('dSub').textContent=acc?'Vorschlag von '+(s.by||'jemandem')+'. Prüfe die Angaben und wähle die Position in der Route.':HOST?'':'Dein Vorschlag geht mit deinem Link an '+(P.host||'den Host')+'. Er prüft ihn und nimmt ihn in die Route auf.';
+  $('fName').value=s.name||f.name||'';$('fDesc').value=s.desc??f.desc??'';$('fN').value=s.nights||'';$('fErr').textContent='';
+  let pre='';if(f.kind==='new'){const last=R[R.length-1],sp=last&&span(last);pre=sp?sp[1]:(P.start||'')}
+  $('fArr').value=s.arr||pre||'';$('fDep').value=s.dep||'';
+  for(const id of['fArr','fDep']){$(id).min=P.start||'';$(id).max=P.end||''}
+  $('fRange').textContent=P.start&&P.end?'Zeitraum des Trips: '+dRange(P.start,P.end)+'. Halte in der Route müssen darin liegen.':'';
+  const role=s.role||f.role||'stop';document.querySelector('input[name=role][value='+(ROLES[role]?role:'stop')+']').checked=true;
+  const inRoute=ed&&!s.sug;
+  if(HOST){$('fPos').innerHTML=(inRoute?'<option value="keep">In der Route lassen</option>':'')+'<option value="end">In die Route – am Ende</option><option value="first">In die Route – ganz am Anfang</option>'+R.filter(x=>x.id!==s.id).map(x=>'<option value="'+esc(x.id)+'">In die Route – nach '+esc(x.name)+'</option>').join('')+(acc?'':'<option value="sug">Nur als Vorschlag / Idee</option>');
+    if(ed&&s.sug)$('fPos').value='sug';$('posL').style.display=''}
+  else{$('fPos').innerHTML='<option value="sug">Als Vorschlag</option>';$('posL').style.display='none'}
+  $('fDel').style.display=ed&&(HOST||s.by===me)?'':'none';$('fOk').textContent=acc?'In Route übernehmen':HOST?'Speichern':(ed?'Speichern':'Vorschlagen');
+  $('dlg').classList.add('show');setTimeout(()=>$('fName').focus(),30)}
+const closeForm=()=>{$('dlg').classList.remove('show');form=null};
+$('fNo').onclick=closeForm;
+function orderFor(pos,selfId){const R=route().filter(x=>x.id!==selfId);if(!R.length)return 1;
+  if(pos==='first')return R[0].order-1;if(pos==='end'||!pos)return R[R.length-1].order+1;
+  const i=R.findIndex(x=>x.id===pos);if(i<0)return R[R.length-1].order+1;return R[i+1]?(R[i].order+R[i+1].order)/2:R[i].order+1}
+$('form').onsubmit=e=>{e.preventDefault();const f=form;if(!f)return;const name=$('fName').value.trim().slice(0,80);if(!name)return;
+  const d={name,role:document.querySelector('input[name=role]:checked')?.value||'stop',desc:$('fDesc').value.trim().slice(0,1500),nights:Math.max(0,parseInt($('fN').value)||0),arr:okD($('fArr').value)?$('fArr').value:'',dep:okD($('fDep').value)?$('fDep').value:'',u:Date.now()};
+  if(d.arr&&d.dep){if(d.dep<d.arr)d.dep=d.arr;d.nights=dDiff(d.arr,d.dep)}
+  const pos=$('fPos').value,s=f.src,sp=span(d);
+  if(sp&&P.start&&P.end&&(sp[0]<P.start||sp[1]>P.end)){$('fErr').textContent='Die Daten liegen außerhalb des Trips ('+dRange(P.start,P.end)+'). Bitte einen Tag innerhalb wählen.';return}
+  if(HOST&&pos!=='sug'&&P.start&&P.end&&!d.arr){$('fErr').textContent='Für die Route brauchst du eine Ankunft innerhalb des Trips ('+dRange(P.start,P.end)+').';return}
+  closeForm();
+  if(pos==='sug'){d.sug=true;d.order=null}else if(pos!=='keep'){d.sug=false;d.order=orderFor(pos,s&&s.id)}
+  if(s){Object.assign(byId(s.id)||s,d);sel=s.id}
+  else{const n={id:nid('s'),lat:f.lat,lng:f.lng,mode:'train',by:me,byUid:FB?FB.uid:'',num:'',tdep:'',tarr:'',via:[],...d};P.stops.push(n);sel=n.id}
+  if(f.kind==='accept')toast(name+' ist jetzt in der Route');save()};
+function drop(id){P.stops=P.stops.filter(x=>x.id!==id);P.comments=P.comments.filter(c=>c.t!==id);if(HOST)P.gone.push(id)}
+$('fDel').onclick=()=>{const f=form;closeForm();if(f&&f.src){drop(f.src.id);if(sel===f.src.id)sel=null;save()}};
+$('fArr').onchange=$('fDep').onchange=()=>{const a=$('fArr').value,b=$('fDep').value;if(okD(a)&&okD(b)){if(b<a)$('fDep').value=a;$('fN').value=Math.max(0,dDiff(a,$('fDep').value))}};
+$('fN').oninput=()=>{const a=$('fArr').value,n=parseInt($('fN').value);if(okD(a)&&n>=0)$('fDep').value=addD(a,n)};
+
+/* ---------- Verbindung: Nummer und Zeiten ---------- */
+let legId=null;
+function openLeg(id){const s=byId(id);if(!s)return;const R=route(),nx=R[R.indexOf(s)+1];legId=id;const L2=NUMLBL[s.mode]||NUMLBL.train;
+  $('lgT').textContent=MODES[s.mode][0]+': '+s.name+' → '+(nx?nx.name:'');$('lgSub').textContent='Erscheint in der Route und wenn man auf der Karte auf die Linie tippt.';
+  $('lgNumL').textContent=L2[0];$('lgNum').placeholder=L2[1];$('lgNum').value=s.num;$('lgDep').value=s.tdep;$('lgArr').value=s.tarr;$('legDlg').classList.add('show');setTimeout(()=>$('lgNum').focus(),30)}
+$('lgNo').onclick=()=>$('legDlg').classList.remove('show');
+$('lgClr').onclick=()=>{$('lgNum').value='';$('lgDep').value='';$('lgArr').value=''};
+$('legForm').onsubmit=e=>{e.preventDefault();const s=byId(legId);if(!s||!HOST)return;s.num=$('lgNum').value.trim().slice(0,40);s.tdep=$('lgDep').value||'';s.tarr=$('lgArr').value||'';s.u=Date.now();$('legDlg').classList.remove('show');save();toast('Verbindung gespeichert')};
+
+/* ---------- Detailkarte ---------- */
+function closeSheet(){if(!sel)return;sel=null;render()}
+function openSheet(id){sel=id;render()}
+function renderSheet(){const sh=$('sheet');const it=sel&&byId(sel);if(!it||view!=='trip'){sh.classList.remove('show');return}
+  const R=route(),i=R.findIndex(x=>x.id===it.id),isSug=it.sug,sp=span(it);
+  const prev=i>0?R[i-1]:null,arr=prev?MODES[prev.mode]||MODES.train:null;
+  const meta=(sp?spanTxt(sp,true)+' · ':'')+(isSug?'Vorschlag'+(it.by?' von '+esc(it.by):''):'Halt '+(i+1)+' von '+R.length)+(it.nights?' · '+it.nights+(it.nights>1?' Nächte':' Nacht'):'')+(arr?' · Anreise per '+arr[0]:'');
+  const cms=P.comments.filter(c=>c.t===it.id).sort((a,b)=>a.at-b.at);
+  const draft=sh.querySelector('textarea')?.value||'';
+  let btn=HOST?(isSug?'<button class="ok" data-acc>In Route übernehmen</button><button class="no" data-rej>Verwerfen</button>':'')+'<button class="no" data-edit>Bearbeiten</button>':(isSug&&it.by===me?'<button class="no" data-edit>Bearbeiten</button><button class="no" data-rej>Zurückziehen</button>':'');
+  sh.style.setProperty('--c',rc(it.role));
+  sh.innerHTML='<div class="shd"><span class="role">'+ic(it.role)+esc(rn(it.role))+(isSug?' · Vorschlag':'')+'</span><button class="x" data-close aria-label="Schließen">×</button><h2>'+esc(it.name)+'</h2><div class="meta">'+meta+'</div></div>'+
+   '<div class="sbody"><h4>Beschreibung</h4><div class="desc'+(it.desc?'':' none')+'">'+(it.desc?esc(it.desc):'Noch keine Beschreibung.')+'</div>'+
+   '<div class="glinks">'+ext(gmPlace(it.lat,it.lng),'In Google Maps')+ext(gmView(it.lat,it.lng,17,true),'Google-Satellit')+'</div>'+
+   '<div class="sbtns">'+btn+'<button class="no" data-zoom>Ganz nah ran</button></div>'+
+   '<h4>Kommentare ('+cms.length+')</h4><ul class="cm">'+(cms.map(c=>'<li>'+(HOST||c.who===me?'<button class="del" data-dc="'+esc(c.id)+'">löschen</button>':'')+''+avSmall(c.who)+'<b>'+esc(c.who||'?')+'</b><time>'+esc(when(c.at))+'</time><p>'+esc(c.text)+'</p></li>').join('')||'<li class="meta">Noch keine Kommentare.</li>')+'</ul>'+
+   '<form class="cform" id="cform"><textarea id="cIn" maxlength="800" placeholder="Kommentar als '+esc(me||'…')+'" aria-label="Kommentar"></textarea><button class="ok" type="submit">Senden</button></form></div>';
+  sh.querySelector('#cIn').value=draft;sh.classList.add('show')}
+$('sheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!sel)return;const it=byId(sel);if(!it)return;
+  if(t.dataset.close!==undefined)closeSheet();
+  else if(t.dataset.acc!==undefined&&HOST)openForm({kind:'accept',src:it});
+  else if(t.dataset.edit!==undefined)openForm({kind:'edit',src:it});
+  else if(t.dataset.zoom!==undefined)map.flyTo([it.lat,it.lng],17,{duration:.8});
+  else if(t.dataset.rej!==undefined){if(!HOST&&it.by!==me)return;drop(it.id);sel=null;save();toast(HOST?'Vorschlag verworfen':'Vorschlag zurückgezogen')}
+  else if(t.dataset.dc){P.comments=P.comments.filter(c=>c.id!==t.dataset.dc);if(HOST)P.gone.push(t.dataset.dc);save()}});
+$('sheet').addEventListener('submit',e=>{e.preventDefault();if(!sel)return;const ta=$('cIn'),text=ta.value.trim().slice(0,800);if(!text)return;if(!me){askName();return}
+  ta.value='';P.comments.push({id:nid('c'),t:sel,who:me,text,at:Date.now(),byUid:FB?FB.uid:''});save()});
+
+/* ---------- Reisetage ---------- */
+function setF(v){F=v&&okD(v[0])&&okD(v[1])?(v[0]<=v[1]?v:[v[1],v[0]]):null;if(P){FILT[P.id]=F;store.set('nordwaerts-filter',FILT)}fitDays=!!F;render()}
+const inF=sp=>!F||(!!sp&&sp[0]<=F[1]&&sp[1]>=F[0]);
+function renderDays(R,st){
+  const sps=[];R.forEach((s,i)=>{const a=span(s);if(a)sps.push(a);if(R[i+1]){const b=legSpan(s,R[i+1]);if(b)sps.push(b)}});
+  const box=$('days');$('dAll').hidden=!F;
+  let lo,hi;if(P.start&&P.end){lo=P.start;hi=P.end}else if(sps.length){lo=sps.reduce((m,x)=>x[0]<m?x[0]:m,sps[0][0]);hi=sps.reduce((m,x)=>x[1]>m?x[1]:m,sps[0][1])}
+  if(!lo){box.innerHTML='<div class="dhint">'+(HOST?'Leg in den Trip-Einstellungen den Zeitraum fest – dann kannst du hier einzelne Tage oder Zeiträume auswählen.':'Sobald der Host den Zeitraum festlegt, kannst du hier Tage auswählen.')+'</div>';$('dsum').classList.remove('show');return}
+  if(dDiff(lo,hi)>120)hi=addD(lo,120);
+  const cnt=d=>sps.filter(x=>x[0]<=d&&x[1]>=d).length;let h='';
+  for(let d=lo;d<=hi;d=addD(d,1)){const c=Math.min(cnt(d),4),on=F&&(d===F[0]||d===F[1]),mid=F&&d>F[0]&&d<F[1];
+    h+='<button class="day'+(on?' on':mid?' mid':'')+'" data-day="'+d+'" aria-pressed="'+(on||mid?'true':'false')+'">'+dFmt(d,{weekday:'short'})+'<b>'+dFmt(d,{day:'numeric'})+'</b>'+dFmt(d,{month:'short'})+'<i>'+'<u></u>'.repeat(c)+'</i></button>'}
+  const keep=box.scrollLeft;box.innerHTML=h;box.scrollLeft=keep;
+  for(const id of['dFrom','dTo']){$(id).min=lo;$(id).max=hi}
+  $('dFrom').value=F?F[0]:'';$('dTo').value=F?F[1]:'';
+  const sum=$('dsum');sum.classList.toggle('show',!!F);
+  if(F)sum.innerHTML='<b>'+esc(F[0]===F[1]?dL(F[0]):dL(F[0])+' – '+dL(F[1]))+'</b><br>'+st.fs+' Halt'+(st.fs===1?'':'e')+' · '+st.fl+' Fahrt'+(st.fl===1?'':'en')+(st.fk?' · '+fmt(st.fk)+' km':'')+(st.undated?'<br><span class="meta">'+st.undated+' Halt'+(st.undated>1?'e':'')+' ohne Datum ausgeblendet</span>':'')}
+$('days').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;const d=b.dataset.day;if(F&&F[0]===F[1]&&F[0]===d)setF(null);else if(F&&F[0]===F[1])setF([F[0],d]);else setF([d,d])};
+$('dAll').onclick=()=>setF(null);
+$('dFrom').onchange=()=>{const a=$('dFrom').value,b=$('dTo').value;if(okD(a))setF([a,okD(b)&&b>=a?b:a]);else if(!a)setF(null)};
+$('dTo').onchange=()=>{const a=$('dFrom').value,b=$('dTo').value;if(okD(b))setF([okD(a)?a:b,b]);else if(!b&&okD(a))setF([a,a])};
+
+/* ---------- Packliste ---------- */
+$('pCat').innerHTML='<option value="">Kategorie wählen …</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');
+const chk=()=>P?(CHK[P.id]||(CHK[P.id]={})):{};
+let pFilter='all',addWhos=[],editWhos=[],pEdit=null;
+const STARSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ROLES.goal[2]+'"/></svg>';
+const people=()=>[P.host||HOSTNAME,...P.crew.filter(n=>n!==(P.host||HOSTNAME))];
+const forMe=k=>!k.whos.length||k.whos.includes(me);
+const canEdit=k=>HOST||k.by===me;
+function whoChips(k){return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+'</span>').join(''):'<span class="wchip all">Alle</span>')+'</span>'}
+function pRow(k,c,big){const done=!!c[k.id],cid='pk_'+esc(k.id)+(big?'b':'');
+  return'<li class="'+(big?'':'pit ')+(done?'done':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+esc(k.text)+whoChips(k)+(k.link?'<a class="plink" href="'+esc(k.link)+'" target="_blank" rel="noopener">Link öffnen ↗ <span>'+esc(k.link.replace(/^https:\/\/(www\.)?/,'').split('/')[0].slice(0,40))+'</span></a>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
+    (HOST?'<button type="button" class="star'+(k.prio?' on':'')+'" data-star="'+esc(k.id)+'" aria-pressed="'+k.prio+'" aria-label="'+(k.prio?'Von der Prioritätsliste nehmen':'Auf die Prioritätsliste setzen')+'" title="'+(k.prio?'Auf der Prioritätsliste':'Auf die Prioritätsliste')+'">'+STARSVG+'</button>':'')+
+    (canEdit(k)?'<button type="button" class="ed" data-pedit="'+esc(k.id)+'" aria-label="Bearbeiten" title="Bearbeiten">✎</button>':'')+'</span></li>'}
+function wpick(box,sel){$(box).innerHTML='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="">Alle</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+'</button>').join('')}
+function togW(arr,w){if(!w)return[];const i=arr.indexOf(w);if(i<0)arr.push(w);else arr.splice(i,1);return arr}
+function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=mine.filter(k=>c[k.id]).length;
+  $('pDone').textContent=done;$('pAll').textContent=mine.length;$('pBar').style.width=(mine.length?done/mine.length*100:0)+'%';
+  wpick('pWho',addWhos);$('pTpl').hidden=!HOST;$('pPrioL').hidden=!HOST;
+  const pr=items.filter(k=>k.prio);
+  $('pPrio').innerHTML='<h3>'+STARSVG.replace('<svg','<svg class="i" style="fill:#ffd34d;stroke:#fff"')+'Auf keinen Fall vergessen</h3>'+(pr.length?'<ul>'+pr.map(k=>pRow(k,c,true)).join('')+'</ul>':'<div class="empty2">'+(HOST?'Noch leer. Markier wichtige Sachen mit dem Stern oder setz beim Hinzufügen den Haken „Prioritätsliste“.':'Der Host hat hier noch nichts eingetragen.')+'</div>');
+  const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
+  const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
+  if(!['all','open','mine','unc'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
+  $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
+  const pass=k=>pFilter==='all'||(pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
+  let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#d8432b';
+    h+='<section class="pgrp'+(cat?'':' unc')+'" style="--c:'+col+'"><div class="pcat"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span>'+(cat||'Ohne Kategorie')+'<span class="n">'+it.filter(k=>c[k.id]).length+' / '+it.length+'</span></div>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></section>'}
+  $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein'+(HOST?' oder nimm unten die Vorlage.':'.'))+'</div>';
+  $('packCount').textContent=mine.length?' '+done+'/'+mine.length:''}
+$('pWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;addWhos=togW(addWhos,b.dataset.w);wpick('pWho',addWhos)};
+const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
+function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
+  if(!t){toast('Schreib zuerst, was mitmuss – z. B. „Regenjacke“');$('pText').focus();return}
+  const link=normLink($('pLink').value);if(link===null){toast('Der Link sieht nicht richtig aus – er muss mit https:// beginnen');$('pLink').focus();return}
+  const cat=$('pCat').value,prio=HOST&&$('pIsPrio').checked,id=nid('k');P.pack.push({id,text:t,cat,whos:addWhos.slice(),prio,link,by:me,byUid:FB?FB.uid:'',u:Date.now()});$('pLink').value='';
+  $('pText').value='';$('pIsPrio').checked=false;addWhos=[];if(!prio&&pFilter!=='all')pFilter='all';save();
+  const el=document.querySelector('[data-chk="'+id+'"]');const li=el&&el.closest('li');if(li){li.classList.add('flash');li.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>li.classList.remove('flash'),2200)}
+  toast(prio?'Auf die Prioritätsliste gesetzt':!cat?'Eingetragen – noch ohne Kategorie':HOST?'Eingetragen':'Eingetragen – geht mit deinem Link an '+(P.host||'den Host'))}
+$('pAdd').addEventListener('submit',addPack);
+const onChk=e=>{const id=e.target.dataset.chk;if(!id)return;const c=chk();if(e.target.checked)c[id]=1;else delete c[id];store.set('nordwaerts-checks',CHK);renderPack()};
+const onPClick=e=>{const st=e.target.closest('[data-star]');if(st&&HOST){const k=P.pack.find(x=>x.id===st.dataset.star);if(k){k.prio=!k.prio;k.u=Date.now();save();toast(k.prio?'Auf die Prioritätsliste gesetzt':'Von der Prioritätsliste genommen')}return}
+  const ed=e.target.closest('[data-pedit]');if(ed){const k=P.pack.find(x=>x.id===ed.dataset.pedit);if(k&&canEdit(k))openPe(k)}};
+for(const id of['pList','pPrio']){$(id).addEventListener('change',onChk);$(id).addEventListener('click',onPClick)}
+$('pFil').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack()}};
+function openPe(k){pEdit=k.id;editWhos=k.whos.slice();$('peText').value=k.text;$('peLink').value=k.link;$('peCat').innerHTML='<option value="">– Ohne Kategorie –</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');$('peCat').value=k.cat;
+  wpick('peWho',editWhos);$('pePrio').checked=k.prio;$('pePrioL').hidden=!HOST;$('peDel').hidden=!HOST;$('peErr').textContent='';$('peDlg').classList.add('show');setTimeout(()=>$('peText').focus(),30)}
+$('peWho').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;editWhos=togW(editWhos,b.dataset.w);wpick('peWho',editWhos)};
+$('peNo').onclick=()=>$('peDlg').classList.remove('show');
+$('peForm').onsubmit=e=>{e.preventDefault();const k=P.pack.find(x=>x.id===pEdit);if(!k)return;const t=$('peText').value.trim().slice(0,80);if(!t){$('peErr').textContent='Bitte etwas eintragen.';return}
+  const link=normLink($('peLink').value);if(link===null){$('peErr').textContent='Der Link muss mit https:// beginnen.';return}
+  k.text=t;k.link=link;k.cat=$('peCat').value;k.whos=editWhos.slice();if(HOST)k.prio=$('pePrio').checked;k.u=Date.now();$('peDlg').classList.remove('show');save();toast('Gespeichert')};
+$('peDel').onclick=()=>{const k=P.pack.find(x=>x.id===pEdit);if(!k||!HOST)return;P.pack=P.pack.filter(x=>x!==k);P.gone.push(k.id);$('peDlg').classList.remove('show');save();toast('Eintrag gelöscht')};
+$('pTpl').onclick=()=>{if(!HOST)return;const have=new Set(P.pack.map(k=>k.text.toLowerCase()));let n=0;for(const[cat,t,pr]of PTPL)if(!have.has(t.toLowerCase())){P.pack.push({id:nid('k'),text:t,cat,whos:[],prio:!!pr,by:me,u:Date.now()});n++}save();toast(n+' Einträge aus der Vorlage hinzugefügt')};
+$('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);renderPack()}};
+
+/* ---------- Trip-Übersicht und Einstellungen ---------- */
+function renderTrips(){const L2=T.trips.slice().sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:1);
+  $('tripList').innerHTML=L2.map(t=>{const R=t.stops.filter(s=>!s.sug),sg=t.stops.length-R.length,c=CHK[t.id]||{},mine=t.pack.filter(k=>!k.whos.length||k.whos.includes(HOST?HOSTNAME:NAMES[t.id])),dn=mine.filter(k=>c[k.id]).length;
+    return'<li><button class="trip" data-trip="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="band"></span><span><h3>'+esc(t.title)+'</h3><div class="meta">'+(t.start&&t.end?dRange(t.start,t.end)+' · '+tripDays(t)+' Tage':'Zeitraum noch offen')+' · '+R.length+(R.length===1?' Halt':' Halte')+(sg?' · '+sg+(sg===1?' Vorschlag':' Vorschläge'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</div>'+(mine.length?'<div class="meta">Packliste: '+dn+' von '+mine.length+'</div><div class="bar"><span style="width:'+dn/mine.length*100+'%"></span></div>':'')+'</span></button></li>'}).join('')||'<li class="empty">'+(HOST?'Noch keine Trips.':'Noch keine Trips. Öffne den Link, den dir der Host geschickt hat.')+'</li>';
+  $('newTripWrap').hidden=!HOST}
+$('tripList').onclick=e=>{const b=e.target.closest('[data-trip]');if(b)openTrip(b.dataset.trip)};
+$('allTrips').onclick=showTrips;
+$('meAv').onclick=e=>{if(e.target.closest('[data-myav2]'))openAv()};
+let tripEdit=null;
+function openTripDlg(t){tripEdit=t||null;$('tT').textContent=t?'Trip-Einstellungen':'Neuer Trip';$('tName').value=t?t.title:'';$('tStart').value=t?t.start:'';$('tEnd').value=t?t.end:'';
+  $('tCrew').value=t?t.crew.join('\n'):'';$('tErr').textContent='';$('tDel').hidden=!t;$('tOk').textContent=t?'Speichern':'Trip anlegen';
+  $('tInfo').textContent='Halte in der Route können nur innerhalb dieses Zeitraums liegen. Host ist '+HOSTNAME+'.';$('tripDlg').classList.add('show');setTimeout(()=>$('tName').focus(),30)}
+$('newTrip').onclick=()=>openTripDlg(null);$('setBtn').onclick=()=>openTripDlg(P);$('tNo').onclick=()=>$('tripDlg').classList.remove('show');
+$('tEnd').onfocus=()=>{if(okD($('tStart').value))$('tEnd').min=$('tStart').value};
+$('tripForm').onsubmit=e=>{e.preventDefault();const title=$('tName').value.trim().slice(0,80),a=$('tStart').value,b=$('tEnd').value;
+  if(!title||!okD(a)||!okD(b)){$('tErr').textContent='Bitte Name, ersten und letzten Tag angeben.';return}
+  if(b<a){$('tErr').textContent='Der letzte Tag liegt vor dem ersten.';return}
+  const crew=[...new Set($('tCrew').value.split('\n').map(x=>x.trim().slice(0,30)).filter(x=>x&&x!==HOSTNAME))].slice(0,30);
+  if(tripEdit){const t=tripEdit;t.title=title;t.start=a;t.end=b;t.crew=crew;$('tripDlg').classList.remove('show');
+    const out=t.stops.filter(s=>{const sp=span(s);return!s.sug&&sp&&(sp[0]<a||sp[1]>b)}).length;save();if(out)toast(out+' Halt'+(out>1?'e liegen':' liegt')+' jetzt außerhalb des Zeitraums – bitte anpassen');else toast('Gespeichert')}
+  else{const t=cleanTrip({id:nid('t'),title,start:a,end:b,host:HOSTNAME,crew});T.trips.push(t);$('tripDlg').classList.remove('show');openTrip(t.id);if(FB)syncTrip(t);toast('Trip angelegt – setz jetzt den ersten Punkt')}};
+$('tDel').onclick=()=>{const t=tripEdit;if(!t)return;if($('tDel').dataset.sure!=='1'){$('tDel').dataset.sure='1';$('tDel').textContent='Wirklich löschen?';setTimeout(()=>{$('tDel').dataset.sure='';$('tDel').textContent='Trip löschen'},3000);return}
+  if(FB)delTrip(t);T.trips=T.trips.filter(x=>x!==t);$('tripDlg').classList.remove('show');$('tDel').dataset.sure='';$('tDel').textContent='Trip löschen';P=null;T.cur=null;showTrips();persist();toast('Trip gelöscht')};
+
+/* ---------- Darstellung ---------- */
+function pinIcon(role,badge,sug,isSel){return L.divIcon({className:'',html:'<div class="pin'+(sug?' s':'')+(isSel?' sel':'')+'" style="--c:'+rc(role)+'">'+ic(role)+(badge?'<small>'+badge+'</small>':'')+'</div>',iconSize:[34,34],iconAnchor:[17,17]})}
+function renderOverviewMap(){const b=[];
+  for(const t of T.trips){const R=t.stops.filter(s=>!s.sug).sort((a,c)=>a.order-c.order),col=tcol(t);if(!R.length)continue;
+    for(let i=0;i<R.length-1;i++){const r=leg(R[i],R[i+1],R[i].mode,true);L.polyline(r.pts,{color:col,weight:3.5,opacity:.85,interactive:false}).addTo(routeL)}
+    R.forEach(s=>{b.push([s.lat,s.lng]);L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="tpin" style="--c:'+col+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(t.title+': '+s.name,{direction:'top'}).on('click',()=>openTrip(t.id)).addTo(pinL)})}
+  if(!fitted&&b.length){fitted=true;map.fitBounds(L.latLngBounds(b).pad(.15))}}
+function render(){
+  routeL.clearLayers();pinL.clearLayers();
+  const tv=view==='trips'||!P;
+  $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('allTrips').hidden=tv;
+  $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||tv;
+  $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;
+  if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Nordwärts – Reiseplaner';
+    $('vRoute').hidden=$('vPack').hidden=$('vCrew').hidden=$('vInfo').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
+  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info')renderInfo();
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $('setBtn').hidden=!HOST;$('shareBtn').textContent=HOST?'Teilen':'An '+(P.host||'Host')+' schicken';$('shareBtn').hidden=!HOST&&!!FB;
+  const R=route(),SG=sugs().sort((a,b)=>(a.u||0)-(b.u||0)),cc=id=>P.comments.filter(c=>c.t===id).length;
+  const per={};let total=0,html='',fk=0,fs=0,fl=0,undated=0,outside=0;const fb=[];
+  R.forEach((s,i)=>{const n=cc(s.id),sp=span(s),vis=inF(sp),out=sp&&P.start&&P.end&&(sp[0]<P.start||sp[1]>P.end);if(!sp)undated++;if(out)outside++;if(F&&vis){fs++;fb.push([s.lat,s.lng])}
+    if(vis)html+='<li class="stop"><span class="ic" style="--c:'+rc(s.role)+'">'+ic(s.role)+'<small>'+(i+1)+'</small></span><div><h3 data-go="'+esc(s.id)+'">'+esc(s.name)+'</h3><div class="meta">'+(sp?'<span class="'+(out?'out':'when')+'">'+spanTxt(sp)+(out?' (außerhalb des Trips)':'')+'</span> · ':P.start?'<span class="out">ohne Datum</span> · ':'')+esc(rn(s.role))+(s.nights?' · '+s.nights+(s.nights>1?' Nächte':' Nacht'):'')+(n?'<span class="cc">'+n+' Kommentar'+(n>1?'e':'')+'</span>':'')+'</div></div>'+
+      (HOST?'<div class="ord"><button class="ib" data-up="'+esc(s.id)+'" aria-label="Nach oben"'+(i?'':' disabled')+'>↑</button><button class="ib" data-dn="'+esc(s.id)+'" aria-label="Nach unten"'+(i<R.length-1?'':' disabled')+'>↓</button></div>':'<span></span>')+'</li>';
+    const nx=R[i+1];
+    if(nx){const m=s.mode,c=MODES[m][1],r=leg(s,nx,m),ls=legSpan(s,nx),lv=inF(ls);total+=r.km;per[m]=(per[m]||0)+r.km;
+      if(F&&lv){fk+=r.km;fl++;fb.push(...r.pts.filter((_,k)=>k%20===0),r.pts[r.pts.length-1])}
+      const dashed=m==='ferry'||m==='flight'||!r.real,op=lv?1:.15;
+      L.polyline(r.pts,{color:'#fff',weight:8,opacity:.85*op,interactive:false}).addTo(routeL);
+      const pop='<div class="lpop"><b>'+esc(s.name)+' → '+esc(nx.name)+'</b>'+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic">'+esc(MODES[m][0].slice(0,3).toUpperCase())+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+'<span class="meta">'+MODES[m][0]+' · '+fmt(r.km)+' km'+(ls?' · '+spanTxt(ls):'')+'</span><span class="meta">'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+'</span></div>';
+      L.polyline(r.pts,{color:'#000',weight:18,opacity:0}).bindPopup(pop).bindTooltip((s.num?s.num+' · ':'')+MODES[m][0]+' · '+fmt(r.km)+' km',{sticky:true}).addTo(routeL);
+      L.polyline(r.pts,{color:c,weight:4.5,opacity:op,dashArray:dashed?'8 7':null,interactive:false}).addTo(routeL);
+      if(lv)html+='<li class="leg" style="--c:'+c+'"><span class="rail'+(dashed?' dash':'')+'"></span><div>'+(HOST?'<div class="modes">'+Object.entries(MODES).map(([k,[nm,col]])=>'<button class="m'+(k===m?' on':'')+'" style="--c:'+col+'" data-mode="'+k+'" data-id="'+esc(s.id)+'">'+nm+'</button>').join('')+'</div>':'')+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic">'+esc(MODES[m][0].slice(0,3).toUpperCase())+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+'<div class="legi">'+(HOST?'':'<b style="color:'+c+'">'+MODES[m][0]+'</b> · ')+(ls?'<span class="when">'+spanTxt(ls)+'</span> · ':'')+'<b>'+fmt(r.km)+' km</b> · '+(r.warn?'<span class="warn2">'+r.note+'</span>':r.note)+'<br>'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+(HOST?'<div class="modes" style="margin-top:4px"><button class="m" style="--c:#10242b" data-leg="'+esc(s.id)+'">'+(s.num||s.tdep?'Nummer &amp; Zeiten ändern':'+ '+esc((NUMLBL[m]||NUMLBL.train)[0])+(m==='walk'||m==='bike'||m==='car'?'':' &amp; Zeiten'))+'</button><button class="m'+(viaFor===s.id?' on':'')+'" style="--c:#10242b" data-via="'+esc(s.id)+'">'+(viaFor===s.id?'Fertig':'+ Wegpunkt')+'</button>'+(s.via.length?'<button class="m" data-viaclr="'+esc(s.id)+'">'+s.via.length+' Wegpunkt'+(s.via.length>1?'e':'')+' entfernen</button>':'')+'</div>':'')+'</div></div></li>';
+    if(HOST&&lv)s.via.forEach((v,vi)=>{L.marker(v,{draggable:true,zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="via" style="--c:'+MODES[s.mode][1]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip('Wegpunkt (nur für dich sichtbar) – ziehen zum Verschieben, antippen zum Entfernen',{direction:'top'}).on('click',()=>{s.via.splice(vi,1);s.u=Date.now();save();toast('Wegpunkt entfernt')}).on('dragend',ev=>{const ll=ev.target.getLatLng();s.via[vi]=[+ll.lat.toFixed(5),+ll.lng.toFixed(5)];s.u=Date.now();save()}).addTo(pinL)});}
+    const isSel=sel===s.id;
+    L.marker([s.lat,s.lng],{draggable:HOST,opacity:vis?1:.3,icon:pinIcon(s.role,i+1,false,isSel),zIndexOffset:isSel?1000:0}).bindTooltip(s.name,{direction:'top',offset:[0,-18]}).on('click',()=>openSheet(s.id)).on('dragend',ev=>{const ll=ev.target.getLatLng();s.lat=+ll.lat.toFixed(5);s.lng=+ll.lng.toFixed(5);s.u=Date.now();save()}).addTo(pinL)});
+  if(F&&!html)html='<li class="empty">An diesen Tagen ist noch nichts geplant'+(undated?' – '+undated+' Halt'+(undated>1?'e haben':' hat')+' noch kein Datum.':'.')+'</li>';
+  $('tl').innerHTML=html||'<li class="empty">'+(HOST?'Noch keine Halte. Such oben nach einem Ort oder setz einen Punkt auf die Karte.':'Noch keine Route. Du kannst schon Zwischenstopps vorschlagen.')+'</li>';
+  SG.forEach(v=>L.marker([v.lat,v.lng],{draggable:HOST||v.by===me,icon:pinIcon(v.role,'?',true,sel===v.id),zIndexOffset:sel===v.id?1000:-100}).bindTooltip(v.name+(v.by?' – Vorschlag von '+v.by:' – Vorschlag'),{direction:'top',offset:[0,-18]}).on('click',()=>openSheet(v.id)).on('dragend',ev=>{const ll=ev.target.getLatLng();v.lat=+ll.lat.toFixed(5);v.lng=+ll.lng.toFixed(5);v.u=Date.now();save()}).addTo(pinL));
+  $('sugs').innerHTML=SG.map(v=>{const n=cc(v.id),sp=span(v);return'<li class="sug"><span class="ic" style="--c:'+rc(v.role)+'">'+ic(v.role)+'</span><div><h3 data-go="'+esc(v.id)+'">'+esc(v.name)+'</h3><div class="meta">'+(sp?'<span class="when">'+spanTxt(sp)+'</span> · ':'')+esc(rn(v.role))+(v.by?' · von '+avSmall(v.by)+esc(v.by):'')+(n?'<span class="cc">'+n+' Kommentar'+(n>1?'e':'')+'</span>':'')+'</div></div>'+(HOST?'<div class="sact"><button class="ok" data-acc="'+esc(v.id)+'">Übernehmen</button><button class="no" data-rej="'+esc(v.id)+'">Verwerfen</button></div>':v.by===me?'<div class="sact"><button class="no" data-rej="'+esc(v.id)+'">Zurückziehen</button></div>':'')+'</li>'}).join('')||'<li class="empty">'+(HOST?'Keine offenen Vorschläge. Wenn dir jemand seinen Link schickt, landen seine neuen Punkte hier.':'Noch keine Vorschläge. Such oben nach einem Ort oder setz einen Punkt – dann schick deinen Link an '+esc(P.host||'den Host')+'.')+'</li>';
+  $('sugCount').hidden=!SG.length;$('sugCount').textContent=SG.length;
+  $('title').textContent=P.title;document.title=P.title+' – Nordwärts';
+  $('tdates').innerHTML=P.start&&P.end?'<b>'+esc(dRange(P.start,P.end))+'</b>'+(outside?'<span class="warn">'+outside+' Halt'+(outside>1?'e':'')+' außerhalb</span>':''):'<span class="warn">Zeitraum noch nicht festgelegt'+(HOST?' – in den Trip-Einstellungen':'')+'</span>';
+  $('kDays').textContent=tripDays(P)||'–';$('kStops').textContent=R.length;$('kKm').textContent=fmt(total);$('kSug').textContent=SG.length;
+  $('kNights').textContent=R.reduce((a,s)=>{const sp=span(s);return a+(sp&&sp[1]>sp[0]?dDiff(sp[0],sp[1]):s.nights||0)},0);
+  const ent=Object.entries(per).filter(([,v])=>v>0);
+  $('mix').innerHTML=ent.map(([k,v])=>'<span style="width:'+(v/total*100)+'%;background:'+MODES[k][1]+'"></span>').join('');
+  $('mixl').innerHTML=ent.map(([k,v])=>'<span><i style="background:'+MODES[k][1]+'"></i>'+MODES[k][0]+' '+fmt(v)+' km</span>').join('');
+  const gr=$('gmRoute');gr.hidden=R.length<2;if(R.length>1)gr.href=gmDir(R,null);
+  renderDays(R,{fk,fs,fl,undated});renderPack();renderCrew();renderHello();$('meAv').innerHTML=me?'<button class="lnk" data-myav2 style="padding:0;text-decoration:none" aria-label="Profilbild ändern">'+avHtml(avOf(me),me,30)+'</button>':'';
+  if(F&&fitDays&&fb.length){fitDays=false;map.flyToBounds(L.latLngBounds(fb).pad(.2),{duration:.7,maxZoom:12})}
+  if(!fitted){const pts=P.stops.map(s=>[s.lat,s.lng]);if(pts.length){fitted=true;pts.length>1?map.fitBounds(L.latLngBounds(pts).pad(.15)):map.setView(pts[0],11)}}
+  renderSheet()}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;closeSheet();render();$('scroll').scrollTop=0};
+$('fitBtn').onclick=()=>{const R=route();if(R.length)map.flyToBounds(L.latLngBounds(R.map(s=>[s.lat,s.lng])).pad(.15),{duration:.7})};
+$('vRoute').onclick=e=>{const t=e.target.closest('button,[data-go]');if(!t||!P)return;const ds=t.dataset;
+  if(!HOST&&(ds.mode||ds.acc||ds.up||ds.dn||ds.via||ds.viaclr||ds.leg))return;
+  if(ds.via){setVia(viaFor===ds.via?null:ds.via);return}
+  if(ds.leg){openLeg(ds.leg);return}
+  if(ds.viaclr){const s=byId(ds.viaclr);if(s){s.via=[];s.u=Date.now();save();toast('Wegpunkte entfernt')}return}
+  if(ds.mode){const s=byId(ds.id);if(s){s.mode=ds.mode;s.u=Date.now();save()}return}
+  if(ds.acc){const v=byId(ds.acc);if(v)openForm({kind:'accept',src:v});return}
+  if(ds.rej){const v=byId(ds.rej);if(!v||(!HOST&&v.by!==me))return;drop(v.id);save();toast(HOST?'Vorschlag verworfen':'Vorschlag zurückgezogen');return}
+  const id=ds.go||ds.up||ds.dn,s=byId(id);if(!s)return;
+  if(ds.go){map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),11),{duration:.6});openSheet(s.id);if(innerWidth<=900)scrollTo({top:0,behavior:'smooth'})}
+  else{const R=route(),i=R.indexOf(s),o=R[ds.up?i-1:i+1];if(!o)return;[s.order,o.order]=[o.order,s.order];s.u=o.u=Date.now();save()}};
+
+/* ---------- Profilbilder und Crew ---------- */
+let avPick='',avCol='';
+function avRender(){const val=avPick?avPick+'|'+avCol:'';$('avBig').innerHTML=avHtml(val,me,72);$('avName').textContent=avPick?AVATARS[avPick][0]:'Noch nichts gewählt';
+  $('avPal').innerHTML=AVPAL.map(c=>'<button type="button" role="radio" style="--c:'+c+'" data-col="'+c+'" class="'+(c===avCol?'on':'')+'" aria-checked="'+(c===avCol)+'" aria-label="Farbe '+c+'"></button>').join('');
+  $('avGrid').innerHTML=Object.entries(AVATARS).map(([k,a])=>'<button type="button" data-av="'+k+'" class="'+(k===avPick?'on':'')+'" aria-pressed="'+(k===avPick)+'">'+avHtml(k+'|'+(avCol||a[1]),'',52)+a[0]+'</button>').join('')}
+function openAv(){if(!P||!me)return;const a=avParse(P.av[me]);avPick=a?a.k:'';avCol=a?a.c:'';avRender();$('avDlg').classList.add('show')}
+$('avGrid').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;avPick=b.dataset.av;if(!avCol)avCol=AVATARS[avPick][1];avRender()};
+$('avPal').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;avCol=b.dataset.col;avRender()};
+$('avOk').onclick=()=>{if(avPick&&P){const v=avPick+'|'+(avCol||AVATARS[avPick][1]);P.av[me]=v;store.set('nordwaerts-avatar',v);save();if(!HOST)toast('Profilbild gespeichert – es geht mit deinem nächsten Link an '+(P.host||'den Host'))}$('avDlg').classList.remove('show')};
+$('avNo').onclick=()=>$('avDlg').classList.remove('show');
+function renderCrew(){const host=P.host||HOSTNAME,people=[host,...P.crew.filter(n=>n!==host)];
+  const st=n=>({sg:P.stops.filter(s=>s.by===n&&(s.sug||n!==host)).length,cm:P.comments.filter(c=>c.who===n).length,br:P.pack.filter(k=>k.whos.includes(n)).length,pk:P.pack.filter(k=>k.by===n).length});
+  $('crewList').innerHTML=people.map(n=>{const x=st(n),isMe=n===me,isHost=n===host,joined=isHost||avParse(avOf(n))||x.sg||x.cm||x.pk;
+    return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(joined?'':'<div class="meta">Hat sich noch nicht zurückgemeldet</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Trag sie über „Namen bearbeiten“ ein.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
+  $('crewEdit').hidden=!HOST;$('crewCount').textContent=' '+people.length}
+$('crewList').onclick=e=>{if(e.target.closest('[data-myav]'))openAv()};
+$('crewEdit').onclick=()=>openTripDlg(P);
+
+/* ---------- Info, Begrüßung, noch nicht gesendet ---------- */
+const SENT=store.get('nordwaerts-sent',{}),HELLO=store.get('nordwaerts-hello',{});
+function unsentCount(){if(HOST||!P||FB)return 0;const t=SENT[P.id]||0;return P.stops.filter(s=>s.sug&&s.by===me&&s.u>t).length+P.comments.filter(c=>c.who===me&&c.at>t).length+P.pack.filter(k=>k.by===me&&k.u>t).length}
+function renderHello(){const h=$('hello');if(view!=='trip'||!P||HOST){h.innerHTML='';return}let html='';
+  if(!HELLO[P.id]&&me)html+='<div class="welcome"><b>Willkommen, '+esc(me)+'!</b><span>'+esc(P.host||'Der Host')+' plant „'+esc(P.title)+'“. Du kannst Zwischenstopps vorschlagen, kommentieren und die Packliste mitgestalten. '+(avParse(P.av[me])?'':'Such dir zuerst ein Profilbild aus – daran erkennen die anderen, was von dir kommt.')+'</span><div class="row">'+(avParse(P.av[me])?'':'<button class="ok" data-hav>Profilbild wählen</button>')+'<button class="no" data-hinfo>So funktioniert’s</button><button class="no" data-hx>Ausblenden</button></div></div>';
+  const n=unsentCount();if(n)html+='<div class="unsent"><span><b>'+n+' neue'+(n===1?'r Beitrag':' Beiträge')+'</b> von dir, '+(n===1?'den ':'die ')+esc(P.host||'der Host')+' noch nicht hat.</span><button class="ok" data-hsend>An '+esc(P.host||'den Host')+' schicken</button></div>';
+  h.innerHTML=html}
+$('hello').onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.hav!==undefined)openAv();else if(t.dataset.hinfo!==undefined){tab='info';render()}else if(t.dataset.hx!==undefined){HELLO[P.id]=1;store.set('nordwaerts-hello',HELLO);renderHello()}else if(t.dataset.hsend!==undefined)$('shareBtn').click()};
+function renderInfo(){const host=esc(P.host||HOSTNAME);let h='<div class="info">';
+  if(HOST){h+='<h3>Du bist Host von „'+esc(P.title)+'“</h3><ul class="yes"><li><span><b>Route planen:</b> Halte setzen, Reihenfolge ändern, Verkehrsmittel wählen, Daten innerhalb des Trip-Zeitraums eintragen.</span></li><li><span><b>Wegpunkte:</b> Unter jedem Abschnitt „+ Wegpunkt“ – die Strecke führt dann über diese Punkte. Nur du siehst sie.</span></li><li><span><b>Vorschläge prüfen:</b> Vorschläge der anderen übernehmen oder verwerfen.</span></li><li><span><b>Packliste:</b> Einträge bearbeiten und löschen, mit dem Stern auf die Prioritätsliste setzen, Personen zuordnen.</span></li><li><span><b>Crew:</b> Mitreisende in den Trip-Einstellungen eintragen.</span></li></ul>'+
+    (FB?'<h3>So tauscht ihr euch aus</h3><ul class="steps"><li><span>„Teilen“ – den Link einmal in eure Gruppe schicken.</span></li><li><span>Die anderen wählen Namen und Profilbild, schlagen vor, kommentieren und ergänzen die Packliste.</span></li><li><span>Alles erscheint bei allen automatisch – kein Hin- und Herschicken mehr.</span></li></ul>':'<h3>So tauscht ihr euch aus</h3><ul class="steps"><li><span>„Teilen“ – Link kopieren und in eure Gruppe schicken.</span></li><li><span>Die anderen wählen Namen und Profilbild, schlagen vor, kommentieren und ergänzen die Packliste.</span></li><li><span>Sie schicken dir ihren Link zurück. Du fügst ihn unter „Teilen“ ein und übernimmst.</span></li><li><span>Nach Änderungen schickst du wieder einen neuen Link.</span></li></ul>')}
+  else{h+='<h3>Das kannst du</h3><ul class="yes"><li><span><b>Route ansehen</b> mit Daten, Verkehrsmitteln und echten Strecken – auch nur für einzelne Tage.</span></li><li><span><b>Zwischenstopps vorschlagen:</b> „+ Vorschlag setzen“ oder über die Suche. Deine Vorschläge kannst du bearbeiten oder zurückziehen.</span></li><li><span><b>Kommentieren:</b> Halt antippen und unten schreiben.</span></li><li><span><b>Packliste:</b> deine Sachen abhaken (gilt nur für dich), neue Einträge hinzufügen und deine eigenen bearbeiten.</span></li><li><span><b>Profilbild</b> wählen – über das kleine Bild oben links.</span></li><li><span><b>Karte erkunden:</b> Orte, Restaurants, Bahnhöfe und mehr suchen, Satellitenbild ansehen.</span></li></ul>'+
+    '<h3>Das macht '+host+'</h3><ul class="no2"><li><span>Die Route selbst ändern: Halte, Reihenfolge, Verkehrsmittel, Daten.</span></li><li><span>Vorschläge in die Route übernehmen.</span></li><li><span>Einträge der Packliste löschen und die Prioritätsliste pflegen.</span></li><li><span>Einträge anderer bearbeiten.</span></li></ul>'+
+    (FB?'<h3>So kommt dein Beitrag bei '+host+' an</h3><ul class="steps"><li><span>Automatisch! Alles, was du einträgst, sehen die anderen sofort – du musst nichts verschicken.</span></li><li><span>Leg dir die Seite als Lesezeichen oder auf den Home-Bildschirm.</span></li></ul>':'<h3>So kommt dein Beitrag bei '+host+' an</h3><ul class="steps"><li><span>Tipp oben auf „An '+host+' schicken“ und kopier den Link.</span></li><li><span>Schick ihn '+host+' – z. B. in eurer Gruppe.</span></li><li><span>Bekommst du einen neuen Link von '+host+', öffne ihn einfach – dann siehst du den neuesten Stand. Deine eigenen Beiträge bleiben erhalten.</span></li></ul>')}
+  $('vInfo').innerHTML=h+'</div>'}
+
+/* ---------- Name ---------- */
+function askName(){if(HOST||!P)return;const names=P.crew||[];
+  $('nNames').innerHTML=names.map(n=>'<button type="button" data-n="'+esc(n)+'">'+avHtml(avOf(n),n,34)+esc(n)+'</button>').join('');
+  $('nameForm').style.display=names.length?'none':'grid';$('nIn').value=me;
+  $('nP').textContent=names.length?'Wähle deinen Namen für „'+P.title+'“. Danach suchst du dir ein Profilbild aus – daran erkennen die anderen, was von dir kommt.':'Der Host hat noch keine Namen eingetragen. Trag deinen Namen ein:';
+  $('nameDlg').classList.add('show')}
+function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.set('nordwaerts-name',n);$('nameDlg').classList.remove('show');const g=store.get('nordwaerts-avatar','');if(!P.av[n]&&avParse(g)){P.av[n]=g;save()}render();if(!P.av[n])openAv()}
+$('nNames').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n)};
+$('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nIn').value.trim().slice(0,30);if(n)setMe(n)};
+$('nameBtn').onclick=askName;
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='nameDlg'&&d.id!=='loginDlg'){d.classList.remove('show');if(d.id==='dlg')form=null}}));
+
+/* ---------- Gemeinsame Datenbank (Firebase) ---------- */
+const SYN=new Map(),SUBS=new Map();let synced=false;
+const pid=n=>String(n).replace(/[\/.#$\[\]]/g,'_').slice(0,60)||'_';
+const metaDoc=t=>({title:t.title,start:t.start,end:t.end,host:t.host,crew:t.crew});
+const stopDoc=s=>({...s,via:s.via.map(v=>({la:v[0],lo:v[1]}))});
+function wantDocs(t){const m=new Map(),b='trips/'+t.id;if(HOST)m.set(b,metaDoc(t));
+  for(const x of t.stops)m.set(b+'/stops/'+x.id,stopDoc(x));for(const x of t.comments)m.set(b+'/comments/'+x.id,x);for(const x of t.pack)m.set(b+'/pack/'+x.id,x);
+  for(const[n,v]of Object.entries(t.av))m.set(b+'/people/'+pid(n),{name:n,av:v});return m}
+function fbFail(path,e){SYN.delete(path);console.warn(path,e);toast(e&&e.code==='permission-denied'?'Keine Berechtigung für diese Änderung.':'Speichern fehlgeschlagen – bitte Internetverbindung prüfen.')}
+function syncTrip(t){if(!FB)return;const want=wantDocs(t),pre='trips/'+t.id+'/';
+  for(const[path,obj]of want){const j=JSON.stringify(obj);if(SYN.get(path)!==j){SYN.set(path,j);FB.db.doc(path).set(JSON.parse(j)).catch(e=>fbFail(path,e))}}
+  for(const path of[...SYN.keys()])if(path.startsWith(pre)&&!want.has(path)){SYN.delete(path);FB.db.doc(path).delete().catch(e=>fbFail(path,e))}}
+function delTrip(t){const pre='trips/'+t.id;for(const path of[...SYN.keys()])if(path.startsWith(pre+'/')){SYN.delete(path);FB.db.doc(path).delete().catch(()=>{})}SYN.delete(pre);FB.db.doc(pre).delete().catch(e=>fbFail(pre,e))}
+const CLEAN={stops:x=>cleanTrip({stops:[x]}).stops[0],comments:x=>cleanTrip({comments:[x]}).comments[0],pack:x=>cleanTrip({pack:[x]}).pack[0]};
+const DOC={stops:stopDoc,comments:x=>x,pack:x=>x};
+let rT;const soon=()=>{clearTimeout(rT);rT=setTimeout(render,30)};
+function subTrip(t){if(SUBS.has(t.id))return;const b='trips/'+t.id,un=[];
+  for(const col of['stops','comments','pack']){un.push(FB.db.collection(b+'/'+col).onSnapshot(snap=>{const tt=T.trips.find(x=>x.id===t.id);if(!tt)return;
+    for(const k of[...SYN.keys()])if(k.startsWith(b+'/'+col+'/'))SYN.delete(k);
+    tt[col]=snap.docs.map(d=>{const v=CLEAN[col]({...d.data(),id:d.id});if(v)SYN.set(b+'/'+col+'/'+d.id,JSON.stringify(DOC[col](v)));return v}).filter(Boolean);soon()},e=>console.warn(e)))}
+  un.push(FB.db.collection(b+'/people').onSnapshot(snap=>{const tt=T.trips.find(x=>x.id===t.id);if(!tt)return;
+    for(const k of[...SYN.keys()])if(k.startsWith(b+'/people/'))SYN.delete(k);const av={};
+    snap.docs.forEach(d=>{const x=d.data();if(x&&x.name&&avParse(x.av)){av[String(x.name).slice(0,30)]=x.av;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),av:x.av}))}});tt.av=av;soon()}));
+  SUBS.set(t.id,un)}
+function startSync(){if(synced)return;synced=true;setStatus('');
+  FB.db.collection('trips').onSnapshot(snap=>{const seen=new Set();
+    snap.docs.forEach(d=>{seen.add(d.id);const x=d.data()||{};let t=T.trips.find(y=>y.id===d.id);const m=cleanTrip({...x,id:d.id});
+      if(!t){t=m;T.trips.push(t)}else Object.assign(t,{title:m.title,start:m.start,end:m.end,host:m.host,crew:m.crew});
+      SYN.set('trips/'+d.id,JSON.stringify(metaDoc(t)));subTrip(t)});
+    for(const t of[...T.trips])if(!seen.has(t.id)&&!snap.metadata.hasPendingWrites){(SUBS.get(t.id)||[]).forEach(f=>f());SUBS.delete(t.id);T.trips=T.trips.filter(x=>x!==t);if(P===t){P=null;view='trips'}}
+    if(!firstLoad){firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||store.get('nordwaerts-cur',null);if(want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}
+      if(HOST&&!snap.docs.length&&LOCAL.length)offerUpload()}
+    soon()},e=>{setStatus('Die Datenbank ist nicht erreichbar: '+(e.code||e.message));console.warn(e)})}
+let firstLoad=false;
+function setStatus(t){const b=$('banner');if(!t){if(b.dataset.st)b.innerHTML='';b.dataset.st='';return}b.dataset.st='1';b.innerHTML='<div class="banner"><span>'+esc(t)+'</span></div>'}
+function offerUpload(){$('banner').innerHTML='<div class="banner"><b>Deine bisherigen Trips hochladen?</b><span>In diesem Browser liegen '+LOCAL.length+' Trip'+(LOCAL.length===1?'':'s')+' aus der Zeit vor der gemeinsamen Datenbank. Lade sie hoch, damit alle sie sehen.</span><div class="row"><button class="ok" data-upload>Hochladen</button><button class="no" data-ignore>Nein danke</button></div></div>'}
+async function loadFB(){const c=window.NORDWAERTS_FIREBASE;if(!c||!c.apiKey||!c.projectId)return null;
+  const base='https://www.gstatic.com/firebasejs/10.12.2/';
+  for(const f of['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=base+f;sc.onload=ok;sc.onerror=()=>no(new Error('SDK'));document.head.appendChild(sc)});
+  firebase.initializeApp(c);return{db:firebase.firestore(),auth:firebase.auth(),uid:''}}
+function showLogin(msg){$('liErr').textContent=msg||'';$('loginDlg').classList.add('show');setTimeout(()=>$('liMail').focus(),30)}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('liErr').textContent='';try{await FB.auth.signInWithEmailAndPassword($('liMail').value.trim(),$('liPw').value)}catch(err){$('liErr').textContent=err.code==='auth/invalid-credential'||err.code==='auth/wrong-password'||err.code==='auth/user-not-found'?'E-Mail oder Passwort stimmt nicht.':'Anmeldung fehlgeschlagen: '+(err.code||err.message)}};
+$('logoutBtn').onclick=()=>{if(FB)FB.auth.signOut().then(()=>location.reload())};
+
+/* ---------- Teilen: Link, Datei, Zusammenführen ---------- */
+const b64dec=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const b64enc=buf=>{let s='';for(let i=0;i<buf.length;i+=8192)s+=String.fromCharCode(...buf.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function pack(o){const raw=new TextEncoder().encode(JSON.stringify(o));
+  if(window.CompressionStream){const cs=new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64enc(new Uint8Array(await new Response(cs).arrayBuffer()))}
+  return 'j'+b64enc(raw)}
+async function unpack(t){const bytes=b64dec(t.slice(1));
+  if(t[0]==='z'){const ds=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(ds).text())}
+  return JSON.parse(new TextDecoder().decode(bytes))}
+const payload=()=>{const t=JSON.parse(JSON.stringify(P));if(!HOST){t.stops=t.stops.filter(s=>!s.sug||s.by===me)}return{trip:t,from:me,host:HOST,sent:Date.now()}};
+async function shareLink(){return location.href.split('#')[0].split('?')[0].replace(/host\.html$/,'index.html')+'#p='+await pack(payload())}
+$('shareBtn').onclick=async()=>{if(!P)return;
+  if(FB){const url=location.href.split('#')[0].split('?')[0].replace(/host\.html$/,'index.html').replace(/\/$/,'/index.html')+'?trip='+encodeURIComponent(P.id);
+    $('shareTxt').textContent='Schick diesen Link einmal an die Mitreisenden von „'+P.title+'“. Alles Weitere synchronisiert sich automatisch – Vorschläge, Kommentare und die Packliste siehst du sofort, und deine Änderungen sehen die anderen live.';
+    $('shareUrl').value=url;$('pasteL').parentElement.hidden=true;$('pasteGo').hidden=true;$('loadFile').parentElement.hidden=!HOST;$('waBtn').hidden=false;$('waBtn').href='https://wa.me/?text='+encodeURIComponent('Unsere Reiseplanung „'+P.title+'“: '+url);
+    $('shareDlg').classList.add('show');return}
+  $('pasteL').parentElement.hidden=false;$('pasteGo').hidden=false;$('waBtn').hidden=true;
+  $('shareTxt').textContent=HOST?'Schick diesen Link an die Mitreisenden von „'+P.title+'“. Sie wählen beim Öffnen ihren Namen und können Zwischenstopps vorschlagen, kommentieren und Sachen auf die Packliste setzen. Das schicken sie dir mit ihrem eigenen Link zurück – füg ihn unten ein. Nach Änderungen einfach einen neuen Link schicken.':'Schick diesen Link an '+(P.host||'den Host')+'. Darin stecken deine Vorschläge, Kommentare und Packlisten-Einträge. Bekommst du einen neuen Link vom Host, öffne ihn einfach oder füg ihn unten ein.';
+  $('pasteL').textContent=HOST?'Link von Mitreisenden einfügen':'Neuen Link vom Host einfügen';
+  $('shareDlg').classList.add('show');$('shareUrl').value='…';try{$('shareUrl').value=await shareLink();if(!HOST){SENT[P.id]=Date.now();store.set('nordwaerts-sent',SENT)}}catch(e){$('shareUrl').value='Link konnte nicht erstellt werden – nutze „Als Datei speichern“.'}};
+$('sNo').onclick=()=>{$('shareDlg').classList.remove('show');render()};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);toast('Link kopiert')}catch(e){$('shareUrl').select();toast('Markiert – jetzt kopieren')}};
+$('saveFile').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'}));a.download=(P.title||'trip').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('loadFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(FB&&HOST){const t=cleanTrip(o.trip||o);t.host=HOSTNAME;const ex=T.trips.findIndex(x=>x.id===t.id);if(ex>=0)T.trips[ex]=t;else T.trips.push(t);syncTrip(t);openTrip(t.id);toast('Trip aus Datei geladen')}else receive(o)}catch(err){toast('Die Datei konnte nicht gelesen werden')}e.target.value='';$('shareDlg').classList.remove('show')};
+$('pasteGo').onclick=async()=>{const t=$('pasteIn').value.trim();if(!t)return;try{const m=t.match(/#p=([A-Za-z0-9_-]+)/);receive(m?await unpack(m[1]):JSON.parse(t));$('pasteIn').value='';$('shareDlg').classList.remove('show')}catch(e){toast('Das sieht nicht nach einem Trip-Link aus')}};
+function receive(o){const raw=o&&o.trip?o.trip:o;if(!raw||!raw.stops){toast('Das sieht nicht nach einem Trip aus');return}
+  const inc=cleanTrip(raw),from=String(o.from||'').slice(0,30),local=T.trips.find(t=>t.id===inc.id);
+  if(HOST){if(!local){$('banner').innerHTML='<div class="banner"><b>Unbekannter Trip</b><span>Der Link von '+esc(from||'jemandem')+' gehört zu „'+esc(inc.title)+'“, den es bei dir nicht gibt.</span><div class="row"><button class="ok" data-addtrip>Als neuen Trip anlegen</button><button class="no" data-ignore>Ignorieren</button></div></div>';incoming={inc,from};return}
+    if(T.cur!==local.id)openTrip(local.id);
+    const gone=new Set(local.gone),nS=inc.stops.filter(s=>!local.stops.some(x=>x.id===s.id)&&!gone.has(s.id)),nC=inc.comments.filter(c=>!local.comments.some(x=>x.id===c.id)&&!gone.has(c.id)),nK=inc.pack.filter(k=>!local.pack.some(x=>x.id===k.id)&&!gone.has(k.id));
+    incoming={inc,from,nS,nC,nK};
+    $('banner').innerHTML='<div class="banner"><b>Link von '+esc(from||'jemandem')+' · '+esc(local.title)+'</b><span>'+nS.length+' neue'+(nS.length===1?'r Vorschlag':' Vorschläge')+', '+nC.length+' Kommentar'+(nC.length===1?'':'e')+', '+nK.length+' Packlisten-Eintr'+(nK.length===1?'ag':'äge')+'. Deine Route bleibt unverändert.</span><div class="row"><button class="ok" data-merge>Übernehmen</button><button class="no" data-ignore>Ignorieren</button></div></div>'}
+  else{if(!local){inc.host=inc.host||from;T.trips.push(inc);persist();openTrip(inc.id);toast('Trip „'+inc.title+'“ von '+(inc.host||'deinem Host')+' geöffnet');return}
+    if(T.cur!==local.id)openTrip(local.id);incoming={inc,from};
+    $('banner').innerHTML='<div class="banner"><b>Neuer Stand von '+esc(from||inc.host||'deinem Host')+'</b><span>„'+esc(inc.title)+'“ · '+inc.stops.filter(s=>!s.sug).length+' Halte. Deine eigenen Vorschläge und Einträge bleiben erhalten.</span><div class="row"><button class="ok" data-upd>Neuesten Stand übernehmen</button><button class="no" data-ignore>Ignorieren</button></div></div>'}
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+$('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.upload!==undefined){for(const lt of LOCAL){if(!T.trips.some(x=>x.id===lt.id)){T.trips.push(lt);syncTrip(lt)}}$('banner').innerHTML='';toast(LOCAL.length+' Trip'+(LOCAL.length===1?'':'s')+' hochgeladen');render();return}
+  if(t.dataset.ignore!==undefined&&FB){$('banner').innerHTML='';return}
+  if(t.dataset.gohost!==undefined){location.href=location.href.split('#')[0].split('?')[0].replace(/(index\.html)?$/,'host.html')+(t.dataset.hash||'');return}
+  const I=incoming;incoming=null;$('banner').innerHTML='';if(!I)return;
+  if(t.dataset.addtrip!==undefined){I.inc.host=HOSTNAME;T.trips.push(I.inc);openTrip(I.inc.id);save();return}
+  if(t.dataset.merge!==undefined&&P){if(I.from&&avParse(I.inc.av[I.from])&&I.from!==HOSTNAME)P.av[I.from]=I.inc.av[I.from];for(const s of I.nS)P.stops.push({...s,sug:true,order:null,by:s.by||I.from});for(const c of I.nC)P.comments.push(c);for(const k of I.nK)P.pack.push(k);for(const k of I.inc.pack){const l=P.pack.find(x=>x.id===k.id);if(l&&k.by===I.from&&l.by===I.from&&k.u>l.u)Object.assign(l,{text:k.text,cat:k.cat,whos:k.whos,u:k.u})}save();toast('Übernommen: '+I.nS.length+(I.nS.length===1?' Vorschlag, ':' Vorschläge, ')+I.nC.length+(I.nC.length===1?' Kommentar, ':' Kommentare, ')+I.nK.length+(I.nK.length===1?' Packlisten-Eintrag':' Packlisten-Einträge'));return}
+  if(t.dataset.upd!==undefined&&P){const inc=I.inc,gone=new Set(inc.gone);
+    const keep=(arr,ia,mineFn)=>arr.filter(x=>mineFn(x)&&!ia.some(y=>y.id===x.id)&&!gone.has(x.id));
+    inc.stops=inc.stops.concat(keep(P.stops,inc.stops,s=>s.sug&&s.by===me));
+    inc.comments=inc.comments.concat(keep(P.comments,inc.comments,c=>c.who===me));
+    inc.pack=inc.pack.concat(keep(P.pack,inc.pack,k=>k.by===me));
+    if(me&&P.av[me])inc.av[me]=P.av[me];const i=T.trips.indexOf(P);T.trips[i]=inc;P=inc;fitted=false;save();if(P.crew.length&&!P.crew.includes(me))askName();toast('Neuester Stand übernommen')}};
+
+/* ---------- Start ---------- */
+(async()=>{let fbok=null;try{fbok=await loadFB()}catch(e){toast('Die gemeinsame Datenbank konnte nicht geladen werden – lokaler Modus.')}
+  if(fbok){FB=fbok;T={trips:[],cur:store.get('nordwaerts-cur',null)};P=null;view='trips';render();setStatus('Verbinde mit der gemeinsamen Datenbank …');
+    if(!HOST&&store.get('nordwaerts-is-host',0))$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Du bist der Host</b><span>Diese Seite ist für die Mitreisenden. Verwalte deine Trips auf der Host-Seite.</span><div class="row"><button class="ok" data-gohost>Zur Host-Seite</button></div></div>');
+    FB.auth.onAuthStateChanged(u=>{if(!u){if(HOST){setStatus('');showLogin()}else FB.auth.signInAnonymously().catch(e=>setStatus('Anmeldung fehlgeschlagen: '+(e.code||e.message)+' – ist „Anonym“ in Firebase aktiviert?'));return}
+      if(HOST&&u.isAnonymous){FB.auth.signOut();return}
+      FB.uid=u.uid;$('loginDlg').classList.remove('show');startSync()});
+    return}
+  const m=location.hash.match(/#p=([A-Za-z0-9_-]+)/);
+  if(!HOST&&store.get('nordwaerts-is-host',0)){$('banner').innerHTML='<div class="banner"><b>Du bist der Host</b><span>Diese Seite ist für die Mitreisenden. Öffne '+(m?'diesen Link':'deine Trips')+' auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost data-hash="'+(m?'#p='+m[1]:'')+'">Zur Host-Seite</button></div></div>';render();return}
+  render();
+  if(m){try{receive(await unpack(m[1]))}catch(e){toast('Der Link konnte nicht gelesen werden')}}
+  else if(!HOST&&P&&(!me||(P.crew.length&&!P.crew.includes(me))))askName()})();
+}
+</script>
+</body>
+</html>
