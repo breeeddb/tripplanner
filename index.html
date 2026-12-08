@@ -160,6 +160,10 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 .pit .whoc{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);margin-left:6px;white-space:nowrap}
 .x2{border:0;background:none;color:var(--mute);min-width:34px;min-height:34px;font-size:18px}
 .ptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.expbox{width:min(760px,100%)}.exopt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}.exopt label{display:grid;gap:4px;font-size:14px;font-weight:600}.exopt select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}.exopt .exck{display:flex;align-items:center;gap:8px;font-weight:500}
+.expdoc{border:1px solid var(--line);border-radius:12px;padding:18px 20px;max-height:56dvh;overflow:auto;background:#fff;color:#1b1b1b}
+.pdoc{font:14px/1.45 Inter,system-ui,sans-serif;color:#1b1b1b;text-align:left}.pdoc section{margin:0;padding:0;background:none;box-shadow:none;border:0}.pdoc h1{font-size:22px;margin:0}.pdoc .sub{color:#555;font-size:13px;margin:2px 0 14px}.pdoc .xh{font-size:15px;font-weight:700;margin:16px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--c,#333);display:flex;align-items:center;gap:8px;break-after:avoid}.pdoc .xh .cn{margin-left:auto;font-size:12px;color:#666;font-weight:500}.pdoc ul{list-style:none;margin:0;padding:0}.pdoc li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid #eee;break-inside:avoid}.pdoc .bx{width:15px;height:15px;border:1.6px solid #333;border-radius:3px;margin-top:2px;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800}.pdoc .q{font-weight:800}.pdoc .w{color:#555;font-size:12.5px}.pdoc .w .o{color:#9a6400;font-weight:700}.pdoc .l{font-size:12px;color:#2a64c9;word-break:break-all}.pdoc .l a{color:inherit}.pdoc .xpr .xh{--c:#d8432b;color:#b8321e}.pdoc .foot{margin-top:16px;font-size:11.5px;color:#777}
+#printArea{display:none}@media print{html,body{background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{display:block;background:#fff}#printArea .pdoc{font-size:11.5pt}@page{margin:14mm}}
 .prio{margin-top:12px;border-radius:16px;background:linear-gradient(135deg,#d8432b,#b8321e);color:#fff;padding:14px 14px 10px;box-shadow:0 6px 18px #d8432b40}
 .prio h3{margin:0 0 6px;font:700 22px/1.1 "Barlow Condensed",sans-serif;display:flex;align-items:center;gap:8px}
 .prio h3 svg.i{width:22px;height:22px}
@@ -405,7 +409,7 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
       </form>
       <div class="pfil" id="pFil" role="group" aria-label="Packliste filtern"></div>
       <div id="pList"></div>
-      <div class="ptools"><button class="no" id="pTpl">Vorlage für Interrail einfügen</button><button class="no" id="pReset">Alle Haken entfernen</button></div>
+      <div class="ptools"><button class="ok" id="pExp">Packliste exportieren · drucken · teilen</button><button class="no" id="pReset">Alle Haken entfernen</button></div>
     </section>
 
     <p class="credit">Karte © Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Satellit © Esri, Maxar, Earthstar Geographics · Gelände © OpenTopoMap (CC-BY-SA) · Bahnlinien © OpenRailwayMap · Suche: Photon (komoot), Nominatim · Routen: BRouter, OSRM</p>
@@ -493,6 +497,14 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
     <div class="btns"><button type="button" class="rm" id="tDel">Trip löschen</button><button type="button" class="no" id="tNo">Abbrechen</button><button class="ok" type="submit" id="tOk">Speichern</button></div>
   </form>
 </div>
+<div class="dlg" id="expDlg" role="dialog" aria-modal="true" aria-labelledby="exT">
+  <div class="box expbox"><h2 id="exT">Packliste exportieren</h2>
+    <div class="exopt"><label>Liste für<select id="expWho"></select></label><label class="exck"><input type="checkbox" id="expChk"> Meine Haken übernehmen</label></div>
+    <div class="expdoc" id="expDoc"></div>
+    <div class="btns"><button type="button" class="no" id="expClose">Schließen</button><button type="button" class="no" id="expCopy">Text kopieren</button><button type="button" class="no" id="expShare">Teilen</button><button type="button" class="ok" id="expPrint">Drucken / PDF</button></div>
+  </div>
+</div>
+<div id="printArea" aria-hidden="true"></div>
 <div class="dlg" id="chkDlg" role="dialog" aria-modal="true" aria-labelledby="ckT">
   <div class="box"><h2 id="ckT">Schon eingepackt?</h2><p id="ckP"></p><div class="btns"><button type="button" class="no" id="ckNo">Noch nicht</button><button type="button" class="ok" id="ckOk">Ja, eingepackt</button></div></div>
 </div>
@@ -1031,7 +1043,7 @@ $('peWho').addEventListener('click',e=>onWho('peWho',e));$('peQty').addEventList
 const packFields=st=>({whos:st.whos.slice(),qty:st.qty,cnt:st.qty>1?{...st.cnt}:{}});
 function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=mine.filter(k=>c[k.id]).length;
   $('pDone').textContent=done;$('pAll').textContent=mine.length;$('pBar').style.width=(mine.length?done/mine.length*100:0)+'%';
-  wpick('pWho');$('pTpl').hidden=!HOST;$('pPrioL').hidden=!HOST;
+  wpick('pWho');$('pPrioL').hidden=!HOST;
   const pr=items.filter(k=>k.prio&&(pFilter!=='who'||isOpen(k)));
   $('pPrio').innerHTML='<h3>'+STARSVG.replace('<svg','<svg class="i" style="fill:#ffd34d;stroke:#fff"')+'Auf keinen Fall vergessen</h3>'+(pr.length?'<ul>'+pr.map(k=>pRow(k,c,true)).join('')+'</ul>':'<div class="empty2">'+(HOST?'Noch leer. Markier wichtige Sachen mit dem Stern oder setz beim Hinzufügen den Haken „Prioritätsliste“.':'Der Host hat hier noch nichts eingetragen.')+'</div>');
   const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
@@ -1042,7 +1054,7 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#d8432b';
     h+='<section class="pgrp'+(cat?'':' unc')+'" style="--c:'+col+'"><div class="pcat"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span>'+(cat||'Ohne Kategorie')+'<span class="n">'+it.filter(k=>c[k.id]).length+' / '+it.length+'</span></div>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></section>'}
-  $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein'+(HOST?' oder nimm unten die Vorlage.':'.'))+'</div>';
+  $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein.')+'</div>';
   $('packCount').innerHTML=(mine.length?' '+done+'/'+mine.length:'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">'+OPENSVG+opn.length+'</span>':'')}
 $('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFil').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
@@ -1072,7 +1084,34 @@ $('peForm').onsubmit=e=>{e.preventDefault();const k=P.pack.find(x=>x.id===pEdit)
   const links=readLinks('peLinks');if(links===null){$('peErr').textContent='Ein Link stimmt nicht – er muss mit https:// beginnen.';return}
   k.text=t;k.links=links;k.cat=$('peCat').value;Object.assign(k,packFields(PST.peWho));if(HOST)k.prio=$('pePrio').checked;k.u=Date.now();$('peDlg').classList.remove('show');save();toast('Gespeichert')};
 $('peDel').onclick=()=>{const k=P.pack.find(x=>x.id===pEdit);if(!k||!HOST)return;P.pack=P.pack.filter(x=>x!==k);P.gone.push(k.id);$('peDlg').classList.remove('show');save();toast('Eintrag gelöscht')};
-$('pTpl').onclick=()=>{if(!HOST)return;const have=new Set(P.pack.map(k=>k.text.toLowerCase()));let n=0;for(const[cat,t,pr]of PTPL)if(!have.has(t.toLowerCase())){P.pack.push({id:nid('k'),text:t,cat,whos:[],qty:1,cnt:{},prio:!!pr,links:[],by:me,byUid:FB?FB.uid:'',u:Date.now()});n++}save();toast(n+' Einträge aus der Vorlage hinzugefügt')};
+function expData(who,useChk){const c=useChk?chk():{},all=who==='';
+  const inc=k=>all||!k.whos.length||k.whos.includes(who)||leftOf(k)>0;
+  const whoTxt=k=>{if(k.whos.includes(OPEN))return{t:'',o:'noch offen – wer bringt’s mit?'};if(!k.whos.length)return{t:'Alle'+(k.qty>1?' (je '+k.qty+'×)':''),o:''};
+    const l=leftOf(k);return{t:k.whos.map(n=>n+(k.qty>1?' '+cntOf(k,n)+'×':'')).join(', '),o:l?l+'× noch offen':''}};
+  const items=P.pack.filter(inc),pr=items.filter(k=>k.prio),rest=items.filter(k=>!k.prio),groups=[];
+  if(pr.length)groups.push(['Auf keinen Fall vergessen','#d8432b',pr,true]);
+  for(const cat of[...PCATS,'']){const it=rest.filter(k=>k.cat===cat);if(it.length)groups.push([cat||'Ohne Kategorie',cat?PCI[cat][0]:'#888',it,false])}
+  return{groups,c,whoTxt,n:items.length,mineQty:k=>!all&&k.qty>1&&k.whos.includes(who)?cntOf(k,who):k.qty}}
+function expHtml(who,useChk){const d=expData(who,useChk),today=new Date().toLocaleDateString('de-DE');
+  let h='<div class="pdoc"><h1>Packliste · '+esc(P.title)+'</h1><div class="sub">'+(P.start?esc(dRange(P.start,P.end))+' · ':'')+(who?'für '+esc(who):'ganze Crew')+' · '+d.n+' Sachen · Stand '+today+'</div>';
+  for(const[name,col,it,isPr]of d.groups){h+='<section'+(isPr?' class="xpr"':'')+' style="--c:'+col+'"><div class="xh">'+(isPr?'★ ':'')+esc(name)+'<span class="cn">'+it.length+'</span></div><ul>'+it.map(k=>{const w=d.whoTxt(k),q=d.mineQty(k);
+      return'<li><span class="bx">'+(d.c[k.id]?'✓':'')+'</span><span>'+(q>1?'<span class="q">'+q+'× </span>':'')+esc(k.text)+(w.t||w.o?' <span class="w">– '+esc(w.t)+(w.t&&w.o?', ':'')+(w.o?'<span class="o">'+esc(w.o)+'</span>':'')+'</span>':'')+
+        k.links.map(l=>'<div class="l">'+esc(l.n||linkLbl(l.u).trim())+': <a href="'+esc(l.u)+'">'+esc(l.u)+'</a></div>').join('')+'</span></li>'}).join('')+'</ul></section>'}
+  if(!d.n)h+='<p>Noch nichts auf der Liste.</p>';
+  return h+'<div class="foot">Erstellt mit Nordwärts – Reiseplaner</div></div>'}
+function expText(who,useChk){const d=expData(who,useChk);let t='PACKLISTE – '+P.title+(P.start?' ('+dRange(P.start,P.end)+')':'')+(who?'\nfür '+who:'')+'\n';
+  for(const[name,,it,isPr]of d.groups){t+='\n'+(isPr?'★ ':'')+name.toUpperCase()+'\n'+it.map(k=>{const w=d.whoTxt(k),q=d.mineQty(k);
+      return(d.c[k.id]?'☑ ':'☐ ')+(q>1?q+'× ':'')+k.text+(w.t||w.o?' – '+w.t+(w.t&&w.o?', ':'')+w.o:'')+k.links.map(l=>'\n    '+(l.n||linkLbl(l.u).trim())+': '+l.u).join('')}).join('\n')+'\n'}
+  return t.trim()}
+const expCur=()=>[$('expWho').value,$('expChk').checked];
+function expRender(){$('expDoc').innerHTML=expHtml(...expCur())}
+$('pExp').onclick=()=>{if(!P)return;$('expWho').innerHTML='<option value="">Ganze Crew</option>'+people().map(n=>'<option value="'+esc(n)+'">'+esc(n)+(n===me?' (du)':'')+'</option>').join('');$('expWho').value='';$('expChk').checked=false;expRender();$('expDlg').classList.add('show')};
+$('expWho').onchange=expRender;$('expChk').onchange=expRender;
+$('expClose').onclick=()=>$('expDlg').classList.remove('show');
+$('expPrint').onclick=()=>{$('printArea').innerHTML=expHtml(...expCur());const t=document.title;document.title='Packliste '+P.title;setTimeout(()=>{window.print();document.title=t},50)};
+$('expCopy').onclick=async()=>{const t=expText(...expCur());try{await navigator.clipboard.writeText(t);toast('Packliste als Text kopiert – z. B. in WhatsApp einfügen')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Packliste kopiert')}catch(_){toast('Kopieren ging nicht')}a.remove()}};
+$('expShare').onclick=async()=>{const t=expText(...expCur());if(navigator.share){try{await navigator.share({title:'Packliste '+P.title,text:t})}catch(e){}}else $('expCopy').click()};
+$('expDlg').addEventListener('click',e=>{if(e.target.id==='expDlg')$('expDlg').classList.remove('show')});
 $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);renderPack()}};
 
 /* ---------- Trip-Übersicht und Einstellungen ---------- */
@@ -1235,7 +1274,7 @@ function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.s
 $('nNames').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n)};
 $('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nIn').value.trim().slice(0,30);if(n)setMe(n)};
 $('nameBtn').onclick=askName;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg','expDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='nameDlg'&&d.id!=='loginDlg'){d.classList.remove('show');if(d.id==='dlg')form=null}}));
 
 /* ---------- Gemeinsame Datenbank (Firebase) ---------- */
