@@ -136,10 +136,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .unchint{padding:8px 12px 0;font-size:13px;color:var(--acc);font-weight:600}
 .links{display:grid;gap:6px}.links .lrow{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:6px}@media(max-width:480px){.links .lrow{grid-template-columns:minmax(0,1fr) auto}.links .lu{grid-column:1;grid-row:2}.links .lx{grid-row:span 2}}.links input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;color:var(--ink);width:100%}.links .lx{min-width:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}.links .ladd{justify-self:start;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--line);background:transparent;font-weight:600;font-size:14px;color:var(--ink)}
 .plinks{display:flex;flex-wrap:wrap;gap:6px}.plinks .plink{margin-top:5px}
-.wchip.open{padding-left:8px;background:#f5b800;color:#3b2a00}.wpick button.q{padding-left:12px}.wpick button.q.on{border-color:#d99a00;background:color-mix(in srgb,#f5b800 30%,var(--card))}
-.ohint{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5b800 26%,var(--card));border:2px solid #e0a400;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;font-size:15px}.ohint .ic{grid-row:span 3;width:38px;height:38px;border-radius:50%;background:#f5b800;color:#3b2a00;display:grid;place-items:center;font-weight:800;font-size:22px}.ohint b{font-size:16px}.ohint .names{font-size:14px;color:var(--mute)}.ohint>*:not(.ic){grid-column:2}.ohint button{justify-self:start;margin-top:4px}
+.wchip.open{padding-left:8px;background:#f5b800;color:#3b2a00;gap:4px}.oi{width:15px;height:15px;flex:none;vertical-align:-3px}.wpick button.q .oi{width:18px;height:18px;margin-right:2px}.wdist .sum .oi{margin-right:4px}.wpick button.q{padding-left:12px}.wpick button.q.on{border-color:#d99a00;background:color-mix(in srgb,#f5b800 30%,var(--card))}
+.ohint{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5b800 26%,var(--card));border:2px solid #e0a400;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;font-size:15px}.ohint .ic{grid-row:span 3;width:40px;height:40px;border-radius:50%;background:#f5b800;color:#3b2a00;display:grid;place-items:center}.ohint .ic .oi{width:24px;height:24px}.ohint b{font-size:16px}.ohint .names{font-size:14px;color:var(--mute)}.ohint>*:not(.ic){grid-column:2}.ohint button{justify-self:start;margin-top:4px}
 li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-mix(in srgb,#f5b800 9%,transparent)}
-#packCount .ow{display:inline-block;margin-left:4px;min-width:18px;padding:0 5px;border-radius:9px;background:#f5b800;color:#3b2a00;font-weight:800}
+#packCount .ow{display:inline-flex;align-items:center;gap:2px;margin-left:5px;padding:1px 6px 1px 4px;border-radius:9px;background:#f5b800;color:#3b2a00;font-weight:800}#packCount .ow .oi{width:13px;height:13px}
 .pgrp .plist{padding:0 12px}
 .pgrp .pit:last-child{border-bottom:0}
 .plist{list-style:none;margin:0;padding:0}
@@ -195,6 +195,7 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 
 /* Karte */
 .mapbox{position:relative}
+.pst{font-size:11px;font-weight:600;color:var(--mute);margin-left:2px;cursor:pointer}
 body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}#fsBtn{display:grid;place-items:center;color:var(--ink)}
 #map{position:absolute;inset:0;background:var(--sea)}
 .leaflet-container{background:var(--sea);font:inherit}
@@ -356,7 +357,7 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
       <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden>Trip-Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps">Google Maps ↗</a></div>
     </div>
   </header>
-  <nav class="tabs" id="tabs"><button data-tab="route" class="on">Route</button><button data-tab="pack">Packliste<small id="packCount"></small></button><button data-tab="crew">Crew<small id="crewCount"></small></button><button data-tab="info">Info</button></nav>
+  <nav class="tabs" id="tabs"><button data-tab="info">Info</button><button data-tab="route" class="on">Route</button><button data-tab="pack">Packliste<small id="packCount"></small></button><button data-tab="crew">Crew<small id="crewCount"></small></button></nav>
   <div class="scroll" id="scroll">
     <div id="banner"></div><div id="hello"></div>
 
@@ -417,7 +418,7 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
   </div>
   <div class="styles">
     <div class="sty" id="sty" role="group" aria-label="Kartenstil"></div>
-    <div class="tog"><label><input type="checkbox" id="tPoi" checked> Orte &amp; Lokale</label><label><input type="checkbox" id="tRail"> Bahnlinien</label><label><input type="checkbox" id="tLbl" checked> Namen auf Satellit</label></div>
+    <div class="tog"><label><input type="checkbox" id="tPoi" checked> Orte &amp; Lokale <span class="pst" id="poiSt" hidden></span></label><label><input type="checkbox" id="tRail"> Bahnlinien</label><label><input type="checkbox" id="tLbl" checked> Namen auf Satellit</label></div>
   </div>
   <details class="legend" id="legend"><summary>Symbole</summary><ul id="legendL"></ul></details>
   <div class="hint" id="hint">Tippe auf die Karte, um den Punkt zu setzen</div>
@@ -538,21 +539,22 @@ const ROLES={
  beach:['Strand','#1aa0c8','M2 18c2.5-2 5-2 7.5 0s5 2 7.5 0 3.5-1.3 5 0M8 9a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],
  sight:['Sehenswert','#e08a00','M4 8h3l2-3h6l2 3h3v11H4zM9 13a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
  food:['Essen','#c2185b','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2.5 2-2.5 8 0 9v9'],
+ shop:['Supermarkt','#8d6e63','M3 4h2l2.5 11h11l2-8H6.5M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01'],
  museum:['Museum','#7b3f61','M3 9l9-5 9 5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18'],
  camp:['Campingplatz','#5d8a2b','M2 20h20M12 4L3 20M12 4l9 16M12 20l-3.5-7M12 20l3.5-7'],
  wc:['Öffentliche Toilette','#00897b','M2 8l1.8 8 2.2-6 2.2 6L10 8M21 9.2a4 4 0 1 0 0 5.6']};
 const ic=r=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ROLES[r]||ROLES.stop)[2]+'"/></svg>';
 const rc=r=>(ROLES[r]||ROLES.stop)[1],rn=r=>(ROLES[r]||ROLES.stop)[0];
 const MIC={
-train:'<rect x="5" y="2.5" width="14" height="14.5" rx="3.5"/><path d="M5 10h14M8.5 21l2-4M15.5 21l-2-4"/><circle cx="9" cy="13.5" r=".9" fill="currentColor"/><circle cx="15" cy="13.5" r=".9" fill="currentColor"/>',
-bus:'<rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 11h16M7.5 18v2.5M16.5 18v2.5M8 6.5h8"/><circle cx="8" cy="14.5" r=".9" fill="currentColor"/><circle cx="16" cy="14.5" r=".9" fill="currentColor"/>',
-car:'<path d="M3.5 16.5V13l2-5a2 2 0 0 1 1.9-1.3h9.2A2 2 0 0 1 18.5 8l2 5v3.5"/><path d="M3.5 13h17M3.5 16.5h1.5M9.5 16.5h5M19 16.5h1.5"/><circle cx="7.3" cy="16.8" r="2"/><circle cx="16.7" cy="16.8" r="2"/>',
-ferry:'<path d="M3.5 13.5h17l-2.3 4.5H5.8z"/><path d="M6.5 13.5V9h11v4.5M10 9V5.5h4V9"/><path d="M2.5 21c1.6 0 1.6-1 3.2-1s1.6 1 3.2 1 1.6-1 3.1-1 1.6 1 3.2 1 1.6-1 3.2-1 1.6 1 3.1 1"/>',
-bike:'<circle cx="5.8" cy="16" r="3.6"/><circle cx="18.2" cy="16" r="3.6"/><path d="M5.8 16 9.5 9h6.5l2.2 7M9.5 9l3 7H5.8M15 6h3"/>',
-walk:'<circle cx="13.5" cy="4" r="1.9" fill="currentColor" stroke="none"/><path d="M10.5 21.5l2.2-6.5-2.6-3 1-4.3 3 2.3 3 .8M10.1 12l-1.8 3.2-2.3.9M12.7 15l2.3 6.5"/>',
-flight:'<path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'
+train:'<path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>',
+bus:'<path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/>',
+car:'<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>',
+ferry:'<path d="M20 21c-1.39 0-2.78-.47-4-1.32-2.44 1.71-5.56 1.71-8 0C6.78 20.53 5.39 21 4 21H2v2h2c1.38 0 2.74-.35 4-.99 2.52 1.29 5.48 1.29 8 0 1.26.65 2.62.99 4 .99h2v-2h-2zM3.95 19H4c1.6 0 3.02-.88 4-2 .98 1.12 2.4 2 4 2s3.02-.88 4-2c.98 1.12 2.4 2 4 2h.05l1.89-6.68c.08-.26.06-.54-.06-.78s-.34-.42-.6-.5L20 10.62V6c0-1.1-.9-2-2-2h-3V1H9v3H6c-1.1 0-2 .9-2 2v4.62l-1.29.42c-.26.08-.48.26-.6.5s-.15.52-.06.78L3.95 19zM6 6h12v3.97L12 8 6 9.97V6z"/>',
+bike:'<path d="M15.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM5 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5zm5.8-10l2.4-2.4.8.8c1.3 1.3 3 2.1 5.1 2.1V9c-1.5 0-2.7-.6-3.6-1.5l-1.9-1.9c-.5-.4-1-.6-1.6-.6s-1.1.2-1.4.6L7.8 8.4c-.4.4-.6.9-.6 1.4 0 .6.2 1.1.6 1.4L11 14v5h2v-6.2l-2.2-2.3zM19 12c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.5c-1.9 0-3.5-1.6-3.5-3.5s1.6-3.5 3.5-3.5 3.5 1.6 3.5 3.5-1.6 3.5-3.5 3.5z"/>',
+walk:'<path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/>',
+flight:'<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>'
 };
-const micSvg=m=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(MIC[m]||MIC.train)+'</svg>';
+const micSvg=m=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'+(MIC[m]||MIC.train)+'</svg>';
 const MODES={train:['Zug','#d8432b'],bus:['Bus','#1d8a7a'],car:['Auto','#7a52b3'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a'],flight:['Flug','#7d8a90']};
 /* Profilbilder: eigene Zeichnungen, Motiv hell auf dunkler Farbe und dunkel auf heller Farbe */
 const AF='fill="currentColor"',AB='style="fill:var(--b)"',AS='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
@@ -681,7 +683,9 @@ if(!T||!Array.isArray(T.trips)){T={trips:[],cur:null};
 T.trips=T.trips.map(cleanTrip);if(HOST)T.trips.forEach(t=>t.host=HOSTNAME);
 const LOCAL=T.trips;
 let P=T.trips.find(t=>t.id===T.cur)||null;
-let view=P?'trip':'trips',tab='route';
+const SEEN=store.get('nordwaerts-seeninfo',{});
+const firstTab=id=>!HOST&&!SEEN[id]?'info':'route';
+let view=P?'trip':'trips',tab=P?firstTab(P.id):'route';
 const NAMES=store.get('nordwaerts-names',{});
 const myName=()=>HOST||ASHOST?HOSTNAME:(P&&NAMES[P.id])||store.get('nordwaerts-name','');
 let me=myName();
@@ -714,7 +718,7 @@ const byId=id=>P&&P.stops.find(s=>s.id===id);
 const inTrip=d=>!P||!P.start||!P.end||!d||(d>=P.start&&d<=P.end);
 const tripDays=t=>t.start&&t.end?dDiff(t.start,t.end)+1:0;
 const tcol=t=>TCOL[Math.max(0,T.trips.indexOf(t))%TCOL.length];
-function openTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;P=t;T.cur=id;view='trip';sel=null;fitted=false;rebase();
+function openTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;P=t;T.cur=id;view='trip';sel=null;fitted=false;rebase();tab=firstTab(id);
   F=FILT[id]&&okD(FILT[id][0])?FILT[id]:null;me=myName();persist();render();
   if(!HOST&&(!me||(P.crew.length&&!P.crew.includes(me))))askName()}
 function showTrips(){view='trips';sel=null;fitted=false;render()}
@@ -756,7 +760,7 @@ $('legendL').innerHTML=Object.entries(ROLES).map(([k,[n,c]])=>'<li><span class="
 /* ---------- Orte & Lokale: Restaurants, Bahnhöfe, Sehenswürdigkeiten, Freizeit … aus OpenStreetMap ---------- */
 const PG={
  food:['Essen & Trinken','#c2185b',ROLES.food[2],'nwr["amenity"~"^(restaurant|cafe|fast_food|bar|pub|biergarten|ice_cream)$"]'],
- shop:['Einkaufen','#8d6e63','M3 4h2l2.5 11h11l2-8H6.5M9 20a1 1 0 1 0 0-.01M17 20a1 1 0 1 0 0-.01','nwr["shop"~"^(supermarket|bakery|convenience|outdoor|sports|deli|greengrocer)$"]'],
+ shop:['Supermarkt & Einkaufen','#8d6e63',ROLES.shop[2],'nwr["shop"~"^(supermarket|bakery|convenience|outdoor|sports|deli|greengrocer)$"]'],
  transport:['Bahnhof & Verkehr','#2b4fbf',ROLES.transfer[2],'nwr["railway"~"^(station|halt)$"];nwr["amenity"~"^(bus_station|ferry_terminal|bicycle_rental|fuel)$"]'],
  sight:['Sehenswürdigkeit','#e08a00',ROLES.sight[2],'nwr["tourism"~"^(attraction|viewpoint|artwork|zoo|theme_park)$"];nwr["historic"]["name"]'],
  museum:['Museum & Kultur','#7b3f61',ROLES.museum[2],'nwr["tourism"="museum"];nwr["amenity"~"^(theatre|cinema|arts_centre)$"]'],
@@ -767,23 +771,31 @@ const PG={
  service:['Toilette & Service','#00897b',ROLES.wc[2],'nwr["amenity"~"^(toilets|drinking_water|pharmacy|atm|shower)$"]']};
 const PGK={restaurant:'food',cafe:'food',fast_food:'food',bar:'food',pub:'food',biergarten:'food',ice_cream:'food',supermarket:'shop',bakery:'shop',convenience:'shop',outdoor:'shop',sports:'shop',deli:'shop',greengrocer:'shop',station:'transport',halt:'transport',bus_station:'transport',ferry_terminal:'transport',bicycle_rental:'transport',fuel:'transport',attraction:'sight',viewpoint:'sight',artwork:'sight',zoo:'sight',theme_park:'sight',museum:'museum',theatre:'museum',cinema:'museum',arts_centre:'museum',hotel:'stay',hostel:'stay',guest_house:'stay',alpine_hut:'stay',chalet:'stay',motel:'stay',camp_site:'camp',caravan_site:'camp',picnic_site:'camp',park:'leisure',playground:'leisure',swimming_pool:'leisure',water_park:'leisure',sports_centre:'leisure',beach_resort:'leisure',marina:'leisure',nature_reserve:'leisure',peak:'nature',beach:'nature',waterfall:'nature',cave_entrance:'nature',toilets:'service',drinking_water:'service',pharmacy:'service',atm:'service',shower:'service'};
 const PKIND={restaurant:'Restaurant',cafe:'Café',fast_food:'Imbiss',bar:'Bar',pub:'Kneipe',biergarten:'Biergarten',ice_cream:'Eisdiele',supermarket:'Supermarkt',bakery:'Bäckerei',convenience:'Kiosk',outdoor:'Outdoor-Laden',sports:'Sportgeschäft',station:'Bahnhof',halt:'Haltepunkt',bus_station:'Busbahnhof',ferry_terminal:'Fähranleger',bicycle_rental:'Fahrradverleih',fuel:'Tankstelle',attraction:'Sehenswürdigkeit',viewpoint:'Aussichtspunkt',artwork:'Kunstwerk',zoo:'Zoo',theme_park:'Freizeitpark',museum:'Museum',theatre:'Theater',cinema:'Kino',hotel:'Hotel',hostel:'Hostel',guest_house:'Pension',alpine_hut:'Hütte',camp_site:'Campingplatz',caravan_site:'Wohnmobilplatz',picnic_site:'Picknickplatz',park:'Park',playground:'Spielplatz',swimming_pool:'Schwimmbad',water_park:'Badeland',sports_centre:'Sportzentrum',marina:'Hafen',nature_reserve:'Naturschutzgebiet',peak:'Gipfel',beach:'Strand',waterfall:'Wasserfall',toilets:'Toilette',drinking_water:'Trinkwasser',pharmacy:'Apotheke',atm:'Geldautomat',shower:'Dusche'};
-const PG2ROLE={food:'food',shop:'stop',transport:'transfer',sight:'sight',museum:'museum',stay:'stay',camp:'camp',leisure:'sight',nature:'hike',service:'wc'};
+const PG2ROLE={food:'food',shop:'shop',transport:'transfer',sight:'sight',museum:'museum',stay:'stay',camp:'camp',leisure:'sight',nature:'hike',service:'wc'};
 const pgIc=g=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+PG[g][2]+'"/></svg>';
 const poiL=L.layerGroup().addTo(map);let poiCtl,poiT,poiKey='',poiData=[];
 function poiOf(e){const t=e.tags||{};let v=null;for(const k of['amenity','shop','railway','tourism','leisure','natural','historic']){if(t[k]&&PGK[t[k]]){v=t[k];break}}
   if(!v&&t.historic)v='attraction';if(!v)return null;const g=PGK[v]||'sight',la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)return null;
   return{id:e.type+e.id,name:t.name||t['name:de']||PKIND[v]||'',kind:PKIND[v]||v,g,lat:la,lng:lo,addr:[t['addr:street']&&(t['addr:street']+(t['addr:housenumber']?' '+t['addr:housenumber']:'')),t['addr:city']].filter(Boolean).join(', '),hours:t.opening_hours||'',web:t.website||t['contact:website']||'',cuisine:t.cuisine||''}}
-async function overpass(body,signal){const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(body),signal});if(!r.ok)throw 0;return(await r.json()).elements||[]}
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];let ovpI=0;
+async function overpass(body,signal){let err;for(let n=0;n<OVP.length;n++){const i=(ovpI+n)%OVP.length,ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000),off=()=>ac.abort();if(signal){if(signal.aborted)throw{name:'AbortError'};signal.addEventListener('abort',off)}
+    try{const r=await fetch(OVP[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(body),signal:ac.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();ovpI=i;return j.elements||[]}
+    catch(e){if(signal&&signal.aborted)throw{name:'AbortError'};err=e}finally{clearTimeout(tm);if(signal)signal.removeEventListener('abort',off)}}throw err||new Error('overpass')}
+const POIZ=13.5;let poiBox=null;const poiSt=t=>{const e=$('poiSt');if(e){e.textContent=t;e.hidden=!t}};
 function bboxStr(b){return b.getSouth().toFixed(4)+','+b.getWest().toFixed(4)+','+b.getNorth().toFixed(4)+','+b.getEast().toFixed(4)}
 function poiPopup(x){return'<div class="pp"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.kind)+(x.cuisine?' · '+esc(x.cuisine.replace(/;/g,', ')):'')+'</span>'+(x.addr?'<span class="meta">'+esc(x.addr)+'</span>':'')+(x.hours?'<span class="meta">Öffnungszeiten: '+esc(x.hours)+'</span>':'')+(/^https:\/\//.test(x.web)?'<span class="meta"><a href="'+esc(x.web)+'" target="_blank" rel="noopener">Webseite ↗</a></span>':'')+(P?'<button class="ok" style="margin-top:8px" data-addpoi="'+esc(x.id)+'">'+(HOST?'Als Punkt übernehmen':'Vorschlagen')+'</button>':'')+'</div>'}
 const poiIdx=new Map();
 function drawPoi(list){poiL.clearLayers();for(const x of list){poiIdx.set(x.id,x);L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="poi" style="--c:'+PG[x.g][1]+'">'+pgIc(x.g)+'</div>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:-500}).bindTooltip(x.name,{direction:'top',offset:[0,-10]}).bindPopup(poiPopup(x)).addTo(poiL)}}
-function loadPoi(){clearTimeout(poiT);if(!$('tPoi').checked||map.getZoom()<14.5){poiL.clearLayers();poiKey='';return}
-  poiT=setTimeout(async()=>{const b=map.getBounds().pad(.15),key=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(v=>v.toFixed(2)).join(',')+'|'+(map.getZoom()>=16?1:0);if(key===poiKey)return;poiKey=key;
-    try{poiCtl&&poiCtl.abort();poiCtl=new AbortController();const bb=bboxStr(b),hi=map.getZoom()>=16;
-      const q='[out:json][timeout:20];('+Object.entries(PG).filter(([g])=>hi||g!=='service').map(([,v])=>v[3].split(';').map(c=>c+'('+bb+');').join('')).join('')+');out center 500;';
-      poiData=(await overpass(q,poiCtl.signal)).map(poiOf).filter(x=>x&&x.name);drawPoi(poiData)}catch(e){if(e&&e.name==='AbortError')return;poiKey=''}},600)}
-map.on('moveend',loadPoi);$('tPoi').onchange=loadPoi;
+function loadPoi(){clearTimeout(poiT);if(!$('tPoi').checked){poiL.clearLayers();poiKey='';poiBox=null;poiSt('');return}
+  if(map.getZoom()<POIZ){poiL.clearLayers();poiKey='';poiBox=null;poiSt('näher heranzoomen');return}
+  const hi=map.getZoom()>=15.5;if(poiBox&&poiBox.hi===hi&&poiBox.b.contains(map.getBounds())){poiSt('');return}
+  poiSt('lädt …');poiT=setTimeout(async()=>{const b=map.getBounds().pad(.35),key=bboxStr(b)+'|'+hi;if(key===poiKey)return;poiKey=key;
+    try{poiCtl&&poiCtl.abort();poiCtl=new AbortController();const bb=bboxStr(b);
+      const q='[out:json][timeout:25];('+Object.entries(PG).filter(([g])=>hi||g!=='service').map(([,v])=>v[3].split(';').map(c=>c+'('+bb+');').join('')).join('')+');out center 700;';
+      poiData=(await overpass(q,poiCtl.signal)).map(poiOf).filter(x=>x&&x.name);drawPoi(poiData);poiBox={b,hi};poiSt(poiData.length?'':'hier nichts gefunden')}
+    catch(e){if(e&&e.name==='AbortError')return;poiKey='';poiBox=null;poiSt('nicht erreichbar – tippen zum Neuladen')}},350)}
+$('poiSt')&&($('poiSt').onclick=e=>{e.preventDefault();poiKey='';poiBox=null;loadPoi()});
+map.on('moveend',loadPoi);$('tPoi').onchange=loadPoi;setTimeout(loadPoi,800);
 map.on('popupopen',e=>{const el=e.popup.getElement();const b=el&&el.querySelector('[data-addpoi]');if(b)b.onclick=()=>{const x=poiIdx.get(b.dataset.addpoi);if(!x)return;map.closePopup();openForm({kind:'new',lat:+x.lat.toFixed(5),lng:+x.lng.toFixed(5),name:x.name,role:PG2ROLE[x.g]||'stop',desc:[x.kind,x.addr,x.hours?'Öffnungszeiten: '+x.hours:''].filter(Boolean).join('\n')})}});
 async function nearby(g){$('res').innerHTML='<div class="rh">'+esc(PG[g][0])+' in der Nähe</div><div class="rh" style="font-weight:400">Suche …</div>';$('res').classList.add('show');
   if(map.getZoom()<11){$('res').innerHTML='<div class="rh">'+esc(PG[g][0])+'</div><div class="rh" style="font-weight:400">Zoom näher an einen Ort heran, dann suche ich dort.</div>';return}
@@ -974,6 +986,7 @@ let pFilter='all',pEdit=null;
 const PST={pWho:{whos:[],cnt:{},qty:1},peWho:{whos:[],cnt:{},qty:1}};
 const STARSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ROLES.goal[2]+'"/></svg>';
 const people=()=>[P.host||HOSTNAME,...P.crew.filter(n=>n!==(P.host||HOSTNAME))];
+const OPENSVG='<svg class="oi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
 const OPEN='?',named=w=>w.filter(n=>n!==OPEN),cntOf=(k,n)=>k.qty>1?(k.cnt&&k.cnt[n])||1:k.qty;
 const leftOf=k=>!k.whos.length?0:k.whos.includes(OPEN)?k.qty:Math.max(0,k.qty-named(k.whos).reduce((a,n)=>a+cntOf(k,n),0));
 const isOpen=k=>leftOf(k)>0;
@@ -985,8 +998,8 @@ function readLinks(box){const o=[];for(const r of $(box).querySelectorAll('.lrow
 for(const b of['pLinks','peLinks'])$(b).addEventListener('click',e=>{const a=e.target.closest('[data-ladd]'),x=e.target.closest('[data-lx]');if(!a&&!x)return;const v=linkVals(b);
   if(a){v.push('');linkBox(b,v);const ins=$(b).querySelectorAll('.ln');ins[ins.length-1].focus()}else{v.splice(+x.dataset.lx,1);linkBox(b,v)}});
 const canEdit=k=>HOST||k.by===me;
-function whoChips(k){if(k.whos.includes(OPEN))return'<span class="whos"><span class="wchip open">? '+(k.qty>1?k.qty+'× noch offen – wer bringt’s mit?':'Wer bringt’s mit?')+'</span></span>';const l=leftOf(k);
-  return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+(k.qty>1?' · '+cntOf(k,n)+'×':'')+'</span>').join('')+(l?'<span class="wchip open">? '+l+'× noch offen</span>':''):'<span class="wchip all">Alle'+(k.qty>1?' · je '+k.qty+'×':'')+'</span>')+'</span>'}
+function whoChips(k){if(k.whos.includes(OPEN))return'<span class="whos"><span class="wchip open">'+OPENSVG+(k.qty>1?k.qty+'× noch offen – wer bringt’s mit?':'Wer bringt’s mit?')+'</span></span>';const l=leftOf(k);
+  return'<span class="whos">'+(k.whos.length?k.whos.map(n=>'<span class="wchip">'+avHtml(avOf(n),n,18)+(n===me?'du':esc(n))+(k.qty>1?' · '+cntOf(k,n)+'×':'')+'</span>').join('')+(l?'<span class="wchip open">'+OPENSVG+l+'× noch offen</span>':''):'<span class="wchip all">Alle'+(k.qty>1?' · je '+k.qty+'×':'')+'</span>')+'</span>'}
 function pRow(k,c,big){const done=!!c[k.id],cid='pk_'+esc(k.id)+(big?'b':'');
   return'<li class="'+(big?'':'pit ')+(done?'done':'')+(isOpen(k)?' unassigned':'')+'"><input type="checkbox" id="'+cid+'" data-chk="'+esc(k.id)+'"'+(done?' checked':'')+(forMe(k)?'':' title="Bringt jemand anderes mit"')+'><label for="'+cid+'">'+(k.qty>1?'<span class="qn">'+k.qty+'×</span>':'')+esc(k.text)+whoChips(k)+(k.links.length?'<span class="plinks">'+k.links.map(l=>'<a class="plink" href="'+esc(l.u)+'" target="_blank" rel="noopener" title="'+esc(l.u)+'">↗ <span>'+esc(l.n||linkLbl(l.u).trim())+'</span></a>').join('')+'</span>':'')+(k.by&&k.by!==(P.host||HOSTNAME)&&!big?'<span class="cc">eingetragen von '+esc(k.by)+'</span>':'')+'</label><span class="pacts">'+
     (HOST?'<button type="button" class="star'+(k.prio?' on':'')+'" data-star="'+esc(k.id)+'" aria-pressed="'+k.prio+'" aria-label="'+(k.prio?'Von der Prioritätsliste nehmen':'Auf die Prioritätsliste setzen')+'" title="'+(k.prio?'Auf der Prioritätsliste':'Auf die Prioritätsliste')+'">'+STARSVG+'</button>':'')+
@@ -995,10 +1008,10 @@ function fixCnt(st){const ns=named(st.whos);if(st.qty<=1){st.cnt={};return}const
   while(sum>st.qty){const m=ns.reduce((a,n)=>c[n]>c[a]?n:a,ns[0]);if(c[m]<=1)break;c[m]--;sum--}st.cnt=c}
 const stSum=st=>named(st.whos).reduce((a,n)=>a+(st.cnt[n]||1),0);
 function wpick(box){const st=PST[box],sel=st.whos,ns=named(sel),multi=st.qty>1;
-  let h='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="" title="Jeder bringt es für sich mit">Alle'+(multi?' (je '+st.qty+'×)':'')+'</button><button type="button" class="q'+(sel.includes(OPEN)?' on':'')+'" data-w="?" aria-pressed="'+sel.includes(OPEN)+'" title="Steht noch nicht fest">? Noch offen</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+(multi&&sel.includes(n)?'<span class="n">'+(st.cnt[n]||1)+'×</span>':'')+'</button>').join('');
+  let h='<button type="button" class="all'+(sel.length?'':' on')+'" data-w="" title="Jeder bringt es für sich mit">Alle'+(multi?' (je '+st.qty+'×)':'')+'</button><button type="button" class="q'+(sel.includes(OPEN)?' on':'')+'" data-w="?" aria-pressed="'+sel.includes(OPEN)+'" title="Steht noch nicht fest">'+OPENSVG+'Noch offen</button>'+people().map(n=>'<button type="button" data-w="'+esc(n)+'" class="'+(sel.includes(n)?'on':'')+'" aria-pressed="'+sel.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+(multi&&sel.includes(n)?'<span class="n">'+(st.cnt[n]||1)+'×</span>':'')+'</button>').join('');
   if(multi&&ns.length){const sum=stSum(st),l=st.qty-sum;
     h+='<div class="wdist">'+ns.map(n=>'<div class="row"><span class="nm">'+avHtml(avOf(n),n,24)+esc(n)+'</span><span class="stp"><button type="button" data-cm="'+esc(n)+'" aria-label="Weniger"'+((st.cnt[n]||1)<=1?' disabled':'')+'>−</button><b>'+(st.cnt[n]||1)+'</b><button type="button" data-cp="'+esc(n)+'" aria-label="Mehr"'+(l<=0?' disabled':'')+'>+</button></span></div>').join('')+
-      '<div class="sum '+(l===0?'fine':'bad')+'"><span>'+(l===0?'✓ Alle '+st.qty+' verteilt':l>0?'? Noch '+l+' von '+st.qty+' offen':'Mehr Personen als Stück ('+sum+' für '+st.qty+')')+'</span>'+(ns.length>1?'<button type="button" data-split>Gleichmäßig aufteilen</button>':'')+'</div></div>'}
+      '<div class="sum '+(l===0?'fine':'bad')+'"><span>'+(l===0?'✓ Alle '+st.qty+' verteilt':l>0?OPENSVG+'Noch '+l+' von '+st.qty+' offen':'Mehr Personen als Stück ('+sum+' für '+st.qty+')')+'</span>'+(ns.length>1?'<button type="button" data-split>Gleichmäßig aufteilen</button>':'')+'</div></div>'}
   $(box).innerHTML=h;const q=box==='pWho'?'pQty':'peQty';
   $(q).innerHTML='<span class="lb">Anzahl</span><span class="stp"><button type="button" data-q="-1" aria-label="Weniger"'+(st.qty<=1?' disabled':'')+'>−</button><b>'+st.qty+'</b><button type="button" data-q="1" aria-label="Mehr"'+(st.qty>=99?' disabled':'')+'>+</button></span>'+(st.qty>1?'<span class="meta">Stück – unten auf Personen aufteilen</span>':'')}
 function onWho(box,e){const st=PST[box],b=e.target.closest('[data-w],[data-cm],[data-cp],[data-split],[data-q]');if(!b)return;const d=b.dataset;
@@ -1020,13 +1033,13 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
   const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
-  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">?</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span><span>Klärt, wer '+(opn.length===1?'sie':'sie')+' mitbringt'+(HOST?' – dann über ✎ zuordnen.':' – sag '+esc(P.host||'dem Host')+' Bescheid oder schreib es in die Gruppe.')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle Sachen zeigen</button>':'<button class="ok" data-pf="who">Nur diese zeigen</button>')+'</div>':'';
-  $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','? Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
+  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span><span>Klärt, wer '+(opn.length===1?'sie':'sie')+' mitbringt'+(HOST?' – dann über ✎ zuordnen.':' – sag '+esc(P.host||'dem Host')+' Bescheid oder schreib es in die Gruppe.')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle Sachen zeigen</button>':'<button class="ok" data-pf="who">Nur diese zeigen</button>')+'</div>':'';
+  $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#d8432b';
     h+='<section class="pgrp'+(cat?'':' unc')+'" style="--c:'+col+'"><div class="pcat"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span>'+(cat||'Ohne Kategorie')+'<span class="n">'+it.filter(k=>c[k.id]).length+' / '+it.length+'</span></div>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></section>'}
   $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein'+(HOST?' oder nimm unten die Vorlage.':'.'))+'</div>';
-  $('packCount').innerHTML=(mine.length?' '+done+'/'+mine.length:'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">?'+opn.length+'</span>':'')}
+  $('packCount').innerHTML=(mine.length?' '+done+'/'+mine.length:'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">'+OPENSVG+opn.length+'</span>':'')}
 $('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFil').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
 function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
@@ -1098,7 +1111,7 @@ function render(){
   $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',viaFor===BLIND);$('blindBtn').textContent=viaFor===BLIND?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
   if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Nordwärts – Reiseplaner';
     $('vRoute').hidden=$('vPack').hidden=$('vCrew').hidden=$('vInfo').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
-  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info')renderInfo();
+  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('setBtn').hidden=!HOST;$('crewView').hidden=!(HOST&&FB);if(HOST&&FB)$('crewView').href='index.html?trip='+encodeURIComponent(P.id);$('shareBtn').textContent=HOST?'Teilen':'An '+(P.host||'Host')+' schicken';$('shareBtn').hidden=!HOST&&!!FB;
   const R=route(),SG=sugs().sort((a,b)=>(a.u||0)-(b.u||0)),cc=id=>P.comments.filter(c=>c.t===id).length;
