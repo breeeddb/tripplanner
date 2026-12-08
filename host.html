@@ -196,7 +196,7 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 /* Karte */
 .mapbox{position:relative}
 .pst{font-size:11px;font-weight:600;color:var(--mute);margin-left:2px;cursor:pointer}
-body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}#fsBtn{display:grid;place-items:center;color:var(--ink)}
+body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-control.fsctl{margin-top:12px}#fsBtn{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:#12262e;border:2px solid rgba(18,38,46,.25);box-shadow:0 2px 10px rgba(0,0,0,.35);text-decoration:none}#fsBtn:hover{background:#f1ede4}#fsBtn svg{width:24px;height:24px}body.fs #fsBtn{background:#12262e;color:#fff;border-color:#fff}
 #map{position:absolute;inset:0;background:var(--sea)}
 .leaflet-container{background:var(--sea);font:inherit}
 .st-gray .leaflet-tile-pane .base{filter:grayscale(1) contrast(1.08) brightness(1.04)}
@@ -727,8 +727,8 @@ if(P)F=FILT[P.id]&&okD(FILT[P.id][0])?FILT[P.id]:null;
 /* ---------- Karte und Stile ---------- */
 const map=L.map('map',{zoomSnap:.5,zoomControl:false,worldCopyJump:true}).setView([58,12],4);
 L.control.zoom({position:'topright'}).addTo(map);
-const FSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',FSO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
-const fsCtl=L.control({position:'topright'});fsCtl.onAdd=()=>{const d=L.DomUtil.create('div','leaflet-bar');d.innerHTML='<a href="#" role="button" id="fsBtn" title="Karte im Vollbild" aria-label="Karte im Vollbild">'+FSI+'</a>';L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();setFs(!document.body.classList.contains('fs'))};return d};fsCtl.addTo(map);
+const FSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',FSO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+const fsCtl=L.control({position:'topright'});fsCtl.onAdd=()=>{const d=L.DomUtil.create('div','fsctl');d.innerHTML='<a href="#" role="button" id="fsBtn" title="Karte im Vollbild" aria-label="Karte im Vollbild">'+FSI+'</a>';L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();setFs(!document.body.classList.contains('fs'))};return d};fsCtl.addTo(map);
 function setFs(on){document.body.classList.toggle('fs',on);const b=$('fsBtn');b.innerHTML=on?FSO:FSI;b.title=on?'Vollbild beenden':'Karte im Vollbild';b.setAttribute('aria-label',b.title);
   try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),350)}
@@ -986,7 +986,7 @@ let pFilter='all',pEdit=null;
 const PST={pWho:{whos:[],cnt:{},qty:1},peWho:{whos:[],cnt:{},qty:1}};
 const STARSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ROLES.goal[2]+'"/></svg>';
 const people=()=>[P.host||HOSTNAME,...P.crew.filter(n=>n!==(P.host||HOSTNAME))];
-const OPENSVG='<svg class="oi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+const OPENSVG='<svg class="oi" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/><path d="M2.2 7a3 3 0 1 1 4.3 2.7c-.9.45-1.3 1-1.3 1.9v.9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="5.2" cy="16.7" r="1.5"/></svg>';
 const OPEN='?',named=w=>w.filter(n=>n!==OPEN),cntOf=(k,n)=>k.qty>1?(k.cnt&&k.cnt[n])||1:k.qty;
 const leftOf=k=>!k.whos.length?0:k.whos.includes(OPEN)?k.qty:Math.max(0,k.qty-named(k.whos).reduce((a,n)=>a+cntOf(k,n),0));
 const isOpen=k=>leftOf(k)>0;
