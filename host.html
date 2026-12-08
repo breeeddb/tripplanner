@@ -831,10 +831,30 @@ function arc(a,b){const pts=[],dx=b.lng-a.lng,dy=b.lat-a.lat,c=[(a.lat+b.lat)/2-
 function thin(pts,max){if(pts.length<=max)return pts;const st=pts.length/max,o=[];for(let i=0;i<pts.length;i+=st)o.push(pts[Math.floor(i)]);o.push(pts[pts.length-1]);return o}
 const queue=[],busy=new Set();let running=false;
 async function fetchRoute(pts,m){
+  if(m==='ferry')return ferryRoute(pts);
   if(m==='car'||m==='bus'){const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p.lng+','+p.lat).join(';')+'?overview=full&geometries=geojson');if(!r.ok)throw 0;const j=await r.json();const t=j.routes&&j.routes[0];if(!t)throw 0;return{pts:t.geometry.coordinates.map(c=>[c[1],c[0]]),km:t.distance/1000}}
   const prof={train:'rail',bike:'trekking',walk:'hiking-mountain'}[m];let pts2=[],km=0;
   for(let i=1;i<pts.length;i++){const r=await brSeg(pts[i-1],pts[i],prof,0);pts2=pts2.length?pts2.concat(r.pts.slice(1)):r.pts;km+=r.km}
   return{pts:pts2,km}}
+/* Fähren: echte Fährlinien aus OpenStreetMap (route=ferry) */
+async function ferrySeg(a,b){const d=kmBetween(a,b);if(d>1600)throw new Error('zu weit');const pad=Math.max(.25,d/111*.25);
+  const s=Math.min(a.lat,b.lat)-pad,n=Math.max(a.lat,b.lat)+pad,w=Math.min(a.lng,b.lng)-pad*2,e=Math.max(a.lng,b.lng)+pad*2;
+  const els=await overpass('[out:json][timeout:25];way["route"="ferry"]('+[s,w,n,e].map(v=>v.toFixed(3)).join(',')+');out geom;');
+  const G=new Map(),K=p=>p.lat.toFixed(5)+','+p.lon.toFixed(5),pos=new Map(),add=(x,y,km)=>{if(!G.has(x))G.set(x,[]);G.get(x).push([y,km])};
+  const ends=[];for(const wy of els){const g=(wy.geometry||[]).filter(Boolean);for(let i=0;i<g.length;i++){const k=K(g[i]);pos.set(k,{lat:g[i].lat,lng:g[i].lon});if(i){const k0=K(g[i-1]),km=kmBetween(pos.get(k0),pos.get(k));add(k0,k,km);add(k,k0,km)}}
+    if(g.length>1)ends.push(K(g[0]),K(g[g.length-1]))}
+  if(!pos.size)throw new Error('keine Fähre');
+  for(let i=0;i<ends.length;i++)for(let j=i+1;j<ends.length;j++){const d2=kmBetween(pos.get(ends[i]),pos.get(ends[j]));if(d2>0&&d2<.4){add(ends[i],ends[j],d2);add(ends[j],ends[i],d2)}}
+  const near=p=>{let bk=null,bd=1e9;for(const[k,v]of pos){const x=kmBetween(p,v);if(x<bd){bd=x;bk=k}}return bd<=20?bk:null};
+  const s0=near(a),t0=near(b);if(!s0||!t0||s0===t0)throw new Error('kein Hafen');
+  const dist=new Map([[s0,0]]),prev=new Map(),todo=new Set([s0]);
+  while(todo.size){let u=null,ud=1e18;for(const k of todo){const x=dist.get(k);if(x<ud){ud=x;u=k}}todo.delete(u);if(u===t0)break;
+    for(const[v,km]of G.get(u)||[]){const nd=ud+km;if(nd<(dist.has(v)?dist.get(v):1e18)){dist.set(v,nd);prev.set(v,u);todo.add(v)}}}
+  if(!dist.has(t0))throw new Error('keine Verbindung');
+  const path=[t0];while(path[path.length-1]!==s0)path.push(prev.get(path[path.length-1]));path.reverse();
+  const P2=[[a.lat,a.lng],...path.map(k=>[pos.get(k).lat,pos.get(k).lng]),[b.lat,b.lng]];let km=0;for(let i=1;i<P2.length;i++)km+=kmBetween({lat:P2[i-1][0],lng:P2[i-1][1]},{lat:P2[i][0],lng:P2[i][1]});
+  return{pts:P2,km}}
+async function ferryRoute(pts){let o=[],km=0;for(let i=1;i<pts.length;i++){const r=await ferrySeg(pts[i-1],pts[i]);o=o.length?o.concat(r.pts.slice(1)):r.pts;km+=r.km}return{pts:o,km}}
 /* BRouter rechnet sehr lange Abschnitte nicht – dann wird automatisch an einem Bahnhof bzw. Zwischenpunkt geteilt */
 async function brouter(a,b,prof){const r=await fetch('https://brouter.de/brouter?lonlats='+a.lng+','+a.lat+'%7C'+b.lng+','+b.lat+'&profile='+prof+'&alternativeidx=0&format=geojson');
   if(!r.ok)throw new Error('brouter '+r.status);const j=await r.json();const f=j.features&&j.features[0];if(!f)throw new Error('brouter leer');
@@ -855,9 +875,9 @@ async function pump(){if(running)return;running=true;
 function leg(a,b,m,noFetch){const k=rkey(a,b,m),L3=legPts(a,b);let straight=0;for(let i=1;i<L3.length;i++)straight+=kmBetween(L3[i-1],L3[i]);
   const arcs=()=>{const o=[];for(let i=1;i<L3.length;i++)o.push(...arc(L3[i-1],L3[i]));return o};
   if(m==='flight')return{pts:arcs(),km:straight,real:false,note:'Flugbogen'};
-  if(m==='ferry')return{pts:L3.length>2?L3.map(p=>[p.lat,p.lng]):arcs(),km:straight*1.05,real:false,note:'Fährstrecke'+(L3.length>2?' über Wegpunkte':', ungefähr')};
-  const c=RC[k];if(c&&c.ok)return{pts:c.p,km:c.km,real:true,note:m==='train'?'echte Bahnstrecke':m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg'};
-  if(!noFetch&&!(c&&c.fail&&Date.now()-c.fail<3e5)&&!busy.has(k)){busy.add(k);queue.push([k,L3,m]);setTimeout(pump,0)}
+  const c=RC[k];if(c&&c.ok)return{pts:c.p,km:c.km,real:true,note:m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute':m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg'};
+  if(!noFetch&&!(c&&c.fail&&Date.now()-c.fail<(m==='ferry'?36e5:3e5))&&!busy.has(k)){busy.add(k);queue.push([k,L3,m]);setTimeout(pump,0)}
+  if(m==='ferry')return{pts:L3.length>2?L3.map(p=>[p.lat,p.lng]):arcs(),km:straight*1.05,real:false,note:busy.has(k)?'Fährroute wird gesucht …':'Keine Fährlinie gefunden – ungefähre Strecke'+(L3.length>2?' über Blindpunkte':'')+(HOST?'. Tipp: Punkte direkt an die Fähranleger setzen.':'')};
   return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:busy.has(k)?'Strecke wird berechnet …'+(straight>450?' (lange Strecke, kann etwas dauern)':''):'Keine Strecke gefunden – Luftlinie'+(m==='train'&&HOST?'. Tipp: einen Blindpunkt an einem Bahnhof unterwegs setzen.':''),warn:!busy.has(k)}}
 
 /* ---------- Suche ---------- */
