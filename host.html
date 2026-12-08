@@ -24,7 +24,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .app{display:grid;grid-template-columns:var(--pw,430px) minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100dvh}
 .resz{position:absolute;top:0;bottom:0;right:-8px;width:16px;z-index:1200;cursor:col-resize;display:grid;place-items:center;touch-action:none;outline:none}.resz span{width:8px;height:54px;border-radius:5px;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 5px #0003;display:grid;place-items:center;transition:background .15s}.resz span::before{content:'';width:2px;height:24px;border-left:2px dotted var(--mute)}.resz:hover span,.resz:focus-visible span,.resz.drag span{background:var(--acc);border-color:var(--acc)}.resz:hover span::before,.resz.drag span::before,.resz:focus-visible span::before{border-color:#fff}body.rsz{cursor:col-resize;user-select:none}body.rsz .mapbox{pointer-events:none}
 .panel{display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:hidden;background:var(--bg);position:relative}.app>.panel{overflow:visible;min-height:0}.app>.panel>*:not(.resz){min-width:0}
-.mast{background:var(--head);color:#f3efe4;padding:16px 20px 16px}
+.mast{background:var(--head);color:#f3efe4;padding:16px 20px 16px;position:relative}
+.mtog{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff1c;color:#f3efe4;display:grid;place-items:center;cursor:pointer;z-index:2}.mtog:hover{background:#ffffff33}.mtog svg{transition:transform .2s}.mast.mini .mtog svg{transform:rotate(180deg)}.mtog[hidden]{display:none}
+.msum{display:none;font-size:13.5px;color:#dfe9ec;margin-top:2px}.mast.mini{padding-top:10px;padding-bottom:10px}.mast.mini .who,.mast.mini .tdates,.mast.mini #tripStats{display:none}.mast.mini h1{font-size:21px!important;margin-right:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mast.mini .msum{display:block;margin-right:48px}.mast.mini .back{margin-bottom:2px}.mast.mini .mtog{top:50%;transform:translateY(-50%)}
+.mast:not(.mini) .who{padding-right:46px}
 .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#b9cdd2;margin-bottom:8px}
 .who b{color:#fff}
 .tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--acc);color:#fff}
@@ -354,10 +357,12 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
 <div class="app">
 <aside class="panel">
   <div class="resz" id="resz" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Breite der Planung ändern" title="Ziehen, um die Planung breiter oder schmaler zu machen (doppelt antippen: breit / normal)"><span></span></div>
-  <header class="mast">
+  <header class="mast" id="mast">
+    <button type="button" class="mtog" id="mtog" aria-expanded="true" aria-controls="mast" title="Kopfbereich verkleinern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
     <div class="who"><span id="meAv"></span><span>Du planst als <b id="meName">…</b></span><span class="tag" id="meTag" hidden>Host</span><button class="lnk" id="nameBtn">Name wechseln</button><button class="lnk" id="logoutBtn" hidden>Abmelden</button></div>
     <button class="back" id="allTrips">← Alle Trips</button>
     <h1 id="title">Nordwärts</h1>
+    <div class="msum" id="msum"></div>
     <div class="tdates" id="tdates"></div>
     <div id="tripStats">
       <div class="kpis"><div><b id="kDays">–</b>Tage</div><div><b id="kStops">0</b>Halte</div><div><b id="kKm">0</b>km</div><div><b id="kNights">0</b>Nächte</div><div><b id="kSug">0</b>Vorschläge</div></div>
@@ -699,7 +704,8 @@ if(!T||!Array.isArray(T.trips)){T={trips:[],cur:null};
 T.trips=T.trips.map(cleanTrip);if(HOST)T.trips.forEach(t=>t.host=HOSTNAME);
 const LOCAL=T.trips;
 let P=T.trips.find(t=>t.id===T.cur)||null;
-const SEEN=store.get('nordwaerts-seeninfo',{});
+const SEEN=store.get('nordwaerts-seeninfo',{});let MINI=!!store.get('nordwaerts-mini',0);
+$('mtog').onclick=()=>{MINI=!MINI;store.set('nordwaerts-mini',MINI?1:0);render();setTimeout(()=>map.invalidateSize(),60)};
 const firstTab=id=>!HOST&&!SEEN[id]?'info':'route';
 let view=P?'trip':'trips',tab=P?firstTab(P.id):'route';
 const NAMES=store.get('nordwaerts-names',{});
@@ -1211,7 +1217,7 @@ function render(){
   if(P&&(!BASE||BASE.id!==P.id))rebase();
   routeL.clearLayers();pinL.clearLayers();PINS=[];stopL.clearLayers();
   const tv=view==='trips'||!P;
-  $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('allTrips').hidden=tv;
+  $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('mtog').hidden=tv;$('mast').classList.toggle('mini',!tv&&MINI);$('mtog').setAttribute('aria-expanded',String(tv||!MINI));$('mtog').title=MINI?'Kopfbereich wieder groß anzeigen':'Kopfbereich verkleinern';$('allTrips').hidden=tv;
   $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||ASHOST||tv;
   $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',viaFor===BLIND);$('blindBtn').textContent=viaFor===BLIND?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
   if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Nordwärts – Reiseplaner';
@@ -1245,6 +1251,7 @@ function render(){
   $('tdates').innerHTML=P.start&&P.end?'<b>'+esc(dRange(P.start,P.end))+'</b>'+(outside?'<span class="warn">'+outside+' Halt'+(outside>1?'e':'')+' außerhalb</span>':''):'<span class="warn">Zeitraum noch nicht festgelegt'+(HOST?' – in den Trip-Einstellungen':'')+'</span>';
   $('kDays').textContent=tripDays(P)||'–';$('kStops').textContent=R.length;$('kKm').textContent=fmt(total);$('kSug').textContent=SG.length;
   $('kNights').textContent=R.reduce((a,s)=>{const sp=span(s);return a+(sp&&sp[1]>sp[0]?dDiff(sp[0],sp[1]):s.nights||0)},0);
+  $('msum').textContent=[P.start&&P.end?dRange(P.start,P.end):'',R.length+' Halte',fmt(total)+' km'].filter(Boolean).join(' · ');
   const ent=Object.entries(per).filter(([,v])=>v>0);
   $('mix').innerHTML=ent.map(([k,v])=>'<span style="width:'+(v/total*100)+'%;background:'+MODES[k][1]+'"></span>').join('');
   $('mixl').innerHTML=ent.map(([k,v])=>'<span><i style="background:'+MODES[k][1]+'"></i>'+MODES[k][0]+' '+fmt(v)+' km</span>').join('');
