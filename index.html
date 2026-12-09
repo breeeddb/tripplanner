@@ -163,6 +163,10 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 .pit .whoc{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);margin-left:6px;white-space:nowrap}
 .x2{border:0;background:none;color:var(--mute);min-width:34px;min-height:34px;font-size:18px}
 .ptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nform{display:grid;gap:8px;margin:10px 0 14px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.nform input,.nform textarea{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px}.nform input{min-height:42px}.nform textarea{resize:vertical;min-height:96px;line-height:1.4}.nform .ok{justify-self:start}.nform .row{display:flex;gap:8px;flex-wrap:wrap}
+.note{position:relative;margin:0 0 10px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.note.npin{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}.note h3{margin:0 0 4px;font-size:16px;padding-right:8px;display:flex;gap:6px;align-items:baseline}.note h3 .pn{font-size:12px;color:var(--acc);font-weight:700}.note .nb{font-size:15px;line-height:1.45;overflow-wrap:anywhere}.note .nb p{margin:0 0 6px}.note .nb ul{margin:2px 0 6px;padding-left:20px}.note .nb li{margin:2px 0}.note .nb a{color:var(--acc)}.note .meta{margin-top:4px}
+.ntools{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.ntools button{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer}.ntools button.del{color:#b3261e}
+#vNotes .empty{padding:18px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
 .expbox{width:min(760px,100%)}.exopt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}.exopt label{display:grid;gap:4px;font-size:14px;font-weight:600}.exopt select{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}.exopt .exck{display:flex;align-items:center;gap:8px;font-weight:500}
 .expdoc{border:1px solid var(--line);border-radius:12px;padding:18px 20px;max-height:56dvh;overflow:auto;background:#fff;color:#1b1b1b}
 .pdoc{font:14px/1.45 Inter,system-ui,sans-serif;color:#1b1b1b;text-align:left}.pdoc section{margin:0;padding:0;background:none;box-shadow:none;border:0}.pdoc h1{font-size:22px;margin:0}.pdoc .sub{color:#555;font-size:13px;margin:2px 0 14px}.pdoc .xh{font-size:15px;font-weight:700;margin:16px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--c,#333);display:flex;align-items:center;gap:8px;break-after:avoid}.pdoc .xh .cn{margin-left:auto;font-size:12px;color:#666;font-weight:500}.pdoc ul{list-style:none;margin:0;padding:0}.pdoc li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid #eee;break-inside:avoid}.pdoc .bx{width:15px;height:15px;border:1.6px solid #333;border-radius:3px;margin-top:2px;display:grid;place-items:center;font-size:12px;line-height:1;font-weight:800}.pdoc .q{font-weight:800}.pdoc .w{color:#555;font-size:12.5px}.pdoc .w .o{color:#9a6400;font-weight:700}.pdoc .l{font-size:12px;color:#2a64c9;word-break:break-all}.pdoc .l a{color:inherit}.pdoc .xpr .xh{--c:#d8432b;color:#b8321e}.pdoc .foot{margin-top:16px;font-size:11.5px;color:#777}
@@ -370,7 +374,7 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
       <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden>Trip-Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps">Google Maps ↗</a></div>
     </div>
   </header>
-  <nav class="tabs" id="tabs"><button data-tab="info">Info</button><button data-tab="route" class="on">Route</button><button data-tab="pack">Packliste<small id="packCount"></small></button><button data-tab="crew">Crew<small id="crewCount"></small></button></nav>
+  <nav class="tabs" id="tabs"><button data-tab="info">Info</button><button data-tab="route" class="on">Route</button><button data-tab="pack">Packliste<small id="packCount"></small></button><button data-tab="notes">Notizen<small id="noteCount"></small></button><button data-tab="crew">Crew<small id="crewCount"></small></button></nav>
   <div class="scroll" id="scroll">
     <div id="banner"></div><div id="hello"></div>
 
@@ -396,6 +400,19 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
     <section id="vCrew" hidden>
       <div class="sec"><h2>Mitreisende</h2><button class="ib" id="crewEdit" hidden>Namen bearbeiten</button></div>
       <ul class="crew" id="crewList"></ul>
+    </section>
+
+    <section id="vNotes" hidden>
+      <div class="sec"><h2>Notizen &amp; Infos</h2></div>
+      <p class="meta" id="nHint"></p>
+      <form class="nform" id="nAdd" novalidate hidden>
+        <input id="nTitle" maxlength="100" placeholder="Überschrift (optional), z. B. Fähre Bodø" aria-label="Überschrift">
+        <textarea id="nText" rows="4" maxlength="4000" placeholder="Infos und Stichpunkte – jede Zeile mit „- “ wird ein Aufzählungspunkt" aria-label="Notiz"></textarea>
+        <div class="links" id="nLinks"></div>
+        <label class="pprio" id="nPinL"><input type="checkbox" id="nPin"> Oben anheften</label>
+        <button class="ok" type="submit">Notiz hinzufügen</button>
+      </form>
+      <div id="nList"></div>
     </section>
 
     <section id="vPack" hidden>
@@ -688,7 +705,10 @@ function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:Strin
   if(o.start&&o.end&&o.end<o.start)o.end=o.start;
   for(const s of Array.isArray(p.stops)?p.stops:[]){if(!s||!s.name||!isFinite(s.lat)||!isFinite(s.lng))continue;
     o.stops.push({id:String(s.id||nid('s')).slice(0,40),name:String(s.name).slice(0,80),lat:+s.lat,lng:+s.lng,role:ROLES[s.role]?s.role:'stop',mode:MODES[s.mode]?s.mode:'train',nights:Math.max(0,+s.nights||0),desc:String(s.desc||'').slice(0,1500),by:String(s.by||'').slice(0,30),order:s.order==null||s.sug?null:+s.order,sug:!!s.sug||s.order==null,arr:okD(s.arr)?s.arr:'',dep:okD(s.dep)?s.dep:'',num:String(s.num||'').slice(0,40),tdep:/^\d{2}:\d{2}$/.test(s.tdep||'')?s.tdep:'',tarr:/^\d{2}:\d{2}$/.test(s.tarr||'')?s.tarr:'',byUid:String(s.byUid||'').slice(0,64),via:(Array.isArray(s.via)?s.via:[]).map(v=>Array.isArray(v)?v:v&&typeof v==='object'?[v.la,v.lo]:null).filter(v=>v&&isFinite(v[0])&&isFinite(v[1])).slice(0,25).map(v=>[+(+v[0]).toFixed(5),+(+v[1]).toFixed(5)]),u:+s.u||0})}
-  for(const c of Array.isArray(p.comments)?p.comments:[]){if(c&&c.text&&c.t)o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:String(c.t).slice(0,40),who:String(c.who||'').slice(0,30),text:String(c.text).slice(0,800),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)})}
+  for(const c of Array.isArray(p.comments)?p.comments:[]){if(!c||!c.t)continue;
+    if(c.t==='#note'){if(!c.text&&!c.title)continue;o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:'#note',who:String(c.who||'').slice(0,30),text:String(c.text||'').slice(0,4000),title:String(c.title||'').slice(0,100),pin:!!c.pin,ord:+c.ord||+c.at||0,at:+c.at||0,byUid:String(c.byUid||'').slice(0,64),
+      links:(Array.isArray(c.links)?c.links:[]).map(v=>v&&typeof v==='object'?{u:String(v.u||''),n:String(v.n||'').trim().slice(0,40)}:null).filter(v=>v&&/^https:\/\/\S+$/.test(v.u)).slice(0,6)});continue}
+    if(c.text)o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:String(c.t).slice(0,40),who:String(c.who||'').slice(0,30),text:String(c.text).slice(0,800),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)})}
   for(const k of Array.isArray(p.pack)?p.pack:[]){if(!k||!k.text)continue;const c0=PCMAP[k.cat]||k.cat;
     const whos=(Array.isArray(k.whos)?k.whos:k.who?[k.who]:[]).map(x=>String(x).slice(0,30)).filter(Boolean).slice(0,30);
     o.pack.push({id:String(k.id||nid('k')).slice(0,40),text:String(k.text).slice(0,80),cat:PCATS.includes(c0)?c0:'',prio:!!k.prio,whos:[...new Set(whos)],qty:Math.min(99,Math.max(1,Math.round(+k.qty||1))),cnt:Object.fromEntries([...new Set(whos)].filter(n=>n!=='?'&&k.cnt&&k.cnt[n]!=null).map(n=>[n,Math.min(99,Math.max(1,Math.round(+k.cnt[n]||1)))])),links:[...(Array.isArray(k.links)?k.links:[]),k.link].map(v=>typeof v==='string'?{u:v,n:''}:v&&typeof v==='object'?{u:String(v.u||''),n:String(v.n||'').trim().slice(0,40)}:null).filter((v,i,a)=>v&&/^https:\/\/\S+$/.test(v.u)&&a.findIndex(w=>w&&w.u===v.u)===i).map(v=>({u:v.u.slice(0,400),n:v.n})).slice(0,6),by:String(k.by||'').slice(0,30),byUid:String(k.byUid||'').slice(0,64),u:+k.u||0})}
@@ -799,10 +819,10 @@ const poiL=L.layerGroup().addTo(map);let poiCtl,poiT,poiKey='',poiData=[];
 function poiOf(e){const t=e.tags||{};let v=null;for(const k of['amenity','shop','railway','tourism','leisure','natural','historic']){if(t[k]&&PGK[t[k]]){v=t[k];break}}
   if(!v&&t.historic)v='attraction';if(!v)return null;const g=PGK[v]||'sight',la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;if(la==null)return null;
   return{id:e.type+e.id,name:t.name||t['name:de']||PKIND[v]||'',kind:PKIND[v]||v,g,lat:la,lng:lo,addr:[t['addr:street']&&(t['addr:street']+(t['addr:housenumber']?' '+t['addr:housenumber']:'')),t['addr:city']].filter(Boolean).join(', '),hours:t.opening_hours||'',web:t.website||t['contact:website']||'',cuisine:t.cuisine||''}}
-const OVP=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];let ovpI=0;
-async function overpass(body,signal){let err;for(let n=0;n<OVP.length;n++){const i=(ovpI+n)%OVP.length,ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000),off=()=>ac.abort();if(signal){if(signal.aborted)throw{name:'AbortError'};signal.addEventListener('abort',off)}
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.openstreetmap.fr/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];let ovpI=0;
+async function overpass(body,signal,rounds=1){let err;for(let rd=0;rd<rounds;rd++){if(rd)await new Promise(r=>setTimeout(r,rd*3000));for(let n=0;n<OVP.length;n++){const i=(ovpI+n)%OVP.length,ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000),off=()=>ac.abort();if(signal){if(signal.aborted)throw{name:'AbortError'};signal.addEventListener('abort',off)}
     try{const r=await fetch(OVP[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(body),signal:ac.signal});if(!r.ok)throw new Error(r.status);const j=await r.json();ovpI=i;return j.elements||[]}
-    catch(e){if(signal&&signal.aborted)throw{name:'AbortError'};err=e}finally{clearTimeout(tm);if(signal)signal.removeEventListener('abort',off)}}throw err||new Error('overpass')}
+    catch(e){if(signal&&signal.aborted)throw{name:'AbortError'};err=e}finally{clearTimeout(tm);if(signal)signal.removeEventListener('abort',off)}}}throw err||new Error('overpass')}
 const POIZ=13.5;let poiBox=null;const poiSt=t=>{const e=$('poiSt');if(e){e.textContent=t;e.hidden=!t}};
 function bboxStr(b){return b.getSouth().toFixed(4)+','+b.getWest().toFixed(4)+','+b.getNorth().toFixed(4)+','+b.getEast().toFixed(4)}
 function poiPopup(x){return'<div class="pp"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.kind)+(x.cuisine?' · '+esc(x.cuisine.replace(/;/g,', ')):'')+'</span>'+(x.addr?'<span class="meta">'+esc(x.addr)+'</span>':'')+(x.hours?'<span class="meta">Öffnungszeiten: '+esc(x.hours)+'</span>':'')+(/^https:\/\//.test(x.web)?'<span class="meta"><a href="'+esc(x.web)+'" target="_blank" rel="noopener">Webseite ↗</a></span>':'')+(P?'<button class="ok" style="margin-top:8px" data-addpoi="'+esc(x.id)+'">'+(HOST?'Als Punkt übernehmen':'Vorschlagen')+'</button>':'')+'</div>'}
@@ -830,7 +850,7 @@ const catChips=()=>'<div class="rh">In der Nähe suchen</div><div class="cats">'
 
 /* ---------- Routen: echte Strecken aus OpenStreetMap ---------- */
 const RC=store.get('nordwaerts-routes',{});
-const rkey=(a,b,m)=>(m==='ferry'?'f2':m)+'|'+[a,...(a.via||[]).map(v=>({lat:v[0],lng:v[1]})),b].map(p=>(+p.lat).toFixed(4)+','+(+p.lng).toFixed(4)).join('|');
+const rkey=(a,b,m)=>(m==='ferry'?'f3':m)+'|'+[a,...(a.via||[]).map(v=>({lat:v[0],lng:v[1]})),b].map(p=>(+p.lat).toFixed(4)+','+(+p.lng).toFixed(4)).join('|');
 const legPts=(a,b)=>[{lat:a.lat,lng:a.lng},...(a.via||[]).map(v=>({lat:v[0],lng:v[1]})),{lat:b.lat,lng:b.lng}];
 const kmBetween=(a,b)=>{const R=6371,t=Math.PI/180,dl=(b.lat-a.lat)*t,dg=(b.lng-a.lng)*t,x=Math.sin(dl/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
 function arc(a,b){const pts=[],dx=b.lng-a.lng,dy=b.lat-a.lat,c=[(a.lat+b.lat)/2-dx*.09,(a.lng+b.lng)/2+dy*.18];for(let t=0;t<=1.001;t+=.05)pts.push([(1-t)**2*a.lat+2*(1-t)*t*c[0]+t*t*b.lat,(1-t)**2*a.lng+2*(1-t)*t*c[1]+t*t*b.lng]);return pts}
@@ -850,7 +870,7 @@ function heapq(){const h=[];return{push(d,k){h.push([d,k]);let i=h.length-1;whil
 async function ferrySeg(a,b){const d=kmBetween(a,b);
   for(const R of[25000,60000]){
     const q='[out:json][timeout:30];(way["route"="ferry"](around:'+R+','+a.lat.toFixed(4)+','+a.lng.toFixed(4)+');way["route"="ferry"](around:'+R+','+b.lat.toFixed(4)+','+b.lng.toFixed(4)+');)->.w;(.w;rel(bw.w)["route"="ferry"];)->.r;(.w;way(r.r);)->.all;.all out geom;';
-    let els;try{els=await overpass(q)}catch(e){if(R===60000)throw e;continue}
+    let els;try{els=await overpass(q,null,3)}catch(e){throw e}
     const ways=els.filter(e=>e.type==='way'&&e.geometry&&e.geometry.length>1&&(!e.tags||e.tags.route==='ferry'));if(!ways.length)continue;
     const G=new Map(),pos=new Map(),K=p=>p.lat.toFixed(5)+','+p.lon.toFixed(5),add=(x,y,km)=>{if(!G.has(x))G.set(x,[]);G.get(x).push([y,km])},ends=new Set();
     for(const wy of ways){const g=wy.geometry.filter(Boolean);for(let i=0;i<g.length;i++){const k=K(g[i]);pos.set(k,{lat:g[i].lat,lng:g[i].lon});if(i){const k0=K(g[i-1]),km=kmBetween(pos.get(k0),pos.get(k));add(k0,k,km);add(k,k0,km)}}ends.add(K(g[0]));ends.add(K(g[g.length-1]))}
@@ -859,11 +879,11 @@ async function ferrySeg(a,b){const d=kmBetween(a,b);
     if(!starts.length||!goals.size)continue;
     const dist=new Map(),prev=new Map(),H=heapq();for(const[k,x]of starts){const c=x*LAND;if(c<(dist.get(k)??1e18)){dist.set(k,c);H.push(c,k)}}
     let best=null,bc=1e18;
-    while(H.size){const[du,u]=H.pop();if(du>(dist.get(u)??1e18)||du>=bc)continue;if(goals.has(u)&&!starts.some(s=>s[0]===u)){const c=du+goals.get(u)*LAND;if(c<bc){bc=c;best=u}}
+    while(H.size){const[du,u]=H.pop();if(du>(dist.get(u)??1e18)||du>=bc)continue;if(goals.has(u)&&prev.has(u)){const c=du+goals.get(u)*LAND;if(c<bc){bc=c;best=u}}
       for(const[v,km]of G.get(u)||[]){const nd=du+km;if(nd<(dist.get(v)??1e18)){dist.set(v,nd);prev.set(v,u);H.push(nd,v)}}}
     if(!best)continue;
     const path=[best];while(prev.has(path[path.length-1]))path.push(prev.get(path[path.length-1]));path.reverse();
-    if(kmBetween(pos.get(path[0]),pos.get(best))<Math.min(2,d*.3))continue;
+    if(kmBetween(pos.get(path[0]),pos.get(best))<Math.min(1.5,d*.3))continue;
     const P2=[[a.lat,a.lng],...path.map(k=>[pos.get(k).lat,pos.get(k).lng]),[b.lat,b.lng]];let km=0;for(let i=1;i<P2.length;i++)km+=kmBetween({lat:P2[i-1][0],lng:P2[i-1][1]},{lat:P2[i][0],lng:P2[i][1]});
     return{pts:P2,km,port:[kmBetween(a,pos.get(path[0])),kmBetween(b,pos.get(best))]}}
   throw new Error('keine Fährlinie')}
@@ -873,7 +893,7 @@ async function brouter(a,b,prof){const r=await fetch('https://brouter.de/brouter
   if(!r.ok)throw new Error('brouter '+r.status);const j=await r.json();const f=j.features&&j.features[0];if(!f)throw new Error('brouter leer');
   return{pts:f.geometry.coordinates.map(c=>[c[1],c[0]]),km:(+f.properties['track-length']||0)/1000}}
 async function midPoint(a,b,prof){const m={lat:(a.lat+b.lat)/2,lng:(a.lng+b.lng)/2};if(prof!=='rail')return m;
-  for(const R of[60000,150000]){try{const els=await overpass('[out:json][timeout:20];node[railway~"^(station|halt)$"](around:'+R+','+m.lat.toFixed(4)+','+m.lng.toFixed(4)+');out 60;');
+  for(const R of[60000,150000]){try{const els=await overpass('[out:json][timeout:20];node[railway~"^(station|halt)$"](around:'+R+','+m.lat.toFixed(4)+','+m.lng.toFixed(4)+');out 60;',null,3);
       const c=els.filter(e=>e.lat!=null).map(e=>({lat:e.lat,lng:e.lon,d:kmBetween(m,{lat:e.lat,lng:e.lon})+.6*Math.abs(kmBetween(a,{lat:e.lat,lng:e.lon})-kmBetween(b,{lat:e.lat,lng:e.lon}))})).sort((x,y)=>x.d-y.d)[0];
       if(c)return{lat:c.lat,lng:c.lng}}catch(e){}}
   return null}
@@ -882,16 +902,16 @@ async function brSeg(a,b,prof,depth){const d=kmBetween(a,b);
   const mid=await midPoint(a,b,prof);if(!mid)throw new Error('kein Zwischenpunkt');
   const r1=await brSeg(a,mid,prof,depth+1),r2=await brSeg(mid,b,prof,depth+1);return{pts:r1.pts.concat(r2.pts.slice(1)),km:r1.km+r2.km}}
 async function pump(){if(running)return;running=true;
-  while(queue.length){const[k,pts,m]=queue.shift();try{const r=await fetchRoute(pts,m);RC[k]={p:thin(r.pts.map(x=>[+x[0].toFixed(5),+x[1].toFixed(5)]),1200),km:r.km,ok:1,...(r.port?{port:r.port.map(x=>+x.toFixed(1))}:{})}}catch(e){RC[k]={fail:Date.now()}}
+  while(queue.length){const[k,pts,m]=queue.shift();try{const r=await fetchRoute(pts,m);RC[k]={p:thin(r.pts.map(x=>[+x[0].toFixed(5),+x[1].toFixed(5)]),1200),km:r.km,ok:1,...(r.port?{port:r.port.map(x=>+x.toFixed(1))}:{})}}catch(e){RC[k]={fail:Date.now(),...(/keine Fährlinie|kein Zwischenpunkt|brouter (4|leer)|no route/.test(e&&e.message||'')?{}:{soft:1})};if(RC[k].soft)setTimeout(()=>{if(view==='trip')render()},61000)}
     busy.delete(k);store.set('nordwaerts-routes',RC);render();await new Promise(r=>setTimeout(r,400))}
   running=false}
 function leg(a,b,m,noFetch){const k=rkey(a,b,m),L3=legPts(a,b);let straight=0;for(let i=1;i<L3.length;i++)straight+=kmBetween(L3[i-1],L3[i]);
   const arcs=()=>{const o=[];for(let i=1;i<L3.length;i++)o.push(...arc(L3[i-1],L3[i]));return o};
   if(m==='flight')return{pts:arcs(),km:straight,real:false,note:'Flugbogen'};
   const c=RC[k];if(c&&c.ok)return{pts:c.p,km:c.km,real:true,note:m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute'+(c.port&&Math.max(...c.port)>=1.5?' · Anleger '+c.port.map(x=>x<1.5?'direkt':Math.round(x)+' km entfernt').join(' / '):''):m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg'};
-  if(!noFetch&&!(c&&c.fail&&Date.now()-c.fail<(m==='ferry'?36e5:3e5))&&!busy.has(k)){busy.add(k);queue.push([k,L3,m]);setTimeout(pump,0)}
-  if(m==='ferry')return{pts:L3.length>2?L3.map(p=>[p.lat,p.lng]):arcs(),km:straight*1.05,real:false,note:busy.has(k)?'Fährroute wird gesucht …':'Keine Fährlinie gefunden – ungefähre Strecke'+(L3.length>2?' über Blindpunkte':'')+(HOST?'. Tipp: Punkte direkt an die Fähranleger setzen.':'')};
-  return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:busy.has(k)?'Strecke wird berechnet …'+(straight>450?' (lange Strecke, kann etwas dauern)':''):'Keine Strecke gefunden – Luftlinie'+(m==='train'&&HOST?'. Tipp: einen Blindpunkt an einem Bahnhof unterwegs setzen.':''),warn:!busy.has(k)}}
+  if(!noFetch&&!(c&&c.fail&&Date.now()-c.fail<(c.soft?6e4:m==='ferry'?36e5:3e5))&&!busy.has(k)){busy.add(k);queue.push([k,L3,m]);setTimeout(pump,0)}
+  if(m==='ferry')return{pts:L3.length>2?L3.map(p=>[p.lat,p.lng]):arcs(),km:straight*1.05,real:false,note:busy.has(k)?'Fährroute wird gesucht …':c&&c.soft?'Kartendienst gerade überlastet – neuer Versuch in einer Minute':'Keine Fährlinie gefunden – ungefähre Strecke'+(L3.length>2?' über Blindpunkte':'')+(HOST?'. Tipp: Punkte direkt an die Fähranleger setzen.':'')};
+  return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:busy.has(k)?'Strecke wird berechnet …'+(straight>450?' (lange Strecke, kann etwas dauern)':''):c&&c.soft?'Routendienst gerade nicht erreichbar – neuer Versuch in einer Minute':'Keine Strecke gefunden – Luftlinie'+(m==='train'&&HOST?'. Tipp: einen Blindpunkt an einem Bahnhof unterwegs setzen.':''),warn:!busy.has(k)}}
 
 /* ---------- Suche ---------- */
 let sTimer,sCtl,sHits=[],sIdx=-1,foundHit=null;
@@ -1157,6 +1177,39 @@ $('expPrint').onclick=()=>{$('printArea').innerHTML=expHtml(...expCur());const t
 $('expCopy').onclick=async()=>{const t=expText(...expCur());try{await navigator.clipboard.writeText(t);toast('Packliste als Text kopiert – z. B. in WhatsApp einfügen')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Packliste kopiert')}catch(_){toast('Kopieren ging nicht')}a.remove()}};
 $('expShare').onclick=async()=>{const t=expText(...expCur());if(navigator.share){try{await navigator.share({title:'Packliste '+P.title,text:t})}catch(e){}}else $('expCopy').click()};
 $('expDlg').addEventListener('click',e=>{if(e.target.id==='expDlg')$('expDlg').classList.remove('show')});
+/* ---------- Notizen ---------- */
+let nEdit=null;
+function noteBody(t){const lk=x=>esc(x).replace(/https?:\/\/[^\s<]+/g,u=>'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>');let h='',ul=false;
+  for(const line of String(t).split('\n')){const m=line.match(/^\s*[-•*–]\s+(.*)$/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+lk(m[1])+'</li>';continue}if(ul){h+='</ul>';ul=false}if(line.trim())h+='<p>'+lk(line)+'</p>'}
+  return h+(ul?'</ul>':'')}
+function noteForm(n){return'<form class="nform" data-nform="'+esc(n.id)+'" novalidate><input class="ft" maxlength="100" value="'+esc(n.title)+'" placeholder="Überschrift (optional)" aria-label="Überschrift"><textarea class="fx" rows="5" maxlength="4000" aria-label="Notiz">'+esc(n.text)+'</textarea><div class="links" id="neLinks"></div><label class="pprio"><input type="checkbox" class="fp"'+(n.pin?' checked':'')+'> Oben anheften</label><div class="row"><button class="ok" type="submit">Speichern</button><button class="no" type="button" data-ncancel>Abbrechen</button></div></form>'}
+const notesOf=t=>(t&&t.comments||[]).filter(c=>c.t==='#note').sort((a,b)=>(b.pin-a.pin)||(a.ord-b.ord));
+function renderNotes(){if(!P)return;const N=notesOf(P);$('nAdd').hidden=false;$('nPinL').hidden=!HOST;
+  $('nHint').textContent=HOST?'Infos, Stichpunkte und Links unabhängig von der Karte – z. B. Tickets, Zugänge, Notfallnummern. Alle können Notizen hinzufügen, ändern und löschen kannst nur du.':'Infos und Stichpunkte für die Reise. Du kannst Notizen hinzufügen – ändern oder löschen kann sie nur '+(P.host||'der Host')+'.';
+  const L2=N;
+  $('nList').innerHTML=L2.length?L2.map(n=>{if(nEdit===n.id&&HOST)return'<div class="note">'+noteForm(n)+'</div>';const i=L2.indexOf(n),up=i>0&&L2[i-1].pin===n.pin,dn=i<L2.length-1&&L2[i+1].pin===n.pin;
+    return'<article class="note'+(n.pin?' npin':'')+'">'+(n.title?'<h3>'+esc(n.title)+(n.pin?'<span class="pn">angeheftet</span>':'')+'</h3>':n.pin?'<h3><span class="pn">angeheftet</span></h3>':'')+'<div class="nb">'+noteBody(n.text)+'</div>'+(n.who?'<div class="meta">von '+(n.who===me?'dir':esc(n.who))+'</div>':'')+
+      (n.links.length?'<span class="plinks">'+n.links.map(l=>'<a class="plink" href="'+esc(l.u)+'" target="_blank" rel="noopener" title="'+esc(l.u)+'">↗ <span>'+esc(l.n||linkLbl(l.u).trim())+'</span></a>').join('')+'</span>':'')+
+      (HOST?'<div class="ntools"><button type="button" data-nedit="'+esc(n.id)+'">✎ Bearbeiten</button><button type="button" data-npin="'+esc(n.id)+'">'+(n.pin?'Lösen':'Anheften')+'</button><button type="button" data-nup="'+esc(n.id)+'" aria-label="Nach oben"'+(up?'':' disabled')+'>↑</button><button type="button" data-ndn="'+esc(n.id)+'" aria-label="Nach unten"'+(dn?'':' disabled')+'>↓</button><button type="button" class="del" data-ndel="'+esc(n.id)+'">Löschen</button></div>':'')+'</article>'}).join('')
+    :'<div class="empty">Noch keine Notizen. Schreib oben die erste.</div>';
+  if(nEdit){const n=N.find(x=>x.id===nEdit);if(n&&$('neLinks'))linkBox('neLinks',n.links)}
+}
+const saveNotes=()=>{save();renderNotes()};
+linkBox('nLinks',[]);
+$('nAdd').addEventListener('submit',e=>{e.preventDefault();if(!P)return;if(!me&&!HOST){askName();return}const title=$('nTitle').value.trim(),text=$('nText').value.trim(),links=readLinks('nLinks');
+  if(links===null){toast('Ein Link fehlt oder sieht nicht richtig aus – er muss mit https:// beginnen');return}if(!title&&!text){toast('Schreib eine Überschrift oder einen Text');$('nText').focus();return}
+  const now=Date.now();P.comments.push({id:nid('c'),t:'#note',who:me,title,text,links,pin:HOST&&$('nPin').checked,ord:now,at:now,byUid:FB?FB.uid:''});$('nTitle').value='';$('nText').value='';$('nPin').checked=false;linkBox('nLinks',[]);saveNotes();toast('Notiz gespeichert')});
+$('vNotes').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const lb=t.closest('.links');
+  if(lb&&(t.dataset.ladd!=null||t.dataset.lx!=null)){e.stopPropagation();const v=linkVals(lb.id);if(t.dataset.ladd!=null){v.push({u:'',n:''});linkBox(lb.id,v)}else{v.splice(+t.dataset.lx,1);linkBox(lb.id,v)}return}
+  if(!HOST||!P)return;const N=notesOf(P),d=t.dataset,f=id=>N.findIndex(x=>x.id===id);
+  if(d.nedit){nEdit=d.nedit;renderNotes();const fx=document.querySelector('[data-nform] .fx');fx&&fx.focus()}
+  else if(d.ncancel!=null){nEdit=null;renderNotes()}
+  else if(d.npin){const n=N[f(d.npin)];n.pin=!n.pin;saveNotes()}
+  else if(d.nup||d.ndn){const i=f(d.nup||d.ndn),j=d.nup?i-1:i+1;if(i<0||j<0||j>=N.length||N[i].pin!==N[j].pin)return;N.forEach((n,k)=>n.ord=k);[N[i].ord,N[j].ord]=[N[j].ord,N[i].ord];saveNotes()}
+  else if(d.ndel){const i=f(d.ndel);if(i<0)return;if(!confirm('Notiz „'+(N[i].title||N[i].text.slice(0,40))+'“ löschen?'))return;P.comments=P.comments.filter(c=>c.id!==N[i].id);P.gone.push(N[i].id);saveNotes();toast('Notiz gelöscht')}});
+$('nList').addEventListener('submit',e=>{const fm=e.target.closest('[data-nform]');if(!fm)return;e.preventDefault();if(!HOST)return;const n=notesOf(P).find(x=>x.id===fm.dataset.nform);if(!n)return;
+  const title=fm.querySelector('.ft').value.trim(),text=fm.querySelector('.fx').value.trim(),links=readLinks('neLinks');if(links===null){toast('Ein Link fehlt oder sieht nicht richtig aus – er muss mit https:// beginnen');return}
+  if(!title&&!text){toast('Schreib eine Überschrift oder einen Text');return}Object.assign(n,{title,text,links,pin:fm.querySelector('.fp').checked});nEdit=null;saveNotes();toast('Notiz gespeichert')});
 $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);renderPack()}};
 
 /* ---------- Trip-Übersicht und Einstellungen ---------- */
@@ -1221,8 +1274,8 @@ function render(){
   $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||ASHOST||tv;
   $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',viaFor===BLIND);$('blindBtn').textContent=viaFor===BLIND?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
   if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Nordwärts – Reiseplaner';
-    $('vRoute').hidden=$('vPack').hidden=$('vCrew').hidden=$('vInfo').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
-  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
+    $('vRoute').hidden=$('vPack').hidden=$('vNotes').hidden=$('vCrew').hidden=$('vInfo').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
+  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vNotes').hidden=tab!=='notes';if(tab==='notes')renderNotes();{const nn=P?notesOf(P).length:0;$('noteCount').textContent=nn?' '+nn:''}$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   $('setBtn').hidden=!HOST;$('crewView').hidden=!(HOST&&FB);if(HOST&&FB)$('crewView').href='index.html?trip='+encodeURIComponent(P.id);$('shareBtn').textContent=HOST?'Teilen':'An '+(P.host||'Host')+' schicken';$('shareBtn').hidden=!HOST&&!!FB;
   const R=route(),SG=sugs().sort((a,b)=>(a.u||0)-(b.u||0)),cc=id=>P.comments.filter(c=>c.t===id).length;
