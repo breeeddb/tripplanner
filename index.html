@@ -163,6 +163,7 @@ li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-
 .pit .whoc{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);margin-left:6px;white-space:nowrap}
 .x2{border:0;background:none;color:var(--mute);min-width:34px;min-height:34px;font-size:18px}
 .ptools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cqrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:6px 0 4px;font-weight:600}.cqrow .stp b{min-width:36px;font-size:18px}
 .pacts .claim,.pacts .unclaim{min-height:32px;padding:0 11px;border-radius:16px;font:inherit;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}.pacts .claim{border:0;background:#1f6a48;color:#fff}.pacts .claim:hover{background:#17543a}.pacts .unclaim{border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .todobar{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:var(--acc);color:#fff;font:inherit;font-size:15.5px;font-weight:700;text-align:left;cursor:pointer}.todobar[hidden]{display:none}.todobar .tn{display:grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:#fff;color:var(--acc);font-weight:800}.todobar .ar{margin-left:auto;font-size:20px}.todobar.done{background:color-mix(in srgb,#1f8a5c 16%,var(--card));color:var(--okfg)}.todobar.done .tn{background:#1f8a5c;color:#fff}
 .tdi{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.tdi .ti{grid-row:span 3;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acct);font-weight:800;font-size:17px}.tdi.ping .ti{background:var(--acc);color:#fff}.tdi b{font-size:15.5px}.tdi .meta{font-size:13.5px}.tdi .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.tdi .row button{min-height:34px;padding:0 12px;border-radius:17px;font-size:13.5px}.tdempty{padding:22px 8px;text-align:center;color:var(--okfg);font-weight:600}
@@ -538,6 +539,12 @@ body.fs{overflow:hidden}body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-
   </div>
 </div>
 <div id="printArea" aria-hidden="true"></div>
+<div class="dlg" id="cqDlg" role="dialog" aria-modal="true" aria-labelledby="cqT">
+  <div class="box"><h2 id="cqT">Mitbringen</h2><p id="cqP"></p>
+    <div class="cqrow"><span>Wie viele bringst du mit?</span><span class="stp"><button type="button" id="cqMinus" aria-label="Weniger">−</button><b id="cqNum">1</b><button type="button" id="cqPlus" aria-label="Mehr">+</button></span><small class="meta" id="cqMax"></small></div>
+    <div class="btns"><button type="button" class="rm" id="cqOut">Austragen</button><button type="button" class="no" id="cqNo">Abbrechen</button><button type="button" class="ok" id="cqOk">Ich bring 1× mit</button></div>
+  </div>
+</div>
 <div class="dlg" id="todoDlg" role="dialog" aria-modal="true" aria-labelledby="tdT">
   <div class="box"><h2 id="tdT">Deine To-dos</h2><p class="meta" id="tdSub"></p><div id="tdList"></div><div class="btns"><button type="button" class="ok" id="tdClose">Schließen</button></div></div>
 </div>
@@ -1168,17 +1175,32 @@ $('ckOk').onclick=()=>{$('chkDlg').classList.remove('show');if(!ckId||!P)return;
 $('ckNo').onclick=()=>{$('chkDlg').classList.remove('show');ckId=null};
 $('chkDlg').addEventListener('click',e=>{if(e.target.id==='chkDlg'){$('chkDlg').classList.remove('show');ckId=null}});
 function claimBtn(k){if(!me)return'';const l=leftOf(k),mine=named(k.whos).includes(me);
-  if(l>0)return'<button type="button" class="claim" data-claim="'+esc(k.id)+'" title="Trag dich als Mitbringer ein">'+(k.qty>1?'Ich bring '+l+'× mit':'Ich bring’s mit')+'</button>';
-  if(mine&&!HOST)return'<button type="button" class="unclaim" data-unclaim="'+esc(k.id)+'" title="Nicht mehr mitbringen">Doch nicht</button>';return''}
-function claim(id,on){const k=P.pack.find(x=>x.id===id);if(!k||!me)return;const before=JSON.parse(JSON.stringify(k));
-  if(on){const l=leftOf(k);if(l<=0)return;const had=named(k.whos).includes(me),old=had?cntOf(k,me):0,w=named(k.whos);if(!had)w.push(me);if(k.qty>1){const c={};for(const n of w)c[n]=n===me?old+l:cntOf(k,n);k.cnt=c}k.whos=w}
-  else{const w=named(k.whos).filter(n=>n!==me);if(k.cnt)delete k.cnt[me];k.whos=w.length?w:[OPEN];if(!w.length)k.cnt={}}
-  k.u=Date.now();const msg=on?'Super – du bringst „'+k.text+'“ mit':'Du bist bei „'+k.text+'“ ausgetragen';
+  if(k.qty>1){if(mine)return'<button type="button" class="unclaim" data-cqty="'+esc(k.id)+'" title="Deine Anzahl ändern">Du: '+cntOf(k,me)+'× · ändern</button>';
+    if(l>0)return'<button type="button" class="claim" data-cqty="'+esc(k.id)+'" title="Trag dich als Mitbringer ein">Ich bring’s mit</button>';return''}
+  if(l>0)return'<button type="button" class="claim" data-claim="'+esc(k.id)+'" title="Trag dich als Mitbringer ein">Ich bring’s mit</button>';
+  if(mine)return'<button type="button" class="unclaim" data-unclaim="'+esc(k.id)+'" title="Nicht mehr mitbringen">Doch nicht</button>';return''}
+function claim(id,on){const k=P.pack.find(x=>x.id===id);if(!k)return;setMine(k,on?(k.qty>1?leftOf(k):1):0)}
+function setMine(k,n){if(!k||!me)return;const before=JSON.parse(JSON.stringify(k)),had=named(k.whos).includes(me);
+  if(n>0){const w=named(k.whos);if(!had)w.push(me);if(k.qty>1){const c={};for(const x of w)c[x]=x===me?n:cntOf(k,x);k.cnt=c}k.whos=w}
+  else{const w=named(k.whos).filter(x=>x!==me);const c={...(k.cnt||{})};delete c[me];k.cnt=k.qty>1&&w.length?c:{};k.whos=w.length?w:[OPEN]}
+  k.u=Date.now();const msg=n>0?'Super – du bringst '+(k.qty>1?n+'× ':'')+'„'+k.text+'“ mit':'Du bist bei „'+k.text+'“ ausgetragen';
   if(FB&&!HOST){const path='trips/'+P.id+'/pack/'+k.id,j=JSON.stringify(k);SYN.set(path,j);persist();render();
     FB.db.doc(path).set(JSON.parse(j)).then(()=>toast(msg)).catch(e=>{Object.assign(k,before);for(const x of Object.keys(k))if(!(x in before))delete k[x];SYN.delete(path);persist();render();
       toast(e&&e.code==='permission-denied'?'Das geht erst, wenn '+(P.host||'der Host')+' die neuen Datenbank-Regeln eingetragen hat.':'Speichern fehlgeschlagen – bitte Internetverbindung prüfen.')})}
   else{save();toast(msg)}}
-const onPClick=e=>{const cl=e.target.closest('[data-claim],[data-unclaim]');if(cl){e.preventDefault();claim(cl.dataset.claim||cl.dataset.unclaim,!!cl.dataset.claim);return}
+let cqK=null,cqN=1;
+function openCq(k){cqK=k.id;const own=named(k.whos).includes(me)?cntOf(k,me):0,max=own+leftOf(k);cqN=own||Math.min(1,max)||1;
+  $('cqT').textContent='„'+k.text+'“ mitbringen';
+  $('cqP').textContent='Benötigt: '+k.qty+'×'+(leftOf(k)?' · noch '+leftOf(k)+'× offen':' · alles verteilt')+(named(k.whos).filter(x=>x!==me).length?' · andere bringen '+named(k.whos).filter(x=>x!==me).map(x=>x+' '+cntOf(k,x)+'×').join(', '):'')+'.';
+  $('cqOut').hidden=!own;cqRender();$('cqDlg').classList.add('show')}
+function cqRender(){const k=P&&P.pack.find(x=>x.id===cqK);if(!k)return;const own=named(k.whos).includes(me)?cntOf(k,me):0,max=Math.max(1,own+leftOf(k));cqN=Math.min(Math.max(1,cqN),max);
+  $('cqNum').textContent=cqN;$('cqMinus').disabled=cqN<=1;$('cqPlus').disabled=cqN>=max;$('cqOk').textContent='Ich bring '+cqN+'× mit';$('cqMax').textContent='höchstens '+max+'×'}
+$('cqMinus').onclick=()=>{cqN--;cqRender()};$('cqPlus').onclick=()=>{cqN++;cqRender()};
+$('cqNo').onclick=()=>$('cqDlg').classList.remove('show');
+$('cqOk').onclick=()=>{const k=P.pack.find(x=>x.id===cqK);$('cqDlg').classList.remove('show');if(k)setMine(k,cqN)};
+$('cqOut').onclick=()=>{const k=P.pack.find(x=>x.id===cqK);$('cqDlg').classList.remove('show');if(k)setMine(k,0)};
+$('cqDlg').addEventListener('click',e=>{if(e.target.id==='cqDlg')$('cqDlg').classList.remove('show')});
+const onPClick=e=>{const cq=e.target.closest('[data-cqty]');if(cq){e.preventDefault();const k=P.pack.find(x=>x.id===cq.dataset.cqty);if(k)openCq(k);return}const cl=e.target.closest('[data-claim],[data-unclaim]');if(cl){e.preventDefault();claim(cl.dataset.claim||cl.dataset.unclaim,!!cl.dataset.claim);return}
 const st=e.target.closest('[data-star]');if(st&&HOST){const k=P.pack.find(x=>x.id===st.dataset.star);if(k){k.prio=!k.prio;k.u=Date.now();save();toast(k.prio?'Auf die Prioritätsliste gesetzt':'Von der Prioritätsliste genommen')}return}
   const ed=e.target.closest('[data-pedit]');if(ed){const k=P.pack.find(x=>x.id===ed.dataset.pedit);if(k&&canEdit(k))openPe(k)}};
 for(const id of['pList','pPrio']){$(id).addEventListener('change',onChk);$(id).addEventListener('click',onPClick)}
@@ -1465,7 +1487,7 @@ function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.s
 $('nNames').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n)};
 $('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nIn').value.trim().slice(0,30);if(n)setMe(n)};
 $('nameBtn').onclick=askName;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg','expDlg','todoDlg','remDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg','expDlg','todoDlg','remDlg','cqDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='nameDlg'&&d.id!=='loginDlg'){d.classList.remove('show');if(d.id==='dlg')form=null}}));
 
 /* ---------- Gemeinsame Datenbank (Firebase) ---------- */
