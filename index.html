@@ -283,7 +283,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .pin.s{background:#fff;color:var(--c);border:2.5px dashed var(--c)}
 .pin.s small{background:var(--acc)}
 .pin.sel{box-shadow:0 0 0 4px var(--acc),0 2px 7px #0006}
-.dira{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;display:grid;place-items:center;box-shadow:0 1px 4px #0007}.dira svg{display:block}
+.dira.both{width:28px;border-radius:11px}.dira{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;display:grid;place-items:center;box-shadow:0 1px 4px #0007}.dira svg{display:block}
 .bcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card)}.bcard.sg{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.bcard .bh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}.bcard .bh svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.bcard .bwho{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.bcard .bpath{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px;cursor:pointer}.bcard .bpath b{font-weight:600}.bcard .bpath .atn{color:var(--mute);font-weight:600}.bm{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff}.bm svg{width:14px;height:14px}.bcard .sact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bcard .sact button{min-height:36px;padding:0 12px;font-size:14px}.bcard .warn2{display:block;margin-top:4px}.bnew{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bnew button{flex:1 1 160px}
 .bfoc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 4px;font-size:13px;color:var(--mute);font-weight:600}.bfoc button{min-height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600}.bfoc button.on{background:var(--head);border-color:var(--head);color:#fff}
 .bkind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.bkind button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:15px;line-height:1.2}.bkind button small{display:block;font-weight:500;font-size:12px;color:var(--mute)}.bkind button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
@@ -597,6 +597,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <label>Name des Trips<input id="tName" required maxlength="80" placeholder="z. B. Lofoten 2027"></label>
     <div class="three"><label>Erster Tag<input id="tStart" type="date" required></label><label>Letzter Tag<input id="tEnd" type="date" required></label></div>
     <p id="tInfo"></p>
+    <label id="tHostL">Dein Name in diesem Trip<input id="tHost" maxlength="30" autocomplete="off" placeholder="So nennt dich diese Gruppe"><small class="meta">Gilt nur für diesen Trip – in anderen Trips kannst du anders heißen.</small></label>
     <label>Mitreisende (ein Name pro Zeile)<textarea id="tCrew" placeholder="Robin&#10;Jonas&#10;Mira"></textarea></label>
     <div class="ferr" id="tErr"></div>
     <div class="btns"><button type="button" class="rm" id="tDel">Trip löschen</button><button type="button" class="no" id="tNo">Abbrechen</button><button class="ok" type="submit" id="tOk">Speichern</button></div>
@@ -908,7 +909,7 @@ if(!T||!Array.isArray(T.trips)){T={trips:[],cur:null};
   const old=store.get(HOST?'nordwaerts-host-plan':'nordwaerts-plan',null);
   if(old&&Array.isArray(old.stops))T.trips.push({...old,id:'lofoten',host:old.host||(HOST?HOSTNAME:'')});else if(HOST)T.trips.push(SEED);
   T.cur=T.trips[0]?T.trips[0].id:null}
-T.trips=T.trips.map(cleanTrip);if(HOST)T.trips.forEach(t=>t.host=HOSTNAME);
+T.trips=T.trips.map(cleanTrip);if(HOST)T.trips.forEach(t=>t.host=t.host||HOSTNAME);
 const LOCAL=T.trips;
 let P=T.trips.find(t=>t.id===T.cur)||null;
 const SEEN=store.get('nordwaerts-seeninfo',{});let MINI=!!store.get('nordwaerts-mini',0);
@@ -916,7 +917,7 @@ $('mtog').onclick=()=>{MINI=!MINI;store.set('nordwaerts-mini',MINI?1:0);render()
 const firstTab=id=>!HOST&&!SEEN[id]?'info':'route';
 let view=P?'trip':'trips',tab=P?firstTab(P.id):'route';
 const NAMES=store.get('nordwaerts-names',{});
-const myName=()=>HOST?(OWNER?HOSTNAME:coName(P,AUTHMAIL)):ASHOST?HOSTNAME:(P&&NAMES[P.id])||store.get('nordwaerts-name','');
+const myName=()=>HOST?(OWNER?(P&&P.host||HOSTNAME):coName(P,AUTHMAIL)):ASHOST?(P&&P.host||HOSTNAME):(P&&NAMES[P.id])||store.get('nordwaerts-name','');
 let me=myName();
 const FILT=store.get('nordwaerts-filter',{});
 let F=null;
@@ -1629,25 +1630,38 @@ $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);r
 
 /* ---------- Trip-Übersicht und Einstellungen ---------- */
 function renderTrips(){const L2=T.trips.slice().sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:1);
-  $('tripList').innerHTML=L2.map(t=>{const R=t.stops.filter(s=>!s.sug),sg=t.stops.length-R.length,c=CHK[t.id]||{},mine=t.pack.filter(k=>!k.whos.length||k.whos.includes(HOST?HOSTNAME:NAMES[t.id])),dn=mine.filter(k=>c[k.id]).length;
+  $('tripList').innerHTML=L2.map(t=>{const R=t.stops.filter(s=>!s.sug),sg=t.stops.length-R.length,c=CHK[t.id]||{},mine=t.pack.filter(k=>!k.whos.length||k.whos.includes(HOST?(OWNER?(t.host||HOSTNAME):coName(t,AUTHMAIL)):NAMES[t.id])),dn=mine.filter(k=>c[k.id]).length;
     return'<li><button class="trip" data-trip="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="band"></span><span><h3>'+esc(t.title)+'</h3><div class="meta">'+(t.start&&t.end?dRange(t.start,t.end)+' · '+tripDays(t)+' Tage':'Zeitraum noch offen')+' · '+R.length+(R.length===1?' Halt':' Halte')+(sg?' · '+sg+(sg===1?' Vorschlag':' Vorschläge'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</div>'+(mine.length?'<div class="meta">Packliste: '+dn+' von '+mine.length+'</div><div class="bar"><span style="width:'+dn/mine.length*100+'%"></span></div>':'')+'</span></button></li>'}).join('')||'<li class="empty">'+(HOST?'Noch keine Trips.':'Noch keine Trips. Öffne den Link, den dir der Host geschickt hat.')+'</li>';
   $('newTripWrap').hidden=!HOST||!OWNER;if(HOST&&!OWNER&&!T.trips.length)$('tripList').insertAdjacentHTML('beforeend','<li class="empty">Du bist für keinen Trip (mehr) als Co-Host eingetragen. Frag '+esc(HOSTNAME)+', ob er dich einträgt.</li>')}
 $('tripList').onclick=e=>{const b=e.target.closest('[data-trip]');if(b)openTrip(b.dataset.trip)};
 $('allTrips').onclick=showTrips;
 $('meAv').onclick=e=>{if(e.target.closest('[data-myav2]'))openAv()};
 let tripEdit=null;
+/* Host-Namen in einem Trip umbenennen: alle Einträge mitnehmen */
+function renameIn(t,o,n){if(!o||!n||o===n)return;const sw=x=>x===o?n:x,arr=a=>Array.isArray(a)?[...new Set(a.map(sw))]:a,mv=m=>{if(m&&m[o]!==undefined&&m[n]===undefined){m[n]=m[o];delete m[o]}},now=Date.now();
+  mv(t.av);mv(t.diet);
+  for(const x of t.stops){if(x.by===o){x.by=n;x.u=now}if(x.bwho&&x.bwho.includes(o)){x.bwho=arr(x.bwho);x.u=now}}
+  for(const c of t.comments){if(c.who===o)c.who=n;if(Array.isArray(c.to)&&c.to.includes(o))c.to=arr(c.to)}
+  for(const k of t.pack){if(k.by===o)k.by=n;if(k.whos.includes(o)){k.whos=arr(k.whos);mv(k.cnt);k.u=now}}
+  for(const v of t.votes||[])if(v.who===o)v.who=n;for(const q of t.polls||[])if(q.who===o)q.who=n;for(const k of t.tasks||[])if(k.whoName===o){k.whoName=n;k.u=now}
+  for(const m of t.meals||[]){if(m.by===o)m.by=n;if(m.from===o)m.from=n;if(m.cook.includes(o))m.cook=arr(m.cook);m.u=now}
+  t.crew=t.crew.filter(x=>x!==n)}
 function openTripDlg(t){tripEdit=t||null;$('tT').textContent=t?'Trip-Einstellungen':'Neuer Trip';$('tName').value=t?t.title:'';$('tStart').value=t?t.start:'';$('tEnd').value=t?t.end:'';
   $('tCrew').value=t?t.crew.join('\n'):'';$('tErr').textContent='';$('tDel').hidden=!t||!OWNER;$('tOk').textContent=t?'Speichern':'Trip anlegen';
-  $('tInfo').textContent='Halte in der Route können nur innerhalb dieses Zeitraums liegen. Host ist '+HOSTNAME+'.';$('tripDlg').classList.add('show');setTimeout(()=>$('tName').focus(),30)}
+  $('tHostL').hidden=!OWNER&&!!FB;$('tHost').value=t?(t.host||HOSTNAME):(store.get('nordwaerts-lasthost','')||HOSTNAME);
+  $('tInfo').textContent='Halte in der Route können nur innerhalb dieses Zeitraums liegen.';$('tripDlg').classList.add('show');setTimeout(()=>$('tName').focus(),30)}
 $('newTrip').onclick=()=>openTripDlg(null);$('setBtn').onclick=()=>openTripDlg(P);$('tNo').onclick=()=>$('tripDlg').classList.remove('show');
 $('tEnd').onfocus=()=>{if(okD($('tStart').value))$('tEnd').min=$('tStart').value};
 $('tripForm').onsubmit=e=>{e.preventDefault();const title=$('tName').value.trim().slice(0,80),a=$('tStart').value,b=$('tEnd').value;
   if(!title||!okD(a)||!okD(b)){$('tErr').textContent='Bitte Name, ersten und letzten Tag angeben.';return}
   if(b<a){$('tErr').textContent='Der letzte Tag liegt vor dem ersten.';return}
-  const crew=[...new Set($('tCrew').value.split('\n').map(x=>x.trim().slice(0,30)).filter(x=>x&&x!==HOSTNAME))].slice(0,30);
-  if(tripEdit){const t=tripEdit;t.title=title;t.start=a;t.end=b;t.crew=crew;$('tripDlg').classList.remove('show');
+  const canHN=OWNER||!FB,hn=canHN?($('tHost').value.trim().replace(/\s+/g,' ').slice(0,30)||HOSTNAME):((tripEdit&&tripEdit.host)||HOSTNAME);
+  const crew=[...new Set($('tCrew').value.split('\n').map(x=>x.trim().slice(0,30)).filter(x=>x&&x!==hn))].slice(0,30);
+  if(canHN&&tripEdit&&hn!==(tripEdit.host||HOSTNAME)&&tripEdit.crew.includes(hn)){$('tErr').textContent='„'+hn+'“ heißt schon jemand aus der Crew. Wähl einen anderen Namen.';return}
+  if(canHN)store.set('nordwaerts-lasthost',hn);
+  if(tripEdit){const t=tripEdit;if(canHN&&hn!==(t.host||HOSTNAME)){renameIn(t,t.host||HOSTNAME,hn);t.host=hn;if(P===t)me=myName()}t.title=title;t.start=a;t.end=b;t.crew=crew;$('tripDlg').classList.remove('show');
     const out=t.stops.filter(s=>{const sp=span(s);return!s.sug&&sp&&(sp[0]<a||sp[1]>b)}).length;save();if(out)toast(out+' Halt'+(out>1?'e liegen':' liegt')+' jetzt außerhalb des Zeitraums – bitte anpassen');else toast('Gespeichert')}
-  else{const t=cleanTrip({id:nid('t'),title,start:a,end:b,host:HOSTNAME,crew});T.trips.push(t);$('tripDlg').classList.remove('show');openTrip(t.id);if(FB)syncTrip(t);toast('Trip angelegt – setz jetzt den ersten Punkt')}};
+  else{const t=cleanTrip({id:nid('t'),title,start:a,end:b,host:hn,crew});T.trips.push(t);$('tripDlg').classList.remove('show');openTrip(t.id);if(FB)syncTrip(t);toast('Trip angelegt – setz jetzt den ersten Punkt')}};
 $('tDel').onclick=()=>{const t=tripEdit;if(!t)return;if($('tDel').dataset.sure!=='1'){$('tDel').dataset.sure='1';$('tDel').textContent='Wirklich löschen?';setTimeout(()=>{$('tDel').dataset.sure='';$('tDel').textContent='Trip löschen'},3000);return}
   if(FB)delTrip(t);T.trips=T.trips.filter(x=>x!==t);$('tripDlg').classList.remove('show');$('tDel').dataset.sure='';$('tDel').textContent='Trip löschen';P=null;T.cur=null;showTrips();persist();toast('Trip gelöscht')};
 
@@ -1665,12 +1679,21 @@ function drawPins(){stopL.clearLayers();const pts=PINS.map(x=>map.latLngToLayerP
 map.on('zoomend',()=>{if(PINS.length)drawPins();drawArrows()});
 let LEGS=[];const arrowL=L.layerGroup().addTo(map);$('tDir').checked=!!store.get('nordwaerts-dir',0);
 $('tDir').onchange=()=>{store.set('nordwaerts-dir',$('tDir').checked?1:0);drawArrows()};
-function drawArrows(){arrowL.clearLayers();if(!$('tDir').checked||!LEGS.length)return;const STEP=150;let n=0;
-  for(const lg of LEGS){const pp=lg.pts.map(p=>map.latLngToLayerPoint(p));let tot=0;const segs=[];for(let i=1;i<pp.length;i++){const d=pp[i-1].distanceTo(pp[i]);if(d>0){segs.push([pp[i-1],pp[i],tot,d]);tot+=d}}
-    if(tot<36)continue;const marks=[];if(tot<STEP)marks.push(tot/2);else for(let x=STEP/2;x<tot-20;x+=STEP)marks.push(x);
-    let si=0;for(const x of marks){while(si<segs.length-1&&segs[si][2]+segs[si][3]<x)si++;const[a,b,s0,d]=segs[si],t=(x-s0)/d,pt=L.point(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
-      L.marker(map.layerPointToLatLng(pt),{interactive:false,keyboard:false,zIndexOffset:-500,opacity:lg.op<1?.35:1,icon:L.divIcon({className:'',html:'<div class="dira" style="background:'+lg.c+';transform:rotate('+ang.toFixed(1)+'deg)"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M7 4.5l6 5.5-6 5.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(arrowL);
-      if(++n>600)return}}}
+function drawArrows(){arrowL.clearLayers();if(!$('tDir').checked||!LEGS.length)return;const STEP=150,G=24,grid=new Map(),cand=[];
+  const L2=LEGS.map((lg,li)=>{const pp=lg.pts.map(p=>map.latLngToLayerPoint(p));let tot=0;const segs=[];for(let i=1;i<pp.length;i++){const d=pp[i-1].distanceTo(pp[i]);if(d>0){const sg=[pp[i-1],pp[i],tot,d,li];segs.push(sg);tot+=d;
+    const x0=Math.floor(Math.min(sg[0].x,sg[1].x)/G),x1=Math.floor(Math.max(sg[0].x,sg[1].x)/G),y0=Math.floor(Math.min(sg[0].y,sg[1].y)/G),y1=Math.floor(Math.max(sg[0].y,sg[1].y)/G);
+    if((x1-x0+1)*(y1-y0+1)<=400)for(let gx=x0;gx<=x1;gx++)for(let gy=y0;gy<=y1;gy++){const k=gx+':'+gy;(grid.get(k)||grid.set(k,[]).get(k)).push(sg)}}}return{lg,segs,tot}});
+  const distSeg=(p,a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,l=dx*dx+dy*dy;let t=l?((p.x-a.x)*dx+(p.y-a.y)*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-(a.x+dx*t),p.y-(a.y+dy*t))};
+  const near=(pt,ang,li)=>{let opp=null,same=false;const gx=Math.floor(pt.x/G),gy=Math.floor(pt.y/G);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(const sg of grid.get((gx+dx)+':'+(gy+dy))||[]){if(sg[4]===li)continue;if(distSeg(pt,sg[0],sg[1])>9)continue;
+    const a2=Math.atan2(sg[1].y-sg[0].y,sg[1].x-sg[0].x)*180/Math.PI;let df=Math.abs(((ang-a2)%360+540)%360-180);if(df>135)opp=opp||LEGS[sg[4]];else if(df<45)same=true}return{opp,same}};
+  L2.forEach(({lg,segs,tot},li)=>{if(tot<36)return;const marks=[];if(tot<STEP)marks.push(tot/2);else for(let x=STEP/2;x<tot-20;x+=STEP)marks.push(x);
+    let si=0;for(const x of marks){while(si<segs.length-1&&segs[si][2]+segs[si][3]<x)si++;const[a,b,s0,d]=segs[si],t=(x-s0)/d,pt=L.point(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t),ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI,nb=near(pt,ang,li);
+      cand.push({pt,ang,lg,li,opp:nb.opp,same:nb.same})}});
+  const kept=[];let n=0;
+  for(const c of cand){if(c.opp||c.same){if(kept.some(k=>(k.opp||k.same)&&k.pt.distanceTo(c.pt)<(c.opp&&k.opp?STEP*.7:34)))continue}
+    kept.push(c);const both=!!c.opp,c2=both?c.opp.c:c.lg.c,bg=both&&c2!==c.lg.c?'linear-gradient(90deg,'+c2+' 50%,'+c.lg.c+' 50%)':c.lg.c,op=Math.max(c.lg.op,both?c.opp.op:0);
+    L.marker(map.layerPointToLatLng(c.pt),{interactive:false,keyboard:false,zIndexOffset:-500,opacity:op<1?.35:1,icon:L.divIcon({className:'',html:'<div class="dira'+(both?' both':'')+'" style="background:'+bg+';transform:rotate('+c.ang.toFixed(1)+'deg)"'+(both?' title="Hin und zurück"':'')+'><svg viewBox="0 0 20 20" width="'+(both?16:14)+'" height="'+(both?16:14)+'" aria-hidden="true"><path d="'+(both?'M6.5 5.5L2.5 10l4 4.5M13.5 5.5l4 4.5-4 4.5M3.5 10h13':'M7 4.5l6 5.5-6 5.5')+'" fill="none" stroke="#fff" stroke-width="'+(both?2.6:3)+'" stroke-linecap="round" stroke-linejoin="round"/></svg></div>',iconSize:both?[28,22]:[22,22],iconAnchor:both?[14,11]:[11,11]})}).addTo(arrowL);
+    if(++n>600)return}}
 (()=>{const app=document.querySelector('.app'),h=$('resz');let raf=0;
   const lim=w=>Math.round(Math.min(Math.max(w,300),innerWidth-320)),setW=(w,keep)=>{if(innerWidth<700)return;if(w==null){app.style.removeProperty('--pw')}else app.style.setProperty('--pw',lim(w)+'px');
     if(!raf)raf=requestAnimationFrame(()=>{raf=0;map.invalidateSize()});if(keep)store.set('nordwaerts-pw',w==null?0:lim(w))};
@@ -1935,7 +1958,7 @@ $('crewEdit').onclick=()=>openTripDlg(P);
 const SENT=store.get('nordwaerts-sent',{}),HELLO=store.get('nordwaerts-hello',{});
 function unsentCount(){if(HOST||!P||FB)return 0;const t=SENT[P.id]||0;return P.stops.filter(s=>s.sug&&s.by===me&&s.u>t).length+P.comments.filter(c=>c.who===me&&c.at>t).length+P.pack.filter(k=>k.by===me&&k.u>t).length}
 function renderHello(){const h=$('hello');if(view!=='trip'||!P||HOST){h.innerHTML='';return}let html='';
-  if(ASHOST){h.innerHTML='<div class="welcome"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden „'+esc(P.title)+'“ – ohne Blindpunkte und Host-Werkzeuge. Du machst hier als „'+esc(HOSTNAME)+'“ mit: Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-hgo>Zur Host-Seite</button></div></div>';return}
+  if(ASHOST){h.innerHTML='<div class="welcome"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden „'+esc(P.title)+'“ – ohne Blindpunkte und Host-Werkzeuge. Du machst hier als „'+esc(P&&P.host||HOSTNAME)+'“ mit: Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-hgo>Zur Host-Seite</button></div></div>';return}
   if(!HELLO[P.id]&&me)html+='<div class="welcome"><b>Willkommen, '+esc(me)+'!</b><span>'+esc(P.host||'Der Host')+' plant „'+esc(P.title)+'“. Du kannst Zwischenstopps vorschlagen, kommentieren und die Packliste mitgestalten. '+(avParse(P.av[me])?'':'Such dir zuerst ein Profilbild aus – daran erkennen die anderen, was von dir kommt.')+'</span><div class="row">'+(avParse(P.av[me])?'':'<button class="ok" data-hav>Profilbild wählen</button>')+'<button class="no" data-hinfo>So funktioniert’s</button><button class="no" data-hx>Ausblenden</button></div></div>';
   const n=unsentCount();if(n)html+='<div class="unsent"><span><b>'+n+' neue'+(n===1?'r Beitrag':' Beiträge')+'</b> von dir, '+(n===1?'den ':'die ')+esc(P.host||'der Host')+' noch nicht hat.</span><button class="ok" data-hsend>An '+esc(P.host||'den Host')+' schicken</button></div>';
   h.innerHTML=html}
@@ -2078,7 +2101,7 @@ $('keyForm').onsubmit=async e=>{e.preventDefault();kyOk();if($('kyOk').disabled|
   $('kyOk').textContent='Link zurücksetzen';kyOk()};
 $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);toast('Link kopiert')}catch(e){$('shareUrl').select();toast('Markiert – jetzt kopieren')}};
 $('saveFile').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'}));a.download=(P.title||'trip').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
-$('loadFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(FB&&HOST){const t=cleanTrip(o.trip||o);t.host=HOSTNAME;const ex=T.trips.findIndex(x=>x.id===t.id);if(ex>=0)T.trips[ex]=t;else T.trips.push(t);syncTrip(t);openTrip(t.id);toast('Trip aus Datei geladen')}else receive(o)}catch(err){toast('Die Datei konnte nicht gelesen werden')}e.target.value='';$('shareDlg').classList.remove('show')};
+$('loadFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(FB&&HOST){const t=cleanTrip(o.trip||o);t.host=t.host||HOSTNAME;const ex=T.trips.findIndex(x=>x.id===t.id);if(ex>=0)T.trips[ex]=t;else T.trips.push(t);syncTrip(t);openTrip(t.id);toast('Trip aus Datei geladen')}else receive(o)}catch(err){toast('Die Datei konnte nicht gelesen werden')}e.target.value='';$('shareDlg').classList.remove('show')};
 $('pasteGo').onclick=async()=>{const t=$('pasteIn').value.trim();if(!t)return;try{const m=t.match(/#p=([A-Za-z0-9_-]+)/);receive(m?await unpack(m[1]):JSON.parse(t));$('pasteIn').value='';$('shareDlg').classList.remove('show')}catch(e){toast('Das sieht nicht nach einem Trip-Link aus')}};
 function receive(o){const raw=o&&o.trip?o.trip:o;if(!raw||!raw.stops){toast('Das sieht nicht nach einem Trip aus');return}
   const inc=cleanTrip(raw),from=String(o.from||'').slice(0,30),local=T.trips.find(t=>t.id===inc.id);
@@ -2097,7 +2120,7 @@ $('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.gohost!==undefined){location.href=location.href.split('#')[0].split('?')[0].replace(/(index\.html)?$/,'host.html')+(t.dataset.hash||'');return}
   const I=incoming;incoming=null;$('banner').innerHTML='';if(!I)return;
   if(t.dataset.addtrip!==undefined){I.inc.host=HOSTNAME;T.trips.push(I.inc);openTrip(I.inc.id);save();return}
-  if(t.dataset.merge!==undefined&&P){if(I.from&&avParse(I.inc.av[I.from])&&I.from!==HOSTNAME)P.av[I.from]=I.inc.av[I.from];for(const s of I.nS)P.stops.push({...s,sug:true,order:null,by:s.by||I.from});for(const c of I.nC)P.comments.push(c);for(const k of I.nK)P.pack.push(k);for(const k of I.inc.pack){const l=P.pack.find(x=>x.id===k.id);if(l&&k.by===I.from&&l.by===I.from&&k.u>l.u)Object.assign(l,{text:k.text,cat:k.cat,whos:k.whos,u:k.u})}save();toast('Übernommen: '+I.nS.length+(I.nS.length===1?' Vorschlag, ':' Vorschläge, ')+I.nC.length+(I.nC.length===1?' Kommentar, ':' Kommentare, ')+I.nK.length+(I.nK.length===1?' Packlisten-Eintrag':' Packlisten-Einträge'));return}
+  if(t.dataset.merge!==undefined&&P){if(I.from&&avParse(I.inc.av[I.from])&&I.from!==(P.host||HOSTNAME))P.av[I.from]=I.inc.av[I.from];for(const s of I.nS)P.stops.push({...s,sug:true,order:null,by:s.by||I.from});for(const c of I.nC)P.comments.push(c);for(const k of I.nK)P.pack.push(k);for(const k of I.inc.pack){const l=P.pack.find(x=>x.id===k.id);if(l&&k.by===I.from&&l.by===I.from&&k.u>l.u)Object.assign(l,{text:k.text,cat:k.cat,whos:k.whos,u:k.u})}save();toast('Übernommen: '+I.nS.length+(I.nS.length===1?' Vorschlag, ':' Vorschläge, ')+I.nC.length+(I.nC.length===1?' Kommentar, ':' Kommentare, ')+I.nK.length+(I.nK.length===1?' Packlisten-Eintrag':' Packlisten-Einträge'));return}
   if(t.dataset.upd!==undefined&&P){const inc=I.inc,gone=new Set(inc.gone);
     const keep=(arr,ia,mineFn)=>arr.filter(x=>mineFn(x)&&!ia.some(y=>y.id===x.id)&&!gone.has(x.id));
     inc.stops=inc.stops.concat(keep(P.stops,inc.stops,s=>s.sug&&s.by===me));
@@ -2108,7 +2131,7 @@ $('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
 /* ---------- Start ---------- */
 (async()=>{let fbok=null;try{fbok=await loadFB()}catch(e){toast('Die gemeinsame Datenbank konnte nicht geladen werden – lokaler Modus.')}
   if(fbok){FB=fbok;T={trips:[],cur:store.get('nordwaerts-cur',null)};P=null;view='trips';render();setStatus('Verbinde mit der gemeinsamen Datenbank …');
-    if(!HOST&&store.get('nordwaerts-is-host',0))$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden die Seite – ohne Blindpunkte und ohne Host-Werkzeuge. Du machst hier als „'+esc(HOSTNAME)+'“ mit. Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost>Zur Host-Seite</button></div></div>');
+    if(!HOST&&store.get('nordwaerts-is-host',0))$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden die Seite – ohne Blindpunkte und ohne Host-Werkzeuge. Du machst hier als „'+esc(P&&P.host||HOSTNAME)+'“ mit. Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost>Zur Host-Seite</button></div></div>');
     FB.auth.onAuthStateChanged(async u=>{if(!u){if(HOST){setStatus('');showLogin()}else FB.auth.signInAnonymously().catch(e=>setStatus('Anmeldung fehlgeschlagen: '+(e.code||e.message)+' – ist „Anonym“ in Firebase aktiviert?'));return}
       if(HOST&&u.isAnonymous){FB.auth.signOut();return}
       FB.uid=u.uid;$('loginDlg').classList.remove('show');
