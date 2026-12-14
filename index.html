@@ -729,7 +729,7 @@ const HOSTNAME=(document.documentElement.dataset.host||'Host').trim().slice(0,30
 const ROLES={
  start:['Start','#1f8a5c','M5 21V4M5 4h11l-2 4 2 4H5'],
  stop:['Zwischenstopp','#6b7f8a','M3 12h5M16 12h5M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
- transfer:['Umstieg','#2b4fbf','M8 3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM5 10h14M8 21l2-4M16 21l-2-4'],
+ transfer:['Umstieg','#2b4fbf','M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'],
  stay:['Aufenthalt','#6a4fb3','M3 19V6M3 14h18v5M7 14v-2a2 2 0 0 1 2-2h3v4M14 10h4a3 3 0 0 1 3 3v1'],
  goal:['Ziel','#c4371f','M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'],
  hike:['Wanderung','#8a6a1c','M3 20l6-11 4 6 2-3 6 8z'],
@@ -996,7 +996,7 @@ $('legendL').innerHTML=Object.entries(ROLES).map(([k,[n,c]])=>'<li><span class="
 const PG={
  food:['Essen & Trinken','#c2185b',ROLES.food[2],'nwr["amenity"~"^(restaurant|cafe|fast_food|bar|pub|biergarten|ice_cream)$"]'],
  shop:['Supermarkt & Einkaufen','#8d6e63',ROLES.shop[2],'nwr["shop"~"^(supermarket|bakery|convenience|outdoor|sports|deli|greengrocer)$"]'],
- transport:['Bahnhof & Verkehr','#2b4fbf',ROLES.transfer[2],'nwr["railway"~"^(station|halt)$"];nwr["amenity"~"^(bus_station|ferry_terminal|bicycle_rental|fuel)$"]'],
+ transport:['Bahnhof & Verkehr','#2b4fbf','M8 3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM5 10h14M8 21l2-4M16 21l-2-4','nwr["railway"~"^(station|halt)$"];nwr["amenity"~"^(bus_station|ferry_terminal|bicycle_rental|fuel)$"]'],
  sight:['Sehenswürdigkeit','#e08a00',ROLES.sight[2],'nwr["tourism"~"^(attraction|viewpoint|artwork|zoo|theme_park)$"];nwr["historic"]["name"]'],
  museum:['Museum & Kultur','#7b3f61',ROLES.museum[2],'nwr["tourism"="museum"];nwr["amenity"~"^(theatre|cinema|arts_centre)$"]'],
  stay:['Unterkunft','#6a4fb3',ROLES.stay[2],'nwr["tourism"~"^(hotel|hostel|guest_house|alpine_hut|chalet|motel)$"]'],
