@@ -16,6 +16,7 @@ Ausführliche Anleitung für Betrieb, Einrichtung und Änderungen: **[docs/WARTU
 | `firebase-config.js` | Zugangsdaten zum Firebase-Projekt (öffentlich, das ist so gedacht) und das Owner-Kennzeichen. |
 | `docs/WARTUNG.md` | Anleitung: Einrichtung, Datenmodell, externe Dienste, Fehlersuche, Änderungen. |
 | `docs/firestore.rules` | Vorlage der Datenbank-Regeln, mit Platzhalter statt der Owner-E-Mail. |
+| `flags/` | Länderflaggen für die Patches in der Reisestatistik (flag-icons, MIT-Lizenz, lokal abgelegt). |
 | `tools/make_host.sh` | Erzeugt `host.html` aus `index.html`. |
 | `tests/` | Automatische Browser-Tests mit nachgebauter Datenbank. Anleitung in `tests/README.md`. |
 

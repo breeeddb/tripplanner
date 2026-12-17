@@ -72,6 +72,7 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
   members/{uid}           { k, name, at }          wer den Link geöffnet hat
   stops/{id}              Halte der Route. sug=true: Vorschlag der Crew.
                           br/bk/bat/bwho/bo: getrennte An-/Abreise.
+                          cc: Ländercode (z. B. 'SE') für die Statistik
                           geo: gespeicherte Strecke zum nächsten Halt
                           { k=Streckenschlüssel, p="lat,lng;lat,lng;…", km, ok }
   comments/{id}           Kommentare. Besondere t-Werte: '#note' Notizen, '#ping'/'#ack' Erinnerungen.
@@ -96,6 +97,7 @@ coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite
 | `nordwaerts-joined` | Trips, für die dieses Gerät freigeschaltet ist, mit Schlüssel |
 | `nordwaerts-checks` | Abgehakte Packliste (bewusst privat) |
 | `nordwaerts-name(s)`, `-avatar` | Wer man in welchem Trip ist |
+| `nordwaerts-cc` | Zwischenspeicher: Koordinate → Land |
 | IndexedDB `nordwaerts-poi` | Orte & Lokale, 21 Tage zwischengespeichert |
 
 ---
@@ -110,7 +112,7 @@ coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite
 | brouter.de | Bahn-, Rad- und Fußstrecken | Neue Strecken nur als Luftlinie. **Gespeicherte Strecken bleiben.** |
 | router.project-osrm.org | Auto- und Busstrecken | wie oben |
 | Overpass (5 Spiegelserver, Liste `OVP`) | Orte & Lokale, Fährlinien, Bahnhöfe | „Orte & Lokale“ lädt nicht nach. Gespeicherte Kacheln bleiben. |
-| photon.komoot.io, Nominatim | Suche | Suche findet nichts |
+| photon.komoot.io, Nominatim | Suche; Land eines Halts für die Länder-Patches | Suche findet nichts; neue Länder erscheinen erst später. Bereits erkannte Länder sind am Halt gespeichert (`cc`). |
 | Esri (Karte, Satellit), OpenTopoMap, OpenRailwayMap | Kartenbilder | Graue Karte bzw. fehlende Ebene. Andere Kartenart wählen. |
 
 Alle Dienste sind kostenlos und ohne Garantie. Ersatz findet man im Code unter „Karte und Stile“ (Kartenbilder) und „Routen“ (Streckendienste).

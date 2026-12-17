@@ -46,6 +46,8 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t30 | Lange Bahnstrecken: Aufteilen an Bahnhöfen ohne Umweg |
 | b/t31 | Strecken zentral speichern, Umweg-Warnung, Neu berechnen |
 | b/t32 | An-/Abreise: Ort auf der Karte wählen, Art der Station |
+| b/t33 | „Zurück“-Knopf auf der Karte fragt vorher nach |
+| b/t34 | Reisestatistik, Länder-Patches, Jahresfilter |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.
 

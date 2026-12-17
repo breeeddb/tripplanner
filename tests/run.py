@@ -31,6 +31,8 @@ def build(site, config):
     for f in ('leaflet.js', 'leaflet.css'):
         shutil.copy(os.path.join(HARN, f), site)
     shutil.copy(os.path.join(HARN, config), os.path.join(site, 'firebase-config.js'))
+    if os.path.isdir(os.path.join(ROOT, 'flags')):
+        shutil.copytree(os.path.join(ROOT, 'flags'), os.path.join(site, 'flags'), dirs_exist_ok=True)
 
 
 def main():
