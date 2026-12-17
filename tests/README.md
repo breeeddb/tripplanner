@@ -1,0 +1,52 @@
+# Tests
+
+Automatische Browser-Tests. Sie starten die Seite lokal mit einem **Nachbau von Firebase** (`harness/mock.js`, Daten in `harness/srv.py`) und klicken sich durch typische Abläufe. Echte Daten werden dabei nicht verändert, und es braucht kein Internet. Externe Dienste wie Karten, Routen und Suche werden im Test blockiert oder nachgebaut.
+
+## Einmalig einrichten
+
+```
+pip install playwright
+python -m playwright install chromium
+```
+
+Für `t22` (Druck der Packliste) wird zusätzlich `pdfinfo` gebraucht. Das ist im Paket `poppler-utils` enthalten.
+
+## Ausführen
+
+```
+python tests/run.py            # alle Tests (dauert ca. 10 Minuten)
+python tests/run.py t24 t31    # einzelne Tests
+```
+
+Ein Test gilt als bestanden, wenn er ohne Absturz durchläuft und keine JavaScript-Fehler aufgetreten sind (letzte Ausgabezeile endet mit `[]`). Einige Tests sind zeitkritisch. Schlägt einer fehl, wird er automatisch einmal wiederholt. Bildschirmfotos landen in `tests/out/`.
+
+Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Datenbank landen. Bei größeren Änderungen lohnt sich ein Blick darauf. Einzeln: `cd tests/harness && SITE=<Testseite> OUT=../out python ../b/t24.py`. Die Testseite erzeugt `run.py` jedes Mal neu in einem temporären Ordner.
+
+## Was getestet wird
+
+| Test | Inhalt |
+|---|---|
+| a/t4 | Anmeldung, Abgleich Host ↔ Crew, Hinweise, Datenbank-Inhalte |
+| a/t5 | Packliste: Mengen und Verteilung auf Personen |
+| a/t7 | Reihenfolge der Reiter, Orte & Lokale (Status), Legende |
+| a/t9 | Notizen: Reihenfolge, Rechte, Crew-Sicht |
+| a/t13 | Benötigt-Hinweise, Kategorien, Sortierung |
+| a/t15 | Packliste: „Ich bring's mit“ mit Mengenwahl |
+| a/t17 | Preise für Fahrten, Reservierungen, Aufenthalte; Kostenübersicht |
+| a/t21 | Packliste: freiwillige Sachen, Rückgängig, Export |
+| a/t22 | Kompakter Druck der Packliste (1–3 Spalten, A4) |
+| a/t23 | Info-Zeile pro Packlisten-Eintrag |
+| b/t20 | Co-Hosts, Abstimmungen, Stimmen, Aufgaben, Budget |
+| b/t24 | Getrennte An- & Abreise, Vorschlag der Crew, Annehmen |
+| b/t25 | Einladungslinks pro Trip, falscher/alter Link, Link zurücksetzen (mit Sicherheitsabfrage), Co-Host-Sicht |
+| b/t26 | Speiseplan, Vorlieben/Allergien, Kochdienst, Einkaufsliste, Kosten |
+| b/t27 | Orte & Lokale: Kacheln, Zwischenspeicher, kein Neuladen beim Zoomen |
+| b/t28 | Reiterleiste, Vollbild auf dem Handy |
+| b/t29 | Host-Name pro Trip, Hin-und-zurück-Pfeile |
+| b/t30 | Lange Bahnstrecken: Aufteilen an Bahnhöfen ohne Umweg |
+| b/t31 | Strecken zentral speichern, Umweg-Warnung, Neu berechnen |
+| b/t32 | An-/Abreise: Ort auf der Karte wählen, Art der Station |
+
+Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.
+
+`harness/leaflet.js` und `leaflet.css` sind Leaflet 1.9.4 (BSD-2-Lizenz, © Vladimir Agafonkin), lokal abgelegt, damit die Tests ohne Internet laufen.

@@ -1,0 +1,107 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function mail() { return request.auth.token.get('email', ''); }
+    function verified() { return request.auth.token.get('email_verified', false) == true; }
+    function isOwner() { return signedIn() && mail() == 'DEINE-OWNER-EMAIL@example.com'; }
+    function isCoHost(tripId) {
+      let co = get(/databases/$(database)/documents/trips/$(tripId)).data.get('cohosts', {});
+      return signedIn() && mail() != '' && verified()
+        && mail() in co && (co[mail()] == 0 || request.time.toMillis() < co[mail()]);
+    }
+    function isHost(tripId) { return isOwner() || isCoHost(tripId); }
+    // Mitglied = hat den Trip einmal mit gültigem Einladungs-Link geöffnet
+    function isMember(tripId) {
+      return signedIn() && exists(/databases/$(database)/documents/trips/$(tripId)/members/$(request.auth.uid));
+    }
+    function canSee(tripId) { return isHost(tripId) || isMember(tripId); }
+    function mine() { return resource.data.byUid == request.auth.uid; }
+    function claimsMe() { return request.resource.data.byUid == request.auth.uid; }
+
+    // Index: welche Trips ein Co-Host verwalten darf (pflegt nur der Owner)
+    match /coidx/{email} {
+      allow read: if isOwner() || (signedIn() && verified() && mail() == email);
+      allow write: if isOwner();
+    }
+
+    match /trips/{tripId} {
+      allow get: if canSee(tripId);
+      allow list: if isOwner();
+      allow create, delete: if isOwner();
+      allow update: if isOwner()
+        || (isCoHost(tripId) && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['cohosts', 'coNames', 'host']));
+
+      // Geheimer Einladungsschlüssel – nur Hosts sehen ihn
+      match /secret/{doc} {
+        allow read, write: if isHost(tripId);
+      }
+      // Beitritt nur mit dem richtigen Schlüssel aus dem Link
+      match /members/{uid} {
+        allow read: if isHost(tripId) || (signedIn() && request.auth.uid == uid);
+        allow create, update: if isHost(tripId)
+          || (signedIn() && request.auth.uid == uid
+              && request.resource.data.k == get(/databases/$(database)/documents/trips/$(tripId)/secret/key).data.k);
+        allow delete: if isHost(tripId) || (signedIn() && request.auth.uid == uid);
+      }
+
+      match /stops/{id} {
+        allow read: if canSee(tripId);
+        allow create: if isHost(tripId) || (isMember(tripId) && claimsMe() && request.resource.data.sug == true);
+        allow update: if isHost(tripId) || (isMember(tripId) && mine() && claimsMe() && request.resource.data.sug == true);
+        allow delete: if isHost(tripId) || (isMember(tripId) && mine() && resource.data.sug == true);
+      }
+      match /comments/{id} {
+        allow read: if canSee(tripId);
+        allow create: if isHost(tripId) || (isMember(tripId) && claimsMe());
+        allow update: if isHost(tripId);
+        allow delete: if isHost(tripId) || (isMember(tripId) && mine());
+      }
+      match /pack/{id} {
+        allow read: if canSee(tripId);
+        allow create: if isHost(tripId) || (isMember(tripId) && claimsMe() && request.resource.data.prio == false);
+        allow update: if isHost(tripId)
+          || (isMember(tripId) && mine() && claimsMe() && request.resource.data.prio == false)
+          || (isMember(tripId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['whos', 'cnt', 'u', 'qty', 'links', 'link'])
+              && request.resource.data.get('qty', 1) == resource.data.get('qty', 1));
+        allow delete: if isHost(tripId);
+      }
+      match /people/{id} {
+        allow read, write: if canSee(tripId);
+      }
+      match /votes/{id} {
+        allow read: if canSee(tripId);
+        allow create: if canSee(tripId) && claimsMe();
+        allow update: if canSee(tripId) && mine() && claimsMe();
+        allow delete: if isHost(tripId) || (isMember(tripId) && mine());
+      }
+      match /polls/{id} {
+        allow read: if canSee(tripId);
+        allow write: if isHost(tripId);
+      }
+      match /tasks/{id} {
+        allow read: if canSee(tripId);
+        allow create, delete: if isHost(tripId);
+        allow update: if isHost(tripId)
+          || (isMember(tripId) && resource.data.open == true
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['whoName', 'whoUid', 'done', 'u'])
+              && (resource.data.whoUid == request.auth.uid
+                  || (resource.data.whoUid == '' && request.resource.data.whoUid == request.auth.uid)));
+      }
+      match /meals/{id} {
+        allow read: if canSee(tripId);
+        allow create: if isHost(tripId) || (isMember(tripId) && claimsMe() && request.resource.data.sug == true);
+        allow update: if isHost(tripId)
+          || (isMember(tripId) && mine() && claimsMe() && request.resource.data.sug == true)
+          || (isMember(tripId) && resource.data.sug == false
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cook', 'got', 'u']));
+        allow delete: if isHost(tripId) || (isMember(tripId) && mine() && resource.data.sug == true);
+      }
+      match /private/{uid} {
+        allow read: if isHost(tripId) || (isMember(tripId) && request.auth.uid == uid);
+        allow write: if canSee(tripId) && request.auth.uid == uid;
+      }
+    }
+  }
+}

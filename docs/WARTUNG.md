@@ -1,0 +1,167 @@
+# Nordwärts – Wartung & Betrieb
+
+Diese Anleitung soll es dir (oder jedem Helfer, auch einem KI-Assistenten) ermöglichen, die Seite ohne Vorwissen zu betreiben, zu reparieren und weiterzuentwickeln.
+
+---
+
+## 1. So ist die Seite gebaut
+
+- **Reine Webseite ohne eigenen Server.** Alles steckt in `index.html` (HTML, CSS und JavaScript in einer Datei). GitHub Pages liefert die Datei aus.
+- **Gemeinsame Daten in Google Firebase** (Firestore-Datenbank und Anmeldung), im kostenlosen Tarif „Spark“.
+  - Grenzen: 50.000 Lesezugriffe und 20.000 Schreibzugriffe pro Tag, 1 GB Speicher. Für Freundesgruppen mehr als genug.
+- **Bibliotheken mit fester Version:**
+  - Leaflet 1.9.4 (Karte) von unpkg.com
+  - Firebase 10.12.2 („compat“-Version) von gstatic.com
+- **Ohne `firebase-config.js`** (oder wenn Firebase nicht erreichbar ist) läuft die Seite im **lokalen Modus**: Daten nur im Browser, Austausch per Datei.
+
+### Rollen
+
+| Rolle | Wer | Erkennung |
+|---|---|---|
+| **Owner** | Du | Anmeldung auf `host.html` mit der Owner-E-Mail. Die Seite vergleicht den SHA-256-Wert der E-Mail mit `ownerHash` in `firebase-config.js`. Die Datenbank prüft die E-Mail selbst in den Regeln. |
+| **Co-Host** | Von dir pro Trip eingetragen (Reiter Crew), befristet oder dauerhaft | Konto mit E-Mail und Passwort. Die E-Mail-Adresse muss bestätigt sein. |
+| **Crew** | Alle mit Einladungslink | Anonyme Anmeldung von Firebase. Freigeschaltet pro Trip über den Schlüssel im Link. |
+
+### Einladungslinks
+
+- Jeder Trip hat einen geheimen Schlüssel in `trips/{id}/secret/key`.
+- Der Link sieht so aus: `index.html?trip=<ID>&k=<Schlüssel>`.
+- Wer ihn öffnet, schreibt `trips/{id}/members/{uid}` mit dem Schlüssel. Die Regeln prüfen, ob der Schlüssel stimmt.
+- Danach darf die Person diesen Trip lesen.
+- „Neuen Link erzeugen“ erstellt einen neuen Schlüssel und löscht alle Mitglieder. Danach brauchen alle den neuen Link.
+
+---
+
+## 2. Firebase komplett neu einrichten (z. B. neues Projekt)
+
+1. https://console.firebase.google.com → Projekt anlegen (Google Analytics ist nicht nötig).
+2. **Authentication → Anmeldemethode**: **E-Mail/Passwort** und **Anonym** aktivieren.
+3. **Firestore Database** anlegen, Standort z. B. `eur3`, im Produktionsmodus.
+4. **Firestore → Regeln**:
+   - Inhalt von `docs/firestore.rules` einfügen.
+   - `DEINE-OWNER-EMAIL@example.com` durch die Owner-E-Mail ersetzen, **kleingeschrieben**.
+   - Auf „Veröffentlichen“ tippen.
+5. **Projekteinstellungen → Allgemein → Meine Apps → Web-App hinzufügen.** Die angezeigten Werte in `firebase-config.js` eintragen: `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId`.
+6. **Owner-Kennzeichen** (`ownerHash`) erzeugen. Das ist der SHA-256-Wert der Owner-E-Mail in Kleinbuchstaben:
+   - Mac/Linux: `printf '%s' 'du@example.com' | shasum -a 256`
+   - Oder in der Browser-Konsole:
+     `crypto.subtle.digest('SHA-256',new TextEncoder().encode('du@example.com')).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))`
+7. **Authentication → Einstellungen → Autorisierte Domains:** `breeeddb.github.io` (bzw. deine Domain) hinzufügen.
+8. Auf der Host-Seite einmal mit der Owner-E-Mail ein Konto anlegen bzw. anmelden. Falls vorhanden, Trips aus Dateien laden.
+
+### Owner-E-Mail wechseln
+
+Beides muss zusammenpassen:
+
+- **Regeln** in der Firebase-Konsole: die E-Mail in `isOwner()` ändern.
+- **`firebase-config.js`:** `ownerHash` neu berechnen (siehe Schritt 6) und hochladen.
+
+### Anzeigename des Hosts
+
+- Der Standardname steht in `index.html`, Zeile 2: `data-host="Schmül"`.
+- Pro Trip kann der Host in den Trip-Einstellungen einen eigenen Namen wählen. Gespeichert ist er im Feld `host` des Trips.
+
+---
+
+## 3. Datenmodell (Firestore)
+
+```
+trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, coNames{},
+                          budgetOn, splitOn, mealsOn, cookOn
+  secret/key              { k }                    geheimer Einladungsschlüssel (nur Hosts)
+  members/{uid}           { k, name, at }          wer den Link geöffnet hat
+  stops/{id}              Halte der Route. sug=true: Vorschlag der Crew.
+                          br/bk/bat/bwho/bo: getrennte An-/Abreise.
+                          geo: gespeicherte Strecke zum nächsten Halt
+                          { k=Streckenschlüssel, p="lat,lng;lat,lng;…", km, ok }
+  comments/{id}           Kommentare. Besondere t-Werte: '#note' Notizen, '#ping'/'#ack' Erinnerungen.
+  pack/{id}               Packliste (whos = wer bringt mit, '?' = offen, '~' = freiwillig)
+  people/{pid}            Profilbilder; people/diet_{pid}: Vorlieben & Allergien
+  votes/{id}              Daumen hoch/runter (Ziel z. B. Stopp-ID, 'm:'+Mahlzeit-ID)
+  polls/{id}              Abstimmungen
+  tasks/{id}              Aufgaben
+  meals/{id}              Speiseplan. 'm'+Datum+Slot = geplant; sug=true = Vorschlag
+  private/{uid}           anonyme Budget-Angabe
+coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite automatisch)
+```
+
+- Die Seite gleicht Daten über einen „Diff“-Abgleich ab. Geändert werden nur Dokumente, die sich wirklich geändert haben. Die Funktionen dafür heißen `wantDocs`, `syncTrip`, `CLEAN` und `DOC`.
+- `cleanTrip()` prüft und bereinigt **alle** Daten. Neue Felder müssen dort ergänzt werden, sonst gehen sie beim Laden verloren.
+
+### Speicher im Browser (localStorage, pro Gerät)
+
+| Schlüssel | Inhalt |
+|---|---|
+| `nordwaerts-routes` | Zwischenspeicher berechneter Strecken |
+| `nordwaerts-joined` | Trips, für die dieses Gerät freigeschaltet ist, mit Schlüssel |
+| `nordwaerts-checks` | Abgehakte Packliste (bewusst privat) |
+| `nordwaerts-name(s)`, `-avatar` | Wer man in welchem Trip ist |
+| IndexedDB `nordwaerts-poi` | Orte & Lokale, 21 Tage zwischengespeichert |
+
+---
+
+## 4. Externe Dienste und was passiert, wenn einer ausfällt
+
+| Dienst | Wofür | Wenn er ausfällt |
+|---|---|---|
+| **GitHub Pages** | Seite ausliefern | Seite nicht erreichbar |
+| **Firebase** (Google) | Daten, Anmeldung | Kein Abgleich mehr. Die Seite zeigt „Datenbank nicht erreichbar“. |
+| unpkg.com, gstatic.com | Leaflet- und Firebase-Bibliothek | Seite lädt nicht. Notfalls Dateien selbst ins Repo legen und Pfade ändern. |
+| brouter.de | Bahn-, Rad- und Fußstrecken | Neue Strecken nur als Luftlinie. **Gespeicherte Strecken bleiben.** |
+| router.project-osrm.org | Auto- und Busstrecken | wie oben |
+| Overpass (5 Spiegelserver, Liste `OVP`) | Orte & Lokale, Fährlinien, Bahnhöfe | „Orte & Lokale“ lädt nicht nach. Gespeicherte Kacheln bleiben. |
+| photon.komoot.io, Nominatim | Suche | Suche findet nichts |
+| Esri (Karte, Satellit), OpenTopoMap, OpenRailwayMap | Kartenbilder | Graue Karte bzw. fehlende Ebene. Andere Kartenart wählen. |
+
+Alle Dienste sind kostenlos und ohne Garantie. Ersatz findet man im Code unter „Karte und Stile“ (Kartenbilder) und „Routen“ (Streckendienste).
+
+### Strecken und Umwege
+
+- Lange Bahnstrecken (über 450 km) werden an Bahnhöfen in Teilstücke zerlegt (`brSeg`, `midPoints`).
+- Ist eine Strecke mehr als **1,6-mal** so lang wie die Luftlinie, erscheint „⚠ Möglicher Umweg“ mit „↻ Neu berechnen“ und „✓ Passt so“.
+- Plausible Strecken speichert die Host-Seite am Halt (`geo`). So sehen alle Geräte dieselbe Linie.
+- Bei hartnäckigen Fehlern hilft ein **Blindpunkt** an einem Bahnhof unterwegs, z. B. Odense für Hamburg–Kopenhagen.
+
+---
+
+## 5. Aufbau von `index.html`
+
+Der Code ist in Abschnitte gegliedert, die mit `/* ---------- Name ---------- */` beginnen. Mit der Suche in jedem Editor findet man sie:
+
+Grunddaten · Zustand: mehrere Trips · Zurück (Rückgängig) · Karte und Stile · Orte & Lokale · Routen · Suche · Punkte setzen · Verbindung: Nummer und Zeiten · Detailkarte · Reisetage · Packliste · Notizen · To-dos & Erinnerungen · Mitbestimmen (Stimmen, Abstimmungen, Aufgaben, Budget) · Trip-Übersicht und Einstellungen · Darstellung (zeichnet alles: `render()`) · Speiseplan · Getrennte An- & Abreise · Profilbilder und Crew · Info · Name · Gemeinsame Datenbank (Firebase) · Teilen · Start
+
+Wichtige Grundregeln im Code:
+
+- **Alle Daten** liegen im Objekt `P` (aktueller Trip). Nach Änderungen ruft man `save()` auf. Das speichert, gleicht mit Firebase ab und zeichnet neu.
+- `HOST` ist auf der Host-Seite wahr. `OWNER` gilt nur für dich, Co-Hosts sind `HOST && !OWNER`.
+- Die Hilfsfunktionen `$` und `esc` geben Text immer über `esc()` aus (Schutz vor eingeschleustem HTML). Bei neuen Ausgaben unbedingt beibehalten.
+- Nach jeder Änderung `sh tools/make_host.sh` ausführen.
+
+---
+
+## 6. Datensicherung
+
+- **Pro Trip:** Host-Seite → Trip öffnen → Teilen → „Als Datei speichern“. Die Datei enthält den kompletten Trip (JSON).
+- **Wiederherstellen:** Host-Seite → einen Trip öffnen → Teilen → „Datei laden“. Der Trip aus der Datei wird wieder in die Datenbank übernommen.
+- **Alles auf einmal:** In der Firebase-Konsole gibt es keinen kostenlosen Komplett-Export. Deshalb vor wichtigen Phasen jeden Trip einzeln sichern.
+
+---
+
+## 7. Häufige Probleme
+
+| Problem | Lösung |
+|---|---|
+| „Keine Berechtigung“ / Crew sieht nichts | Sind die Firestore-Regeln aktuell (`docs/firestore.rules` + Owner-E-Mail)? Hat die Crew den Link **mit** `&k=`? |
+| Seite zeigt nach dem Hochladen noch die alte Version | GitHub Pages speichert bis zu 10 Minuten zwischen. Später neu laden oder `?v=1` an die Adresse hängen. |
+| Strecke falsch / Umweg | An der Fahrt „↻ Strecke“ antippen, oder einen Blindpunkt setzen. |
+| Co-Host kommt nicht rein | E-Mail bestätigt? Im Reiter Crew richtig eingetragen und nicht abgelaufen? |
+| „Orte & Lokale“ lädt nicht | Overpass überlastet. Nach einer Minute erneut tippen. |
+| Firebase-Kontingent erschöpft | Tritt nur bei sehr vielen Nutzern auf. Am nächsten Tag geht es wieder, oder Tarif „Blaze“ (nutzungsabhängig) aktivieren. |
+
+---
+
+## 8. Mit einem KI-Assistenten weiterarbeiten
+
+Gib dem Assistenten Zugriff auf das Repo bzw. die Dateien `index.html`, `README.md`, diese Datei und `tests/README.md`. Ein Start-Text könnte so lauten:
+
+> Das ist mein Reiseplaner „Nordwärts“ (eine Datei index.html, Firebase, GitHub Pages). Lies zuerst README.md und docs/WARTUNG.md. Ändere nur index.html, erzeuge danach host.html mit tools/make_host.sh, lass python tests/run.py laufen und zeig mir die Änderungen, bevor du hochlädst. Wenn sich Datenbank-Zugriffe ändern, passe docs/firestore.rules an und sag mir, was ich in der Firebase-Konsole einfügen muss.
