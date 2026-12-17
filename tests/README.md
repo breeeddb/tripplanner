@@ -49,6 +49,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t33 | „Zurück“-Knopf auf der Karte fragt vorher nach |
 | b/t34 | Reisestatistik, Länder-Patches, Jahresfilter |
 | b/t35 | App: Installieren-Anleitung (iPhone), Einladungslink einfügen |
+| b/t37 | Notizen: Crew darf eigene Notizen bearbeiten und löschen, fremde nicht |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.

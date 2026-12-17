@@ -54,7 +54,9 @@ service cloud.firestore {
       match /comments/{id} {
         allow read: if canSee(tripId);
         allow create: if isHost(tripId) || (isMember(tripId) && claimsMe());
-        allow update: if isHost(tripId);
+        allow update: if isHost(tripId)
+          || (isMember(tripId) && mine() && resource.data.t == '#note' && request.resource.data.t == '#note'
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title', 'text', 'links', 'cat']));
         allow delete: if isHost(tripId) || (isMember(tripId) && mine());
       }
       match /pack/{id} {
