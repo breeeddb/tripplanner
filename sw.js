@@ -3,10 +3,10 @@
    Firestore hat einen eigenen Offline-Speicher im Browser. Hier landen nur die Seite selbst, Bibliotheken,
    Symbole, Flaggen und Kartenbilder.
    Bei Änderungen an dieser Datei VERSION erhöhen – dann bekommen alle den Hinweis „Neue Version“. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'tp-shell-' + VERSION, LIBS = 'tp-libs-v1', TILES = 'tp-tiles-v1';
 const SHELL_FILES = ['./', './index.html', './host.html', './firebase-config.js', './manifest-crew.webmanifest', './manifest-host.webmanifest',
-  './icons/crew-192.png', './icons/host-192.png', './icons/crew-512.png', './icons/host-512.png'];
+  './icons/crew-192.png?v=2', './icons/host-192.png?v=2', './icons/crew-512.png?v=2', './icons/host-512.png?v=2'];
 const TILE_MAX = 4000;
 
 self.addEventListener('install', e => {
