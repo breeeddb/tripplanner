@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nordwärts – Host</title>
+<title>Tripplanner – Host</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-/* Nordwärts – eigener Reiseplaner für mehrere Trips.
+/* Tripplanner – eigener Reiseplaner für mehrere Trips.
    Karte: CARTO Voyager (OpenStreetMap-Daten), Satellit: Esri World Imagery, Gelände: OpenTopoMap, Bahnlinien: OpenRailwayMap,
    Suche: Photon (komoot) / Nominatim, Routen: BRouter (Zug, Rad, Fuß) und OSRM (Auto, Bus). */
 :root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0c1d23);--ink:light-dark(#10242b,#e9eff0);--mute:light-dark(#5d6d72,#97aab0);--line:light-dark(#e3dccb,#21404a);--card:light-dark(#fff,#12282f);--sea:light-dark(#cfe0e4,#0f2a33);--head:#0f2f39;--acc:#c4371f;--acct:light-dark(#b8321b,#ff9e88);--warnbg:light-dark(#fff1c7,#3a2e0c);--warnbd:light-dark(#e0a400,#8a6a12);--warnfg:light-dark(#4a3400,#ffe3a3);--okfg:light-dark(#1f6a48,#8fe0b6)}
@@ -429,7 +429,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <button type="button" class="mtog" id="mtog" aria-expanded="true" aria-controls="mast" title="Kopfbereich verkleinern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
     <div class="who"><span id="meAv"></span><span>Du planst als <b id="meName">…</b></span><span class="tag" id="meTag" hidden>Host</span><button class="lnk" id="nameBtn">Name wechseln</button><button class="lnk" id="logoutBtn" hidden>Abmelden</button></div>
     <button class="back" id="allTrips"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Alle Trips</button>
-    <h1 id="title">Nordwärts</h1>
+    <h1 id="title">Tripplanner</h1>
     <div class="msum" id="msum"></div>
     <div class="tdates" id="tdates"></div>
     <div id="tripStats">
@@ -1441,7 +1441,7 @@ function expHtml(who,useChk,compact){const d=expData(who,useChk),today=new Date(
       return'<li><span class="bx">'+(d.c[k.id]?'✓':'')+'</span><span>'+(q>1?'<span class="q">'+q+'× </span>':'')+esc(k.text)+(k.note?'<div class="nt">'+esc(k.note)+'</div>':'')+(w.t||w.o?' <span class="w">– '+esc(w.t)+(w.t&&w.o?', ':'')+(w.o?'<span class="o">'+esc(w.o)+'</span>':'')+'</span>':'')+
         k.links.map(l=>'<div class="l">'+esc(l.n||linkLbl(l.u).trim())+': <a href="'+esc(l.u)+'">'+esc(compact?host(l.u):l.u)+'</a></div>').join('')+'</span></li>'}).join('')+'</ul></section>'}
   if(!d.n)h+='<p>Noch nichts auf der Liste.</p>';
-  return h+'</div><div class="foot">Erstellt mit Nordwärts – Reiseplaner</div></div>'}
+  return h+'</div><div class="foot">Erstellt mit Tripplanner</div></div>'}
 function expText(who,useChk){const d=expData(who,useChk);let t='PACKLISTE – '+P.title+(P.start?' ('+dRange(P.start,P.end)+')':'')+(who?'\nfür '+who:'')+'\n';
   for(const[name,,it,isPr]of d.groups){t+='\n'+(isPr?'★ ':'')+name.toUpperCase()+'\n'+it.map(k=>{const w=d.whoTxt(k),q=d.mineQty(k);
       return(d.c[k.id]?'☑ ':'☐ ')+(q>1?q+'× ':'')+k.text+(w.t||w.o?' – '+w.t+(w.t&&w.o?', ':'')+w.o:'')+(k.note?'\n    ↳ '+k.note:'')+k.links.map(l=>'\n    '+(l.n||linkLbl(l.u).trim())+': '+l.u).join('')}).join('\n')+'\n'}
@@ -1941,7 +1941,7 @@ function render(){
   $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('mtog').hidden=tv;$('mast').classList.toggle('mini',!tv&&MINI);$('mtog').setAttribute('aria-expanded',String(tv||!MINI));$('mtog').title=MINI?'Kopfbereich wieder groß anzeigen':'Kopfbereich verkleinern';$('allTrips').hidden=tv;
   $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||ASHOST||tv;
   $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',viaFor===BLIND);$('blindBtn').textContent=viaFor===BLIND?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
-  if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Nordwärts – Reiseplaner';
+  if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Tripplanner';
     $('vRoute').hidden=$('vPack').hidden=$('vNotes').hidden=$('vCrew').hidden=$('vInfo').hidden=true;$('todoBar').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
   renderPolls();renderTodoBar();if(!HOST&&P){const now=Date.now();if(tab==='notes'&&(SEENN[P.id]||0)<now-1000){SEENN[P.id]=now;store.set('nordwaerts-seen-notes',SEENN)}if(tab==='route'&&!$('vRoute').hidden&&(SEENR[P.id]||0)<now-1000&&todoSeenRoute()){SEENR[P.id]=now;store.set('nordwaerts-seen-route',SEENR)}}
   $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vNotes').hidden=tab!=='notes';if(tab==='notes')renderNotes();{const nn=P?notesOf(P).length:0;$('noteCount').innerHTML=nn?'<span class="tc">'+nn+'</span>':''}{const mv=!!P&&(HOST||P.mealsOn);$('mealTab').hidden=!mv;if(!mv&&tab==='meals')tab='route';$('vMeals').hidden=tab!=='meals';if(tab==='meals')renderMeals();const ms=mv?(P.meals||[]).filter(m=>m.sug).length:0;$('mealCount').innerHTML=ms&&HOST?'<span class="tc">'+ms+'</span>':''}{const n=[...$('tabs').children].filter(b=>!b.hidden).length;$('tabs').style.setProperty('--n',n);$('tabs').style.setProperty('--h',Math.ceil(n/2))}$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
@@ -1974,7 +1974,7 @@ function render(){
   SG.forEach(v=>L.marker([v.lat,v.lng],{draggable:HOST||v.by===me,icon:pinIcon(v.role,'?',true,sel===v.id),zIndexOffset:sel===v.id?1000:-100}).bindTooltip(v.name+(v.by?' – Vorschlag von '+v.by:' – Vorschlag'),{direction:'top',offset:[0,-18]}).on('click',()=>openSheet(v.id)).on('dragend',ev=>{const ll=ev.target.getLatLng();v.lat=+ll.lat.toFixed(5);v.lng=+ll.lng.toFixed(5);v.u=Date.now();save()}).addTo(pinL));
   $('sugs').innerHTML=SG.filter(v=>!v.alt).sort((a,b)=>score(b.id).s-score(a.id).s||(a.u||0)-(b.u||0)).map(v=>{const n=cc(v.id),sp=span(v);return'<li class="sug"><span class="ic" style="--c:'+rc(v.role)+'">'+ic(v.role)+'</span><div><h3 data-go="'+esc(v.id)+'">'+esc(v.name)+'</h3><div class="meta">'+(sp?'<span class="when">'+spanTxt(sp)+'</span> · ':'')+esc(rn(v.role))+(v.by?' · von '+avSmall(v.by)+esc(v.by):'')+(n?'<span class="cc">'+n+' Kommentar'+(n>1?'e':'')+'</span>':'')+'</div>'+vbar(v.id)+'</div>'+(HOST?'<div class="sact"><button class="ok" data-acc="'+esc(v.id)+'">Übernehmen</button><button class="no" data-rej="'+esc(v.id)+'">Verwerfen</button></div>':v.by===me?'<div class="sact"><button class="no" data-rej="'+esc(v.id)+'">Zurückziehen</button></div>':'')+'</li>'}).join('')||'<li class="empty">'+(HOST?'Keine offenen Vorschläge. Wenn dir jemand seinen Link schickt, landen seine neuen Punkte hier.':'Noch keine Vorschläge. Such oben nach einem Ort oder setz einen Punkt – dann schick deinen Link an '+esc(P.host||'den Host')+'.')+'</li>';
   {const ns=SG.filter(v=>!v.alt).length;$('sugCount').hidden=!ns;$('sugCount').textContent=ns}
-  $('title').textContent=P.title;document.title=P.title+' – Nordwärts';
+  $('title').textContent=P.title;document.title=P.title+' – Tripplanner';
   $('tdates').innerHTML=P.start&&P.end?'<b>'+esc(dRange(P.start,P.end))+'</b>'+(outside?'<span class="warn">'+outside+' Halt'+(outside>1?'e':'')+' außerhalb</span>':''):'<span class="warn">Zeitraum noch nicht festgelegt'+(HOST?' – in den Trip-Einstellungen':'')+'</span>';
   $('kDays').textContent=tripDays(P)||'–';$('kStops').textContent=R.length;$('kKm').textContent=fmt(total);$('kSug').textContent=SG.length;
   $('kNights').textContent=R.reduce((a,s)=>{const sp=span(s);return a+(sp&&sp[1]>sp[0]?dDiff(sp[0],sp[1]):s.nights||0)},0);

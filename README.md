@@ -1,4 +1,4 @@
-# Nordwärts – Reiseplaner
+# Tripplanner
 
 Ein Reiseplaner für Gruppenreisen: Route auf der Karte mit echten Bahn-, Straßen- und Fährstrecken, Packliste, Notizen, Speiseplan, Abstimmungen und mehr. Der Host plant, die Crew schaut zu, macht Vorschläge und stimmt mit ab.
 

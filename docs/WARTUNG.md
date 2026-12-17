@@ -1,4 +1,4 @@
-# Nordwärts – Wartung & Betrieb
+# Tripplanner – Wartung & Betrieb
 
 Diese Anleitung soll es dir (oder jedem Helfer, auch einem KI-Assistenten) ermöglichen, die Seite ohne Vorwissen zu betreiben, zu reparieren und weiterzuentwickeln.
 
@@ -166,4 +166,4 @@ Wichtige Grundregeln im Code:
 
 Gib dem Assistenten Zugriff auf das Repo bzw. die Dateien `index.html`, `README.md`, diese Datei und `tests/README.md`. Ein Start-Text könnte so lauten:
 
-> Das ist mein Reiseplaner „Nordwärts“ (eine Datei index.html, Firebase, GitHub Pages). Lies zuerst README.md und docs/WARTUNG.md. Ändere nur index.html, erzeuge danach host.html mit tools/make_host.sh, lass python tests/run.py laufen und zeig mir die Änderungen, bevor du hochlädst. Wenn sich Datenbank-Zugriffe ändern, passe docs/firestore.rules an und sag mir, was ich in der Firebase-Konsole einfügen muss.
+> Das ist mein Reiseplaner „Tripplanner“ (eine Datei index.html, Firebase, GitHub Pages). Lies zuerst README.md und docs/WARTUNG.md. Ändere nur index.html, erzeuge danach host.html mit tools/make_host.sh, lass python tests/run.py laufen und zeig mir die Änderungen, bevor du hochlädst. Wenn sich Datenbank-Zugriffe ändern, passe docs/firestore.rules an und sag mir, was ich in der Firebase-Konsole einfügen muss.

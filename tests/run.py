@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Testlauf für Nordwärts.
+"""Testlauf für den Tripplanner.
 
 Baut aus index.html zwei lokale Testseiten (ohne echtes Firebase, mit Nachbau der Datenbank)
 und startet die Browser-Tests mit Playwright.
