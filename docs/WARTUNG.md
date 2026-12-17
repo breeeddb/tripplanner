@@ -141,7 +141,19 @@ Wichtige Grundregeln im Code:
 
 ---
 
-## 6. Datensicherung
+## 6. App (installierbare Web-App)
+
+- Die Seite ist eine **PWA**. Man installiert sie aus dem Browser heraus über „📲 Als App installieren“ in der Trip-Übersicht. Auf dem iPhone geht das über Safari → Teilen → „Zum Home-Bildschirm“.
+- Es gibt zwei Apps mit eigenem Symbol: **Tripplanner** (startet `index.html`) und **Tripplanner Host** (startet `host.html`).
+- Die App ist dieselbe Seite. Daten, Änderungen und Updates sind automatisch gleich wie im Browser.
+- `sw.js` speichert die Seite, die Bibliotheken, Symbole, Flaggen und bis zu 4.000 Kartenbilder für die Offline-Nutzung.
+  - Seiten werden immer zuerst aus dem Netz geholt. So ist man immer auf dem neuesten Stand, und nur ohne Netz kommt die gespeicherte Fassung.
+  - **Datenbank-Anfragen laufen nie über `sw.js`.** Firestore hat einen eigenen Offline-Speicher (`enablePersistence`). Ohne Netz gemachte Änderungen werden automatisch nachgereicht.
+- **iPhone:** Eine installierte App hat einen eigenen, von Safari getrennten Speicher. Crew-Mitglieder fügen deshalb in der App einmal ihren Einladungslink ein („🔗 Einladungslink einfügen“). Beim Installieren über die Anleitung kopiert die Seite die Links automatisch. Die Daten selbst liegen in der Datenbank und gehen dabei nicht verloren.
+- Wurde `sw.js` geändert, erscheint unten „Neue Version verfügbar – Neu laden“. Deshalb bei jeder Änderung an `sw.js` die `VERSION` darin erhöhen.
+- In den Tests ist der Service Worker abgeschaltet (`window.NO_SW`), außer man setzt `WITH_SW=1`.
+
+## 7. Datensicherung
 
 - **Pro Trip:** Host-Seite → Trip öffnen → Teilen → „Als Datei speichern“. Die Datei enthält den kompletten Trip (JSON).
 - **Wiederherstellen:** Host-Seite → einen Trip öffnen → Teilen → „Datei laden“. Der Trip aus der Datei wird wieder in die Datenbank übernommen.
@@ -149,11 +161,12 @@ Wichtige Grundregeln im Code:
 
 ---
 
-## 7. Häufige Probleme
+## 8. Häufige Probleme
 
 | Problem | Lösung |
 |---|---|
 | „Keine Berechtigung“ / Crew sieht nichts | Sind die Firestore-Regeln aktuell (`docs/firestore.rules` + Owner-E-Mail)? Hat die Crew den Link **mit** `&k=`? |
+| App zeigt „Eure Reisen“ leer (iPhone) | In der App „🔗 Einladungslink einfügen“ antippen und den Link des Hosts einfügen. |
 | Seite zeigt nach dem Hochladen noch die alte Version | GitHub Pages speichert bis zu 10 Minuten zwischen. Später neu laden oder `?v=1` an die Adresse hängen. |
 | Strecke falsch / Umweg | An der Fahrt „↻ Strecke“ antippen, oder einen Blindpunkt setzen. |
 | Co-Host kommt nicht rein | E-Mail bestätigt? Im Reiter Crew richtig eingetragen und nicht abgelaufen? |
@@ -162,7 +175,7 @@ Wichtige Grundregeln im Code:
 
 ---
 
-## 8. Mit einem KI-Assistenten weiterarbeiten
+## 9. Mit einem KI-Assistenten weiterarbeiten
 
 Gib dem Assistenten Zugriff auf das Repo bzw. die Dateien `index.html`, `README.md`, diese Datei und `tests/README.md`. Ein Start-Text könnte so lauten:
 

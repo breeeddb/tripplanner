@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tripplanner</title>
+<link rel="manifest" href="manifest-crew.webmanifest">
+<meta name="theme-color" content="#0f2f39">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Tripplanner">
+<link rel="apple-touch-icon" href="icons/crew-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/crew-32.png">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -314,6 +322,9 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .pring em{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--acc);color:#fff;font:800 12px/22px Barlow,sans-serif;font-style:normal;border:2px solid var(--card)}
 .patch.plan .pring{filter:grayscale(1);opacity:.5;box-shadow:inset 0 0 0 2px #999;background:#ccc}.patch.plan>span{color:var(--mute)}
 .shl{display:grid;gap:6px;margin-top:12px;font-size:14px}.shl>div{border-left:3px solid var(--acc);padding:2px 0 2px 10px}.shl span{display:block;font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.appbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.appbox button{min-height:42px;padding:0 14px}.appbox:empty{display:none}
+.apsteps{margin:8px 0;padding-left:20px;display:grid;gap:6px}.apsteps b{white-space:nowrap}#ivIn{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font-size:15px;font-family:inherit}
+.upd{position:fixed;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));transform:translateX(-50%);z-index:3300;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--head);color:#fff;font-weight:700;box-shadow:0 4px 16px #0005;max-width:calc(100vw - 24px)}.upd button{min-height:36px;padding:0 12px}
 .gpin{position:relative;width:46px;height:42px}.gpin .pin{position:absolute;left:0;top:8px;z-index:2}.gpin .gb,.gpin .gb2{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 5px #0005}.gpin .gb{left:9px;top:3px;z-index:1}.gpin .gb2{left:17px;top:-1px;z-index:0}.gpin small{position:absolute;left:22px;top:-9px;z-index:3;min-width:20px;height:19px;padding:0 6px;border-radius:10px;background:var(--head);color:#fff;border:1.5px solid #fff;font:700 11.5px/16px Barlow,sans-serif;text-align:center;white-space:nowrap;box-shadow:0 1px 4px #0005}.gpin.sel .pin{box-shadow:0 0 0 4px var(--acc),0 2px 7px #0006}
 .gpop{display:grid;gap:4px;min-width:190px}.gpop b{font-size:15px;margin-bottom:2px}.gpop button{display:flex;align-items:center;gap:10px;text-align:left;padding:7px 8px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit;color:var(--ink);cursor:pointer}.gpop button:hover{background:var(--bg)}.gpop small{display:block;color:var(--mute);font-size:12px}.gpop .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
 .tpin{width:16px;height:16px;border-radius:50%;background:var(--c);border:2.5px solid #fff;box-shadow:0 1px 4px #0006}
@@ -447,6 +458,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
       <div class="sec"><h2>Deine Trips</h2></div>
       <ul class="trips" id="tripList"></ul>
       <div style="margin-top:12px" id="newTripWrap"><button class="newtrip" id="newTrip">+ Neuen Trip planen</button></div>
+      <div class="appbox" id="appBox"><button type="button" class="no" id="installBtn" hidden>📲 Als App installieren</button><button type="button" class="no" id="pasteInv" hidden>🔗 Einladungslink einfügen</button></div>
       <div id="stats"></div>
     </section>
 
@@ -680,6 +692,18 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <div class="mhas" id="dtTags" role="group" aria-label="Vorlieben"></div>
     <label>Sonstiges / Allergien<input id="dtNote" maxlength="200" placeholder="z. B. Allergie gegen Sellerie, mag keine Pilze" autocomplete="off"></label>
     <div class="btns"><button type="button" class="no" id="dtNo">Abbrechen</button><button class="ok" type="submit">Speichern</button></div>
+  </form>
+</div>
+<div class="dlg" id="appDlg" role="dialog" aria-modal="true" aria-labelledby="apT">
+  <div class="box"><h2 id="apT">Als App installieren</h2><div id="apBody"></div>
+    <div class="btns"><button type="button" class="ok" id="apOk">Verstanden</button></div></div>
+</div>
+<div class="dlg" id="invDlg" role="dialog" aria-modal="true" aria-labelledby="ivT">
+  <form class="box" id="invForm" novalidate><h2 id="ivT">Einladungslink einfügen</h2>
+    <p class="meta">Füge hier den Link ein, den du vom Host bekommen hast (er enthält „&amp;k=“). Du kannst auch mehrere Links auf einmal einfügen.</p>
+    <textarea id="ivIn" rows="3" placeholder="https://…/index.html?trip=…&amp;k=…" autocomplete="off" spellcheck="false"></textarea>
+    <p class="err" id="ivErr"></p>
+    <div class="btns"><button type="button" class="no" id="ivClip">Aus Zwischenablage</button><button type="button" class="no" id="ivNo">Abbrechen</button><button class="ok" type="submit">Öffnen</button></div>
   </form>
 </div>
 <div class="dlg" id="todoDlg" role="dialog" aria-modal="true" aria-labelledby="tdT">
@@ -1658,7 +1682,7 @@ $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);r
 function renderTrips(){const L2=T.trips.slice().sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:1);
   $('tripList').innerHTML=L2.map(t=>{const R=t.stops.filter(s=>!s.sug&&!s.br),sg=t.stops.filter(s=>s.sug&&!s.br).length,c=CHK[t.id]||{},mine=t.pack.filter(k=>!k.whos.length||k.whos.includes(HOST?(OWNER?(t.host||HOSTNAME):coName(t,AUTHMAIL)):NAMES[t.id])),dn=mine.filter(k=>c[k.id]).length;
     return'<li><button class="trip" data-trip="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="band"></span><span><h3>'+esc(t.title)+'</h3><div class="meta">'+(t.start&&t.end?dRange(t.start,t.end)+' · '+tripDays(t)+' Tage':'Zeitraum noch offen')+' · '+R.length+(R.length===1?' Halt':' Halte')+(sg?' · '+sg+(sg===1?' Vorschlag':' Vorschläge'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</div>'+(mine.length?'<div class="meta">Packliste: '+dn+' von '+mine.length+'</div><div class="bar"><span style="width:'+dn/mine.length*100+'%"></span></div>':'')+'</span></button></li>'}).join('')||'<li class="empty">'+(HOST?'Noch keine Trips.':'Noch keine Trips. Öffne den Link, den dir der Host geschickt hat.')+'</li>';
-  renderStats();$('newTripWrap').hidden=!HOST||!OWNER;if(HOST&&!OWNER&&!T.trips.length)$('tripList').insertAdjacentHTML('beforeend','<li class="empty">Du bist für keinen Trip (mehr) als Co-Host eingetragen. Frag '+esc(HOSTNAME)+', ob er dich einträgt.</li>')}
+  renderStats();appUi();$('newTripWrap').hidden=!HOST||!OWNER;if(HOST&&!OWNER&&!T.trips.length)$('tripList').insertAdjacentHTML('beforeend','<li class="empty">Du bist für keinen Trip (mehr) als Co-Host eingetragen. Frag '+esc(HOSTNAME)+', ob er dich einträgt.</li>')}
 $('tripList').onclick=e=>{const b=e.target.closest('[data-trip]');if(b)openTrip(b.dataset.trip)};
 /* ---------- Statistik & Länder-Patches ---------- */
 let SYEAR='';const CCC=store.get('nordwaerts-cc',{});let ccQ=[],ccBusy=false;
@@ -2050,7 +2074,7 @@ function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.s
 $('nNames').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n)};
 $('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nIn').value.trim().slice(0,30);if(n)setMe(n)};
 $('nameBtn').onclick=askName;
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();if($('keyDlg').classList.contains('show')){$('keyDlg').classList.remove('show');return}if(brPick){brPickEnd();return}for(const q of['mealDlg','dietDlg','brDlg'])if($(q).classList.contains('show')){$(q).classList.remove('show');return}['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg','expDlg','todoDlg','remDlg','cqDlg','pollDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('fs')&&!document.querySelector('.dlg.show')&&!$('sheet').classList.contains('show')&&!pinMode&&!viaFor){setFs(false);return}if(viaFor)setVia(null);closeForm();if($('keyDlg').classList.contains('show')){$('keyDlg').classList.remove('show');return}if(brPick){brPickEnd();return}for(const q of['appDlg','invDlg','mealDlg','dietDlg','brDlg'])if($(q).classList.contains('show')){$(q).classList.remove('show');return}['shareDlg','tripDlg','avDlg','peDlg','legDlg','chkDlg','expDlg','todoDlg','remDlg','cqDlg','pollDlg'].forEach(i=>$(i).classList.remove('show'));setPin(false);$('res').classList.remove('show');if(!$('dlg').classList.contains('show'))closeSheet()});
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='nameDlg'&&d.id!=='loginDlg'&&d.id!=='verDlg'){d.classList.remove('show');if(d.id==='dlg')form=null}}));
 
 /* ---------- Gemeinsame Datenbank (Firebase) ---------- */
@@ -2118,7 +2142,7 @@ function offerUpload(){$('banner').innerHTML='<div class="banner"><b>Deine bishe
 async function loadFB(){const c=window.NORDWAERTS_FIREBASE;if(!c||!c.apiKey||!c.projectId)return null;
   const base='https://www.gstatic.com/firebasejs/10.12.2/';
   for(const f of['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=base+f;sc.onload=ok;sc.onerror=()=>no(new Error('SDK'));document.head.appendChild(sc)});
-  firebase.initializeApp(c);return{db:firebase.firestore(),auth:firebase.auth(),uid:''}}
+  firebase.initializeApp(c);const db=firebase.firestore();try{if(db.enablePersistence)await db.enablePersistence({synchronizeTabs:true})}catch(e){console.warn('Offline-Speicher',e&&e.code)}return{db,auth:firebase.auth(),uid:''}}
 async function sha256(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return''}}
 function showVerify(u){$('vrP').innerHTML='Wir haben einen Bestätigungslink an <b>'+esc(u.email||'')+'</b> geschickt. Öffne ihn (auch im Spam-Ordner nachsehen) und tippe dann auf „Ich habe bestätigt“. Erst danach hast du Co-Host-Rechte.';$('vrErr').textContent='';$('verDlg').classList.add('show')}
 $('vrSend').onclick=async()=>{try{await FB.auth.currentUser.sendEmailVerification();$('vrErr').textContent='Link ist unterwegs.'}catch(e){$('vrErr').textContent='Ging nicht: '+(e.code||e.message)}};
@@ -2195,6 +2219,35 @@ $('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
     inc.comments=inc.comments.concat(keep(P.comments,inc.comments,c=>c.who===me));
     inc.pack=inc.pack.concat(keep(P.pack,inc.pack,k=>k.by===me));
     if(me&&P.av[me])inc.av[me]=P.av[me];const i=T.trips.indexOf(P);T.trips[i]=inc;P=inc;fitted=false;save();if(P.crew.length&&!P.crew.includes(me))askName();toast('Neuester Stand übernommen')}};
+
+/* ---------- App (installierbar, offline) ---------- */
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let instEv=null;
+function appUi(){const ins=$('installBtn'),pv=$('pasteInv');if(!ins)return;ins.hidden=isApp()||!(instEv||isIOS());pv.hidden=HOST||!FB}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;appUi()});
+addEventListener('appinstalled',()=>{instEv=null;appUi();toast('App installiert')});
+const invLinks=()=>{const base=location.href.split('#')[0].split('?')[0].replace(/host\.html$/,'index.html');return Object.entries(JOINED).map(([id,k])=>base+'?trip='+encodeURIComponent(id)+'&k='+k)};
+$('installBtn').onclick=async()=>{if(instEv){instEv.prompt();try{await instEv.userChoice}catch(e){}instEv=null;appUi();return}
+  const links=HOST?[]:invLinks();let copied=false;if(links.length){try{await navigator.clipboard.writeText(links.join('\n'));copied=true}catch(e){}}
+  $('apBody').innerHTML='<p>So kommt der Tripplanner auf deinen Home-Bildschirm:</p><ol class="apsteps"><li>Diese Seite in <b>Safari</b> öffnen.</li><li>Unten auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben).</li><li><b>„Zum Home-Bildschirm“</b> wählen und <b>„Hinzufügen“</b> tippen.</li></ol>'+
+    (HOST?'<p class="meta">In der App meldest du dich einmal mit deiner Host-E-Mail an. Alle Trips sind dann sofort da.</p>':
+    '<p><b>Wichtig fürs iPhone:</b> Die App hat ihren eigenen Speicher. Öffne sie nach dem Installieren und tippe auf <b>„🔗 Einladungslink einfügen“</b>. '+(copied?'Deine Einladungslinks habe ich schon in die Zwischenablage kopiert – einfach einfügen.':links.length?'Kopiere vorher den Link aus der Nachricht des Hosts.':'Nimm dazu den Link aus der Nachricht des Hosts.')+'</p><p class="meta">Deine Beiträge bleiben erhalten – sie liegen in der gemeinsamen Datenbank, nicht im Browser.</p>');
+  $('appDlg').classList.add('show')};
+$('apOk').onclick=()=>$('appDlg').classList.remove('show');
+$('pasteInv').onclick=()=>{$('ivIn').value='';$('ivErr').textContent='';$('invDlg').classList.add('show');setTimeout(()=>$('ivIn').focus(),30)};
+$('ivNo').onclick=()=>$('invDlg').classList.remove('show');
+$('ivClip').onclick=async()=>{try{$('ivIn').value=await navigator.clipboard.readText()}catch(e){$('ivErr').textContent='Kein Zugriff auf die Zwischenablage – bitte lange ins Feld tippen und „Einsetzen“ wählen.'}};
+$('invForm').onsubmit=e=>{e.preventDefault();const txt=$('ivIn').value,found=[];const re=/[?&]trip=([^&\s#]+)&(?:[^\s#]*&)?k=([A-Za-z0-9]{8,64})|[?&]k=([A-Za-z0-9]{8,64})&(?:[^\s#]*&)?trip=([^&\s#]+)/g;let m;
+  while((m=re.exec(txt)))found.push([decodeURIComponent(m[1]||m[4]),m[2]||m[3]]);
+  if(!found.length){$('ivErr').textContent='Das sieht nicht nach einem Einladungslink aus. Er muss „trip=“ und „&k=“ enthalten.';return}
+  found.forEach(([id,k])=>JOINED[id]=k);saveJoined();location.href=location.pathname+'?trip='+encodeURIComponent(found[0][0])+'&k='+found[0][1]+(isApp()?'&app=1':'')};
+/* Service Worker: offline nutzbar + Hinweis auf neue Version */
+if('serviceWorker'in navigator&&!window.NO_SW&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
+  const ask=w=>{if(!w||!navigator.serviceWorker.controller)return;if(document.querySelector('.upd'))return;document.body.insertAdjacentHTML('beforeend','<div class="upd" role="status"><span>Neue Version verfügbar</span><button type="button" class="ok">Neu laden</button></div>');document.querySelector('.upd button').onclick=()=>w.postMessage('skipWaiting')};
+  if(reg.waiting)ask(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});
+  setInterval(()=>reg.update().catch(()=>{}),36e5)}).catch(e=>console.warn('SW',e));
+  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})})}
 
 /* ---------- Start ---------- */
 (async()=>{let fbok=null;try{fbok=await loadFB()}catch(e){toast('Die gemeinsame Datenbank konnte nicht geladen werden – lokaler Modus.')}

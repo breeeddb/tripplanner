@@ -22,15 +22,22 @@ def build(site, config):
     os.makedirs(site, exist_ok=True)
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     s = s.replace('https://unpkg.com/leaflet@1.9.4/dist/', '')
+    if not os.environ.get('WITH_SW'):
+        s = s.replace('<head>', '<head><script>window.NO_SW=1</script>', 1)
     # Testzugriff auf interne Variablen: window.X("ausdruck")
     i = s.rindex('\n}\n')
     s = s[:i] + '\nwindow.X=(f)=>eval(f);' + s[i:]
     open(os.path.join(site, 'index.html'), 'w', encoding='utf-8').write(s)
-    h = s.replace('data-page="crew"', 'data-page="host"', 1)
+    h = s.replace('data-page="crew"', 'data-page="host"', 1).replace('manifest-crew.webmanifest', 'manifest-host.webmanifest').replace('icons/crew-', 'icons/host-')
     open(os.path.join(site, 'host.html'), 'w', encoding='utf-8').write(h)
     for f in ('leaflet.js', 'leaflet.css'):
         shutil.copy(os.path.join(HARN, f), site)
     shutil.copy(os.path.join(HARN, config), os.path.join(site, 'firebase-config.js'))
+    for extra in ('sw.js', 'manifest-crew.webmanifest', 'manifest-host.webmanifest'):
+        if os.path.exists(os.path.join(ROOT, extra)):
+            shutil.copy(os.path.join(ROOT, extra), site)
+    if os.path.isdir(os.path.join(ROOT, 'icons')):
+        shutil.copytree(os.path.join(ROOT, 'icons'), os.path.join(site, 'icons'), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, 'flags')):
         shutil.copytree(os.path.join(ROOT, 'flags'), os.path.join(site, 'flags'), dirs_exist_ok=True)
 
