@@ -1007,7 +1007,7 @@ const map=L.map('map',{zoomSnap:.5,zoomControl:false,worldCopyJump:true}).setVie
 L.control.zoom({position:'topright'}).addTo(map);
 const FSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',FSO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 const fsCtl=L.control({position:'topright'});fsCtl.onAdd=()=>{const d=L.DomUtil.create('div','fsctl');d.innerHTML='<a href="#" role="button" id="fsBtn" title="Karte im Vollbild" aria-label="Karte im Vollbild">'+FSI+'</a>';L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();setFs(!document.body.classList.contains('fs'))};return d};fsCtl.addTo(map);
-function setFs(on){document.body.classList.toggle('fs',on);const b=$('fsBtn');b.innerHTML=on?FSO:FSI;b.title=on?'Vollbild beenden':'Karte im Vollbild';b.setAttribute('aria-label',b.title);
+function setFs(on){document.body.classList.toggle('fs',on);requestAnimationFrame(()=>requestAnimationFrame(placeLegend));const b=$('fsBtn');b.innerHTML=on?FSO:FSI;b.title=on?'Vollbild beenden':'Karte im Vollbild';b.setAttribute('aria-label',b.title);
   try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),350)}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFs(false)});
@@ -2230,6 +2230,10 @@ $('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
     inc.pack=inc.pack.concat(keep(P.pack,inc.pack,k=>k.by===me));
     if(me&&P.av[me])inc.av[me]=P.av[me];const i=T.trips.indexOf(P);T.trips[i]=inc;P=inc;fitted=false;save();if(P.crew.length&&!P.crew.includes(me))askName();toast('Neuester Stand übernommen')}};
 
+/* Symbole-Knopf immer unter dem Vollbild-Knopf platzieren (Knopfgrößen sind je nach Gerät verschieden) */
+function placeLegend(){const lg=$('legend'),fb=$('fsBtn');if(!lg||!fb)return;if(!matchMedia('(max-width:699px)').matches&&!document.body.classList.contains('fs')){lg.style.top='';lg.style.bottom='';return}
+  const par=lg.offsetParent||lg.parentElement,r=fb.getBoundingClientRect(),pr=par.getBoundingClientRect();if(!r.height)return;lg.style.top=Math.round(r.bottom-pr.top+8)+'px';lg.style.bottom='auto'}
+addEventListener('resize',()=>requestAnimationFrame(placeLegend));setTimeout(placeLegend,300);
 /* Karte & Ebenen: auf dem Handy zusammenklappbar */
 function lyrLabel(){const n=['tPoi','tDir','tRail'].filter(id=>$(id)&&$(id).checked).length,open=$('stylesBox').classList.contains('open');$('lyrBtn').setAttribute('aria-expanded',String(open));$('lyrBtn').querySelector('span').innerHTML=open?'Fertig':'Karte &amp; Ebenen'+(n?' <i>'+n+'</i>':'')}
 $('lyrBtn').onclick=e=>{e.stopPropagation();$('stylesBox').classList.toggle('open');lyrLabel()};
