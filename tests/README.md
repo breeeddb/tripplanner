@@ -54,7 +54,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t39 | Vorschlags-Symbol auf der Karte (Sprechblase mit Glühbirne) |
 | b/t40 | Handy: „Karte & Ebenen“ einklappbar, Computer unverändert |
 | b/t41 | „Symbole“ liegt immer unter dem Vollbild-Knopf (Handy, Vollbild) |
-| b/t42 | Statistik pro Person (eigene Abreise), „Alle Trips sichern“ + Wiederherstellen + Erinnerung, Kopf-Knöpfe am Computer in einer Zeile |
+| b/t42 | Statistik pro Person (eigene Abreise), „Alle Trips sichern“ + Wiederherstellen + Erinnerung, „Neu seit deinem letzten Besuch“, Kopf-Knöpfe am Computer in einer Zeile |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.

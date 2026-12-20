@@ -151,6 +151,7 @@ Wichtige Grundregeln im Code:
   - **Datenbank-Anfragen laufen nie über `sw.js`.** Firestore hat einen eigenen Offline-Speicher (`enablePersistence`). Ohne Netz gemachte Änderungen werden automatisch nachgereicht.
 - **iPhone:** Eine installierte App hat einen eigenen, von Safari getrennten Speicher. Crew-Mitglieder fügen deshalb in der App einmal ihren Einladungslink ein („🔗 Einladungslink einfügen“). Beim Installieren über die Anleitung kopiert die Seite die Links automatisch. Die Daten selbst liegen in der Datenbank und gehen dabei nicht verloren.
 - Wurde `sw.js` geändert, erscheint unten „Neue Version verfügbar – Neu laden“. Deshalb bei jeder Änderung an `sw.js` die `VERSION` darin erhöhen.
+- **Neu seit deinem letzten Besuch:** Jedes Gerät merkt sich, wann ein Trip zuletzt offen war (`nordwaerts-lv` im Browser-Speicher). Neue Vorschläge, Notizen, Kommentare, Abstimmungen und Erinnerungen anderer erscheinen dann in der Trip-Übersicht („● 2 Neuigkeiten …“) und beim Öffnen als Kasten. Eigene Einträge zählen nicht. Beim allerersten Öffnen eines Trips auf einem Gerät gilt noch nichts als neu.
 - In den Tests ist der Service Worker abgeschaltet (`window.NO_SW`), außer man setzt `WITH_SW=1`.
 
 ## 7. Datensicherung

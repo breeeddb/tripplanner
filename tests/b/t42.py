@@ -42,6 +42,14 @@ with sync_playwright() as pw:
     h.set_input_files('#bkLoad',f);h.wait_for_timeout(400);print('Zweites Laden:',h.inner_text('#toast'))
     h.evaluate("()=>X(\"store.set('nordwaerts-backup',Date.now()-40*864e5);T.trips[0].stops[0].u=Date.now();bkUi()\")");print('Erinnerung (alt):',h.is_visible('.bkbox.due'),h.inner_text('#bkBox').split('\n')[1])
     h.screenshot(path=O+'sicherung.png',full_page=True)
+    # 3) Neu seit deinem letzten Besuch
+    X("(()=>{const t=T.trips[0];lvAll()[t.id]=Date.now()-3600e3;t.comments.push({id:'cN1',t:'#note',who:'Robin',title:'Fähre gebucht',text:'x',at:Date.now()-60e3,byUid:'other'});t.stops.push({...tStops(t)[1],id:'sg1',name:'Aalborg',sug:true,by:'Robin',byUid:'other',u:Date.now()-30e3,order:50});t.comments.push({id:'cN3',t:'#note',who:nameIn(t),title:'Eigenes',text:'z',at:Date.now()-20e3,byUid:FB.uid});render()})()")
+    h.wait_for_timeout(300);print('Karte:',h.locator('.trip .nw').first.inner_text() if h.locator('.trip .nw').count() else None)
+    h.locator('.trip').first.click();h.wait_for_timeout(900)
+    print('Banner:',h.inner_text('.banner.news').replace('\n',' | ') if h.locator('.banner.news').count() else None)
+    h.screenshot(path=O+'neu_banner.png')
+    h.click('[data-nwx]');print('ausgeblendet',h.locator('.banner.news').count()==0)
+    X("showTrips()");h.wait_for_timeout(300);print('Karte nach Besuch:',h.locator('.trip .nw').count())
     h.context.close()
     # 4) Kopf am Computer
     h=b.new_context(viewport={'width':1366,'height':800}).new_page();setup(h)
