@@ -157,7 +157,8 @@ Wichtige Grundregeln im Code:
 
 - **Pro Trip:** Host-Seite → Trip öffnen → Teilen → „Als Datei speichern“. Die Datei enthält den kompletten Trip (JSON).
 - **Wiederherstellen:** Host-Seite → einen Trip öffnen → Teilen → „Datei laden“. Der Trip aus der Datei wird wieder in die Datenbank übernommen.
-- **Alles auf einmal:** In der Firebase-Konsole gibt es keinen kostenlosen Komplett-Export. Deshalb vor wichtigen Phasen jeden Trip einzeln sichern.
+- **Alles auf einmal:** Host-Seite → Trip-Übersicht → Feld „Sicherung“ → „Alle Trips sichern“. Das lädt eine Datei `Tripplanner-Sicherung-JJJJ-MM-TT.json` mit allen Trips herunter. Das Datum der letzten Sicherung merkt sich der Browser. Ist sie älter als 30 Tage und hat sich seitdem etwas geändert, wird das Feld gelb.
+- **Komplett wiederherstellen:** „Sicherung laden“ (nur der Haupt-Host). Es werden nur Trips zurückgeholt, die gerade fehlen. Vorhandene Trips bleiben unverändert. Einen vorhandenen Trip mit einer älteren Fassung überschreiben geht weiterhin pro Trip über Teilen → „Datei laden“.
 
 ---
 

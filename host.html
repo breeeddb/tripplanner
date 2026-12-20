@@ -53,7 +53,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .mix span{display:block;height:100%}
 .mixl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12px;color:#b9cdd2}
 .mixl i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
-.mbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.mbtns{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap}#tripStats{container-type:inline-size}.mbtns .mbtn{flex:1 1 auto;justify-content:center;padding:0 9px;font-size:13px;white-space:nowrap}@container (max-width:372px){.mbtns .mbtn{flex-basis:40%}}
 .mbtn{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
 .tabs{display:grid;grid-template-columns:repeat(var(--h,3),minmax(0,1fr));gap:7px;padding:10px 12px 11px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,var(--bg))}@container (min-width:640px){.tabs{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}}.panel{container-type:inline-size}
 .tabs button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;padding:0 6px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--c) 30%,var(--line));background:var(--card);color:var(--ink);font-weight:700;font-size:14.5px;white-space:nowrap;box-shadow:0 1px 2px #0002;transition:background .15s,border-color .15s}.tabs button>span{overflow:hidden;text-overflow:ellipsis}.tabs button:hover{border-color:var(--c)}.tabs .ti{width:20px;height:20px;flex:none;fill:none;stroke:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff));stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -324,7 +324,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .pring em{position:absolute;right:-4px;top:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:var(--acc);color:#fff;font:800 12px/22px Barlow,sans-serif;font-style:normal;border:2px solid var(--card)}
 .patch.plan .pring{filter:grayscale(1);opacity:.5;box-shadow:inset 0 0 0 2px #999;background:#ccc}.patch.plan>span{color:var(--mute)}
 .shl{display:grid;gap:6px;margin-top:12px;font-size:14px}.shl>div{border-left:3px solid var(--acc);padding:2px 0 2px 10px}.shl span{display:block;font-size:12px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.appbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.appbox button{min-height:42px;padding:0 14px}.appbox:empty{display:none}
+.appbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.bkbox{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.bkbox>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:0}.bkbox span{font-size:13px;color:var(--mute)}.bkbox.due{border-color:var(--warnbd);background:var(--warnbg)}.bkbox.due span{color:var(--warnfg)}.bkbox .row{display:flex;gap:8px;flex-wrap:wrap}.bkbox .ok{margin-top:0}.bkbox label.no{display:inline-flex;align-items:center;cursor:pointer}.appbox button{min-height:42px;padding:0 14px}.appbox:empty{display:none}
 .apsteps{margin:8px 0;padding-left:20px;display:grid;gap:6px}.apsteps b{white-space:nowrap}#ivIn{width:100%;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font-size:15px;font-family:inherit}
 .upd{position:fixed;left:50%;bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));transform:translateX(-50%);z-index:3300;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--head);color:#fff;font-weight:700;box-shadow:0 4px 16px #0005;max-width:calc(100vw - 24px)}.upd button{min-height:36px;padding:0 12px}
 .onl{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:600;color:var(--mute)}.onl.on{color:#1f8a5c}
@@ -467,7 +467,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <div id="tripStats">
       <div class="kpis"><div><b id="kDays">–</b>Tage</div><div><b id="kStops">0</b>Halte</div><div><b id="kKm">0</b>km</div><div><b id="kNights">0</b>Nächte</div><div><b id="kSug">0</b>Vorschläge</div></div>
       <div class="mix" id="mix"></div><div class="mixl" id="mixl"></div>
-      <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden>Trip-Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps">Google Maps ↗</a></div>
+      <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden title="Trip-Einstellungen">Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps" title="Route in Google Maps öffnen">Maps ↗</a></div>
     </div>
   </header>
   <button type="button" class="todobar" id="todoBar" hidden></button>
@@ -479,7 +479,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
       <div class="sec"><h2>Deine Trips</h2></div>
       <ul class="trips" id="tripList"></ul>
       <div style="margin-top:12px" id="newTripWrap"><button class="newtrip" id="newTrip">+ Neuen Trip planen</button></div>
-      <div class="appbox" id="appBox"><button type="button" class="no" id="installBtn" hidden>📲 Als App installieren</button><button type="button" class="no" id="pasteInv" hidden>🔗 Einladungslink einfügen</button></div>
+      <div class="appbox" id="appBox"><button type="button" class="no" id="installBtn" hidden>📲 Als App installieren</button><button type="button" class="no" id="pasteInv" hidden>🔗 Einladungslink einfügen</button></div><div id="bkBox"></div>
       <div id="stats"></div>
     </section>
 
@@ -1003,7 +1003,7 @@ const canUndo=()=>!!P&&UNDO.some(e=>e.trip===P.id);
 const save=()=>{record();persist();if(FB&&P)syncTrip(P);render()};
 const route=()=>P?P.stops.filter(s=>!s.sug&&!s.br).sort((a,b)=>a.order-b.order):[];
 const sugs=()=>P?P.stops.filter(s=>s.sug&&!s.br):[];
-function branches(){if(!P)return[];const m=new Map();for(const x of P.stops)if(x.br){if(!m.has(x.br))m.set(x.br,[]);m.get(x.br).push(x)}
+function branches(t){t=t||P;if(!t)return[];const m=new Map();for(const x of t.stops)if(x.br){if(!m.has(x.br))m.set(x.br,[]);m.get(x.br).push(x)}
   return[...m].map(([id,st])=>{st.sort((a,b)=>a.bo-b.bo);const f=st[0];return{id,kind:f.bk,at:f.bat,who:f.bwho,sug:st.some(x=>x.sug),by:f.by,byUid:f.byUid,stops:st}}).sort((a,b)=>(a.kind===b.kind?0:a.kind==='in'?-1:1)||a.stops[0].u-b.stops[0].u)}
 function brChain(b){const at=byId(b.at),A=at&&!at.sug&&!at.br?{lat:at.lat,lng:at.lng,name:at.name}:null,o=[];
   if(b.kind==='in'){b.stops.forEach((x,k)=>{const nx=b.stops[k+1]||A;if(nx)o.push([x,nx,x.mode])})}
@@ -1707,14 +1707,21 @@ $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);r
 function renderTrips(){const L2=T.trips.slice().sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:1);
   $('tripList').innerHTML=L2.map(t=>{const R=t.stops.filter(s=>!s.sug&&!s.br),sg=t.stops.filter(s=>s.sug&&!s.br).length,c=CHK[t.id]||{},mine=t.pack.filter(k=>!k.whos.length||k.whos.includes(HOST?(OWNER?(t.host||HOSTNAME):coName(t,AUTHMAIL)):NAMES[t.id])),dn=mine.filter(k=>c[k.id]).length;
     return'<li><button class="trip" data-trip="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="band"></span><span><h3>'+esc(t.title)+'</h3><div class="meta">'+(t.start&&t.end?dRange(t.start,t.end)+' · '+tripDays(t)+' Tage':'Zeitraum noch offen')+' · '+R.length+(R.length===1?' Halt':' Halte')+(sg?' · '+sg+(sg===1?' Vorschlag':' Vorschläge'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</div>'+(mine.length?'<div class="meta">Packliste: '+dn+' von '+mine.length+'</div><div class="bar"><span style="width:'+dn/mine.length*100+'%"></span></div>':'')+'</span></button></li>'}).join('')||'<li class="empty">'+(HOST?'Noch keine Trips.':'Noch keine Trips. Öffne den Link, den dir der Host geschickt hat.')+'</li>';
-  renderStats();appUi();$('newTripWrap').hidden=!HOST||!OWNER;if(HOST&&!OWNER&&!T.trips.length)$('tripList').insertAdjacentHTML('beforeend','<li class="empty">Du bist für keinen Trip (mehr) als Co-Host eingetragen. Frag '+esc(HOSTNAME)+', ob er dich einträgt.</li>')}
+  renderStats();appUi();bkUi();$('newTripWrap').hidden=!HOST||!OWNER;if(HOST&&!OWNER&&!T.trips.length)$('tripList').insertAdjacentHTML('beforeend','<li class="empty">Du bist für keinen Trip (mehr) als Co-Host eingetragen. Frag '+esc(HOSTNAME)+', ob er dich einträgt.</li>')}
 $('tripList').onclick=e=>{const b=e.target.closest('[data-trip]');if(b)openTrip(b.dataset.trip)};
 /* ---------- Statistik & Länder-Patches ---------- */
 let SYEAR='';const CCC=store.get('nordwaerts-cc',{});let ccQ=[],ccBusy=false;
 const ccKey=x=>(+x.lat).toFixed(2)+','+(+x.lng).toFixed(2),ccOf=x=>x.cc||CCC[ccKey(x)]||'';
 let CN=null;const cName=c=>{try{CN=CN||new Intl.DisplayNames(['de'],{type:'region'});return CN.of(c)||c}catch(e){return c}};
 const tStops=t=>t.stops.filter(x=>!x.sug&&!x.br).sort((a,b)=>a.order-b.order);
-function ccNeed(trips){for(const t of trips)for(const x of tStops(t))if(!x.cc&&!(ccKey(x)in CCC)&&!ccQ.some(q=>q[1]===x))ccQ.push([t,x]);ccPump()}
+const nameIn=t=>(HOST?(OWNER?(t.host||HOSTNAME):coName(t,AUTHMAIL)):ASHOST?(t.host||HOSTNAME):(NAMES[t.id]||store.get('nordwaerts-name','')))||'';
+function myPart(t){const R=tStops(t),me=nameIn(t).trim().toLowerCase(),L=[];let i0=0,i1=R.length-1,own=false;const S2=[],L2=[];
+  if(t.splitOn&&me)for(const b of branches(t)){if(b.sug||!b.who.some(w=>String(w).trim().toLowerCase()===me))continue;const j=R.findIndex(x=>x.id===b.at);if(j<0)continue;own=true;const A=R[j];
+    if(b.kind==='in'){i0=Math.max(i0,j);b.stops.forEach((x,k)=>{S2.push(x);L2.push([x,b.stops[k+1]||A,x.mode])})}
+    else{i1=Math.min(i1,j);b.stops.forEach((x,k)=>{S2.push(x);const pv=k?b.stops[k-1]:A;L2.push([{lat:pv.lat,lng:pv.lng,name:pv.name},x,x.mode])})}}
+  const M=i0<=i1?R.slice(i0,i1+1):[];M.forEach((x,k)=>{if(M[k+1])L.push([x,M[k+1],x.mode])});
+  return{S:[...M,...S2],N:M.concat(S2),L:L.concat(L2),own}}
+function ccNeed(trips){for(const t of trips)for(const x of myPart(t).S)if(!x.cc&&!(ccKey(x)in CCC)&&!ccQ.some(q=>q[1]===x))ccQ.push([t,x]);ccPump()}
 async function ccPump(){if(ccBusy||!ccQ.length)return;ccBusy=true;const ch=new Set();
   while(ccQ.length){const[t,x]=ccQ.shift(),k=ccKey(x);if(!(k in CCC)){try{const r=await fetch('https://photon.komoot.io/reverse?lat='+(+x.lat).toFixed(5)+'&lon='+(+x.lng).toFixed(5)+'&limit=1');if(!r.ok)throw 0;const j=await r.json(),c=j.features&&j.features[0]&&j.features[0].properties&&j.features[0].properties.countrycode;CCC[k]=c&&/^[A-Za-z]{2}$/.test(c)?c.toUpperCase():''}catch(e){ccQ=[];break}await new Promise(r=>setTimeout(r,350))}
     if(CCC[k]&&HOST&&!x.cc&&T.trips.includes(t)){x.cc=CCC[k];x.u=Date.now();ch.add(t)}}
@@ -1722,10 +1729,11 @@ async function ccPump(){if(ccBusy||!ccQ.length)return;ccBusy=true;const ch=new S
 const tYears=t=>{const o=new Set();if(okD(t.start))o.add(t.start.slice(0,4));if(okD(t.end))o.add(t.end.slice(0,4));return[...o]};
 function renderStats(){const box=$('stats');if(!box)return;const all=T.trips;if(!all.length){box.innerHTML='';return}ccNeed(all);
   const years=[...new Set(all.flatMap(tYears))].sort();if(SYEAR&&!years.includes(SYEAR))SYEAR='';const L2=SYEAR?all.filter(t=>tYears(t).includes(SYEAR)):all,today=new Date().toISOString().slice(0,10);
-  let days=0,stops=0,nights=0,km=0,lng=null,far=null,north=null;const MK={},C=new Map(),ppl=new Set();
-  for(const t of L2){days+=tripDays(t);ppl.add(t.host||HOSTNAME);t.crew.forEach(n=>ppl.add(n));if(!lng||tripDays(t)>tripDays(lng))lng=t;const R=tStops(t),past=okD(t.end)&&t.end<today;stops+=R.length;
-    R.forEach((a,i)=>{nights+=+a.nights||0;const c=ccOf(a);if(c){const e=C.get(c)||{n:new Set(),past:false,first:'9999'};e.n.add(t.id);e.past=e.past||past;if((t.start||'9999')<e.first)e.first=t.start||'9999';C.set(c,e)}
-      if(!north||a.lat>north.s.lat)north={s:a,t};const b=R[i+1];if(!b)return;const r=leg(a,b,a.mode,true);km+=r.km;MK[a.mode]=(MK[a.mode]||0)+r.km;if(!far||r.km>far.km)far={a,b,km:r.km,m:a.mode}})}
+  let days=0,stops=0,nights=0,km=0,lng=null,far=null,north=null,own=false;const MK={},C=new Map(),ppl=new Set();
+  for(const t of L2){days+=tripDays(t);ppl.add(t.host||HOSTNAME);t.crew.forEach(n=>ppl.add(n));if(!lng||tripDays(t)>tripDays(lng))lng=t;const Q=myPart(t),past=okD(t.end)&&t.end<today;stops+=Q.S.length;if(Q.own)own=true;Q.N.forEach(a=>nights+=+a.nights||0);
+    Q.S.forEach(a=>{const c=ccOf(a);if(c){const e=C.get(c)||{n:new Set(),past:false,first:'9999'};e.n.add(t.id);e.past=e.past||past;if((t.start||'9999')<e.first)e.first=t.start||'9999';C.set(c,e)}
+      if(!north||a.lat>north.s.lat)north={s:a,t}});
+    Q.L.forEach(([a,b,m])=>{m=m||'train';const r=leg(a,b,m,true);km+=r.km;MK[m]=(MK[m]||0)+r.km;if(!far||r.km>far.km)far={a,b,km:r.km,m}})}
   const kmTot=Object.values(MK).reduce((x,y)=>x+y,0)||1,pats=[...C].sort((a,b)=>(b[1].past-a[1].past)||a[1].first.localeCompare(b[1].first)),got=pats.filter(x=>x[1].past).length;
   const tile=(v,l)=>'<div class="st"><b>'+v+'</b><span>'+l+'</span></div>',rot=c=>((c.charCodeAt(0)*7+c.charCodeAt(1)*13)%11)-5;
   box.innerHTML='<div class="stats"><div class="sec"><h2>Deine Reisestatistik</h2></div>'+(years.length>1||SYEAR?'<div class="syear" role="group" aria-label="Jahr wählen"><button type="button" data-syear=""'+(SYEAR?'':' class="on"')+' aria-pressed="'+!SYEAR+'">Alle Jahre</button>'+years.map(y=>'<button type="button" data-syear="'+y+'"'+(SYEAR===y?' class="on"':'')+' aria-pressed="'+(SYEAR===y)+'">'+y+'</button>').join('')+'</div>':'')+
@@ -1734,7 +1742,7 @@ function renderStats(){const box=$('stats');if(!box)return;const all=T.trips;if(
     '<div class="tbar">'+Object.entries(MK).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(([m,v])=>'<span style="width:'+(v/kmTot*100).toFixed(1)+'%;background:'+(MODES[m]||MODES.train)[1]+'" title="'+(MODES[m]||MODES.train)[0]+'"></span>').join('')+'</div><div class="mlist">'+Object.entries(MK).filter(x=>x[1]>=.5).sort((a,b)=>b[1]-a[1]).map(([m,v])=>'<span><i style="background:'+(MODES[m]||MODES.train)[1]+'"></i>'+(MODES[m]||MODES.train)[0]+' '+fmt(v)+' km</span>').join('')+'</div>'+
     '<div class="sec" style="margin-top:14px"><h3 class="ph">Länder-Patches <small>'+got+' gesammelt'+(pats.length>got?' · '+(pats.length-got)+' geplant':'')+'</small></h3></div>'+
     (pats.length?'<div class="patches">'+pats.map(([c,e])=>'<div class="patch'+(e.past?'':' plan')+'" title="'+esc(cName(c))+(e.past?' – gesammelt':' – geplant')+'"><div class="pring" style="transform:rotate('+rot(c)+'deg)"><img src="flags/'+c.toLowerCase()+'.svg" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'b\'),{textContent:\''+c+'\'}))">'+(e.n.size>1?'<em>×'+e.n.size+'</em>':'')+'</div><span>'+esc(cName(c))+'</span></div>').join('')+'</div><p class="meta">Ein Patch gibt es für jedes Land mit einem Halt. Farbig = gesammelt (Reise vorbei), grau = geplant.</p>':'<p class="meta">'+(ccQ.length||ccBusy?'Länder werden ermittelt …':'Noch keine Länder – sobald eine Reise Halte hat, erscheinen hier die Flaggen.')+'</p>')+
-    '<div class="shl">'+(far&&far.km>0?'<div><span>Längste Fahrt</span><b>'+esc(far.a.name)+' → '+esc(far.b.name)+'</b> · '+fmt(far.km)+' km · '+(MODES[far.m]||MODES.train)[0]+'</div>':'')+(north?'<div><span>Nördlichster Punkt</span><b>'+esc(north.s.name)+'</b> · '+north.s.lat.toFixed(1).replace('.',',')+'° N</div>':'')+(lng&&tripDays(lng)?'<div><span>Längste Reise</span><b>'+esc(lng.title)+'</b> · '+tripDays(lng)+' Tage</div>':'')+(ppl.size>1?'<div><span>Mitgereist</span><b>'+ppl.size+' Leute</b></div>':'')+'</div>')+'</div>'}
+    (own?'<p class="meta">Bei Reisen mit eigener An- oder Abreise zählt nur deine Strecke.</p>':'')+'<div class="shl">'+(far&&far.km>0?'<div><span>Längste Fahrt</span><b>'+esc(far.a.name)+' → '+esc(far.b.name)+'</b> · '+fmt(far.km)+' km · '+(MODES[far.m]||MODES.train)[0]+'</div>':'')+(north?'<div><span>Nördlichster Punkt</span><b>'+esc(north.s.name)+'</b> · '+north.s.lat.toFixed(1).replace('.',',')+'° N</div>':'')+(lng&&tripDays(lng)?'<div><span>Längste Reise</span><b>'+esc(lng.title)+'</b> · '+tripDays(lng)+' Tage</div>':'')+(ppl.size>1?'<div><span>Mitgereist</span><b>'+ppl.size+' Leute</b></div>':'')+'</div>')+'</div>'}
 $('stats').onclick=e=>{const b=e.target.closest('[data-syear]');if(!b)return;SYEAR=b.dataset.syear;renderStats()};
 $('allTrips').onclick=showTrips;
 $('meAv').onclick=e=>{if(e.target.closest('[data-myav2]'))openAv()};
@@ -2290,6 +2298,18 @@ $('invForm').onsubmit=e=>{e.preventDefault();const txt=$('ivIn').value,found=[];
   if(!found.length){$('ivErr').textContent='Das sieht nicht nach einem Einladungslink aus. Er muss „trip=“ und „&k=“ enthalten.';return}
   found.forEach(([id,k])=>JOINED[id]=k);saveJoined();location.href=location.pathname+'?trip='+encodeURIComponent(found[0][0])+'&k='+found[0][1]+(isApp()?'&app=1':'')};
 /* Service Worker: offline nutzbar + Hinweis auf neue Version */
+/* ---------- Sicherung aller Trips ---------- */
+function dlJson(name,obj){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function bkUi(){const b=$('bkBox');if(!b)return;if(!HOST||(!T.trips.length&&!OWNER)){b.innerHTML='';return}
+  const last=+store.get('nordwaerts-backup',0)||0,chg=Math.max(0,...T.trips.flatMap(t=>[...t.stops.map(x=>x.u||0),...(t.comments||[]).map(c=>c.at||0)])),due=chg>last&&Date.now()-last>30*864e5;
+  b.innerHTML='<div class="bkbox'+(due?' due':'')+'"><div><b>Sicherung</b><span>'+(last?'Zuletzt gesichert am '+new Date(last).toLocaleDateString('de-DE'):'Noch nie gesichert')+(due&&last?' – Zeit für eine neue Sicherung':'')+'</span></div><div class="row">'+(T.trips.length?'<button class="ok" id="bkSave" type="button">Alle Trips sichern</button>':'')+(OWNER?'<label class="no">Sicherung laden<input type="file" id="bkLoad" accept=".json,application/json" hidden></label>':'')+'</div></div>'}
+$('bkBox').addEventListener('click',e=>{if(!e.target.closest('#bkSave')||!HOST)return;const d=new Date().toISOString().slice(0,10);
+  dlJson('Tripplanner-Sicherung-'+d+'.json',{app:'tripplanner',kind:'backup',v:1,at:Date.now(),trips:T.trips.map(t=>JSON.parse(JSON.stringify(t)))});store.set('nordwaerts-backup',Date.now());bkUi();toast(T.trips.length===1?'1 Trip gesichert':T.trips.length+' Trips gesichert')});
+$('bkBox').addEventListener('change',async e=>{if(e.target.id!=='bkLoad'||!OWNER)return;const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(err){toast('Die Datei konnte nicht gelesen werden');return}
+  const raw=o&&Array.isArray(o.trips)?o.trips:o&&o.trip?[o.trip]:o&&o.stops?[o]:null;if(!raw||!raw.length){toast('Das ist keine Tripplanner-Sicherung');return}
+  const miss=raw.filter(x=>x&&!T.trips.some(t=>t.id===String(x.id)));if(!miss.length){toast('Alle Trips aus der Sicherung sind schon da – es gibt nichts wiederherzustellen.');return}
+  if(!confirm('In der Sicherung'+(o.at?' vom '+new Date(o.at).toLocaleDateString('de-DE'):'')+' '+(raw.length===1?'ist 1 Trip':'sind '+raw.length+' Trips')+'. '+(miss.length===1?'1 davon fehlt':miss.length+' davon fehlen')+' gerade und '+(miss.length===1?'wird':'werden')+' wiederhergestellt:\n\n'+miss.map(x=>'• '+String(x.title||'Trip')).join('\n')+'\n\nVorhandene Trips bleiben unverändert.'))return;
+  for(const x of miss){const t=cleanTrip(x);t.host=t.host||HOSTNAME;T.trips.push(t);if(FB)syncTrip(t)}persist();render();toast(miss.length===1?'1 Trip wiederhergestellt':miss.length+' Trips wiederhergestellt')});
 if('serviceWorker'in navigator&&!window.NO_SW&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
   const ask=w=>{if(!w||!navigator.serviceWorker.controller)return;if(document.querySelector('.upd'))return;document.body.insertAdjacentHTML('beforeend','<div class="upd" role="status"><span>Neue Version verfügbar</span><button type="button" class="ok">Neu laden</button></div>');document.querySelector('.upd button').onclick=()=>w.postMessage('skipWaiting')};
   if(reg.waiting)ask(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});
