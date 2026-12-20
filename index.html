@@ -288,8 +288,10 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .hint.show{display:block}
 .pin{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 7px #0006;display:grid;place-items:center;position:relative}
 .pin small{position:absolute;right:-7px;top:-7px;min-width:18px;height:18px;border-radius:9px;background:var(--head);color:#fff;border:1.5px solid #fff;font:700 11px/15px Barlow,sans-serif;text-align:center;padding:0 3px}
-.pin.s{background:#fff;color:var(--c);border:2.5px dashed var(--c)}
-.pin.s small{background:var(--acc)}
+.pin.s{background:#fff;color:var(--c);border:2.5px solid var(--c);border-radius:50% 50% 50% 5px;box-shadow:0 2px 8px #0005}
+.pin.s small{background:#f2c230;color:#10242b;display:grid;place-items:center;padding:0;width:20px;min-width:20px;height:20px;right:-8px;top:-8px}
+.pin.bp.s{border-style:dashed;border-radius:50%}
+.dot.sgd{position:relative;background:#fff;border:2px solid #8a9599;border-radius:50% 50% 50% 4px}.dot.sgd i{position:absolute;right:-6px;top:-6px;width:14px;height:14px;border-radius:7px;background:#f2c230;color:#10242b;display:grid;place-items:center}.dot.sgd svg{width:9px;height:9px}
 .pin.sel{box-shadow:0 0 0 4px var(--acc),0 2px 7px #0006}
 .dira.both{width:28px;border-radius:11px}.dira{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;display:grid;place-items:center;box-shadow:0 1px 4px #0007}.dira svg{display:block}
 .bcard{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0;background:var(--card)}.bcard.sg{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}.bcard .bh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}.bcard .bh svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.bcard .bwho{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.bcard .bpath{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:14px;cursor:pointer}.bcard .bpath b{font-weight:600}.bcard .bpath .atn{color:var(--mute);font-weight:600}.bm{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff}.bm svg{width:14px;height:14px}.bcard .sact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bcard .sact button{min-height:36px;padding:0 12px;font-size:14px}.bcard .warn2{display:block;margin-top:4px}.bnew{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bnew button{flex:1 1 160px}
@@ -791,6 +793,7 @@ flight:'<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v
 const micSvg=m=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'+(MIC[m]||MIC.train)+'</svg>';
 const MODES={train:['Zug','#c4371f'],bus:['Bus','#1d8a7a'],car:['Auto','#7a52b3'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a'],flight:['Flug','#7d8a90']};
 /* Profilbilder: eigene Zeichnungen, Motiv hell auf dunkler Farbe und dunkel auf heller Farbe */
+const BULB='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AF='fill="currentColor"',AB='style="fill:var(--b)"',AS='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
 const AVATARS={
  // Tiere
@@ -1027,7 +1030,7 @@ $('tRail').onchange=()=>{store.set('nordwaerts-rail',$('tRail').checked);$('tRai
 if($('tRail').checked)rail.addTo(map);
 setStyle(style);
 const routeL=L.layerGroup().addTo(map),pinL=L.layerGroup().addTo(map),foundL=L.layerGroup().addTo(map);
-$('legendL').innerHTML=Object.entries(ROLES).map(([k,[n,c]])=>'<li><span class="dot" style="--c:'+c+'">'+ic(k)+'</span>'+n+'</li>').join('')+'<li><span class="dot" style="--c:#fff;color:#999;border:2px dashed #999"></span>Vorschlag</li>';
+$('legendL').innerHTML=Object.entries(ROLES).map(([k,[n,c]])=>'<li><span class="dot" style="--c:'+c+'">'+ic(k)+'</span>'+n+'</li>').join('')+'<li><span class="dot sgd"><i>'+BULB+'</i></span>Vorschlag der Crew</li>';
 
 /* ---------- Orte & Lokale: Restaurants, Bahnhöfe, Sehenswürdigkeiten, Freizeit … aus OpenStreetMap ---------- */
 const PG={
@@ -1786,7 +1789,7 @@ function drawArrows(){arrowL.clearLayers();if(!$('tDir').checked||!LEGS.length)r
   h.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setW(cur()+(e.key==='ArrowRight'?40:-40),true)}else if(e.key==='Home'){setW(null,true)}});
   addEventListener('resize',()=>{const sv=+store.get('nordwaerts-pw',0);if(sv&&innerWidth>=700)setW(sv)})})();
 map.getContainer().addEventListener('click',e=>{const b=e.target.closest('[data-gopen]');if(b){map.closePopup();openSheet(b.dataset.gopen)}});
-function pinIcon(role,badge,sug,isSel){return L.divIcon({className:'',html:'<div class="pin'+(sug?' s':'')+(isSel?' sel':'')+'" style="--c:'+rc(role)+'">'+ic(role)+(badge?'<small>'+badge+'</small>':'')+'</div>',iconSize:[34,34],iconAnchor:[17,17]})}
+function pinIcon(role,badge,sug,isSel){return L.divIcon({className:'',html:'<div class="pin'+(sug?' s':'')+(isSel?' sel':'')+'" style="--c:'+rc(role)+'"'+(sug?' title="Vorschlag"':'')+'>'+ic(role)+(sug?'<small>'+BULB+'</small>':badge?'<small>'+badge+'</small>':'')+'</div>',iconSize:[34,34],iconAnchor:sug?[3,31]:[17,17]})}
 function renderOverviewMap(){const b=[];
   for(const t of T.trips){const R=t.stops.filter(s=>!s.sug).sort((a,c)=>a.order-c.order),col=tcol(t);if(!R.length)continue;
     for(let i=0;i<R.length-1;i++){const r=leg(R[i],R[i+1],R[i].mode,true);L.polyline(r.pts,{color:col,weight:3.5,opacity:.85,interactive:false}).addTo(routeL)}
