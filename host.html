@@ -534,6 +534,89 @@ html.vt-fs .mapbox{view-transition-name:mapbox}
 ::view-transition-old(mapbox),::view-transition-new(mapbox){width:100%;height:100%;object-fit:cover;animation-duration:.5s}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
 @media (prefers-reduced-motion:reduce){.mast.anim .clp,.mast.anim,.mast.anim h1,.mast.anim .mtog,.mast.anim .mtog svg{transition:none!important}}
+
+/* Einheitliche Häkchen: abgerundet, Haken ploppt federnd auf */
+input[type=checkbox]:not(.sw){appearance:none;-webkit-appearance:none;flex:none;margin:0;width:22px;height:22px;min-width:0;min-height:0;max-width:22px;max-height:22px;align-self:center;padding:0;border-radius:7px;border:2px solid color-mix(in srgb,var(--ink) 32%,transparent);background:var(--card);display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer;
+  transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
+input[type=checkbox]:not(.sw)::before{content:'';width:62%;height:62%;background:#fff;clip-path:polygon(12% 50%,0 64%,40% 100%,100% 22%,86% 8%,39% 70%);transform:scale(0) rotate(-12deg);transition:transform .32s cubic-bezier(.3,1.7,.5,1)}
+input[type=checkbox]:not(.sw):hover{border-color:var(--cc,var(--acc))}
+input[type=checkbox]:not(.sw):checked{background:var(--cc,var(--acc));border-color:var(--cc,var(--acc));box-shadow:0 2px 6px color-mix(in srgb,var(--cc,var(--acc)) 35%,transparent)}
+input[type=checkbox]:not(.sw):checked::before{transform:scale(1) rotate(0)}
+input[type=checkbox]:not(.sw):active{transform:scale(.88)}
+input[type=checkbox]:not(.sw):focus-visible{outline:2px solid var(--cc,var(--acc));outline-offset:2px}
+input[type=checkbox]:not(.sw):disabled{opacity:.45;cursor:default}
+.pit input[type=checkbox],.shi input[type=checkbox]{--cc:#1f8a5c}
+.pprio input[type=checkbox]{width:21px;height:21px;max-width:21px;max-height:21px}
+.rmk label{display:flex!important;flex-direction:row!important;align-items:center}.rmk input[type=checkbox]{width:18px;height:18px;max-width:18px;max-height:18px;border-radius:6px;border-width:1.5px}
+.ck{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer}
+label:has(>input[type=checkbox]:not(.sw)){cursor:pointer}
+.tform .row{flex-wrap:wrap;align-items:center}.tform .row select{flex:1 1 150px;min-width:140px}
+@media (prefers-reduced-motion:reduce){input[type=checkbox]:not(.sw)::before{transition:none}}
+
+/* ---------- Packliste: übersichtlicher ---------- */
+#vPack .pprog{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 14px;margin-top:10px}
+#vPack .pprog .ppt{font-size:15px;font-weight:600}#vPack .pprog b{font-size:22px;margin-right:2px}
+#vPack .pprog .meta{font-size:12px}
+#vPack .pprog .bar span{transition:width .5s cubic-bezier(.3,.9,.3,1)}
+.padd{margin-top:10px}
+.pmore{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.3,.9,.3,1)}
+.padd.exp .pmore{grid-template-rows:1fr}
+.pmi{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;opacity:0;transition:opacity .25s ease}
+.padd.exp .pmi{opacity:1;padding:10px;margin-top:2px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line);transition:opacity .3s ease .08s}
+.ohint{display:flex!important;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-width:1.5px;border-radius:12px;margin-top:10px;font-size:14px}
+.ohint .ic{width:30px;height:30px;flex:none}.ohint .ic .oi{width:18px;height:18px}
+.ohint b{font-size:14px;white-space:nowrap}.ohint .names{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ohint button{margin:0!important;flex:none;min-height:34px;padding:0 12px}
+@media(max-width:480px){.ohint{flex-wrap:wrap}.ohint .names{flex-basis:100%;order:3;padding-left:40px;white-space:normal}}
+.prio{background:var(--card)!important;color:var(--ink)!important;box-shadow:none!important;border:1.5px solid color-mix(in srgb,#c4371f 28%,var(--line));border-left:5px solid #c4371f;border-radius:14px;padding:10px 12px 4px;margin-top:10px}
+.prio[hidden]{display:none}
+.prio h3{font:700 15px/1.2 Barlow,sans-serif!important;color:#c4371f;margin:0 0 2px!important;gap:7px!important}
+.prio h3 svg.i{width:18px!important;height:18px!important;fill:#f5b800;stroke:#c4371f;stroke-width:1.2}
+.prio h3 .n{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--mute)}
+.prio li{border-top:1px solid var(--line)!important;padding:7px 0!important;gap:8px!important}.prio li:first-child{border-top:0!important}
+.prio label{font-size:16px!important}
+.prio input[type=checkbox]{--cc:#c4371f}
+.prio .wchip{background:color-mix(in srgb,var(--ink) 8%,transparent)!important;color:var(--ink)!important}
+.prio .ed,.prio .pnote,.prio .pnote svg{color:var(--mute)!important}
+.prio .plink{background:color-mix(in srgb,var(--ink) 8%,transparent)!important;color:var(--ink)!important}
+.prio .empty2{color:var(--mute)!important;font-size:13px!important;padding:2px 0 8px!important}
+.prio .clm .claim{background:#1f8a5c!important;color:#fff!important}
+.pfil{padding:12px 2px 2px}
+.pfil button{min-height:34px;font-size:13.5px;transition:background-color .2s,color .2s,border-color .2s}
+.pgrp{margin-top:10px;border:1px solid var(--line)!important;border-radius:14px;background:var(--card)}
+.pgrp.unc{border:1.5px dashed color-mix(in srgb,var(--acc) 50%,var(--line))!important}
+.pcat{width:100%;border:0;text-align:left;cursor:pointer;color:var(--ink);background:none!important;font:700 16px/1.2 Barlow,sans-serif!important;padding:10px 12px!important;gap:10px!important}
+.pcat:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)!important}
+.pcat .dot{width:26px!important;height:26px!important;flex:none}
+.pcat .pcn{flex:1;min-width:0}
+.pcat span.n{margin-left:0!important;font:700 12px Barlow,sans-serif!important;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)!important}
+.pgrp.full .pcat span.n{background:#1f8a5c;color:#fff!important}
+.pcat .pch{flex:none;color:var(--mute);transition:rotate .35s cubic-bezier(.3,1.3,.5,1)}
+.pgrp.col .pch{rotate:-90deg}
+.pbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.3,.9,.3,1)}
+.pbody>div{min-height:0;overflow:hidden}
+.pgrp.col .pbody{grid-template-rows:0fr}
+.pgrp .plist{border-top:1px solid var(--line)}
+.pgrp.col .plist{border-top-color:transparent}
+.pit{padding:9px 0!important}
+.pit label{font-size:15.5px}
+.pacts{display:flex;align-items:center;gap:2px}
+.pit .star,.pit .ed,.prio .star,.prio .ed{width:34px;height:34px;min-height:0;border:0!important;background:none!important;border-radius:10px;display:grid;place-items:center;color:var(--mute);opacity:.55;transition:opacity .2s,background-color .2s,color .2s}
+.pit .star svg,.prio .star svg{width:18px;height:18px}
+.pit .star:hover,.pit .ed:hover,.prio .star:hover,.prio .ed:hover{opacity:1;background:color-mix(in srgb,var(--ink) 7%,transparent)!important}
+.pit .star.on,.prio .star.on{opacity:1;color:#e0a400}.pit .star.on svg,.prio .star.on svg{fill:#f5b800}
+.ptools{justify-content:center;margin-top:14px}.ptools button{font-size:14px}
+@media (prefers-reduced-motion:reduce){.pmore,.pmi,.pbody,.pcat .pch{transition:none!important}}
+
+/* Essen: Plan / Einkaufsliste deutlich unterscheidbar, gleitende Auswahl */
+.mseg{position:relative;isolation:isolate;background:color-mix(in srgb,var(--ink) 9%,transparent)!important;border:1px solid var(--line)}
+.mseg::before{content:'';position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:9px;background:var(--mc,#b0154f);box-shadow:0 3px 10px color-mix(in srgb,var(--mc,#b0154f) 40%,transparent);transition:translate .45s cubic-bezier(.34,1.3,.5,1)}
+.mseg.shop::before{translate:calc(100% + 4px) 0}
+.mseg button{position:relative;z-index:1;background:none!important;box-shadow:none!important;color:var(--mute);transition:color .25s ease}
+.mseg button.on{color:#fff}
+.mseg button:not(.on):hover{color:var(--ink)}
+.mseg button.on small .tc{background:#fff;color:var(--mc,#b0154f)}
+@media (prefers-reduced-motion:reduce){.mseg::before{transition:none}}
 </style>
 </head>
 <body>
@@ -613,12 +696,11 @@ html.vt-fs .mapbox{view-transition-name:mapbox}
     </section>
 
     <section id="vPack" hidden>
-      <div class="prio" id="pPrio"></div>
-      <div id="pOpenHint"></div>
-      <div class="pprog"><div><b id="pDone">0</b> von <span id="pAll">0</span> eingepackt</div><div class="bar"><span id="pBar" style="width:0"></span></div><div class="meta">Abhaken gilt nur für dich – jeder hakt seine eigene Liste ab.</div></div>
+      <div class="pprog"><div class="ppt"><b id="pDone">0</b> von <span id="pAll">0</span> eingepackt</div><div class="bar"><span id="pBar" style="width:0"></span></div><div class="meta">Abhaken gilt nur für dich – jeder hakt seine eigene Liste ab.</div></div>
       <form class="padd" id="pAdd" novalidate>
-        <input id="pText" maxlength="80" placeholder="Was muss mit? z. B. Regenjacke" aria-label="Neuer Eintrag">
+        <input id="pText" maxlength="80" placeholder="Was muss mit? z. B. Regenjacke" aria-label="Neuer Eintrag" autocomplete="off">
         <button class="ok" type="submit" id="pAddBtn">Hinzufügen</button>
+        <div class="pmore" id="pMore"><div class="pmi">
         <input id="pNote" class="full" maxlength="200" placeholder="Info dazu (optional), z. B. „mind. 2 Liter“ oder „gibt’s auch vor Ort“" aria-label="Info dazu">
         <select id="pCat" class="full" aria-label="Kategorie"></select>
         <div class="qty full" id="pQty"></div>
@@ -626,10 +708,13 @@ html.vt-fs .mapbox{view-transition-name:mapbox}
         <div class="wpick full" id="pWho" role="group" aria-label="Wer bringt es mit?"></div>
         <div class="links full" id="pLinks"></div>
         <label class="pprio" id="pPrioL"><input type="checkbox" id="pIsPrio"> Auf die Prioritätsliste (ganz wichtig)</label>
+        </div></div>
       </form>
+      <div id="pOpenHint"></div>
+      <div class="prio" id="pPrio"></div>
       <div class="pfil" id="pFil" role="group" aria-label="Packliste filtern"></div>
       <div id="pList"></div>
-      <div class="ptools"><button class="ok" id="pExp">Packliste exportieren · drucken · teilen</button><button class="no" id="pReset">Alle Haken entfernen</button></div>
+      <div class="ptools"><button class="no" id="pExp">Exportieren · drucken · teilen</button><button class="no" id="pReset">Alle Haken entfernen</button></div>
     </section>
 
     <p class="credit">Karte © Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende · Satellit © Esri, Maxar, Earthstar Geographics · Gelände © OpenTopoMap (CC-BY-SA) · Bahnlinien © OpenRailwayMap · Suche: Photon (komoot), Nominatim · Routen: BRouter, OSRM</p>
@@ -1590,17 +1675,26 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   $('pDone').textContent=done;$('pAll').textContent=mine.length;$('pBar').style.width=(mine.length?done/mine.length*100:0)+'%';
   wpick('pWho');$('pPrioL').hidden=!HOST;
   const pr=items.filter(k=>k.prio&&(pFilter!=='who'||isOpen(k)));
-  $('pPrio').innerHTML='<h3>'+STARSVG.replace('<svg','<svg class="i" style="fill:#ffd34d;stroke:#fff"')+'Auf keinen Fall vergessen</h3>'+(pr.length?'<ul>'+pr.map(k=>pRow(k,c,true)).join('')+'</ul>':'<div class="empty2">'+(HOST?'Noch leer. Markier wichtige Sachen mit dem Stern oder setz beim Hinzufügen den Haken „Prioritätsliste“.':'Der Host hat hier noch nichts eingetragen.')+'</div>');
+  $('pPrio').hidden=!pr.length&&!HOST;$('pPrio').innerHTML='<h3>'+STARSVG.replace('<svg','<svg class="i"')+'Auf keinen Fall vergessen'+(pr.length?'<span class="n">'+pr.filter(k=>c[k.id]).length+' / '+pr.length+'</span>':'')+'</h3>'+(pr.length?'<ul>'+pr.map(k=>pRow(k,c,true)).join('')+'</ul>':'<div class="empty2">Noch leer – markier wichtige Sachen mit dem ☆.</div>');
   const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
   const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
-  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span><span>Klärt, wer '+(opn.length===1?'sie':'sie')+' mitbringt'+(HOST?' – über ✎ zuordnen, oder die Crew trägt sich mit „Ich bring’s mit“ selbst ein.':' – tippe bei einer Sache auf „Ich bring’s mit“.')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle Sachen zeigen</button>':'<button class="ok" data-pf="who">Nur diese zeigen</button>')+'</div>':'';
+  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle zeigen</button>':'<button class="no" data-pf="who">Zeigen</button>')+'</div>':'';
   $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#c4371f';
-    h+='<section class="pgrp'+(cat?'':' unc')+'" style="--c:'+col+'"><div class="pcat"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span>'+(cat||'Ohne Kategorie')+'<span class="n">'+it.filter(k=>c[k.id]).length+' / '+it.length+'</span></div>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></section>'}
+    const dn=it.filter(k=>c[k.id]).length,col2=pFilter==='all'&&PCOL.includes(cat||'_');
+    h+='<section class="pgrp'+(cat?'':' unc')+(col2?' col':'')+(dn===it.length?' full':'')+'" style="--c:'+col+'"><button type="button" class="pcat" data-pc="'+esc(cat||'_')+'" aria-expanded="'+!col2+'"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span><span class="pcn">'+(cat||'Ohne Kategorie')+'</span><span class="n">'+dn+' / '+it.length+'</span><svg class="pch" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<div class="pbody"><div><ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></div></div></section>'}
   $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein.')+'</div>';
   $('packCount').innerHTML=(mine.length?'<span class="tc" title="'+done+' von '+mine.length+' eingepackt">'+done+'/'+mine.length+'</span>':'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">'+OPENSVG+opn.length+'</span>':'')}
+let PCOL=store.get('nordwaerts-pcol',[]);if(!Array.isArray(PCOL))PCOL=[];
+$('pList').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;e.stopPropagation();const k=b.dataset.pc,g=b.closest('.pgrp'),on=!g.classList.contains('col');g.classList.toggle('col',on);b.setAttribute('aria-expanded',String(!on));PCOL=on?[...new Set([...PCOL,k])]:PCOL.filter(x=>x!==k);store.set('nordwaerts-pcol',PCOL)},true);
+/* Eingabe kompakt: Zusatzfelder klappen erst beim Schreiben auf */
+let pDirty=false;const pExp=on=>$('pAdd').classList.toggle('exp',on);
+$('pText').addEventListener('focus',()=>pExp(true));$('pText').addEventListener('input',()=>{if($('pText').value)pExp(true)});
+$('pMore').addEventListener('pointerdown',()=>{pDirty=true});$('pMore').addEventListener('input',()=>{pDirty=true});
+$('pAdd').addEventListener('focusout',()=>setTimeout(()=>{if(!$('pAdd').contains(document.activeElement)&&!$('pText').value.trim()&&!pDirty)pExp(false)},180));
+document.addEventListener('pointerdown',e=>{if($('pAdd').classList.contains('exp')&&!e.target.closest('#pAdd')&&!$('pText').value.trim()){pDirty=false;setTimeout(()=>{if(!$('pAdd').contains(document.activeElement))pExp(false)},180)}});
 $('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFil').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
 function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
@@ -1980,7 +2074,7 @@ function tcApply(t){t.av=t.av||{};t.diet=t.diet||{};t.ren=t.ren||{};const keep=n
   if(P===t)me=myName()}
 /* Crew-Geräte: Hat der Host jemanden umbenannt, übernimmt das Gerät den neuen Namen */
 function renTo(t,n){let g=0;while(n&&t.ren&&t.ren[n]&&g++<20)n=t.ren[n];return n}
-function renFollow(t){if(HOST||ASHOST||!t.ren)return;const n=renTo(t,NAMES[t.id]);if(n&&n!==NAMES[t.id]&&t.crew.includes(n)){NAMES[t.id]=n;store.set('nordwaerts-names',NAMES);if(P===t){me=n;store.set('nordwaerts-name',n)}}}
+function renFollow(t){if(HOST||ASHOST||!t.ren)return;const n=renTo(t,NAMES[t.id]);if(n&&n!==NAMES[t.id]&&t.crew.includes(n)){NAMES[t.id]=n;store.set('nordwaerts-names',NAMES);if(P===t){me=n;store.set('nordwaerts-name',n);setTimeout(()=>beat(true),0)}}}
 function openTripDlg(t){tripEdit=t||null;$('tT').textContent=t?'Trip-Einstellungen':'Neuer Trip';$('tName').value=t?t.title:'';$('tStart').value=t?t.start:'';$('tEnd').value=t?t.end:'';
   tcOpen(t);$('tErr').textContent='';$('tDel').hidden=!t||!OWNER;$('tOk').textContent=t?'Speichern':'Trip anlegen';
   $('tHostL').hidden=!OWNER&&!!FB;$('tHost').value=t?(t.host||HOSTNAME):(store.get('nordwaerts-lasthost','')||HOSTNAME);
@@ -2072,7 +2166,7 @@ function renderMeals(){if(!P)return;const days=mDays(),today=new Date().toISOStr
   top+='<div class="cbox"><div class="sec"><h2>Vorlieben &amp; Allergien</h2>'+(me||HOST?'<button class="ib" data-diet="">'+(P.diet&&P.diet[me]?'Meine ändern':'Meine eintragen')+'</button>':'')+'</div>'+(dg.length?'<div class="mdiet">'+dg.map(([n,v])=>'<div>'+avSmall(n)+'<span class="dn">'+esc(n)+':</span> '+esc([...v.tags.map(t=>DIETS[t][0]),v.note].filter(Boolean).join(' · '))+(HOST&&n!==me?' <button class="ib" data-diet="'+esc(n)+'">✎</button>':'')+'</div>').join('')+'</div>':'<p class="meta">Noch nichts eingetragen. Wer vegetarisch isst oder eine Allergie hat, trägt das hier ein – passende Hinweise erscheinen dann direkt bei den Gerichten.</p>')+'</div>';
   {const C={};(P.meals||[]).forEach(m=>{if(!m.sug&&m.kind!=='self'&&m.price){C[m.pcur]=(C[m.pcur]||0)+m.price}});const cs=Object.entries(C);if(cs.length)top+='<div class="mcost">Essen bisher: '+cs.map(([c,v])=>'<b>'+fmtP(v,c)+'</b>').join(' + ')+' pro Person <span class="meta">– fließt in die Gesamtkosten der Route ein</span></div>'}
   $('mealTop').innerHTML=top;
-  document.querySelectorAll('#vMeals [data-mv]').forEach(b=>{b.classList.toggle('on',b.dataset.mv===MV);b.setAttribute('aria-pressed',String(b.dataset.mv===MV))});
+  document.querySelector('#vMeals .mseg').classList.toggle('shop',MV==='shop');document.querySelectorAll('#vMeals [data-mv]').forEach(b=>{b.classList.toggle('on',b.dataset.mv===MV);b.setAttribute('aria-pressed',String(b.dataset.mv===MV))});
   const SH=shopList();const open=SH.reduce((a,g)=>a+g.items.filter(i=>!i.got).length,0);$('shopCount').innerHTML=open?'<span class="tc">'+open+'</span>':'';
   if(MV==='shop'){$('mealBody').innerHTML=SH.length?'<p class="meta">Alles, was für die eingeplanten Gerichte gekauft werden muss – sortiert nach dem Ort, an dem ihr an dem Tag seid. Abhaken sehen alle. Haltbares kannst du stattdessen in die Packliste übernehmen. Supermärkte findest du auf der Karte unter „Orte &amp; Lokale“.</p>'+SH.map(g=>'<div class="shg"><div class="shh">'+(g.stop?'Einkauf in '+esc(g.stop.name):'Ohne Ort in der Route')+'<small>für '+g.days.map(dayTxt).join(', ')+'</small></div>'+g.items.map(i=>{const cid='sh_'+i.m.id+'_'+i.i;return'<div class="shi'+(i.got?' got':'')+'"><input type="checkbox" id="'+cid+'" data-got="'+esc(i.m.id)+'|'+i.i+'"'+(i.got?' checked':'')+'><label for="'+cid+'">'+esc(i.t)+'<small>'+dayTxt(i.m.day)+' · '+MSLOT[i.m.slot]+(i.m.dish?' · '+esc(i.m.dish):'')+'</small></label>'+(me||HOST?'<button type="button" class="no" data-topack="'+esc(i.m.id)+'|'+i.i+'" title="Statt kaufen von zu Hause mitbringen">→ Packliste</button>':'<span></span>')+'</div>'}).join('')+'</div>').join(''):'<p class="meta">Noch nichts einzukaufen. Trag bei „Selbst kochen“ oder „Proviant unterwegs“ Zutaten ein – sie landen dann hier.</p>';return}
   if(!days.length){$('mealBody').innerHTML='<p class="meta">'+(HOST?'Leg in den Trip-Einstellungen (⚙) Start- und Enddatum fest – dann erscheint hier für jeden Tag ein Raster mit Frühstück, Mittag- und Abendessen.':'Sobald '+esc(P.host||'der Host')+' die Reisedaten festgelegt hat, erscheint hier der Speiseplan.')+'</p>';return}
@@ -2307,7 +2401,7 @@ $('avNo').onclick=()=>{AVT=null;$('avDlg').classList.remove('show')};
 function renderCrew(){const host=P.host||HOSTNAME,people=[host,...P.crew.filter(n=>n!==host)];
   const st=n=>({sg:P.stops.filter(s=>!s.br&&s.by===n&&(s.sug||n!==host)).length,cm:P.comments.filter(c=>c.who===n&&c.t[0]!=='#').length,br:P.pack.filter(k=>k.whos.includes(n)).length,pk:P.pack.filter(k=>k.by===n).length});
   $('crewList').innerHTML=people.map(n=>{const x=st(n),isMe=n===me,isHost=n===host,joined=isHost||avParse(avOf(n))||x.sg||x.cm||x.pk;
-    return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(HOST&&FB&&!isHost&&lastOnline(n)?onlineTxt(lastOnline(n)):joined?'':'<div class="meta">'+(HOST&&FB&&!isHost?'Noch nicht online gewesen':'Hat sich noch nicht zurückgemeldet')+'</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Leg sie über „Crew verwalten“ an.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
+    return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(HOST&&FB&&!isHost&&lastOnline(n)?onlineTxt(lastOnline(n)):joined?(HOST&&FB&&!isHost?'<div class="meta">Zuletzt online: noch unbekannt – erscheint, sobald '+esc(n)+' die Seite das nächste Mal öffnet</div>':''):'<div class="meta">'+(HOST&&FB&&!isHost?'Noch nicht online gewesen':'Hat sich noch nicht zurückgemeldet')+'</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Leg sie über „Crew verwalten“ an.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
   $('crewEdit').hidden=!HOST;$('crewCount').innerHTML='<span class="tc">'+people.length+'</span>';renderPings();renderTasks();budSync();renderBudget();renderCo()}
 $('crewList').onclick=e=>{if(e.target.closest('[data-myav]'))openAv()};
 $('crewEdit').onclick=()=>openTripDlg(P);
@@ -2337,7 +2431,7 @@ function askName(){if(HOST||ASHOST||!P)return;const names=P.crew||[];
   $('nameForm').style.display=names.length?'none':'grid';$('nIn').value=me;
   $('nP').textContent=names.length?'Wähle deinen Namen für „'+P.title+'“. Danach suchst du dir ein Profilbild aus – daran erkennen die anderen, was von dir kommt.':'Der Host hat noch keine Namen eingetragen. Trag deinen Namen ein:';
   $('nameDlg').classList.add('show')}
-function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.set('nordwaerts-name',n);$('nameDlg').classList.remove('show');const g=store.get('nordwaerts-avatar','');if(!P.av[n]&&avParse(g)){P.av[n]=g;save()}render();if(!P.av[n])openAv()}
+function setMe(n){me=n;NAMES[P.id]=n;store.set('nordwaerts-names',NAMES);store.set('nordwaerts-name',n);setTimeout(()=>beat(true),0);$('nameDlg').classList.remove('show');const g=store.get('nordwaerts-avatar','');if(!P.av[n]&&avParse(g)){P.av[n]=g;save()}render();if(!P.av[n])openAv()}
 $('nNames').onclick=e=>{const b=e.target.closest('[data-n]');if(b)setMe(b.dataset.n)};
 $('nameForm').onsubmit=e=>{e.preventDefault();const n=$('nIn').value.trim().slice(0,30);if(n)setMe(n)};
 $('nameBtn').onclick=askName;
@@ -2390,7 +2484,7 @@ function startSync(){if(synced)return;synced=true;setStatus('');
   joinAll().then(()=>{if(ACCESS==='co')FB.db.doc('coidx/'+AUTHMAIL).onSnapshot(d=>{const tr=d.exists&&d.data()&&d.data().trips||{};CO_IDS=Object.keys(tr).filter(id=>+tr[id]===0||Date.now()<+tr[id]);watch()},e=>{console.warn(e);CO_IDS=[];watch()});else watch()})}
 async function joinAll(){const q=new URLSearchParams(location.search),tid=q.get('trip'),k=q.get('k');
   if(!HOST&&tid&&k&&/^[A-Za-z0-9]{8,64}$/.test(k))JOINED[tid]=k;
-  const lost=[];await Promise.all(Object.entries(JOINED).map(([id,key])=>FB.db.doc('trips/'+id+'/members/'+FB.uid).set({k:key,name:me||'',at:Date.now()}).catch(e=>{console.warn(e);delete JOINED[id];lost.push(id)})));saveJoined();
+  const lost=[];await Promise.all(Object.entries(JOINED).map(([id,key])=>{const nm=(P&&P.id===id&&me)||NAMES[id]||'',now=Date.now();/* pro Trip den richtigen Namen, nie mit leerem Namen überschreiben */return FB.db.doc('trips/'+id+'/members/'+FB.uid).set({k:key,at:now,seen:now,...(nm?{name:nm}:{})},{merge:true}).catch(e=>{console.warn(e);delete JOINED[id];lost.push(id)})}));saveJoined();
   if(!HOST&&tid&&!JOINED[tid]&&ACCESS==='member')$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Dieser Link funktioniert nicht (mehr)</b><span>'+(k||lost.includes(tid)?'Er ist abgelaufen oder unvollständig – vermutlich hat der Host inzwischen einen neuen Link erstellt.':'Das ist ein alter Link ohne Einladungsschlüssel.')+' Bitte den Host, dir den aktuellen Link zu schicken.</span></div>');
   else if(lost.length)toast(lost.length===1?'Ein Trip ist nicht mehr freigegeben – bitte den Host um den neuen Link.':lost.length+' Trips sind nicht mehr freigegeben.')}
 function watch(){const ids=new Set([...CO_IDS,...(HOST?[]:Object.keys(JOINED))]);
