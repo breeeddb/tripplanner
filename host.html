@@ -1289,7 +1289,7 @@ $('form').onsubmit=e=>{e.preventDefault();const f=form;if(!f)return;const altId=
   closeForm();
   if(pos==='sug'){d.sug=true;d.order=null}else if(pos!=='keep'){d.sug=false;d.order=orderFor(pos,s&&s.id)}
   if(s){Object.assign(byId(s.id)||s,d);sel=s.id}
-  else{const n={id:nid('s'),lat:f.lat,lng:f.lng,mode:'train',by:me,byUid:FB?FB.uid:'',num:'',tdep:'',tarr:'',via:[],...d};if(altId){n.alt=altId;n.sug=true;n.order=null;toast('Deine Idee für „'+byId(altId).name+'“ ist da – die anderen können jetzt abstimmen')}P.stops.push(n);sel=altId||n.id}altFor=null;
+  else{const n={id:nid('s'),lat:f.lat,lng:f.lng,mode:'car',by:me,byUid:FB?FB.uid:'',num:'',tdep:'',tarr:'',via:[],...d};if(altId){n.alt=altId;n.sug=true;n.order=null;toast('Deine Idee für „'+byId(altId).name+'“ ist da – die anderen können jetzt abstimmen')}P.stops.push(n);sel=altId||n.id}altFor=null;
   if(f.kind==='accept')toast(name+' ist jetzt in der Route');save()};
 function drop(id){P.stops=P.stops.filter(x=>x.id!==id);P.comments=P.comments.filter(c=>c.t!==id);if(HOST)P.gone.push(id)}
 $('fDel').onclick=()=>{const f=form;closeForm();if(f&&f.src){drop(f.src.id);if(sel===f.src.id)sel=null;save()}};
@@ -1967,7 +1967,7 @@ $('brDlg').addEventListener('click',e=>{const t=e.target.closest('[data-bk],[dat
   if(d.bup){const i=+d.bup;if(i>0)[I[i-1],I[i]]=[I[i],I[i-1]];brDraw();return}
   if(d.bdn){const i=+d.bdn;if(i<I.length-1)[I[i+1],I[i]]=[I[i],I[i+1]];brDraw();return}
   if(d.bx){I.splice(+d.bx,1);brDraw();return}
-  if(d.bhit){const x=bHits[+d.bhit];if(!x)return;if(I.length>=8){toast('Höchstens 8 Stationen');return}I.push({name:x.name.slice(0,80),sub:x.sub||'',lat:+(+x.lat).toFixed(5),lng:+(+x.lng).toFixed(5),mode:I.length?I[I.length-1].mode:'train'});$('brQ').value='';$('brRes').innerHTML='';brDraw();$('brQ').focus()}});
+  if(d.bhit){const x=bHits[+d.bhit];if(!x)return;if(I.length>=8){toast('Höchstens 8 Stationen');return}I.push({name:x.name.slice(0,80),sub:x.sub||'',lat:+(+x.lat).toFixed(5),lng:+(+x.lng).toFixed(5),mode:I.length?I[I.length-1].mode:'car'});$('brQ').value='';$('brRes').innerHTML='';brDraw();$('brQ').focus()}});
 $('brDlg').addEventListener('change',e=>{if(!BD)return;if(e.target.dataset.brole!==undefined){const x=BD.items[+e.target.dataset.brole];if(x){x.role=e.target.value;brDraw()}return}if(e.target.id==='brAt'){BD.at=e.target.value;brDraw()}else if(e.target.dataset.bmode!==undefined){const x=BD.items[+e.target.dataset.bmode];if(x)x.mode=e.target.value}});
 $('brQ').addEventListener('input',()=>{clearTimeout(bqT);const q=$('brQ').value.trim();if(q.length<2){$('brRes').innerHTML='';return}bqT=setTimeout(()=>brSearch(q),350)});
 $('brQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('brRes').querySelector('[data-bhit]');if(b)b.click()}});
@@ -1982,7 +1982,7 @@ $('brMap').onclick=()=>{if(!BD)return;if(BD.items.length>=8){toast('Höchstens 8
 $('bpickNo').onclick=brPickEnd;
 async function brPickAt(lat,lng){lat=+lat.toFixed(5);lng=+lng.toFixed(5);const near=route().find(x=>kmBetween(x,{lat,lng})<.3);let name=near?near.name:'',sub='';
   if(!name){try{const r=await fetch('https://photon.komoot.io/reverse?lat='+lat+'&lon='+lng+'&lang=de');const j=await r.json();const p=j.features&&j.features[0]&&j.features[0].properties;if(p){name=p.name||[p.street,p.housenumber].filter(Boolean).join(' ')||p.city||'';sub=[p.city&&p.city!==name?p.city:'',p.country].filter(Boolean).join(' · ')}}catch(e){}}
-  if(!BD)return;BD.items.push({name:(name||'Punkt auf der Karte').slice(0,80),sub,lat,lng,mode:BD.items.length?BD.items[BD.items.length-1].mode:'train'});brPickEnd()}
+  if(!BD)return;BD.items.push({name:(name||'Punkt auf der Karte').slice(0,80),sub,lat,lng,mode:BD.items.length?BD.items[BD.items.length-1].mode:'car'});brPickEnd()}
 $('brForm').onsubmit=e=>{e.preventDefault();if(!BD||!P)return;const I=BD.items;
   if(!BD.who.length){$('brErr').textContent='Wähl aus, wer so fährt.';return}if(!I.length){$('brErr').textContent=BD.kind==='in'?'Füg hinzu, wo die Anreise startet.':'Füg hinzu, wohin die Abreise geht.';return}if(!byId(BD.at)){$('brErr').textContent='Wähl einen Halt aus der Route.';return}
   const keep=new Set(I.map(x=>x.id).filter(Boolean)),now=Date.now();P.stops.filter(x=>x.br===BD.id&&!keep.has(x.id)).forEach(x=>drop(x.id));
