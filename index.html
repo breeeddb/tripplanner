@@ -502,6 +502,18 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
 .lyrBtn .lch{display:block;flex:none;opacity:.7;transition:rotate .4s cubic-bezier(.2,.9,.3,1.25)}
 .styles.open .lyrBtn .lch{rotate:180deg}
 @media (prefers-reduced-motion:reduce){#lyrMenu,#stylesBox.open #lyrMenu,#lyrMenu>*,#stylesBox.open #lyrMenu>*{transition-duration:.01s!important;transition-delay:0s!important}#stylesBox .legend[open] ul,#stylesBox .legend[open] .lgh,#stylesBox.lgopen .legend .lgbk,#stylesBox:not(.lgopen) .sty,#stylesBox:not(.lgopen) .tog{animation:none}}
+
+/* Reiter mit „Tap glide“ */
+.tabs{position:relative;isolation:isolate}
+.tglide{position:absolute;left:0;top:0;z-index:0;width:0;height:0;border-radius:12px;background:var(--gc,var(--acc));box-shadow:0 4px 12px color-mix(in srgb,var(--gc,#000) 40%,transparent);pointer-events:none;opacity:0;
+  transition:transform .56s cubic-bezier(.42,1.28,.5,1),width .56s cubic-bezier(.42,1.28,.5,1),height .4s ease,background-color .4s ease,box-shadow .4s ease,opacity .2s}
+.tglide.now{transition:none!important}
+.tabs button{z-index:1;background:color-mix(in srgb,var(--card) 82%,transparent);transition:color .3s ease,border-color .3s ease,background-color .3s ease,box-shadow .3s ease,transform .15s ease}
+.tabs button .ti{transition:stroke .3s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+.tabs button.on{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#fff;transition:color .25s ease .08s,transform .15s ease}
+.tabs button.on .ti{transform:scale(1.1)}
+.tabs button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.tglide{transition:opacity .2s!important}.tabs button .ti{transition:none}}
 </style>
 </head>
 <body>
@@ -522,7 +534,7 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
     </div>
   </header>
   <button type="button" class="todobar" id="todoBar" hidden></button>
-  <nav class="tabs" id="tabs"><button data-tab="info" style="--c:#2559b8"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.6v.2"/></svg><span>Info</span></button><button data-tab="route" class="on" style="--c:#c4371f"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg><span>Route</span></button><button data-tab="pack" style="--c:#1f7a4f"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 10.5a6.5 6.5 0 0 1 13 0V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9.5 4.4V3h5v1.4M8.5 21v-5.5h7V21M8.5 11h7"/></svg><span>Packliste</span><small id="packCount"></small></button><button data-tab="notes" style="--c:#94620a"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 12.5h4"/></svg><span>Notizen</span><small id="noteCount"></small></button><button data-tab="meals" id="mealTab" hidden style="--c:#b0154f"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18M17 3c-2 1-3 4-3 8h3v10"/></svg><span>Essen</span><small id="mealCount"></small></button><button data-tab="crew" style="--c:#6a4fb3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14c2.8.2 4.5 2.3 4.5 5"/></svg><span>Crew</span><small id="crewCount"></small></button></nav>
+  <nav class="tabs" id="tabs"><span class="tglide" id="tglide" aria-hidden="true"></span><button data-tab="info" style="--c:#2559b8"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.6v.2"/></svg><span>Info</span></button><button data-tab="route" class="on" style="--c:#c4371f"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg><span>Route</span></button><button data-tab="pack" style="--c:#1f7a4f"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 10.5a6.5 6.5 0 0 1 13 0V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M9.5 4.4V3h5v1.4M8.5 21v-5.5h7V21M8.5 11h7"/></svg><span>Packliste</span><small id="packCount"></small></button><button data-tab="notes" style="--c:#94620a"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 12.5h4"/></svg><span>Notizen</span><small id="noteCount"></small></button><button data-tab="meals" id="mealTab" hidden style="--c:#b0154f"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 3v18M17 3c-2 1-3 4-3 8h3v10"/></svg><span>Essen</span><small id="mealCount"></small></button><button data-tab="crew" style="--c:#6a4fb3"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14c2.8.2 4.5 2.3 4.5 5"/></svg><span>Crew</span><small id="crewCount"></small></button></nav>
   <div class="scroll" id="scroll">
     <div id="banner"></div><div id="hello"></div>
 
@@ -2183,8 +2195,8 @@ function render(){
   if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span><button type="button" class="rfb" id="rfBtn" title="Alles neu laden und aktualisieren"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 1 0-2.34 5.66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M20 4v7h-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Aktualisieren</span></button>';document.title='Tripplanner';
     $('vRoute').hidden=$('vPack').hidden=$('vNotes').hidden=$('vCrew').hidden=$('vInfo').hidden=$('vMeals').hidden=true;$('todoBar').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
   renderPolls();renderTodoBar();if(!HOST&&P){const now=Date.now();if(tab==='notes'&&(SEENN[P.id]||0)<now-1000){SEENN[P.id]=now;store.set('nordwaerts-seen-notes',SEENN)}if(tab==='route'&&!$('vRoute').hidden&&(SEENR[P.id]||0)<now-1000&&todoSeenRoute()){SEENR[P.id]=now;store.set('nordwaerts-seen-route',SEENR)}}
-  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vNotes').hidden=tab!=='notes';if(tab==='notes')renderNotes();{const nn=P?notesOf(P).length:0;$('noteCount').innerHTML=nn?'<span class="tc">'+nn+'</span>':''}{const mv=!!P&&(HOST||P.mealsOn);$('mealTab').hidden=!mv;if(!mv&&tab==='meals')tab='route';$('vMeals').hidden=tab!=='meals';if(tab==='meals')renderMeals();const ms=mv?(P.meals||[]).filter(m=>m.sug).length:0;$('mealCount').innerHTML=ms&&HOST?'<span class="tc">'+ms+'</span>':''}{const n=[...$('tabs').children].filter(b=>!b.hidden).length;$('tabs').style.setProperty('--n',n);$('tabs').style.setProperty('--h',Math.ceil(n/2))}$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
-  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vNotes').hidden=tab!=='notes';if(tab==='notes')renderNotes();{const nn=P?notesOf(P).length:0;$('noteCount').innerHTML=nn?'<span class="tc">'+nn+'</span>':''}{const mv=!!P&&(HOST||P.mealsOn);$('mealTab').hidden=!mv;if(!mv&&tab==='meals')tab='route';$('vMeals').hidden=tab!=='meals';if(tab==='meals')renderMeals();const ms=mv?(P.meals||[]).filter(m=>m.sug).length:0;$('mealCount').innerHTML=ms&&HOST?'<span class="tc">'+ms+'</span>':''}{const n=[...$('tabs').querySelectorAll('button')].filter(b=>!b.hidden).length;$('tabs').style.setProperty('--n',n);$('tabs').style.setProperty('--h',Math.ceil(n/2))}$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
+  requestAnimationFrame(()=>tGlide());document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
   {const tb=$('tabs'),ab=tb.querySelector('button.on');if(ab&&tb.scrollWidth>tb.clientWidth){const l=ab.offsetLeft-tb.offsetLeft,r=l+ab.offsetWidth;if(l<tb.scrollLeft||r>tb.scrollLeft+tb.clientWidth)tb.scrollLeft=Math.max(0,l-(tb.clientWidth-ab.offsetWidth)/2)}}
   $('setBtn').hidden=!HOST;$('crewView').hidden=!(HOST&&FB);if(HOST&&FB)$('crewView').href='index.html?trip='+encodeURIComponent(P.id);$('shareBtn').textContent=HOST?'Teilen':'An '+(P.host||'Host')+' schicken';$('shareBtn').hidden=!HOST&&!!FB;
   const R=route(),SG=sugs().sort((a,b)=>(a.u||0)-(b.u||0)),cc=id=>P.comments.filter(c=>c.t===id).length;
@@ -2226,7 +2238,14 @@ function render(){
   if(F&&fitDays&&fb.length){fitDays=false;map.flyToBounds(L.latLngBounds(fb).pad(.2),{duration:.7,maxZoom:12})}
   if(!fitted){const pts=P.stops.map(s=>[s.lat,s.lng]);if(pts.length){fitted=true;pts.length>1?map.fitBounds(L.latLngBounds(pts).pad(.15)):map.setView(pts[0],11)}}
   renderSheet()}
-$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;closeSheet();render();$('scroll').scrollTop=0};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;closeSheet();render();tGlide();$('scroll').scrollTop=0};
+/* Tap glide: farbige Fläche gleitet zum gewählten Reiter (federnd), die Reiter selbst bleiben ruhig */
+let tgFirst=true;
+function tGlide(){const tb=$('tabs'),g=$('tglide'),b=tb&&tb.querySelector('button.on');if(!g)return;if(!b||tb.hidden||!b.offsetWidth){g.style.opacity='0';tgFirst=true;return}
+  const st=getComputedStyle(b).getPropertyValue('--c').trim();
+  if(tgFirst)g.classList.add('now');g.style.opacity='1';g.style.width=b.offsetWidth+'px';g.style.height=b.offsetHeight+'px';g.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';g.style.setProperty('--gc',st);
+  if(tgFirst){void g.offsetWidth;g.classList.remove('now');tgFirst=false}}
+if(window.ResizeObserver)new ResizeObserver(()=>{const g=$('tglide');g.classList.add('now');tGlide();requestAnimationFrame(()=>g.classList.remove('now'))}).observe($('tabs'));
 $('fitBtn').onclick=()=>{const R=route();if(R.length)map.flyToBounds(L.latLngBounds(R.map(s=>[s.lat,s.lng])).pad(.15),{duration:.7})};
 $('vRoute').onclick=e=>{const t=e.target.closest('button,[data-go]');if(!t||!P)return;const ds=t.dataset;
   if(!HOST&&(ds.mode||ds.acc||ds.up||ds.dn||ds.via||ds.viaclr||ds.leg))return;
