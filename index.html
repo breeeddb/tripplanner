@@ -34,7 +34,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .panel{display:flex;flex-direction:column;border-right:1px solid var(--line);overflow:hidden;background:var(--bg);position:relative}.app>.panel{overflow:visible;min-height:0}.app>.panel>*:not(.resz){min-width:0}
 .mast{background:var(--head);color:#f3efe4;padding:16px 20px 16px;position:relative}
 .mtog{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff1c;color:#f3efe4;display:grid;place-items:center;cursor:pointer;z-index:2}.mtog:hover{background:#ffffff33}.mtog svg{transition:transform .2s}.mast.mini .mtog svg{transform:rotate(180deg)}.mtog[hidden]{display:none}
-.msum{display:none;font-size:13.5px;color:#dfe9ec;margin-top:2px}.mast.mini{padding-top:10px;padding-bottom:10px}.mast.mini .who,.mast.mini .tdates,.mast.mini #tripStats{display:none}.mast.mini h1{font-size:21px!important;margin-right:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mast.mini .msum{display:block;margin-right:48px}.mast.mini .back{margin-bottom:2px}.mast.mini .mtog{top:50%;transform:translateY(-50%)}
+.msum{display:none;font-size:13.5px;color:#dfe9ec;margin-top:2px}.mast.mini{padding-top:10px;padding-bottom:10px}.mast.mini .clp{max-height:0;opacity:0;margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;overflow:hidden;visibility:hidden;pointer-events:none}.mast.mini h1{font-size:21px!important;margin-right:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mast.mini .msum{display:block;margin-right:48px}.mast.mini .back{margin-bottom:2px}.mast.mini .mtog{top:50%;transform:translateY(-50%)}
 .mast:not(.mini) .who{padding-right:46px}
 .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#b9cdd2;margin-bottom:8px}
 .who b{color:#fff}
@@ -514,6 +514,26 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
 .tabs button.on .ti{transform:scale(1.1)}
 .tabs button:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){.tglide{transition:opacity .2s!important}.tabs button .ti{transition:none}}
+
+/* Abmelden */
+.lgo{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 10px 0 8px;border-radius:15px;margin-left:auto;border:1px solid #ffffff45;background:#ffffff14;color:#fff;font:inherit;font-weight:600;font-size:13px;white-space:nowrap;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,transform .15s ease}
+.lgo:hover{background:#ffffff2b;border-color:#ffffff80}.lgo:active{transform:scale(.96)}.lgo svg{display:block;transition:translate .25s ease}.lgo:hover svg{translate:-2px 0}
+.lgo:focus-visible{outline:2px solid #fff;outline-offset:2px}.lgo[hidden]{display:none}
+/* Kopfbereich weich ein- und ausklappen */
+.mast.anim .clp{overflow:hidden;transition:max-height .5s cubic-bezier(.3,.9,.3,1),opacity .3s ease,margin .5s cubic-bezier(.3,.9,.3,1),padding .5s cubic-bezier(.3,.9,.3,1),visibility 0s linear .5s}
+.mast.anim:not(.mini) .clp{max-height:var(--mh,600px);transition:max-height .5s cubic-bezier(.3,.9,.3,1),opacity .35s ease .12s,margin .5s cubic-bezier(.3,.9,.3,1),padding .5s cubic-bezier(.3,.9,.3,1),visibility 0s}
+.mast.anim.mini .clp{max-height:0}
+.mast.anim{transition:padding .5s cubic-bezier(.3,.9,.3,1)}
+.mast.anim h1{transition:font-size .5s cubic-bezier(.3,.9,.3,1)}
+.mast.anim .mtog{transition:top .5s cubic-bezier(.3,.9,.3,1),transform .5s cubic-bezier(.3,.9,.3,1),background-color .2s}
+.mast.anim .mtog svg{transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.mast.anim .msum{animation:lgIn .4s ease .15s both}
+/* Vollbild: Karte wächst aus ihrer Position */
+html.vt-fs .mapbox{view-transition-name:mapbox}
+::view-transition-group(mapbox){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.9,.24,1)}
+::view-transition-old(mapbox),::view-transition-new(mapbox){width:100%;height:100%;object-fit:cover;animation-duration:.5s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.4s}
+@media (prefers-reduced-motion:reduce){.mast.anim .clp,.mast.anim,.mast.anim h1,.mast.anim .mtog,.mast.anim .mtog svg{transition:none!important}}
 </style>
 </head>
 <body>
@@ -522,12 +542,12 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
   <div class="resz" id="resz" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Breite der Planung ändern" title="Ziehen, um die Planung breiter oder schmaler zu machen (doppelt antippen: breit / normal)"><span></span></div>
   <header class="mast" id="mast">
     <button type="button" class="mtog" id="mtog" aria-expanded="true" aria-controls="mast" title="Kopfbereich verkleinern"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-    <div class="who"><span id="meAv"></span><span>Du planst als <b id="meName">…</b></span><span class="tag" id="meTag" hidden>Host</span><button class="lnk" id="nameBtn">Name wechseln</button><button class="lnk" id="logoutBtn" hidden>Abmelden</button></div>
+    <div class="who clp"><span id="meAv"></span><span>Du planst als <b id="meName">…</b></span><span class="tag" id="meTag" hidden>Host</span><button class="lnk" id="nameBtn">Name wechseln</button><button class="lgo" id="logoutBtn" hidden title="Von diesem Gerät abmelden"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Abmelden</span></button></div>
     <button class="back" id="allTrips"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Alle Trips</button>
     <h1 id="title">Tripplanner</h1>
     <div class="msum" id="msum"></div>
-    <div class="tdates" id="tdates"></div>
-    <div id="tripStats">
+    <div class="tdates clp" id="tdates"></div>
+    <div id="tripStats" class="clp">
       <div class="kpis"><div><b id="kDays">–</b>Tage</div><div><b id="kStops">0</b>Halte</div><div><b id="kKm">0</b>km</div><div><b id="kNights">0</b>Nächte</div><div><b id="kSug">0</b>Vorschläge</div></div>
       <div class="mix" id="mix"></div><div class="mixl" id="mixl"></div>
       <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden title="Trip-Einstellungen">Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps" title="Route in Google Maps öffnen">Maps ↗</a></div>
@@ -1071,7 +1091,11 @@ T.trips=T.trips.map(cleanTrip);if(HOST)T.trips.forEach(t=>t.host=t.host||HOSTNAM
 const LOCAL=T.trips;
 let P=T.trips.find(t=>t.id===T.cur)||null;
 const SEEN=store.get('nordwaerts-seeninfo',{});let MINI=!!store.get('nordwaerts-mini',0);
-$('mtog').onclick=()=>{MINI=!MINI;store.set('nordwaerts-mini',MINI?1:0);render();setTimeout(()=>map.invalidateSize(),60)};
+$('mtog').onclick=()=>{const m=$('mast'),els=[...m.querySelectorAll('.clp')];m.classList.add('anim');
+  /* Höhe messen, damit Ein- und Ausklappen weich läuft */
+  els.forEach(e=>e.style.setProperty('--mh',e.scrollHeight+'px'));void m.offsetHeight;
+  MINI=!MINI;store.set('nordwaerts-mini',MINI?1:0);render();
+  clearTimeout(m._t);m._t=setTimeout(()=>{m.classList.remove('anim');els.forEach(e=>e.style.removeProperty('--mh'));map.invalidateSize()},560);setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),300)};
 const firstTab=id=>!HOST&&!SEEN[id]?'info':'route';
 let view=P?'trip':'trips',tab=P?firstTab(P.id):'route';
 const NAMES=store.get('nordwaerts-names',{});
@@ -1122,9 +1146,16 @@ const map=L.map('map',{zoomSnap:.5,zoomControl:false,worldCopyJump:true}).setVie
 L.control.zoom({position:'topright'}).addTo(map);
 const FSI='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',FSO='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
 const fsCtl=L.control({position:'topright'});fsCtl.onAdd=()=>{const d=L.DomUtil.create('div','fsctl');d.innerHTML='<a href="#" role="button" id="fsBtn" title="Karte im Vollbild" aria-label="Karte im Vollbild">'+FSI+'</a>';L.DomEvent.disableClickPropagation(d);d.firstChild.onclick=e=>{e.preventDefault();setFs(!document.body.classList.contains('fs'))};return d};fsCtl.addTo(map);
-function setFs(on){document.body.classList.toggle('fs',on);requestAnimationFrame(()=>requestAnimationFrame(placeLegend));const b=$('fsBtn');b.innerHTML=on?FSO:FSI;b.title=on?'Vollbild beenden':'Karte im Vollbild';b.setAttribute('aria-label',b.title);
-  try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
-  setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),350)}
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function setFs(on){if(on===document.body.classList.contains('fs'))return;
+  if(document.startViewTransition&&!RM()){const de=document.documentElement;de.classList.add('vt-fs');const t=document.startViewTransition(()=>{fsApply(on);map.invalidateSize()});
+    t.finished.finally(()=>{de.classList.remove('vt-fs');fsNative(on);map.invalidateSize()});return}
+  const mb=document.querySelector('.mapbox'),r=mb.getBoundingClientRect();fsApply(on);fsNative(on);
+  if(!RM()&&mb.animate){if(on)mb.animate([{clipPath:'inset('+r.top+'px '+(innerWidth-r.right)+'px '+(innerHeight-r.bottom)+'px '+r.left+'px round 18px)'},{clipPath:'inset(0 round 0)'}],{duration:480,easing:'cubic-bezier(.22,.9,.24,1)'});
+    else mb.animate([{opacity:.4,transform:'scale(1.04)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,.9,.24,1)'})}}
+function fsNative(on){try{if(on&&document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+function fsApply(on){document.body.classList.toggle('fs',on);requestAnimationFrame(()=>requestAnimationFrame(placeLegend));const b=$('fsBtn');b.innerHTML=on?FSO:FSI;b.title=on?'Vollbild beenden':'Karte im Vollbild';b.setAttribute('aria-label',b.title);
+  setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),350);setTimeout(()=>map.invalidateSize(),600)}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFs(false)});
 const CA='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende © <a href="https://carto.com/attributions">CARTO</a>';
 const STY={
