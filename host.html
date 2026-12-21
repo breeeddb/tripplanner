@@ -398,7 +398,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .three{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
 .btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .btns .ok,.btns .no{min-height:44px}
-.btns .rm{margin-right:auto;color:var(--acct);background:none;border:0;font-weight:600;min-height:44px}
+.btns .rm{margin-right:auto;color:var(--acct);background:none;border:1.5px solid var(--acct);border-radius:12px;padding:0 14px;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}.btns .rm:hover{background:var(--acct);color:#fff}
 .av{display:inline-grid;place-items:center;border-radius:50%;background:var(--c);color:#fff;flex:none;vertical-align:middle;font-weight:700;line-height:1}
 .av svg{overflow:visible}
 .av.none{background:light-dark(#d9d4c6,#2d4a52);color:light-dark(#2c3c41,#e1ebed)}
@@ -761,7 +761,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <p id="fRange"></p>
     <label id="posL">Wohin damit?<select id="fPos"></select></label>
     <div class="ferr" id="fErr"></div>
-    <div class="btns"><button type="button" class="rm" id="fDel">Löschen</button><button type="button" class="no" id="fNo">Abbrechen</button><button class="ok" type="submit" id="fOk">Speichern</button></div>
+    <div class="btns"><button type="button" class="rm" id="fDel"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Punkt löschen</button><button type="button" class="no" id="fNo">Abbrechen</button><button class="ok" type="submit" id="fOk">Speichern</button></div>
   </form>
 </div>
 <div class="dlg" id="shareDlg" role="dialog" aria-modal="true" aria-labelledby="sT">
@@ -810,7 +810,7 @@ walk:'<path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 2
 flight:'<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>'
 };
 const micSvg=m=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'+(MIC[m]||MIC.train)+'</svg>';
-const MODES={train:['Zug','#c4371f'],bus:['Bus','#1d8a7a'],car:['Auto','#7a52b3'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a'],flight:['Flug','#7d8a90']};
+const MODES={car:['Auto','#7a52b3'],train:['Zug','#c4371f'],bus:['Bus','#1d8a7a'],flight:['Flug','#7d8a90'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a']};
 /* Profilbilder: eigene Zeichnungen, Motiv hell auf dunkler Farbe und dunkel auf heller Farbe */
 const BULB='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AF='fill="currentColor"',AB='style="fill:var(--b)"',AS='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
@@ -1292,7 +1292,7 @@ $('form').onsubmit=e=>{e.preventDefault();const f=form;if(!f)return;const altId=
   else{const n={id:nid('s'),lat:f.lat,lng:f.lng,mode:'car',by:me,byUid:FB?FB.uid:'',num:'',tdep:'',tarr:'',via:[],...d};if(altId){n.alt=altId;n.sug=true;n.order=null;toast('Deine Idee für „'+byId(altId).name+'“ ist da – die anderen können jetzt abstimmen')}P.stops.push(n);sel=altId||n.id}altFor=null;
   if(f.kind==='accept')toast(name+' ist jetzt in der Route');save()};
 function drop(id){P.stops=P.stops.filter(x=>x.id!==id);P.comments=P.comments.filter(c=>c.t!==id);if(HOST)P.gone.push(id)}
-$('fDel').onclick=()=>{const f=form;closeForm();if(f&&f.src){drop(f.src.id);if(sel===f.src.id)sel=null;save()}};
+$('fDel').onclick=()=>{const f=form;if(f&&f.src&&!confirm('„'+f.src.name+'“ wirklich löschen?\n\nDer Punkt verschwindet für alle aus der Route, mitsamt seinen Kommentaren.'))return;closeForm();if(f&&f.src){drop(f.src.id);if(sel===f.src.id)sel=null;save()}};
 $('fArr').onchange=$('fDep').onchange=()=>{const a=$('fArr').value,b=$('fDep').value;if(okD(a)&&okD(b)){if(b<a)$('fDep').value=a;$('fN').value=Math.max(0,dDiff(a,$('fDep').value))}};
 $('fN').oninput=()=>{const a=$('fArr').value,n=parseInt($('fN').value);if(okD(a)&&n>=0)$('fDep').value=addD(a,n)};
 
@@ -1328,7 +1328,7 @@ $('sheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
   else if(t.dataset.acc!==undefined&&HOST)openForm({kind:'accept',src:it});
   else if(t.dataset.edit!==undefined)openForm({kind:'edit',src:it});
   else if(t.dataset.zoom!==undefined)map.flyTo([it.lat,it.lng],17,{duration:.8});
-  else if(t.dataset.rej!==undefined){if(!HOST&&it.by!==me)return;drop(it.id);sel=null;save();toast(HOST?'Vorschlag verworfen':'Vorschlag zurückgezogen')}
+  else if(t.dataset.rej!==undefined){if(!HOST&&it.by!==me)return;if(!confirm('Vorschlag „'+it.name+'“ '+(HOST?'verwerfen':'zurückziehen')+'?'))return;drop(it.id);sel=null;save();toast(HOST?'Vorschlag verworfen':'Vorschlag zurückgezogen')}
   else if(t.dataset.dc){P.comments=P.comments.filter(c=>c.id!==t.dataset.dc);if(HOST)P.gone.push(t.dataset.dc);save()}});
 $('sheet').addEventListener('submit',e=>{e.preventDefault();if(!sel)return;const ta=$('cIn'),text=ta.value.trim().slice(0,800);if(!text)return;if(!me){askName();return}
   ta.value='';P.comments.push({id:nid('c'),t:sel,who:me,text,at:Date.now(),byUid:FB?FB.uid:''});save()});
