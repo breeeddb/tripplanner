@@ -16,12 +16,12 @@ def setup(pg):
 bad=[]
 def chk(h,tag):
     if not h.evaluate("document.getElementById('stylesBox').classList.contains('open')"):
-        vis=h.locator('#legend').is_visible();print(tag,'zu: Symbole sichtbar',vis)
+        h.wait_for_timeout(400);vis=h.locator('#legend').is_visible();print(tag,'zu: Symbole sichtbar',vis)
         if vis:bad.append((tag,'zu sichtbar'))
         h.click('#lyrBtn');h.wait_for_timeout(300)
     inside=h.evaluate("!!document.querySelector('#stylesBox #legend')");h.click('#legend summary');h.wait_for_timeout(300)
-    m=h.locator('#map').bounding_box();bx=h.locator('#stylesBox').bounding_box();btn=h.locator('#lyrBtn').bounding_box()
-    ok=inside and bx['y']>=m['y']-1 and bx['y']+bx['height']<=m['y']+m['height']+1 and btn['y']+btn['height']<=bx['y']+bx['height']+1
+    m=h.locator('#map').bounding_box();bx=h.locator('#lyrMenu').bounding_box();btn=h.locator('#lyrBtn').bounding_box()
+    ok=inside and bx['y']>=m['y']-1 and btn['y']+btn['height']<=m['y']+m['height']+1 and bx['y']+bx['height']<=btn['y']
     print(tag,'Symbole im Feld',inside,'| Feld in der Karte + Knopf sichtbar',ok)
     if not ok:bad.append((tag,bx,m))
     h.click('#legend summary');h.wait_for_timeout(100)
