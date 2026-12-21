@@ -994,7 +994,7 @@ function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:Strin
     o.tasks.push({id:String(k.id||nid('a')).slice(0,40),title:String(k.title).slice(0,120),note:String(k.note||'').slice(0,400),open:!!k.open,whoName:String(k.whoName||'').slice(0,30),whoUid:String(k.whoUid||'').slice(0,64),done:!!k.done,at:+k.at||0,u:+k.u||0})}
   if(o.start&&o.end&&o.end<o.start)o.end=o.start;
   for(const s of Array.isArray(p.stops)?p.stops:[]){if(!s||!s.name||!isFinite(s.lat)||!isFinite(s.lng))continue;
-    o.stops.push({id:String(s.id||nid('s')).slice(0,40),name:String(s.name).slice(0,80),lat:+s.lat,lng:+s.lng,role:ROLES[s.role]?s.role:'stop',mode:MODES[s.mode]?s.mode:'train',nights:Math.max(0,+s.nights||0),desc:String(s.desc||'').slice(0,1500),by:String(s.by||'').slice(0,30),order:s.order==null||s.sug||s.br?null:+s.order,sug:!!s.sug||(s.order==null&&!s.br),arr:okD(s.arr)?s.arr:'',dep:okD(s.dep)?s.dep:'',num:String(s.num||'').slice(0,40),tdep:/^\d{2}:\d{2}$/.test(s.tdep||'')?s.tdep:'',tarr:/^\d{2}:\d{2}$/.test(s.tarr||'')?s.tarr:'',vote:!!s.vote,alt:String(s.alt||'').slice(0,40),need:String(s.need||'').slice(0,150),lneed:String(s.lneed||'').slice(0,150),needp:pnum(s.needp),npcur:pcur(s.npcur),lprice:pnum(s.lprice),lpcur:pcur(s.lpcur),lneedp:pnum(s.lneedp),lncur:pcur(s.lncur),byUid:String(s.byUid||'').slice(0,64),via:(Array.isArray(s.via)?s.via:[]).map(v=>Array.isArray(v)?v:v&&typeof v==='object'?[v.la,v.lo]:null).filter(v=>v&&isFinite(v[0])&&isFinite(v[1])).slice(0,25).map(v=>[+(+v[0]).toFixed(5),+(+v[1]).toFixed(5)]),u:+s.u||0,...(typeof s.cc==='string'&&/^[A-Z]{2}$/.test(s.cc)?{cc:s.cc}:{}),...(s.geo&&typeof s.geo==='object'&&typeof s.geo.k==='string'&&typeof s.geo.p==='string'&&s.geo.p?{geo:{k:s.geo.k.slice(0,800),p:s.geo.p.slice(0,30000),km:+s.geo.km||0,ok:!!s.geo.ok}}:{}),...(s.br?{br:String(s.br).slice(0,40),bk:s.bk==='out'?'out':'in',bat:String(s.bat||'').slice(0,40),bwho:(Array.isArray(s.bwho)?s.bwho:[]).map(x=>String(x).trim().slice(0,30)).filter(Boolean).slice(0,30),bo:+s.bo||0}:{})})}
+    o.stops.push({id:String(s.id||nid('s')).slice(0,40),name:String(s.name).slice(0,80),lat:+s.lat,lng:+s.lng,role:ROLES[s.role]?s.role:'stop',mode:MODES[s.mode]?s.mode:'train',nights:Math.max(0,+s.nights||0),desc:String(s.desc||'').slice(0,1500),by:String(s.by||'').slice(0,30),order:s.order==null||s.sug||s.br?null:+s.order,sug:!!s.sug||(s.order==null&&!s.br),arr:okD(s.arr)?s.arr:'',dep:okD(s.dep)?s.dep:'',num:String(s.num||'').slice(0,40),tdep:/^\d{2}:\d{2}$/.test(s.tdep||'')?s.tdep:'',tarr:/^\d{2}:\d{2}$/.test(s.tarr||'')?s.tarr:'',vote:!!s.vote,alt:String(s.alt||'').slice(0,40),need:String(s.need||'').slice(0,150),lneed:String(s.lneed||'').slice(0,150),needp:pnum(s.needp),npcur:pcur(s.npcur),lprice:pnum(s.lprice),lpcur:pcur(s.lpcur),lneedp:pnum(s.lneedp),lncur:pcur(s.lncur),byUid:String(s.byUid||'').slice(0,64),via:(Array.isArray(s.via)?s.via:[]).map(v=>Array.isArray(v)?v:v&&typeof v==='object'?[v.la,v.lo]:null).filter(v=>v&&isFinite(v[0])&&isFinite(v[1])).slice(0,25).map(v=>[+(+v[0]).toFixed(5),+(+v[1]).toFixed(5)]),u:+s.u||0,...(typeof s.cc==='string'&&/^[A-Z]{2}$/.test(s.cc)?{cc:s.cc}:{}),...(s.geo&&typeof s.geo==='object'&&typeof s.geo.k==='string'&&typeof s.geo.p==='string'&&s.geo.p?{geo:{k:s.geo.k.slice(0,800),p:s.geo.p.slice(0,30000),km:+s.geo.km||0,ok:!!s.geo.ok,...(s.geo.lt==='tram'||s.geo.lt==='subway'?{lt:s.geo.lt}:{})}}:{}),...(s.br?{br:String(s.br).slice(0,40),bk:s.bk==='out'?'out':'in',bat:String(s.bat||'').slice(0,40),bwho:(Array.isArray(s.bwho)?s.bwho:[]).map(x=>String(x).trim().slice(0,30)).filter(Boolean).slice(0,30),bo:+s.bo||0}:{})})}
   for(const c of Array.isArray(p.comments)?p.comments:[]){if(!c||!c.t)continue;
     if(c.t==='#note'){if(!c.text&&!c.title)continue;o.comments.push({id:String(c.id||nid('c')).slice(0,40),t:'#note',who:String(c.who||'').slice(0,30),text:String(c.text||'').slice(0,4000),title:String(c.title||'').slice(0,100),cat:typeof c.cat==='string'&&c.cat.length<40?c.cat:'',pin:!!c.pin,ord:c.ord!=null&&isFinite(+c.ord)?+c.ord:+c.at||0,at:+c.at||0,byUid:String(c.byUid||'').slice(0,64),
       links:(Array.isArray(c.links)?c.links:[]).map(v=>v&&typeof v==='object'?{u:String(v.u||''),n:String(v.n||'').trim().slice(0,40)}:null).filter(v=>v&&/^https:\/\/\S+$/.test(v.u)).slice(0,6)});continue}
@@ -1190,6 +1190,7 @@ function thin(pts,max){if(pts.length<=max)return pts;const st=pts.length/max,o=[
 const queue=[],busy=new Set();let running=false;
 async function fetchRoute(pts,m){
   if(m==='ferry')return ferryRoute(pts);
+  if(m==='local')return localRoute(pts);
   if(m==='car'||m==='bus'){const r=await fetch('https://router.project-osrm.org/route/v1/driving/'+pts.map(p=>p.lng+','+p.lat).join(';')+'?overview=full&geometries=geojson');if(!r.ok)throw 0;const j=await r.json();const t=j.routes&&j.routes[0];if(!t)throw 0;return{pts:t.geometry.coordinates.map(c=>[c[1],c[0]]),km:t.distance/1000}}
   const prof={train:'rail',bike:'trekking',walk:'hiking-mountain'}[m];let pts2=[],km=0;
   for(let i=1;i<pts.length;i++){const r=await brSeg(pts[i-1],pts[i],prof,0);pts2=pts2.length?pts2.concat(r.pts.slice(1)):r.pts;km+=r.km}
@@ -1219,6 +1220,29 @@ async function ferrySeg(a,b){const d=kmBetween(a,b);
     const P2=[[a.lat,a.lng],...path.map(k=>[pos.get(k).lat,pos.get(k).lng]),[b.lat,b.lng]];let km=0;for(let i=1;i<P2.length;i++)km+=kmBetween({lat:P2[i-1][0],lng:P2[i-1][1]},{lat:P2[i][0],lng:P2[i][1]});
     return{pts:P2,km,port:[kmBetween(a,pos.get(path[0])),kmBetween(b,pos.get(best))]}}
   throw new Error('keine Fährlinie')}
+/* Nahverkehr: echte Linienwege aus OpenStreetMap – zuerst U-Bahn/Stadtbahn, sonst Straßenbahn. Umstiege zwischen Linien sind möglich
+   (Gleise werden zu einem Netz verbunden). Zu- und Abweg zur Haltestelle zählt dreifach, damit die nächstgelegene Linie gewinnt. */
+async function localSeg(a,b){const d=kmBetween(a,b);if(d>80)throw new Error('keine Linie');
+  const pad=.015,bb=[Math.min(a.lat,b.lat)-pad,Math.min(a.lng,b.lng)-pad*1.6,Math.max(a.lat,b.lat)+pad,Math.max(a.lng,b.lng)+pad*1.6].map(x=>x.toFixed(4)).join(',');
+  for(const[lt,re]of[['subway','^(subway|light_rail)$'],['tram','^tram$']]){
+    const els=await overpass('[out:json][timeout:30];rel["route"~"'+re+'"]('+bb+');way(r);out geom;',null,3);
+    const ways=els.filter(e=>e.type==='way'&&e.geometry&&e.geometry.length>1&&e.tags&&/^(subway|light_rail|tram|rail|narrow_gauge)$/.test(e.tags.railway||''));if(!ways.length)continue;
+    const G=new Map(),pos=new Map(),K=p=>p.lat.toFixed(6)+','+p.lon.toFixed(6),add=(x,y,km)=>{if(!G.has(x))G.set(x,[]);G.get(x).push([y,km])},ends=[];
+    for(const wy of ways){const g=wy.geometry.filter(Boolean);for(let i=0;i<g.length;i++){const k=K(g[i]);pos.set(k,{lat:g[i].lat,lng:g[i].lon});if(i){const k0=K(g[i-1]),km=kmBetween(pos.get(k0),pos.get(k));add(k0,k,km);add(k,k0,km)}}ends.push(K(g[0]),K(g[g.length-1]))}
+    const E=[...new Set(ends)];for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){const x=kmBetween(pos.get(E[i]),pos.get(E[j]));if(x>0&&x<.08){add(E[i],E[j],x);add(E[j],E[i],x)}}
+    const lim=Math.min(1.5,Math.max(.6,d*.4)),WALK=3,N=[...pos.keys()],starts=N.map(k=>[k,kmBetween(a,pos.get(k))]).filter(x=>x[1]<=lim),goals=new Map(N.map(k=>[k,kmBetween(b,pos.get(k))]).filter(x=>x[1]<=lim));
+    if(!starts.length||!goals.size)continue;
+    const dist=new Map(),prev=new Map(),H=heapq();for(const[k,x]of starts){const c=x*WALK;if(c<(dist.get(k)??1e18)){dist.set(k,c);H.push(c,k)}}
+    let best=null,bc=1e18;
+    while(H.size){const[du,u]=H.pop();if(du>(dist.get(u)??1e18)||du>=bc)continue;if(goals.has(u)){const c=du+goals.get(u)*WALK;if(c<bc){bc=c;best=u}}
+      for(const[v,km]of G.get(u)||[]){const nd=du+km;if(nd<(dist.get(v)??1e18)){dist.set(v,nd);prev.set(v,u);H.push(nd,v)}}}
+    if(!best)continue;
+    const path=[best];while(prev.has(path[path.length-1]))path.push(prev.get(path[path.length-1]));path.reverse();
+    const P2=[[a.lat,a.lng],...path.map(k=>[pos.get(k).lat,pos.get(k).lng]),[b.lat,b.lng]];let km=0,rail=0;for(let i=1;i<P2.length;i++){const x=kmBetween({lat:P2[i-1][0],lng:P2[i-1][1]},{lat:P2[i][0],lng:P2[i][1]});km+=x;if(i>1&&i<P2.length-1)rail+=x}
+    if(rail<Math.max(.3,d*.3)||km>Math.max(3,d*3))continue;
+    return{pts:P2,km,lt}}
+  throw new Error('keine Linie')}
+async function localRoute(pts){let o=[],km=0,lt='subway';for(let i=1;i<pts.length;i++){const r=await localSeg(pts[i-1],pts[i]);o=o.length?o.concat(r.pts.slice(1)):r.pts;km+=r.km;if(r.lt==='tram')lt='tram'}return{pts:o,km,lt}}
 async function ferryRoute(pts){let o=[],km=0,port=[0,0];for(let i=1;i<pts.length;i++){const r=await ferrySeg(pts[i-1],pts[i]);o=o.length?o.concat(r.pts.slice(1)):r.pts;km+=r.km;if(i===1)port[0]=r.port[0];if(i===pts.length-1)port[1]=r.port[1]}return{pts:o,km,port}}
 /* BRouter rechnet sehr lange Abschnitte nicht – dann wird automatisch an einem Bahnhof bzw. Zwischenpunkt geteilt */
 async function brouter(a,b,prof){const r=await fetch('https://brouter.de/brouter?lonlats='+a.lng+','+a.lat+'%7C'+b.lng+','+b.lat+'&profile='+prof+'&alternativeidx=0&format=geojson');
@@ -1240,20 +1264,19 @@ async function brSeg(a,b,prof,depth){const d=kmBetween(a,b);
       if(!best||r.km<best.km)best=r;if(best.km<=d*1.45)break}catch(e){err=e}}
   if(!best)throw err||new Error('kein Zwischenpunkt');return best}
 async function pump(){if(running)return;running=true;
-  while(queue.length){const[k,pts,m]=queue.shift();try{const r=await fetchRoute(pts,m);RC[k]={p:thin(r.pts.map(x=>[+x[0].toFixed(5),+x[1].toFixed(5)]),1200),km:r.km,ok:1,v:2,...(isDetour(k,r.km)?{det:1}:{}),...(r.port?{port:r.port.map(x=>+x.toFixed(1))}:{})}}catch(e){RC[k]={fail:Date.now(),...(/keine Fährlinie|kein Zwischenpunkt|brouter (4|leer)|no route/.test(e&&e.message||'')?{}:{soft:1})};if(RC[k].soft)setTimeout(()=>{if(view==='trip')render()},61000)}
+  while(queue.length){const[k,pts,m]=queue.shift();try{const r=await fetchRoute(pts,m);RC[k]={p:thin(r.pts.map(x=>[+x[0].toFixed(5),+x[1].toFixed(5)]),1200),km:r.km,ok:1,v:2,...(isDetour(k,r.km)?{det:1}:{}),...(r.port?{port:r.port.map(x=>+x.toFixed(1))}:{}),...(r.lt?{lt:r.lt}:{})}}catch(e){RC[k]={fail:Date.now(),...(/keine Fährlinie|keine Linie|kein Zwischenpunkt|brouter (4|leer)|no route/.test(e&&e.message||'')?{}:{soft:1})};if(RC[k].soft)setTimeout(()=>{if(view==='trip')render()},61000)}
     busy.delete(k);store.set('nordwaerts-routes',RC);render();await new Promise(r=>setTimeout(r,400))}
   running=false}
 function leg(a,b,m,noFetch){const k=rkey(a,b,m),L3=legPts(a,b);let straight=0;for(let i=1;i<L3.length;i++)straight+=kmBetween(L3[i-1],L3[i]);
   const arcs=()=>{const o=[];for(let i=1;i<L3.length;i++)o.push(...arc(L3[i-1],L3[i]));return o};
   if(m==='flight')return{pts:arcs(),km:straight,real:false,note:'Flugbogen'};
-  if(m==='local')return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:'Nahverkehr · gerade Linie (Linienverlauf: Ebene „Bahnlinien“)'};
-  const nt=c=>m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute':m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg';
-  if(a.geo&&a.geo.k===k)return{pts:decG(a.geo.p),km:a.geo.km,real:true,k,saved:1,note:nt()+' · für alle gespeichert'};
+  const nt=c=>m==='local'?(c&&c.lt==='tram'?'Straßenbahn-Linie':'U-Bahn-Linie'):m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute':m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg';
+  if(a.geo&&a.geo.k===k)return{pts:decG(a.geo.p),km:a.geo.km,real:true,k,saved:1,note:nt(a.geo)+' · für alle gespeichert'};
   const c=RC[k];if(c&&c.ok&&c.det)return{pts:c.p,km:c.km,real:true,k,det:1,warn:true,note:'⚠ Möglicher Umweg – deutlich länger als die Luftlinie ('+fmt(straight)+' km)'};
-  if(c&&c.ok)return{k,pts:c.p,km:c.km,real:true,note:m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute'+(c.port&&Math.max(...c.port)>=1.5?' · Anleger '+c.port.map(x=>x<1.5?'direkt':Math.round(x)+' km entfernt').join(' / '):''):m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg'};
+  if(c&&c.ok)return{k,pts:c.p,km:c.km,real:true,note:m==='local'?nt(c):m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute'+(c.port&&Math.max(...c.port)>=1.5?' · Anleger '+c.port.map(x=>x<1.5?'direkt':Math.round(x)+' km entfernt').join(' / '):''):m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg'};
   if(!noFetch&&!(c&&c.fail&&Date.now()-c.fail<(c.soft?6e4:m==='ferry'?36e5:3e5))&&!busy.has(k)){busy.add(k);queue.push([k,L3,m]);setTimeout(pump,0)}
   if(m==='ferry')return{pts:L3.length>2?L3.map(p=>[p.lat,p.lng]):arcs(),km:straight*1.05,real:false,note:busy.has(k)?'Fährroute wird gesucht …':c&&c.soft?'Kartendienst gerade überlastet – neuer Versuch in einer Minute':'Keine Fährlinie gefunden – ungefähre Strecke'+(L3.length>2?' über Blindpunkte':'')+(HOST?'. Tipp: Punkte direkt an die Fähranleger setzen.':'')};
-  return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:busy.has(k)?'Strecke wird berechnet …'+(straight>450?' (lange Strecke, kann etwas dauern)':''):c&&c.soft?'Routendienst gerade nicht erreichbar – neuer Versuch in einer Minute':'Keine Strecke gefunden – Luftlinie'+(m==='train'&&HOST?'. Tipp: einen Blindpunkt an einem Bahnhof unterwegs setzen.':''),warn:!busy.has(k)}}
+  return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:busy.has(k)?'Strecke wird berechnet …'+(straight>450?' (lange Strecke, kann etwas dauern)':''):c&&c.soft?'Routendienst gerade nicht erreichbar – neuer Versuch in einer Minute':(m==='local'?'Keine U-Bahn- oder Straßenbahnlinie gefunden – Luftlinie':'Keine Strecke gefunden – Luftlinie')+(m==='train'&&HOST?'. Tipp: einen Blindpunkt an einem Bahnhof unterwegs setzen.':''),warn:!busy.has(k)}}
 
 /* ---------- Suche ---------- */
 let sTimer,sCtl,sHits=[],sIdx=-1,foundHit=null;
@@ -1931,7 +1954,7 @@ function renderOverviewMap(){const b=[];
 /* Fertig berechnete, plausible Strecken zentral am Halt speichern, damit alle Geräte dieselbe Linie zeigen */
 let geoT;function geoSync(R){if(!HOST||!P)return;clearTimeout(geoT);geoT=setTimeout(()=>{if(!P)return;const R2=route();let ch=0;
   for(let i=0;i<R2.length-1;i++){const a=R2[i],b=R2[i+1],m=a.mode;if(m==='flight')continue;const k=rkey(a,b,m),c=RC[k];if(a.geo&&a.geo.k===k)continue;if(!c||!c.ok||c.det)continue;
-    a.geo={k,p:encG(thin(c.p,500)),km:Math.round(c.km*10)/10,ok:false};a.u=Date.now();ch++}
+    a.geo={k,p:encG(thin(c.p,500)),km:Math.round(c.km*10)/10,ok:false,...(c.lt?{lt:c.lt}:{})};a.u=Date.now();ch++}
   if(ch)save()},1500)}
 /* ---------- Speiseplan ---------- */
 let MV='plan',MD=null,DT=null;
