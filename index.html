@@ -846,6 +846,7 @@ const ROLES={
 const ic=r=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ROLES[r]||ROLES.stop)[2]+'"/></svg>';
 const rc=r=>(ROLES[r]||ROLES.stop)[1],rn=r=>(ROLES[r]||ROLES.stop)[0];
 const MIC={
+local:'<path d="M19 16.94V8.5c0-2.79-2.61-3.4-6.01-3.49l.76-1.51H17V2H7v1.5h4.75l-.76 1.52C7.86 5.11 5 5.73 5 8.5v8.44c0 1.45 1.19 2.66 2.59 2.97L6 21.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 20h-.08c1.69 0 2.58-1.37 2.58-3.06zm-7 1.56c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm5-4.5H7V9h10v5z"/>',
 train:'<path d="M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-3.58-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>',
 bus:'<path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/>',
 car:'<path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/>',
@@ -855,7 +856,7 @@ walk:'<path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 2
 flight:'<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>'
 };
 const micSvg=m=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">'+(MIC[m]||MIC.train)+'</svg>';
-const MODES={car:['Auto','#7a52b3'],train:['Zug','#c4371f'],bus:['Bus','#1d8a7a'],flight:['Flug','#7d8a90'],ferry:['Fähre','#2a64c9'],bike:['Rad','#c88a00'],walk:['Zu Fuß','#4f8a3a']};
+const MODES={car:['Auto','#7a52b3'],train:['Zug','#c4371f'],local:['Nahverkehr','#c2417a'],bus:['Bus','#1d8a7a'],flight:['Flug','#7d8a90'],ferry:['Fähre','#2a64c9'],bike:['Fahrrad','#c88a00'],walk:['Zu Fuß','#4f8a3a']};
 /* Profilbilder: eigene Zeichnungen, Motiv hell auf dunkler Farbe und dunkel auf heller Farbe */
 const BULB='<svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AF='fill="currentColor"',AB='style="fill:var(--b)"',AS='fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
@@ -921,7 +922,7 @@ const priceVal=v=>v?String(v).replace('.',','):'';
 const fareChip=s=>s.lprice?'<div class="fare"><b>Fahrpreis:</b> '+fmtP(s.lprice,s.lpcur)+' <span>pro Person</span></div>':'';
 const NEEDSVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg>';
 const needChip=(t,lbl,p,c)=>t||p?'<div class="need">'+NEEDSVG+'<span><b>'+(lbl||'Benötigt')+':</b> '+esc(t||'Kosten')+(p?' <span class="pr">'+fmtP(p,c)+' p. P.</span>':'')+'</span></div>':'';
-const NUMLBL={train:['Zugnummer','z. B. ICE 1234 oder SJ 94'],bus:['Bus / Linie','z. B. Linie 300 oder FlixBus 041'],ferry:['Fähre','z. B. Bodø–Moskenes 08:00, MS Lofoten'],flight:['Flugnummer','z. B. SK 4105'],car:['Auto','z. B. Mietwagen, Kennzeichen'],bike:['Rad',''],walk:['Weg','z. B. Wanderweg-Nr.']};
+const NUMLBL={train:['Zugnummer','z. B. ICE 1234 oder SJ 94'],local:['Linie','z. B. U3, S1 oder Tram 12'],bus:['Bus / Linie','z. B. Linie 300 oder FlixBus 041'],ferry:['Fähre','z. B. Bodø–Moskenes 08:00, MS Lofoten'],flight:['Flugnummer','z. B. SK 4105'],car:['Auto','z. B. Mietwagen, Kennzeichen'],bike:['Fahrrad','z. B. Radroute oder Leihrad'],walk:['Weg','z. B. Wanderweg-Nr.']};
 const TCOL=['#c4371f','#2b4fbf','#1f8a5c','#6a4fb3','#e08a00','#1aa0c8','#c2185b','#5d8a2b'];
 const PCATS=['Dokumente','Kleidung','Übernachtung','Ausrüstung','Elektronik','Hygiene & Gesundheit','Lebensmittel','Gemeinsam','Sonstiges'];
 const PCI={Dokumente:['#2b4fbf','M6 3h9l5 5v13H6zM15 3v5h5M9 13h8M9 17h8'],Kleidung:['#c2185b','M8 3L3 7l3 4 2-1v11h8V10l2 1 3-4-5-4c-1 2-2.5 3-4 3s-3-1-4-3z'],'Übernachtung':['#6a4fb3','M3 19V6M3 14h18v5M7 14v-2a2 2 0 0 1 2-2h3v4M14 10h4a3 3 0 0 1 3 3v1'],'Ausrüstung':['#8a6a1c','M7 8a5 5 0 0 1 10 0v12H7zM10 5V3h4v2M7 13h10'],Elektronik:['#00897b','M7 8h10v11H7zM10 4v4M14 4v4M10 13h4'],'Hygiene & Gesundheit':['#1aa0c8','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],Lebensmittel:['#e08a00','M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 3c-2.5 2-2.5 8 0 9v9'],Gemeinsam:['#1f8a5c','M5 11a3 3 0 1 0 6 0a3 3 0 1 0-6 0M13 11a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5'],Sonstiges:['#5f7d8c','M5 12h.01M12 12h.01M19 12h.01']};
@@ -965,7 +966,7 @@ const spanTxt=(sp,long)=>!sp?'':sp[0]===sp[1]?(long?dL:dS)(sp[0]):(long?dL:dS)(s
 const GM='https://www.google.com/maps/';
 const gmView=(la,lo,z,sat)=>GM+'@?api=1&map_action=map&center='+(+la).toFixed(5)+','+(+lo).toFixed(5)+'&zoom='+Math.max(3,Math.min(21,Math.round(z)))+'&basemap='+(sat?'satellite':'roadmap');
 const gmPlace=(la,lo)=>GM+'search/?api=1&query='+(+la).toFixed(5)+','+(+lo).toFixed(5);
-const GTM={train:'transit',bus:'transit',ferry:'transit',car:'driving',walk:'walking',bike:'bicycling'};
+const GTM={train:'transit',local:'transit',bus:'transit',ferry:'transit',car:'driving',walk:'walking',bike:'bicycling'};
 const gmDir=(pts,mode)=>{const o=pts[0],d=pts[pts.length-1],w=pts.slice(1,-1).slice(0,9);return GM+'dir/?api=1&origin='+o.lat+','+o.lng+'&destination='+d.lat+','+d.lng+(w.length?'&waypoints='+w.map(x=>x.lat+','+x.lng).join('%7C'):'')+(GTM[mode]&&!(w.length&&GTM[mode]==='transit')?'&travelmode='+GTM[mode]:'')};
 const ext=(href,t)=>'<a class="gl" href="'+esc(href)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 
@@ -1245,6 +1246,7 @@ async function pump(){if(running)return;running=true;
 function leg(a,b,m,noFetch){const k=rkey(a,b,m),L3=legPts(a,b);let straight=0;for(let i=1;i<L3.length;i++)straight+=kmBetween(L3[i-1],L3[i]);
   const arcs=()=>{const o=[];for(let i=1;i<L3.length;i++)o.push(...arc(L3[i-1],L3[i]));return o};
   if(m==='flight')return{pts:arcs(),km:straight,real:false,note:'Flugbogen'};
+  if(m==='local')return{pts:L3.map(p=>[p.lat,p.lng]),km:straight,real:false,note:'Nahverkehr · gerade Linie (Linienverlauf: Ebene „Bahnlinien“)'};
   const nt=c=>m==='train'?'echte Bahnstrecke':m==='ferry'?'echte Fährroute':m==='car'||m==='bus'?'auf der Straße':m==='bike'?'Radweg':'Wanderweg';
   if(a.geo&&a.geo.k===k)return{pts:decG(a.geo.p),km:a.geo.km,real:true,k,saved:1,note:nt()+' · für alle gespeichert'};
   const c=RC[k];if(c&&c.ok&&c.det)return{pts:c.p,km:c.km,real:true,k,det:1,warn:true,note:'⚠ Möglicher Umweg – deutlich länger als die Luftlinie ('+fmt(straight)+' km)'};
