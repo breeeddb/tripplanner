@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500)
     (h.click('[data-upload]') if h.locator('[data-upload]').is_visible() else None);h.wait_for_timeout(800);h.locator('.trip').first.click();h.wait_for_timeout(1000)
     # Ausgangslage: Robin mit Kommentar und Packliste
-    X("P.crew=['Robin','Jonas'];P.comments.push({id:'cR',t:tStops(P)[1].id,who:'Robin',text:'Super!',at:Date.now(),byUid:'x'});P.pack.push(cleanTrip({pack:[{id:'kR',text:'Zelt',by:'Robin',whos:['Robin'],cat:'',u:1}]}).pack[0]);save()")
+    X("P.crew=['Robin','Jonas'];P.av['Robin']=Object.keys(AVATARS)[0]+'|#c4371f';P.comments.push({id:'cR',t:tStops(P)[1].id,who:'Robin',text:'Super!',at:Date.now(),byUid:'x'});P.pack.push(cleanTrip({pack:[{id:'kR',text:'Zelt',by:'Robin',whos:['Robin'],cat:'',u:1}]}).pack[0]);save()")
     h.click('#setBtn');h.wait_for_timeout(400);h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28')
     print('Liste:',h.inner_text('#tcList').replace('\n',' | '))
     # hinzufügen per Enter + doppelt
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     # Robin bearbeiten: umbenennen, Profilbild, vegetarisch
     h.locator('[data-tce]').first.click();h.wait_for_timeout(300)
     h.fill('#pfName','Robin K.');h.click('[data-pft="veg"]');h.fill('#pfNote','kein Koriander')
-    h.click('#pfAvBtn');h.wait_for_timeout(200);print('Avatar-Titel:',h.inner_text('#aT'));h.locator('#avGrid [data-av]').nth(2).click();h.click('#avOk');h.wait_for_timeout(200)
+    print('Host kann Profilbild ändern:',h.locator('#pfDlg button:has-text("Profilbild")').count()>0)
     h.screenshot(path=O+'crew_profil.png');h.click('#pfForm .ok');h.wait_for_timeout(200)
     print('Liste nachher:',h.inner_text('#tcList').replace('\n',' | '))
     # Jonas entfernen (Rückfrage)
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     h.click('#tOk');h.wait_for_timeout(600);print('Fehler:',h.inner_text('#tErr'))
     print('Crew:',X("JSON.stringify(P.crew)"),'Umbenannt:',X("JSON.stringify(P.ren)"))
     print('Kommentar jetzt von:',X("P.comments.find(c=>c.id==='cR').who"),'Packliste:',X("JSON.stringify(P.pack.find(k=>k.id==='kR').whos)"))
-    print('Profilbild:',X("!!avParse(P.av['Robin K.'])"),'Essen:',X("JSON.stringify(P.diet['Robin K.'])"))
+    print('Eigenes Profilbild zieht mit um:',X("!!avParse(P.av['Robin K.'])"),'Essen:',X("JSON.stringify(P.diet['Robin K.'])"))
     # Crew-Gerät folgt der Umbenennung
     print('Crew-Gerät „Robin“ heißt jetzt:',X("renTo(P,'Robin')"))
     # Abbrechen verwirft

@@ -275,6 +275,16 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .pbtn.on{background:var(--ink);color:var(--bg)}
 .bar2{align-items:flex-start}.pbtn{flex:none}.pbtn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.pbtn.alt.on{background:var(--ink);color:var(--bg)}
 .lpop .ok{margin-top:8px}.vpop{display:grid;gap:6px;font-size:14px}
+.via2{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:2px 7px 2px 5px;border-radius:999px;background:#fff;border:2.5px solid var(--c);box-shadow:0 1px 5px #0006;font:800 11px/1.1 system-ui,sans-serif;color:#10242b;white-space:nowrap;cursor:grab}
+.via2 i{width:9px;height:9px;transform:rotate(45deg);background:var(--c);border-radius:2px;flex:none}
+.via2.dim{opacity:.35}
+.vlist{list-style:none;margin:4px 0;padding:0;display:grid;gap:6px;max-height:min(60vh,520px);overflow:auto}
+.vleg{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:56px}
+button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
+.vleg .vn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:28px;padding:0 8px;border-radius:999px;background:var(--c);color:#fff;font-weight:800;font-size:13px}
+.vleg b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vleg small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.vleg small em{font-style:normal;color:var(--ink);font-weight:700}
 .styles{position:absolute;z-index:1000;left:12px;bottom:26px;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;max-width:calc(100% - 70px)}
 .sty{display:flex;background:var(--card);border-radius:14px;box-shadow:0 2px 10px #0003;padding:4px;gap:4px}
 .sty button{border:0;background:none;border-radius:10px;padding:4px;display:grid;gap:3px;justify-items:center;font-size:12px;font-weight:600;width:70px}
@@ -285,7 +295,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .tog label{display:flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
 .tog input{width:18px;height:18px;accent-color:var(--acc)}
 .hint{position:absolute;z-index:1000;left:50%;top:70px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;font-size:15px;max-width:90%}
-.hint.show{display:block}
+.hint.show{display:block}.hint{pointer-events:none}
 .pin{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;border:2.5px solid #fff;box-shadow:0 2px 7px #0006;display:grid;place-items:center;position:relative}
 .pin small{position:absolute;right:-7px;top:-7px;min-width:18px;height:18px;border-radius:9px;background:var(--head);color:#fff;border:1.5px solid #fff;font:700 11px/15px Barlow,sans-serif;text-align:center;padding:0 3px}
 .pin.s{background:#fff;color:var(--c);border:2.5px solid var(--c);border-radius:50% 50% 50% 5px;box-shadow:0 2px 8px #0005}
@@ -644,20 +654,34 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <label id="tHostL">Dein Name in diesem Trip<input id="tHost" maxlength="30" autocomplete="off" placeholder="So nennt dich diese Gruppe"><small class="meta">Gilt nur für diesen Trip – in anderen Trips kannst du anders heißen.</small></label>
     <div class="tcrew"><div class="lbl">Crew <span class="meta" id="tcCount"></span></div><ul class="tclist" id="tcList"></ul>
       <div class="tcadd"><input id="tcIn" maxlength="30" autocomplete="off" placeholder="Name, z. B. Robin" aria-label="Name der neuen Person"><button type="button" class="no" id="tcAdd">+ Hinzufügen</button></div>
-      <small class="meta">Tippe auf eine Person, um Name, Profilbild und Vorlieben &amp; Allergien festzulegen. Übernommen wird alles mit „Speichern“.</small></div>
+      <small class="meta">Tippe auf eine Person, um Name und Vorlieben &amp; Allergien festzulegen. Übernommen wird alles mit „Speichern“.</small></div>
     <div class="ferr" id="tErr"></div>
     <div class="btns"><button type="button" class="rm" id="tDel">Trip löschen</button><button type="button" class="no" id="tNo">Abbrechen</button><button class="ok" type="submit" id="tOk">Speichern</button></div>
   </form>
 </div>
 <div class="dlg" id="pfDlg" role="dialog" aria-modal="true" aria-labelledby="pfT">
   <form class="box" id="pfForm" novalidate><h2 id="pfT">Profil</h2>
-    <div class="avprev"><span id="pfAv"></span><div><b id="pfAvN">Kein Profilbild</b><div><button type="button" class="no" id="pfAvBtn">Profilbild wählen</button></div></div></div>
+    <div class="avprev"><span id="pfAv"></span><div><b id="pfAvN">Kein Profilbild</b><div class="meta">Das Profilbild sucht sich jede Person selbst aus.</div></div></div>
     <label>Name<input id="pfName" maxlength="30" autocomplete="off"><small class="meta" id="pfWas"></small></label>
     <div class="lbl">Vorlieben &amp; Allergien</div><div class="mhas" id="pfTags" role="group" aria-label="Vorlieben und Allergien"></div>
     <label>Sonstiges zum Essen <span class="opt">(freiwillig)</span><input id="pfNote" maxlength="200" placeholder="z. B. kein Koriander, Sellerie-Allergie"></label>
     <div class="ferr" id="pfErr"></div>
     <div class="btns"><button type="button" class="rm" id="pfDel">Aus der Crew entfernen</button><button type="button" class="no" id="pfNo">Abbrechen</button><button class="ok" type="submit">Übernehmen</button></div>
   </form>
+</div>
+<div class="dlg" id="vlDlg" role="dialog" aria-modal="true" aria-labelledby="vlT">
+  <div class="box"><h2 id="vlT">Blindpunkt setzen</h2>
+    <p class="meta">Für welche Fahrt? Danach tippst du auf der Karte, wo die Strecke entlangführen soll. Blindpunkte siehst nur du.</p>
+    <ul class="vlist" id="vlList"></ul>
+    <div class="btns"><button type="button" class="no" id="vlNo">Abbrechen</button></div>
+  </div>
+</div>
+<div class="dlg" id="vpDlg" role="dialog" aria-modal="true" aria-labelledby="vpT">
+  <div class="box"><h2 id="vpT">Blindpunkt</h2>
+    <div id="vpLeg"></div>
+    <p class="meta" id="vpTxt"></p>
+    <div class="btns"><button type="button" class="rm" id="vpDel">Entfernen</button><button type="button" class="no" id="vpMore">Weitere setzen</button><button type="button" class="ok" id="vpOk">Fertig</button></div>
+  </div>
 </div>
 <div class="dlg" id="expDlg" role="dialog" aria-modal="true" aria-labelledby="exT">
   <div class="box expbox"><h2 id="exT">Packliste exportieren</h2>
@@ -1253,7 +1277,23 @@ document.addEventListener('click',e=>{if(!e.target.closest('.srch'))$('res').cla
 
 /* ---------- Punkte setzen ---------- */
 let viaFor=null;const BLIND='*';
-function setVia(id){viaFor=id;if(id){setPin(false);$('hint').textContent=id===BLIND?'Tippe auf die Karte, wo eine Strecke entlangführen soll – sie wird automatisch neu berechnet. Nur du siehst Blindpunkte.':'Tippe auf die Karte, wo diese Strecke entlangführen soll';$('hint').classList.add('show');map.getContainer().style.cursor='crosshair'}else{$('hint').textContent='Tippe auf die Karte, um den Punkt zu setzen';$('hint').classList.remove('show');map.getContainer().style.cursor=''}render()}
+/* Blindpunkte: Fahrt wählen, dann auf der Karte setzen. Nummern = Halte der Route (z. B. 3→4) */
+function vLegInfo(s){const R=route(),i=R.indexOf(s),nx=R[i+1];if(i<0||!nx)return null;const m=s.mode,ls=legSpan(s,nx);return{s,nx,i,m,lbl:(i+1)+'→'+(i+2),c:MODES[m][1],when:ls?spanTxt(ls):''}}
+function vLegHtml(x,tag){const n=x.s.via.length;return'<'+tag+(tag==='button'?' type="button" data-vl="'+esc(x.s.id)+'"':'')+' class="vleg" style="--c:'+x.c+'"><span class="vn">'+x.lbl+'</span><span><b>'+esc(x.s.name)+' → '+esc(x.nx.name)+'</b><small>'+(x.when?x.when+' · ':'')+MODES[x.m][0]+(n?' · <em>'+n+' Blindpunkt'+(n>1?'e':'')+'</em>':'')+'</small></span></'+tag+'>'}
+function openViaList(){const R=route();if(R.length<2){toast('Lege zuerst mindestens zwei Punkte in der Route an');return}
+  if(R.length===2){viaGo(R[0]);return}
+  $('vlList').innerHTML=R.slice(0,-1).map(s=>'<li>'+vLegHtml(vLegInfo(s),'button')+'</li>').join('');$('vlDlg').classList.add('show')}
+function viaGo(s){$('vlDlg').classList.remove('show');setVia(s.id);const x=vLegInfo(s);if(!x)return;try{map.fitBounds(L.latLngBounds([[s.lat,s.lng],[x.nx.lat,x.nx.lng],...s.via]),{paddingTopLeft:[60,SMALL()?150:170],paddingBottomRight:[60,60],maxZoom:12})}catch(e){}}
+$('vlList').onclick=e=>{const b=e.target.closest('[data-vl]');if(b){const s=byId(b.dataset.vl);if(s)viaGo(s)}};
+$('vlNo').onclick=()=>$('vlDlg').classList.remove('show');
+let VP=null;
+function openViaPoint(s,vi){const x=vLegInfo(s);if(!x||!s.via[vi])return;VP={id:s.id,vi};$('vpLeg').innerHTML=vLegHtml(x,'div');
+  $('vpTxt').textContent=(s.via.length>1?'Blindpunkt '+(vi+1)+' von '+s.via.length+' dieser Fahrt. ':'')+'Die Strecke führt über diesen Punkt. Zum Verschieben den Punkt auf der Karte ziehen. Nur du siehst ihn.';
+  $('vpDlg').classList.add('show')}
+$('vpOk').onclick=()=>{$('vpDlg').classList.remove('show');VP=null};
+$('vpMore').onclick=()=>{const s=VP&&byId(VP.id);$('vpDlg').classList.remove('show');VP=null;if(s)setVia(s.id)};
+$('vpDel').onclick=()=>{const s=VP&&byId(VP.id);$('vpDlg').classList.remove('show');if(s&&s.via[VP.vi]){s.via.splice(VP.vi,1);s.u=Date.now();save();toast('Blindpunkt entfernt – mit „Zurück“ wiederherstellbar')}VP=null};
+function setVia(id){viaFor=id;if(id){setPin(false);const x=id!==BLIND&&vLegInfo(byId(id));$('hint').textContent=x?'Fahrt '+x.lbl+' ('+x.s.name+' → '+x.nx.name+'): Tippe auf die Karte, wo die Strecke entlangführen soll – dann oben „Fertig“.':'Tippe auf die Karte, wo eine Strecke entlangführen soll – sie wird automatisch neu berechnet. Nur du siehst Blindpunkte.';$('hint').classList.add('show');map.getContainer().style.cursor='crosshair'}else{$('hint').textContent='Tippe auf die Karte, um den Punkt zu setzen';$('hint').classList.remove('show');map.getContainer().style.cursor=''}render()}
 function addVia(s,lat,lng){const R=route(),nx=R[R.indexOf(s)+1];if(!nx)return;const seq=[[s.lat,s.lng],...s.via,[nx.lat,nx.lng]];let best=1,bd=Infinity;
   const d=(p,q)=>kmBetween({lat:p[0],lng:p[1]},{lat:q[0],lng:q[1]});for(let i=1;i<seq.length;i++){const c=d(seq[i-1],[lat,lng])+d([lat,lng],seq[i])-d(seq[i-1],seq[i]);if(c<bd){bd=c;best=i}}
   s.via.splice(best-1,0,[+lat.toFixed(5),+lng.toFixed(5)]);s.u=Date.now();save()}
@@ -1261,7 +1301,7 @@ function nearestLeg(lat,lng){const R=route();let best=null,bd=Infinity;const pp=
   for(let i=0;i<R.length-1;i++){const r=leg(R[i],R[i+1],R[i].mode,true),pts=r.pts.map(x=>map.latLngToLayerPoint(x));
     for(let k=1;k<pts.length;k++){const d=L.LineUtil.pointToSegmentDistance(pp,pts[k-1],pts[k]);if(d<bd){bd=d;best=R[i]}}}
   return best}
-$('blindBtn').onclick=()=>setVia(viaFor===BLIND?null:BLIND);
+$('blindBtn').onclick=()=>{if(viaFor)setVia(null);else openViaList()};
 $('undoBtn').onclick=()=>{if(!P)return;const e=[...UNDO].reverse().find(x=>x.trip===P.id);if(!e){toast('Nichts zum Rückgängigmachen');return}if(confirm('Letzte Änderung rückgängig machen?\n\n'+e.label))undo()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();undo()}});
 let lineLL=null;
@@ -1787,16 +1827,15 @@ function tcRemove(r){if(!r)return false;if(r.orig&&!confirm('„'+r.name+'“ au
 $('tcList').onclick=e=>{const x=e.target.closest('[data-tcx]');if(x){tcRemove(TD.rows.find(r=>r.id===x.dataset.tcx));return}const b=e.target.closest('[data-tce]');if(b)pfOpen(TD.rows.find(r=>r.id===b.dataset.tce))};
 function pfOpen(r){if(!r)return;PF={r,av:r.av,tags:[...((r.diet||{}).tags||[])]};$('pfT').textContent='Profil von '+r.name;$('pfName').value=r.name;$('pfNote').value=(r.diet||{}).note||'';
   $('pfWas').textContent=r.orig&&r.orig!==r.name?'Hieß vorher „'+r.orig+'“':'';$('pfErr').textContent='';pfDraw();$('pfDlg').classList.add('show')}
-function pfDraw(){if(!PF)return;const nm=$('pfName').value.trim()||PF.r.name,a=avParse(PF.av);$('pfAv').innerHTML=avHtml(PF.av,nm,64);$('pfAvN').textContent=a?AVATARS[a.k][0]:'Noch kein Profilbild';$('pfAvBtn').textContent=a?'Profilbild ändern':'Profilbild wählen';
+function pfDraw(){if(!PF)return;const nm=$('pfName').value.trim()||PF.r.name,a=avParse(PF.av);$('pfAv').innerHTML=avHtml(PF.av,nm,64);$('pfAvN').textContent=a?AVATARS[a.k][0]:'Noch kein Profilbild';
   $('pfTags').innerHTML=Object.entries(DIETS).map(([k,[l]])=>'<button type="button" data-pft="'+k+'" class="'+(PF.tags.includes(k)?'on':'')+'" aria-pressed="'+PF.tags.includes(k)+'">'+l+'</button>').join('')}
 $('pfName').oninput=pfDraw;
 $('pfTags').onclick=e=>{const b=e.target.closest('[data-pft]');if(!b||!PF)return;const k=b.dataset.pft;PF.tags=PF.tags.includes(k)?PF.tags.filter(x=>x!==k):[...PF.tags,k];pfDraw()};
-$('pfAvBtn').onclick=()=>{if(PF)openAv({name:$('pfName').value.trim()||PF.r.name,val:PF.av,done:v=>{PF.av=v;pfDraw()}})};
 $('pfNo').onclick=()=>{$('pfDlg').classList.remove('show');PF=null};
 $('pfDel').onclick=()=>{if(PF&&tcRemove(PF.r)){$('pfDlg').classList.remove('show');PF=null}};
 $('pfForm').onsubmit=e=>{e.preventDefault();if(!PF)return;const n=$('pfName').value.trim().replace(/\s+/g,' ').slice(0,30);if(!n){$('pfErr').textContent='Bitte einen Namen eingeben.';return}
   const c=tcClash(n,PF.r.id);if(c){$('pfErr').textContent=c;return}
-  Object.assign(PF.r,{name:n,av:PF.av,diet:cleanDiet({tags:PF.tags,note:$('pfNote').value})});$('pfDlg').classList.remove('show');PF=null;tcDraw()};
+  Object.assign(PF.r,{name:n,diet:cleanDiet({tags:PF.tags,note:$('pfNote').value})});$('pfDlg').classList.remove('show');PF=null;tcDraw()};
 /* Entwurf in den Trip übernehmen: Umbenennungen nehmen alle Beiträge mit, Entfernte verlieren ihr Profil */
 function tcApply(t){t.av=t.av||{};t.diet=t.diet||{};t.ren=t.ren||{};const keep=new Set(TD.rows.filter(r=>r.orig).map(r=>r.orig));
   for(const n of t.crew)if(!keep.has(n)){delete t.av[n];delete t.diet[n]}
@@ -1804,7 +1843,7 @@ function tcApply(t){t.av=t.av||{};t.diet=t.diet||{};t.ren=t.ren||{};const keep=n
   mv.forEach(r=>{renameIn(t,r.tmp,r.name);for(const k in t.ren)if(t.ren[k]===r.orig)t.ren[k]=r.name;t.ren[r.orig]=r.name;delete t.ren[r.name]});
   const ks=Object.keys(t.ren);if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete t.ren[k]);
   t.crew=TD.rows.map(r=>r.name);
-  for(const r of TD.rows){if(avParse(r.av))t.av[r.name]=r.av;else delete t.av[r.name];const d=cleanDiet(r.diet);if(d&&(d.tags.length||d.note))t.diet[r.name]=d;else delete t.diet[r.name]}
+  for(const r of TD.rows){const d=cleanDiet(r.diet);if(d&&(d.tags.length||d.note))t.diet[r.name]=d;else delete t.diet[r.name]}
   if(P===t)me=myName()}
 /* Crew-Geräte: Hat der Host jemanden umbenannt, übernimmt das Gerät den neuen Namen */
 function renTo(t,n){let g=0;while(n&&t.ren&&t.ren[n]&&g++<20)n=t.ren[n];return n}
@@ -2049,7 +2088,7 @@ function render(){
   const tv=view==='trips'||!P;
   $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('mtog').hidden=tv;$('mast').classList.toggle('mini',!tv&&MINI);$('mtog').setAttribute('aria-expanded',String(tv||!MINI));$('mtog').title=MINI?'Kopfbereich wieder groß anzeigen':'Kopfbereich verkleinern';$('allTrips').hidden=tv;
   $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||ASHOST||tv;
-  $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',viaFor===BLIND);$('blindBtn').textContent=viaFor===BLIND?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
+  $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',!!viaFor);$('blindBtn').textContent=viaFor?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
   if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span>';document.title='Tripplanner';
     $('vRoute').hidden=$('vPack').hidden=$('vNotes').hidden=$('vCrew').hidden=$('vInfo').hidden=$('vMeals').hidden=true;$('todoBar').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
   renderPolls();renderTodoBar();if(!HOST&&P){const now=Date.now();if(tab==='notes'&&(SEENN[P.id]||0)<now-1000){SEENN[P.id]=now;store.set('nordwaerts-seen-notes',SEENN)}if(tab==='route'&&!$('vRoute').hidden&&(SEENR[P.id]||0)<now-1000&&todoSeenRoute()){SEENR[P.id]=now;store.set('nordwaerts-seen-route',SEENR)}}
@@ -2067,13 +2106,13 @@ function render(){
     const nx=R[i+1];
     if(nx){const m=s.mode,c=MODES[m][1],r=leg(s,nx,m),ls=legSpan(s,nx),lv=inF(ls);total+=r.km;per[m]=(per[m]||0)+r.km;
       if(F&&lv){fk+=r.km;fl++;fb.push(...r.pts.filter((_,k)=>k%20===0),r.pts[r.pts.length-1])}
-      const dashed=m==='ferry'||m==='flight'||!r.real,op=(lv?1:.15)*(OFF.has(i)?.25:1);
+      const dashed=m==='ferry'||m==='flight'||!r.real,op=(lv?1:.15)*(OFF.has(i)?.25:1)*(viaFor&&viaFor!==BLIND&&viaFor!==s.id?.25:1);
       L.polyline(r.pts,{color:'#fff',weight:8,opacity:.85*op,interactive:false}).addTo(routeL);
       const pop='<div class="lpop"><b>'+esc(s.name)+' → '+esc(nx.name)+'</b>'+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic" title="'+MODES[m][0]+'">'+micSvg(m)+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+fareChip(s)+needChip(s.lneed,'Für die Fahrt',s.lneedp,s.lncur)+'<span class="meta">'+MODES[m][0]+' · '+fmt(r.km)+' km'+(ls?' · '+spanTxt(ls):'')+'</span><span class="meta">'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+'</span>'+(HOST?'<button class="ok" data-viahere="'+esc(s.id)+'">◇ Blindpunkt hier einfügen</button>':'')+'</div>';
-      L.polyline(r.pts,{color:'#000',weight:18,opacity:0}).on('click',e=>{lineLL=e.latlng}).bindPopup(pop).bindTooltip((s.num?s.num+' · ':'')+MODES[m][0]+' · '+fmt(r.km)+' km',{sticky:true}).addTo(routeL);
+      (x=>viaFor&&HOST?x:x.bindPopup(pop))(L.polyline(r.pts,{color:'#000',weight:18,opacity:0}).on('click',e=>{lineLL=e.latlng})).bindTooltip((s.num?s.num+' · ':'')+MODES[m][0]+' · '+fmt(r.km)+' km',{sticky:true}).addTo(routeL);
       L.polyline(r.pts,{color:c,weight:4.5,opacity:op,dashArray:dashed?'8 7':null,interactive:false}).addTo(routeL);LEGS.push({pts:r.pts,c,op});
       if(lv)html+='<li class="leg" style="--c:'+c+'"><span class="rail'+(dashed?' dash':'')+'"></span><div>'+(HOST?'<div class="modes">'+Object.entries(MODES).map(([k,[nm,col]])=>'<button class="m'+(k===m?' on':'')+'" style="--c:'+col+'" data-mode="'+k+'" data-id="'+esc(s.id)+'">'+nm+'</button>').join('')+'</div>':'')+(s.num||s.tdep||s.tarr?'<div class="lnum" style="--c:'+c+'"><span class="mic" title="'+MODES[m][0]+'">'+micSvg(m)+'</span>'+(s.num?esc(s.num):esc(MODES[m][0]))+(s.tdep||s.tarr?'<span class="tt">'+esc(s.tdep||'?')+' → '+esc(s.tarr||'?')+'</span>':'')+'</div>':'')+fareChip(s)+needChip(s.lneed,'Für die Fahrt',s.lneedp,s.lncur)+'<div class="legi">'+(HOST?'':'<b style="color:color-mix(in srgb,'+c+' 70%,var(--ink))">'+MODES[m][0]+'</b> · ')+(ls?'<span class="when">'+spanTxt(ls)+'</span> · ':'')+'<b>'+fmt(r.km)+' km</b> · '+(r.warn?'<span class="warn2">'+r.note+'</span>':r.note)+(HOST&&r.det?'<div class="modes" style="margin-top:4px"><button class="m" style="--c:#b3261e" data-rre="'+esc(s.id)+'">↻ Neu berechnen</button><button class="m" style="--c:#1f7a4f" data-rok="'+esc(s.id)+'">✓ Passt so</button></div>':'')+'<br>'+ext(gmDir([s,nx],m),'Verbindung in Google Maps')+(HOST?'<div class="modes" style="margin-top:4px"><button class="m" style="--c:#10242b" data-leg="'+esc(s.id)+'">'+(s.num||s.tdep?'Nummer &amp; Zeiten ändern':'+ '+esc((NUMLBL[m]||NUMLBL.train)[0])+(m==='walk'||m==='bike'||m==='car'?'':' &amp; Zeiten'))+'</button><button class="m'+(viaFor===s.id?' on':'')+'" style="--c:#10242b" data-via="'+esc(s.id)+'">'+(viaFor===s.id?'Fertig':'◇ Blindpunkt')+'</button>'+(m!=='flight'&&(r.real||r.saved)?'<button class="m" style="--c:#10242b" data-rre="'+esc(s.id)+'" title="Strecke neu berechnen">↻ Strecke</button>':'')+(s.via.length?'<button class="m" data-viaclr="'+esc(s.id)+'">'+s.via.length+' Blindpunkt'+(s.via.length>1?'e':'')+' entfernen</button>':'')+'</div>':'')+'</div></div></li>';
-    if(HOST&&lv)s.via.forEach((v,vi)=>{L.marker(v,{draggable:true,zIndexOffset:500,icon:L.divIcon({className:'',html:'<div class="via" style="--c:'+MODES[s.mode][1]+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip('Blindpunkt – nur für dich sichtbar. Ziehen zum Verschieben.',{direction:'top'}).bindPopup('<div class="vpop"><b>Blindpunkt</b><span class="meta">Nur für dich sichtbar. Die Strecke führt hier entlang. Zum Verschieben ziehen.</span><button class="rm" data-viadel="'+esc(s.id)+'|'+vi+'">Blindpunkt entfernen</button></div>').on('dragend',ev=>{const ll=ev.target.getLatLng();s.via[vi]=[+ll.lat.toFixed(5),+ll.lng.toFixed(5)];s.u=Date.now();save()}).addTo(pinL)});}
+    if(HOST&&lv)s.via.forEach((v,vi)=>{const dim=viaFor&&viaFor!==BLIND&&viaFor!==s.id;L.marker(v,{draggable:true,zIndexOffset:dim?400:500,keyboard:true,title:'Blindpunkt Fahrt '+(i+1)+'→'+(i+2),icon:L.divIcon({className:'',html:'<div class="via2'+(dim?' dim':'')+'" style="--c:'+c+'"><i></i>'+(i+1)+'→'+(i+2)+'</div>',iconSize:[0,0],iconAnchor:[0,0]})}).bindTooltip('Blindpunkt · Fahrt '+(i+1)+'→'+(i+2)+': '+esc(s.name)+' → '+esc(nx.name),{direction:'top',offset:[0,-12]}).on('click',()=>openViaPoint(s,vi)).on('dragend',ev=>{const ll=ev.target.getLatLng();s.via[vi]=[+ll.lat.toFixed(5),+ll.lng.toFixed(5)];s.u=Date.now();save()}).addTo(pinL)});}
     const isSel=sel===s.id;
     PINS.push({s,n:i+1,vis,isSel})});geoSync(R);beat();newsBanner();drawBranches(BR);drawPins();drawArrows();renderBranches(BR,R);if(poiPrefetch.k!==P.id+':'+R.length){poiPrefetch.k=P.id+':'+R.length;poiPrefetch()}
   if(F&&!html)html='<li class="empty">An diesen Tagen ist noch nichts geplant'+(undated?' – '+undated+' Halt'+(undated>1?'e haben':' hat')+' noch kein Datum.':'.')+'</li>';
@@ -2100,7 +2139,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.
 $('fitBtn').onclick=()=>{const R=route();if(R.length)map.flyToBounds(L.latLngBounds(R.map(s=>[s.lat,s.lng])).pad(.15),{duration:.7})};
 $('vRoute').onclick=e=>{const t=e.target.closest('button,[data-go]');if(!t||!P)return;const ds=t.dataset;
   if(!HOST&&(ds.mode||ds.acc||ds.up||ds.dn||ds.via||ds.viaclr||ds.leg))return;
-  if(ds.via){setVia(viaFor===ds.via?null:ds.via);return}
+  if(ds.via){if(viaFor===ds.via)setVia(null);else{const v=byId(ds.via);if(v)viaGo(v)}return}
   if(ds.leg){openLeg(ds.leg);return}
   if(ds.rre||ds.rok){const R=route(),i=R.findIndex(x=>x.id===(ds.rre||ds.rok)),a=R[i],b=R[i+1];if(!a||!b)return;const k=rkey(a,b,a.mode);
     if(ds.rre){delete RC[k];busy.delete(k);if(a.geo){delete a.geo;a.u=Date.now()}store.set('nordwaerts-routes',RC);save();toast('Strecke wird neu berechnet …');return}
@@ -2143,7 +2182,7 @@ function renderHello(){const h=$('hello');if(view!=='trip'||!P||HOST){h.innerHTM
 $('hello').onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.hgo!==undefined){location.href=location.href.split('#')[0].split('?')[0].replace(/(index\.html)?$/,'host.html');return}if(t.dataset.hav!==undefined)openAv();else if(t.dataset.hinfo!==undefined){tab='info';render()}else if(t.dataset.hx!==undefined){HELLO[P.id]=1;store.set('nordwaerts-hello',HELLO);renderHello()}else if(t.dataset.hsend!==undefined)$('shareBtn').click()};
 function renderInfo(){const host=esc(P.host||HOSTNAME);let h='<div class="info">';
-  if(HOST){h+='<h3>Du bist Host von „'+esc(P.title)+'“</h3><ul class="yes"><li><span><b>Route planen:</b> Halte setzen, Reihenfolge ändern, Verkehrsmittel wählen, Daten innerhalb des Trip-Zeitraums eintragen.</span></li><li><span><b>Blindpunkte:</b> „◇ Blindpunkt“ auf der Karte oder eine Linie antippen – die Strecke führt dann über diese Punkte und wird neu berechnet. Nur du siehst sie.</span></li><li><span><b>Zurück:</b> „↶“ auf der Karte (oder Strg+Z) macht deine letzten Änderungen an Punkten rückgängig.</span></li>'+(FB?'<li><span><b>Crew-Ansicht:</b> Oben „Crew-Ansicht ↗“ zeigt dir die Seite so, wie die Mitreisenden sie sehen – dort kannst du auch selbst als Crew mitmachen.</span></li>':'')+'<li><span><b>Mitbestimmen lassen:</b> Halt antippen und „Crew mitbestimmen lassen“ einschalten – dann stimmt die Crew ab und schlägt andere Ideen vor. Oben in der Route startest du Abstimmungen („+ Neue“).</span></li><li><span><b>Getrennte An- &amp; Abreise:</b> unten im Reiter Route einschalten – dann kann jeder eigene Wege eintragen, z. B. „startet in München und stößt in Hamburg dazu“. Vorschläge der Crew nimmst du an oder verwirfst sie.</span></li><li><span><b>Speiseplan:</b> Im Reiter „Essen“ planst du Frühstück, Mittag- und Abendessen pro Tag – mit Preis, Zutaten (landen in der Einkaufsliste) und Hinweisen zu Allergien. Für die Crew schaltest du ihn dort ein, den Kochdienst bei Bedarf auch.</span></li><li><span><b>Aufgaben, Budget & Co-Hosts:</b> im Reiter Crew – Aufgaben anlegen und festlegen, ob die Crew sie übernehmen darf, die anonyme Budget-Umfrage einschalten und Co-Hosts ernennen oder entfernen.</span></li><li><span><b>Vorschläge prüfen:</b> Vorschläge der anderen übernehmen oder verwerfen.</span></li><li><span><b>Packliste:</b> Einträge bearbeiten und löschen, mit dem Stern auf die Prioritätsliste setzen, Personen zuordnen.</span></li><li><span><b>Crew:</b> Mitreisende in den Trip-Einstellungen eintragen.</span></li></ul>'+
+  if(HOST){h+='<h3>Du bist Host von „'+esc(P.title)+'“</h3><ul class="yes"><li><span><b>Route planen:</b> Halte setzen, Reihenfolge ändern, Verkehrsmittel wählen, Daten innerhalb des Trip-Zeitraums eintragen.</span></li><li><span><b>Blindpunkte:</b> Oben „◇ Blindpunkt“ antippen, die Fahrt wählen und dann auf die Karte tippen – die Strecke führt über diese Punkte und wird neu berechnet. Jeder Blindpunkt zeigt die Nummern seiner Fahrt (z. B. 3→4). Antippen zeigt Details und „Entfernen“, Ziehen verschiebt ihn. Nur du siehst sie.</span></li><li><span><b>Zurück:</b> „↶“ auf der Karte (oder Strg+Z) macht deine letzten Änderungen an Punkten rückgängig.</span></li>'+(FB?'<li><span><b>Crew-Ansicht:</b> Oben „Crew-Ansicht ↗“ zeigt dir die Seite so, wie die Mitreisenden sie sehen – dort kannst du auch selbst als Crew mitmachen.</span></li>':'')+'<li><span><b>Mitbestimmen lassen:</b> Halt antippen und „Crew mitbestimmen lassen“ einschalten – dann stimmt die Crew ab und schlägt andere Ideen vor. Oben in der Route startest du Abstimmungen („+ Neue“).</span></li><li><span><b>Getrennte An- &amp; Abreise:</b> unten im Reiter Route einschalten – dann kann jeder eigene Wege eintragen, z. B. „startet in München und stößt in Hamburg dazu“. Vorschläge der Crew nimmst du an oder verwirfst sie.</span></li><li><span><b>Speiseplan:</b> Im Reiter „Essen“ planst du Frühstück, Mittag- und Abendessen pro Tag – mit Preis, Zutaten (landen in der Einkaufsliste) und Hinweisen zu Allergien. Für die Crew schaltest du ihn dort ein, den Kochdienst bei Bedarf auch.</span></li><li><span><b>Aufgaben, Budget & Co-Hosts:</b> im Reiter Crew – Aufgaben anlegen und festlegen, ob die Crew sie übernehmen darf, die anonyme Budget-Umfrage einschalten und Co-Hosts ernennen oder entfernen.</span></li><li><span><b>Vorschläge prüfen:</b> Vorschläge der anderen übernehmen oder verwerfen.</span></li><li><span><b>Packliste:</b> Einträge bearbeiten und löschen, mit dem Stern auf die Prioritätsliste setzen, Personen zuordnen.</span></li><li><span><b>Crew:</b> Mitreisende in den Trip-Einstellungen eintragen.</span></li></ul>'+
     (FB?'<h3>So tauscht ihr euch aus</h3><ul class="steps"><li><span>„Teilen“ – den Link einmal in eure Gruppe schicken.</span></li><li><span>Die anderen wählen Namen und Profilbild, schlagen vor, kommentieren und ergänzen die Packliste.</span></li><li><span>Alles erscheint bei allen automatisch – kein Hin- und Herschicken mehr.</span></li></ul>':'<h3>So tauscht ihr euch aus</h3><ul class="steps"><li><span>„Teilen“ – Link kopieren und in eure Gruppe schicken.</span></li><li><span>Die anderen wählen Namen und Profilbild, schlagen vor, kommentieren und ergänzen die Packliste.</span></li><li><span>Sie schicken dir ihren Link zurück. Du fügst ihn unter „Teilen“ ein und übernimmst.</span></li><li><span>Nach Änderungen schickst du wieder einen neuen Link.</span></li></ul>')}
   else{h+='<h3>Das kannst du</h3><ul class="yes"><li><span><b>Route ansehen</b> mit Daten, Verkehrsmitteln und echten Strecken – auch nur für einzelne Tage.</span></li><li><span><b>Zwischenstopps vorschlagen:</b> „+ Vorschlag setzen“ oder über die Suche. Deine Vorschläge kannst du bearbeiten oder zurückziehen.</span></li><li><span><b>Mitbestimmen:</b> 👍/👎 bei Vorschlägen und bei Halten, die '+esc(P.host||'der Host')+' freigegeben hat – dort kannst du auch andere Ideen vorschlagen. Bei Abstimmungen tippst du deine Wahl an.</span></li>'+(P.splitOn?'<li><span><b>Eigene An- oder Abreise:</b> Du startest woanders oder fährst anders heim? Unten im Reiter Route deinen Weg vorschlagen – '+esc(P.host||'der Host')+' nimmt ihn an.</span></li>':'')+(P.mealsOn?'<li><span><b>Essen:</b> Im Reiter „Essen“ siehst du den Speiseplan, schlägst Gerichte vor, stimmst ab und trägst deine Vorlieben &amp; Allergien ein. Die Einkaufsliste kann jeder abhaken.</span></li>':'')+'<li><span><b>Aufgaben:</b> freigegebene Aufgaben im Reiter Crew mit „Übernehme ich“ übernehmen und abhaken.</span></li><li><span><b>Kommentieren:</b> Halt antippen und unten schreiben, mit ☺+ auf Kommentare und Notizen reagieren.</span></li><li><span><b>Packliste:</b> deine Sachen abhaken (gilt nur für dich), neue Einträge hinzufügen und deine eigenen bearbeiten.</span></li><li><span><b>Profilbild</b> wählen – über das kleine Bild oben links.</span></li><li><span><b>Karte erkunden:</b> Orte, Restaurants, Bahnhöfe und mehr suchen, Satellitenbild ansehen.</span></li></ul>'+
     '<h3>Das macht '+host+'</h3><ul class="no2"><li><span>Die Route selbst ändern: Halte, Reihenfolge, Verkehrsmittel, Daten.</span></li><li><span>Vorschläge in die Route übernehmen.</span></li><li><span>Einträge der Packliste löschen und die Prioritätsliste pflegen.</span></li><li><span>Einträge anderer bearbeiten.</span></li></ul>'+
