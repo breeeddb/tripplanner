@@ -1350,8 +1350,11 @@ $('form').onsubmit=e=>{e.preventDefault();const f=form;if(!f)return;const altId=
   if(HOST&&pos!=='sug'&&P.start&&P.end&&!d.arr){$('fErr').textContent='Für die Route brauchst du eine Ankunft innerhalb des Trips ('+dRange(P.start,P.end)+').';return}
   closeForm();
   if(pos==='sug'){d.sug=true;d.order=null}else if(pos!=='keep'){d.sug=false;d.order=orderFor(pos,s&&s.id)}
+  const wasIn=!!(s&&!s.sug&&!s.br);
   if(s){Object.assign(byId(s.id)||s,d);sel=s.id}
   else{const n={id:nid('s'),lat:f.lat,lng:f.lng,mode:'car',by:me,byUid:FB?FB.uid:'',num:'',tdep:'',tarr:'',via:[],...d};if(altId){n.alt=altId;n.sug=true;n.order=null;toast('Deine Idee für „'+byId(altId).name+'“ ist da – die anderen können jetzt abstimmen')}P.stops.push(n);sel=altId||n.id}altFor=null;
+  {/* Neuer Halt in der Route: am Ende kommt die neue Fahrt standardmäßig mit dem Auto, dazwischen übernimmt er das Verkehrsmittel der geteilten Fahrt */
+   const x=byId(sel),R=route(),i=x?R.indexOf(x):-1;if(x&&!wasIn&&i>=0){if(i===R.length-1&&i>0)R[i-1].mode='car';else if(i>0)x.mode=R[i-1].mode;else x.mode='car'}}
   if(f.kind==='accept')toast(name+' ist jetzt in der Route');save()};
 function drop(id){P.stops=P.stops.filter(x=>x.id!==id);P.comments=P.comments.filter(c=>c.t!==id);if(HOST)P.gone.push(id)}
 $('fDel').onclick=()=>{const f=form;if(f&&f.src&&!confirm('„'+f.src.name+'“ wirklich löschen?\n\nDer Punkt verschwindet für alle aus der Route, mitsamt seinen Kommentaren.'))return;closeForm();if(f&&f.src){drop(f.src.id);if(sel===f.src.id)sel=null;save()}};
