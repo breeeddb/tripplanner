@@ -275,6 +275,8 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .pbtn.on{background:var(--ink);color:var(--bg)}
 .bar2{align-items:flex-start}.pbtn{flex:none}.pbtn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}.pbtn.alt.on{background:var(--ink);color:var(--bg)}
 .lpop .ok{margin-top:8px}.vpop{display:grid;gap:6px;font-size:14px}
+#undoBtn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;gap:6px}#undoBtn .uic{display:block;flex:none}
+.unchg{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:2px 0 4px}.unchg .unic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--head);color:#fff}.unchg small{display:block;font-size:12px;color:var(--mute);font-weight:600}.unchg b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .via2{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:2px 7px 2px 5px;border-radius:999px;background:#fff;border:2.5px solid var(--c);box-shadow:0 1px 5px #0006;font:800 11px/1.1 system-ui,sans-serif;color:#10242b;white-space:nowrap;cursor:grab}
 .via2 i{width:9px;height:9px;transform:rotate(45deg);background:var(--c);border-radius:2px;flex:none}
 .via2.dim{opacity:.35}
@@ -458,7 +460,7 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
 .legend{bottom:auto;top:118px;right:8px}
 .styles{left:8px;bottom:22px;gap:4px;max-width:calc(100% - 16px)}.sty{padding:3px;gap:2px}.sty button{width:50px;font-size:11px;padding:3px}.sty button span{width:42px;height:28px}
 .tog{flex-direction:row;flex-wrap:wrap;gap:0 10px;padding:4px 8px;font-size:12px}.tog label{min-height:30px}
-.bar2{left:8px;right:52px;top:8px;gap:6px}.srch{flex-basis:100%}.srch input{min-height:42px}.pbtn{min-height:40px;padding:0 12px;font-size:14px}.pbtn.alt{padding:0 10px}.pbtn .ul{display:none}#undoBtn{min-width:44px;font-size:19px}
+.bar2{left:8px;right:52px;top:8px;gap:6px}.srch{flex-basis:100%}.srch input{min-height:42px}.pbtn{min-height:40px;padding:0 12px;font-size:14px}.pbtn.alt{padding:0 10px}.pbtn .ul{display:none}#undoBtn{min-width:44px}
 .hint{top:auto;bottom:90px}}
 @media(max-width:420px){.box{padding:16px;border-radius:14px}.dlg{padding:8px}.mast{padding:14px 14px}.scroll{padding:8px 12px 32px}.kpis{gap:12px}.kpis b{font-size:21px}.tabs{padding:9px 10px 10px;gap:6px}.tabs button{font-size:14px;padding:0 4px;gap:5px}.tabs .ti{width:18px;height:18px}.tabs small .tc,.tabs small .ow{min-width:19px;height:19px;font-size:11.5px}.avgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.mate{grid-template-columns:44px minmax(0,1fr);}.mate>button,.mate>span:last-child{grid-column:1/-1;justify-self:start}.mate .av{width:44px!important;height:44px!important}.pit{gap:8px}.star{width:34px;height:34px}.drange{grid-template-columns:1fr}}
 </style>
@@ -569,7 +571,7 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
     <div class="srch"><input id="q" placeholder="Ort, Adresse, Restaurant, Bahnhof suchen …" aria-label="Ort suchen" autocomplete="off"><div class="res" id="res"></div></div>
     <button class="pbtn" id="pinBtn">+ Punkt setzen</button>
     <button class="pbtn alt" id="blindBtn" hidden title="Nur für dich sichtbar: legt fest, wo die Strecke entlangführt">◇ Blindpunkt</button>
-    <button class="pbtn alt" id="undoBtn" hidden aria-label="Zurück" title="Letzte Änderung rückgängig machen (Strg+Z)">↶<span class="ul"> Zurück</span></button>
+    <button class="pbtn alt" id="undoBtn" hidden aria-label="Zurück" title="Letzte Änderung rückgängig machen (Strg+Z)"><svg class="uic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ul">Zurück</span></button>
   </div>
   <div class="styles" id="stylesBox">
     <div class="sty" id="sty" role="group" aria-label="Kartenstil"></div>
@@ -681,6 +683,13 @@ button.vleg{cursor:pointer}button.vleg:hover{border-color:var(--ink)}
     <div id="vpLeg"></div>
     <p class="meta" id="vpTxt"></p>
     <div class="btns"><button type="button" class="rm" id="vpDel">Entfernen</button><button type="button" class="no" id="vpMore">Weitere setzen</button><button type="button" class="ok" id="vpOk">Fertig</button></div>
+  </div>
+</div>
+<div class="dlg" id="undoDlg" role="dialog" aria-modal="true" aria-labelledby="unT">
+  <div class="box"><h2 id="unT">Letzte Änderung zurücknehmen?</h2>
+    <div class="unchg"><span class="unic"><svg class="uic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 0 1 0 12h-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>Wird rückgängig gemacht</small><b id="unLbl"></b></div></div>
+    <p class="meta" id="unMore"></p>
+    <div class="btns"><button type="button" class="no" id="unNo">Abbrechen</button><button type="button" class="ok" id="unOk">Rückgängig machen</button></div>
   </div>
 </div>
 <div class="dlg" id="expDlg" role="dialog" aria-modal="true" aria-labelledby="exT">
@@ -1302,7 +1311,8 @@ function nearestLeg(lat,lng){const R=route();let best=null,bd=Infinity;const pp=
     for(let k=1;k<pts.length;k++){const d=L.LineUtil.pointToSegmentDistance(pp,pts[k-1],pts[k]);if(d<bd){bd=d;best=R[i]}}}
   return best}
 $('blindBtn').onclick=()=>{if(viaFor)setVia(null);else openViaList()};
-$('undoBtn').onclick=()=>{if(!P)return;const e=[...UNDO].reverse().find(x=>x.trip===P.id);if(!e){toast('Nichts zum Rückgängigmachen');return}if(confirm('Letzte Änderung rückgängig machen?\n\n'+e.label))undo()};
+$('undoBtn').onclick=()=>{if(!P)return;const e=[...UNDO].reverse().find(x=>x.trip===P.id);if(!e){toast('Nichts zum Rückgängigmachen');return}const n=UNDO.filter(x=>x.trip===P.id).length;$('unLbl').textContent=e.label;$('unMore').textContent=n>1?'Danach kannst du noch '+(n-1)+(n===2?' weiteren Schritt':' weitere Schritte')+' zurücknehmen.':'Das ist der letzte Schritt, der sich zurücknehmen lässt.';$('undoDlg').classList.add('show');setTimeout(()=>$('unOk').focus(),30)};
+$('unNo').onclick=()=>$('undoDlg').classList.remove('show');$('unOk').onclick=()=>{$('undoDlg').classList.remove('show');undo()};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')){e.preventDefault();undo()}});
 let lineLL=null;
 function setPin(on){if(on&&viaFor)setVia(null);if(on&&!P){toast('Wähle zuerst einen Trip aus');return}pinMode=on;$('pinBtn').classList.toggle('on',on);$('pinBtn').textContent=on?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('hint').classList.toggle('show',on);map.getContainer().style.cursor=on?'crosshair':''}
