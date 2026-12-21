@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#loginForm .ok');h.wait_for_timeout(1500)
     h.click('#newTrip');h.fill('#tName','Lofoten');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
-    h.click('[data-tab="pack"]')
+    h.click('[data-tab="pack"]');h.evaluate("X(`['_',...PCATS].forEach(c=>POPEN.add(c));renderPack()`)")
     h.fill('#pText','Gaskocher');h.click('#pWho [data-w="?"]');h.click('#pAddBtn');h.wait_for_timeout(300)
     h.fill('#pText','Zelt');h.click('#pQty [data-q="1"]');h.click('#pQty [data-q="1"]');h.click('#pWho [data-w="Jonas"]');h.click('#pWho [data-cm="Jonas"]');h.click('#pWho [data-cm="Jonas"]');h.click('#pAddBtn');h.wait_for_timeout(300)
     h.click('#pWho [data-w="Jonas"]') if False else None
@@ -28,7 +28,7 @@ with sync_playwright() as pw:
     h.click('#shareBtn');h.wait_for_timeout(400);url=h.input_value('#shareUrl');h.click('#sNo')
     f=b.new_context(viewport={'width':390,'height':844}).new_page();setup(f,'F')
     f.goto(url);f.wait_for_timeout(2000);f.click('#nNames button >> nth=0');f.wait_for_timeout(300);f.click('#avNo');f.wait_for_timeout(400)
-    f.click('[data-tab="pack"]');f.wait_for_timeout(300)
+    f.click('[data-tab="pack"]');f.evaluate("X(`['_',...PCATS].forEach(c=>POPEN.add(c));renderPack()`)");f.wait_for_timeout(300)
     print('crew buttons',[x.inner_text() for x in f.locator('.claim,.unclaim').all()])
     item(f,'Gaskocher').locator('[data-claim]').click();f.wait_for_timeout(800)
     print('crew gaskocher',item(f,'Gaskocher').inner_text().replace('\n',' | '),'| host',item(h,'Gaskocher').inner_text().replace('\n',' | '))

@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         w=words[i%len(words)]+('' if i<len(words) else ' '+str(i//len(words)+1))
         whos=random.choice([[],['?'],['Robin'],['Jonas','Lena'],['~']])
         DB[tid+'/pack/k'+str(i)]={'id':'k'+str(i),'text':w,'cat':CATS[i%len(CATS)],'prio':i<6,'whos':whos,'qty':random.choice([1,1,1,2,3]),'cnt':{},'links':([{'u':'https://apps.apple.com/app/interrail-rail-planner/id1234567','n':'App iPhone'}] if i%17==0 else []),'by':'Schmül','byUid':'u','u':1}
-    h.wait_for_timeout(1500);h.click('[data-tab="pack"]');h.wait_for_timeout(500)
+    h.wait_for_timeout(1500);h.click('[data-tab="pack"]');h.evaluate("X(`['_',...PCATS].forEach(c=>POPEN.add(c));renderPack()`)");h.wait_for_timeout(500)
     print('items',h.locator('#pList li, #pPrio li').count())
     h.click('#pExp');h.wait_for_timeout(300);h.evaluate('window.print=()=>{}');h.click('#expPrint');h.wait_for_timeout(300)
     h.emulate_media(media='print');h.pdf(path=O+'pl_%d.pdf'%N,format='A4',print_background=True)

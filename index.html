@@ -152,7 +152,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .wchip.optc{padding-left:8px;background:light-dark(#e3ecfa,#1d3354);color:light-dark(#1d3f7a,#cfe0ff);font-weight:600}.wpick button.q.optb.on{border-color:#2559b8;background:color-mix(in srgb,#2559b8 16%,var(--card))}.clm .claim.opt{background:#2559b8}.clm .claim.opt:hover{background:#1d4796}
 .wchip.open{padding-left:8px;background:#f5b800;color:#3b2a00;gap:4px}.oi{width:15px;height:15px;flex:none;vertical-align:-3px}.wpick button.q .oi{width:18px;height:18px;margin-right:2px}.wdist .sum .oi{margin-right:4px}.wpick button.q{padding-left:12px}.wpick button.q.on{border-color:#d99a00;background:color-mix(in srgb,#f5b800 30%,var(--card))}
 .ohint{margin-top:12px;border-radius:14px;padding:12px 14px;background:color-mix(in srgb,#f5b800 26%,var(--card));border:2px solid #e0a400;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;font-size:15px}.ohint .ic{grid-row:span 3;width:40px;height:40px;border-radius:50%;background:#f5b800;color:#3b2a00;display:grid;place-items:center}.ohint .ic .oi{width:24px;height:24px}.ohint b{font-size:16px}.ohint .names{font-size:14px;color:var(--ink);opacity:.85}.ohint>*:not(.ic){grid-column:2}.ohint button{justify-self:start;margin-top:4px}
-li.unassigned{box-shadow:inset 4px 0 0 #f5b800}.pit.unassigned{background:color-mix(in srgb,#f5b800 9%,transparent)}
+.pit.unassigned{background:color-mix(in srgb,#f5b800 9%,transparent)}
 #packCount .ow{height:21px;display:inline-flex;align-items:center;gap:2px;margin-left:5px;padding:1px 6px 1px 4px;border-radius:9px;background:#f5b800;color:#3b2a00;font-weight:800}#packCount .ow .oi{width:13px;height:13px}
 .pgrp .plist{padding:0 12px}
 .pgrp .pit:last-child{border-bottom:0}
@@ -563,11 +563,11 @@ label:has(>input[type=checkbox]:not(.sw)){cursor:pointer}
 .padd.exp .pmore{grid-template-rows:1fr}
 .pmi{min-height:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;opacity:0;transition:opacity .25s ease}
 .padd.exp .pmi{opacity:1;padding:10px;margin-top:2px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line);transition:opacity .3s ease .08s}
-.ohint{display:flex!important;align-items:center;gap:10px;padding:8px 10px 8px 8px;border-width:1.5px;border-radius:12px;margin-top:10px;font-size:14px}
+.ohint{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:1px;padding:8px 10px 8px 8px;border-width:1.5px;border-radius:12px;margin-top:10px;font-size:14px}.ohint .ic{grid-column:1!important;grid-row:1/3!important}.ohint b{grid-column:2!important;grid-row:1}.ohint .names{grid-column:2!important;grid-row:2}.ohint button{grid-column:3!important;grid-row:1/3}
 .ohint .ic{width:30px;height:30px;flex:none}.ohint .ic .oi{width:18px;height:18px}
-.ohint b{font-size:14px;white-space:nowrap}.ohint .names{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.ohint b{font-size:14px;line-height:1.25}.ohint .names{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .ohint button{margin:0!important;flex:none;min-height:34px;padding:0 12px}
-@media(max-width:480px){.ohint{flex-wrap:wrap}.ohint .names{flex-basis:100%;order:3;padding-left:40px;white-space:normal}}
+
 .prio{background:var(--card)!important;color:var(--ink)!important;box-shadow:none!important;border:1.5px solid color-mix(in srgb,#c4371f 28%,var(--line));border-left:5px solid #c4371f;border-radius:14px;padding:10px 12px 4px;margin-top:10px}
 .prio[hidden]{display:none}
 .prio h3{font:700 15px/1.2 Barlow,sans-serif!important;color:#c4371f;margin:0 0 2px!important;gap:7px!important}
@@ -595,7 +595,7 @@ label:has(>input[type=checkbox]:not(.sw)){cursor:pointer}
 .pgrp.col .pch{rotate:-90deg}
 .pbody{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.3,.9,.3,1)}
 .pbody>div{min-height:0;overflow:hidden}
-.pgrp.col .pbody{grid-template-rows:0fr}
+.pgrp.col .pbody{grid-template-rows:0fr}.pgrp.col .unchint{display:none}
 .pgrp .plist{border-top:1px solid var(--line)}
 .pgrp.col .plist{border-top-color:transparent}
 .pit{padding:9px 0!important}
@@ -617,6 +617,25 @@ label:has(>input[type=checkbox]:not(.sw)){cursor:pointer}
 .mseg button:not(.on):hover{color:var(--ink)}
 .mseg button.on small .tc{background:#fff;color:var(--mc,#b0154f)}
 @media (prefers-reduced-motion:reduce){.mseg::before{transition:none}}
+
+/* Noch nicht verteilte Sachen: eigener, eingerückter Kasten – der gelbe Streifen liegt im Innenabstand, nie unter dem Häkchen */
+li.unassigned{margin:4px -6px!important;padding:9px 8px 9px 14px!important;border-radius:10px;border-bottom:0!important;background:color-mix(in srgb,#f5b800 11%,var(--card))!important;box-shadow:inset 4px 0 0 #f5b800,0 0 0 1px color-mix(in srgb,#f5b800 35%,transparent)}
+li.unassigned+li{border-top:0}
+.prio li.unassigned{border-top:0!important}
+
+/* Packliste: Filter entspannter, gleitende Auswahl */
+.pfil{position:relative;isolation:isolate;display:flex!important;flex-wrap:wrap;gap:8px!important;overflow:visible!important;padding:14px 0 4px!important;margin-top:4px}
+.pfil .fglide{position:absolute;left:0;top:0;z-index:0;border-radius:19px;background:var(--ink);box-shadow:0 3px 10px #0003;pointer-events:none;transition:transform .48s cubic-bezier(.34,1.32,.5,1),width .48s cubic-bezier(.34,1.32,.5,1),height .3s ease}
+.pfil button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;min-height:38px!important;padding:0 14px!important;border-radius:19px!important;font-size:14px!important;background:color-mix(in srgb,var(--card) 72%,transparent);border:1px solid var(--line);color:var(--ink);transition:color .25s ease,background-color .25s ease,border-color .25s ease}
+.pfil button.on{background:transparent!important;border-color:transparent!important;color:var(--bg)!important}
+.pfil button:not(.on):hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--line))}
+.pfil button i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.pfil button.on i{box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent)}
+.pfil small{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin:0!important;border-radius:10px;font-size:11.5px;font-weight:700;opacity:1!important;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
+.pfil button.on small{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
+#pList.pfade>*{animation:lgIn .35s cubic-bezier(.2,.9,.3,1) both}
+#pList.pfade>*:nth-child(2){animation-delay:.04s}#pList.pfade>*:nth-child(3){animation-delay:.08s}#pList.pfade>*:nth-child(4){animation-delay:.12s}#pList.pfade>*:nth-child(n+5){animation-delay:.16s}
+@media (prefers-reduced-motion:reduce){.pfil .fglide{transition:none}#pList.pfade>*{animation:none}}
 </style>
 </head>
 <body>
@@ -1671,6 +1690,11 @@ function onWho(box,e){const st=PST[box],b=e.target.closest('[data-w],[data-cm],[
 $('pWho').addEventListener('click',e=>onWho('pWho',e));$('pQty').addEventListener('click',e=>onWho('pWho',e));
 $('peWho').addEventListener('click',e=>onWho('peWho',e));$('peQty').addEventListener('click',e=>onWho('peWho',e));
 const packFields=st=>({whos:st.whos.slice(),qty:st.qty,cnt:st.qty>1?{...st.cnt}:{}});
+let FG=null;
+function fGlide(anim){const f=$('pFil'),g=f&&f.querySelector('.fglide'),b=f&&f.querySelector('button.on');if(!g||!b||!b.offsetWidth)return;
+  const to={x:b.offsetLeft,y:b.offsetTop,w:b.offsetWidth,h:b.offsetHeight},set=p=>{g.style.width=p.w+'px';g.style.height=p.h+'px';g.style.transform='translate('+p.x+'px,'+p.y+'px)'};
+  if(anim&&FG&&!RM()){g.style.transition='none';set(FG);void g.offsetWidth;g.style.transition='';requestAnimationFrame(()=>set(to))}else{g.style.transition='none';set(to);void g.offsetWidth;g.style.transition=''}FG=to}
+addEventListener('resize',()=>{if(tab==='pack')fGlide(false)});
 function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=mine.filter(k=>c[k.id]).length;
   $('pDone').textContent=done;$('pAll').textContent=mine.length;$('pBar').style.width=(mine.length?done/mine.length*100:0)+'%';
   wpick('pWho');$('pPrioL').hidden=!HOST;
@@ -1680,15 +1704,17 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
   const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
   $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle zeigen</button>':'<button class="no" data-pf="who">Zeigen</button>')+'</div>':'';
-  $('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+'" aria-pressed="'+(pFilter===k)+'">'+esc(n)+'<small>'+v+'</small></button>').join('');
+  const fOld=$('pFil').dataset.f;$('pFil').innerHTML='<span class="fglide" aria-hidden="true"></span>'+[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button type="button" data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+(PCATS.includes(k)?' pc':'')+'" aria-pressed="'+(pFilter===k)+'"'+(PCATS.includes(k)?' style="--c:'+PCI[k][0]+'"':'')+'>'+(PCATS.includes(k)?'<i></i>':'')+esc(n)+'<small>'+v+'</small></button>').join('');$('pFil').dataset.f=pFilter;fGlide(fOld!==pFilter);if(fOld&&fOld!==pFilter){PSHUT.clear();$('pList').classList.remove('pfade');void $('pList').offsetWidth;$('pList').classList.add('pfade')}
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#c4371f';
-    const dn=it.filter(k=>c[k.id]).length,col2=pFilter==='all'&&PCOL.includes(cat||'_');
+    const dn=it.filter(k=>c[k.id]).length,ck=cat||'_',col2=pFilter==='all'?!POPEN.has(ck):PSHUT.has(ck);
     h+='<section class="pgrp'+(cat?'':' unc')+(col2?' col':'')+(dn===it.length?' full':'')+'" style="--c:'+col+'"><button type="button" class="pcat" data-pc="'+esc(cat||'_')+'" aria-expanded="'+!col2+'"><span class="dot" style="--c:'+col+'">'+pcIc(cat)+'</span><span class="pcn">'+(cat||'Ohne Kategorie')+'</span><span class="n">'+dn+' / '+it.length+'</span><svg class="pch" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'+(cat?'':'<div class="unchint">Diese Sachen haben noch keine Kategorie'+(HOST?' – tipp auf ✎, um eine zu wählen.':'.')+'</div>')+'<div class="pbody"><div><ul class="plist">'+it.map(k=>pRow(k,c,false)).join('')+'</ul></div></div></section>'}
   $('pList').innerHTML=h||'<div class="empty" style="margin-top:14px">'+(rest.length?'Nichts in diesem Filter.':'Noch nichts auf der Liste. Trag oben etwas ein.')+'</div>';
   $('packCount').innerHTML=(mine.length?'<span class="tc" title="'+done+' von '+mine.length+' eingepackt">'+done+'/'+mine.length+'</span>':'')+(opn.length?'<span class="ow" title="'+opn.length+' noch nicht verteilt">'+OPENSVG+opn.length+'</span>':'')}
-let PCOL=store.get('nordwaerts-pcol',[]);if(!Array.isArray(PCOL))PCOL=[];
-$('pList').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;e.stopPropagation();const k=b.dataset.pc,g=b.closest('.pgrp'),on=!g.classList.contains('col');g.classList.toggle('col',on);b.setAttribute('aria-expanded',String(!on));PCOL=on?[...new Set([...PCOL,k])]:PCOL.filter(x=>x!==k);store.set('nordwaerts-pcol',PCOL)},true);
+/* Unter „Alle“ sind die Kategorien zu und werden einzeln geöffnet; in jedem anderen Filter sind sie offen */
+const POPEN=new Set(),PSHUT=new Set();
+$('pList').addEventListener('click',e=>{const b=e.target.closest('[data-pc]');if(!b)return;e.stopPropagation();const k=b.dataset.pc,g=b.closest('.pgrp'),shut=!g.classList.contains('col');g.classList.toggle('col',shut);b.setAttribute('aria-expanded',String(!shut));
+  if(pFilter==='all'){if(shut)POPEN.delete(k);else POPEN.add(k)}else{if(shut)PSHUT.add(k);else PSHUT.delete(k)}},true);
 /* Eingabe kompakt: Zusatzfelder klappen erst beim Schreiben auf */
 let pDirty=false;const pExp=on=>$('pAdd').classList.toggle('exp',on);
 $('pText').addEventListener('focus',()=>pExp(true));$('pText').addEventListener('input',()=>{if($('pText').value)pExp(true)});
