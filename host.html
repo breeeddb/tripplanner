@@ -636,6 +636,12 @@ li.unassigned+li{border-top:0}
 #pList.pfade>*{animation:lgIn .35s cubic-bezier(.2,.9,.3,1) both}
 #pList.pfade>*:nth-child(2){animation-delay:.04s}#pList.pfade>*:nth-child(3){animation-delay:.08s}#pList.pfade>*:nth-child(4){animation-delay:.12s}#pList.pfade>*:nth-child(n+5){animation-delay:.16s}
 @media (prefers-reduced-motion:reduce){.pfil .fglide{transition:none}#pList.pfade>*{animation:none}}
+
+/* Keine blaue Tipp-Markierung der Handy-Browser – stattdessen dezentes eigenes Feedback */
+html{-webkit-tap-highlight-color:transparent}
+a,button,label,summary,select,input,[role=button],[data-tab],[data-pf]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:not(:disabled):active,a.mbtn:active{filter:brightness(.93)}
+@media (hover:none){button:not(:disabled):active{scale:.97}}
 </style>
 </head>
 <body>
