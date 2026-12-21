@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H');h.on('dialog',lambda d:d.accept())
     h.goto(B+'host.html');h.wait_for_timeout(1200)
     h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#loginForm .ok');h.wait_for_timeout(1500)
-    h.click('#newTrip');h.fill('#tName','Lofoten 2027');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#newTrip');h.fill('#tName','Lofoten 2027');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     h.click('[data-tab="notes"]');h.wait_for_timeout(200)
     h.fill('#nTitle','Fähre Bodø – Moskenes');h.fill('#nText','Abfahrt 15:00, Check-in 45 min vorher\n- Tickets: https://www.torghatten-nord.no\n- Platz ist nicht reservierbar\nFrüh da sein!');h.fill('#nLinks .ln >> nth=0','Fahrplan');h.fill('#nLinks .lu >> nth=0','torghatten-nord.no/fahrplan');h.click('#nAdd .ok');h.wait_for_timeout(500)
     h.fill('#nTitle','Notfallnummern');h.fill('#nText','- Notruf Norwegen: 112\n- Polizei: 112');h.check('#nPin');h.click('#nAdd .ok');h.wait_for_timeout(500)

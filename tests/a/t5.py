@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200)
     h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#loginForm .ok');h.wait_for_timeout(1500)
-    h.click('#newTrip');h.fill('#tName','Lofoten 2027');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas\nLena');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#newTrip');h.fill('#tName','Lofoten 2027');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas|Lena'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     h.click('[data-tab="pack"]');h.fill('#pText','Zelt')
     h.click('#pQty [data-q="1"]');print('qty',h.inner_text('#pQty b'))
     h.click('#pWho [data-w="Robin"]');print('robin',h.inner_text('#pWho .wdist'))

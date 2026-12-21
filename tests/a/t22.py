@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H');h.evaluate("()=>0")
     h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500)
-    h.click('#newTrip');h.fill('#tName','Nordwärts zu den Lofoten');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas\nLena');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#newTrip');h.fill('#tName','Nordwärts zu den Lofoten');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas|Lena'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     tid=[k for k in DB if k.count('/')==1][0]
     import json,time
     for i in range(N):

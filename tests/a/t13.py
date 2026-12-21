@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     h.goto(B+'host.html');h.wait_for_timeout(1200)
     h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#loginForm .ok');h.wait_for_timeout(1500)
     h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(1500)
-    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     # leg need
     h.click('[data-tab="route"]');h.locator('[data-leg]').first.click();h.wait_for_timeout(200);h.fill('#lgNum','ICE 380');h.fill('#lgNeed','Sitzplatzreservierung');h.click('#legForm .ok');h.wait_for_timeout(400)
     # stop need via edit form

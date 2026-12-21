@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch();h=b.new_page(viewport={'width':1280,'height':850});setup(h)
     h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500)
     h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(800)
-    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas');h.click('#tOk');h.wait_for_timeout(500)
+    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(500)
     h.click('[data-tab="notes"]');h.fill('#nTitle','Host-Notiz');h.fill('#nText','vom Host');h.click('#nAdd button[type=submit]');h.wait_for_timeout(600)
     h.click('#shareBtn');h.wait_for_timeout(1200);url=h.input_value('#shareUrl');h.click('#sNo')
     c=b.new_page(viewport={'width':390,'height':844});setup(c);c.goto(url);c.wait_for_timeout(2000)

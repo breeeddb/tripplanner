@@ -21,7 +21,7 @@ with sync_playwright() as pw:
     h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(1200)
     # host writes a comment and claims pack item first under old name
     h.click('#setBtn');h.wait_for_timeout(200);print('host field',h.input_value('#tHost'),h.is_visible('#tHostL'))
-    h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-17');h.fill('#tCrew','Robin\nJonas');h.fill('#tHost','Sami');h.click('#tOk');h.wait_for_timeout(800)
+    h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-17');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.fill('#tHost','Sami');h.click('#tOk');h.wait_for_timeout(800)
     print('trip host',[v.get('host') for k,v in DB.items() if k.count('/')==1],'me',h.evaluate("X('me')"),'people',h.evaluate("X('people()')"))
     # conflict
     h.click('#setBtn');h.fill('#tHost','Jonas');h.click('#tOk');h.wait_for_timeout(300);print('conflict err',h.inner_text('#tErr'));h.click('#tNo')

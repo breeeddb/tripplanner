@@ -67,7 +67,9 @@ Beides muss zusammenpassen:
 
 ```
 trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, coNames{},
-                          budgetOn, splitOn, mealsOn, cookOn
+                          budgetOn, splitOn, mealsOn, cookOn,
+                          ren{alt: neu}: Umbenennungen der Crew. Crew-Geräte übernehmen darüber
+                          ihren neuen Namen automatisch.
   secret/key              { k }                    geheimer Einladungsschlüssel (nur Hosts)
   members/{uid}           { k, name, at }          wer den Link geöffnet hat
   stops/{id}              Halte der Route. sug=true: Vorschlag der Crew.

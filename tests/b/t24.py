@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     h=b.new_context(viewport={'width':1280,'height':900},device_scale_factor=2).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200);login(h,'schmuel@example.com','geheim')
     h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(1500)
-    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas\nLena');h.click('#tOk');h.wait_for_timeout(600)
+    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas|Lena'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(600)
     h.click('[data-tab="route"]');h.wait_for_timeout(300)
     print('off box:',h.inner_text('#brBox').replace('\n',' | ')[:120])
     h.check('#brOn');h.wait_for_timeout(500);print('meta splitOn',[v.get('splitOn') for k,v in DB.items() if k.count('/')==1])

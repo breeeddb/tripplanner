@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#loginForm .ok');h.wait_for_timeout(1500)
-    h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(1500);h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas');h.click('#tOk');h.wait_for_timeout(600)
+    h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(1500);h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(600)
     h.click('[data-tab="route"]');h.locator('[data-leg]').first.click();h.wait_for_timeout(200)
     h.fill('#lgNum','ICE 380');h.fill('#lgPrice','39,90');h.fill('#lgNeed','Sitzplatzreservierung');h.fill('#lgNeedP','4,90');h.locator('#legDlg .box').screenshot(path=O+'price_dlg.png');h.click('#legForm .ok');h.wait_for_timeout(400)
     h.locator('[data-leg]').nth(3).click();h.wait_for_timeout(200);h.fill('#lgPrice','abc');h.click('#legForm .ok');h.wait_for_timeout(200);print('err',h.inner_text('#lgErr'));h.fill('#lgPrice','1.250,50');h.select_option('#lgPCur','SEK');h.click('#legForm .ok');h.wait_for_timeout(400)

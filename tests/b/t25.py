@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200);login(h,'schmuel@example.com','geheim')
     h.click('[data-upload]');h.wait_for_timeout(800)
-    h.click('#newTrip');h.fill('#tName','Skitrip Alpen');h.fill('#tStart','2027-02-10');h.fill('#tEnd','2027-02-14');h.fill('#tCrew','Robin\nMia');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#newTrip');h.fill('#tName','Skitrip Alpen');h.fill('#tStart','2027-02-10');h.fill('#tEnd','2027-02-14');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Mia'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     h.click('#setBtn');h.wait_for_timeout(200);h.fill('#tStart','2027-08-14');h.keyboard.press('Escape')
     print('host trips',trips(h))
     uA=share(h,'Lofoten');print('link A',uA);h.click('#sNo')

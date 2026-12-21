@@ -423,7 +423,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
 .mate .stats{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:2px}
 .mate .stats b{color:var(--ink)}
 .mate.away{opacity:.75}
-.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
+#pfDlg{z-index:3001}#avDlg{z-index:3002}.tcrew{display:grid;gap:6px}.tcrew .lbl .meta{font-weight:500}.tclist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.tclist li{display:flex;align-items:center;gap:8px}.tclist .tcp{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;padding:6px 10px 6px 6px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:52px}.tclist .tcp:hover{border-color:var(--ink)}.tclist .tcp b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tclist .tcp small{display:block;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tclist .tcp span.tx{min-width:0;flex:1}.tclist .tcp i{font-style:normal;color:var(--mute);font-size:13px;font-weight:600}.tclist .tcx{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--acct);display:grid;place-items:center;cursor:pointer}.tclist .tcx:hover{border-color:var(--acct)}.tclist .empty{color:var(--mute);font-size:14px;padding:4px 2px}.tcadd{display:flex;gap:8px}.tcadd input{flex:1;min-width:0}.tcadd button{flex:none;min-height:44px}.avgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px}
 .avprev{display:flex;align-items:center;gap:14px;padding:10px;border-radius:14px;background:var(--bg)}
 .avprev b{font:700 22px "Barlow Condensed",sans-serif}
 .avh{margin:4px 0 -4px;font-size:13px;font-weight:600;color:var(--mute)}
@@ -499,7 +499,7 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <section id="vInfo" hidden></section>
 
     <section id="vCrew" hidden>
-      <div class="sec"><h2>Mitreisende</h2><button class="ib" id="crewEdit" hidden>Namen bearbeiten</button></div>
+      <div class="sec"><h2>Mitreisende</h2><button class="ib" id="crewEdit" hidden>Crew verwalten</button></div>
       <ul class="crew" id="crewList"></ul>
       <div id="taskBox"></div>
       <div id="budgetBox"></div>
@@ -642,9 +642,21 @@ body.fs .mapbox{position:fixed;inset:0;z-index:2000;min-height:0}.leaflet-contro
     <div class="three"><label>Erster Tag<input id="tStart" type="date" required></label><label>Letzter Tag<input id="tEnd" type="date" required></label></div>
     <p id="tInfo"></p>
     <label id="tHostL">Dein Name in diesem Trip<input id="tHost" maxlength="30" autocomplete="off" placeholder="So nennt dich diese Gruppe"><small class="meta">Gilt nur für diesen Trip – in anderen Trips kannst du anders heißen.</small></label>
-    <label>Mitreisende (ein Name pro Zeile)<textarea id="tCrew" placeholder="Robin&#10;Jonas&#10;Mira"></textarea></label>
+    <div class="tcrew"><div class="lbl">Crew <span class="meta" id="tcCount"></span></div><ul class="tclist" id="tcList"></ul>
+      <div class="tcadd"><input id="tcIn" maxlength="30" autocomplete="off" placeholder="Name, z. B. Robin" aria-label="Name der neuen Person"><button type="button" class="no" id="tcAdd">+ Hinzufügen</button></div>
+      <small class="meta">Tippe auf eine Person, um Name, Profilbild und Vorlieben &amp; Allergien festzulegen. Übernommen wird alles mit „Speichern“.</small></div>
     <div class="ferr" id="tErr"></div>
     <div class="btns"><button type="button" class="rm" id="tDel">Trip löschen</button><button type="button" class="no" id="tNo">Abbrechen</button><button class="ok" type="submit" id="tOk">Speichern</button></div>
+  </form>
+</div>
+<div class="dlg" id="pfDlg" role="dialog" aria-modal="true" aria-labelledby="pfT">
+  <form class="box" id="pfForm" novalidate><h2 id="pfT">Profil</h2>
+    <div class="avprev"><span id="pfAv"></span><div><b id="pfAvN">Kein Profilbild</b><div><button type="button" class="no" id="pfAvBtn">Profilbild wählen</button></div></div></div>
+    <label>Name<input id="pfName" maxlength="30" autocomplete="off"><small class="meta" id="pfWas"></small></label>
+    <div class="lbl">Vorlieben &amp; Allergien</div><div class="mhas" id="pfTags" role="group" aria-label="Vorlieben und Allergien"></div>
+    <label>Sonstiges zum Essen <span class="opt">(freiwillig)</span><input id="pfNote" maxlength="200" placeholder="z. B. kein Koriander, Sellerie-Allergie"></label>
+    <div class="ferr" id="pfErr"></div>
+    <div class="btns"><button type="button" class="rm" id="pfDel">Aus der Crew entfernen</button><button type="button" class="no" id="pfNo">Abbrechen</button><button class="ok" type="submit">Übernehmen</button></div>
   </form>
 </div>
 <div class="dlg" id="expDlg" role="dialog" aria-modal="true" aria-labelledby="exT">
@@ -935,7 +947,7 @@ function cleanMeal(m){if(!m||!okD(m.day)||!MSLOT[m.slot])return null;const ar=(v
 const cleanDiet=v=>v&&typeof v==='object'?{tags:(Array.isArray(v.tags)?v.tags:[]).filter(x=>DIETS[x]).slice(0,7),note:String(v.note||'').trim().slice(0,200)}:null;
 function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:String(p.title||'Neuer Trip').slice(0,80),start:okD(p.start)?p.start:'',end:okD(p.end)?p.end:'',host:String(p.host||'').slice(0,30),
   av:Object.fromEntries(Object.entries(p.av&&typeof p.av==='object'?p.av:{}).filter(([k,v])=>avParse(v)).map(([k,v])=>[String(k).slice(0,30),v]).slice(0,40)),
-  crew:(Array.isArray(p.crew)?p.crew:[]).map(x=>String(x).trim().slice(0,30)).filter(Boolean).slice(0,30),gone:(Array.isArray(p.gone)?p.gone:[]).map(String).slice(-800),stops:[],comments:[],pack:[],votes:[],polls:[],tasks:[],
+  crew:(Array.isArray(p.crew)?p.crew:[]).map(x=>String(x).trim().slice(0,30)).filter(Boolean).slice(0,30),ren:Object.fromEntries(Object.entries(p.ren&&typeof p.ren==='object'?p.ren:{}).filter(([k,v])=>typeof v==='string'&&v).map(([k,v])=>[String(k).slice(0,30),v.slice(0,30)]).slice(-60)),gone:(Array.isArray(p.gone)?p.gone:[]).map(String).slice(-800),stops:[],comments:[],pack:[],votes:[],polls:[],tasks:[],
   cohosts:Object.fromEntries(Object.entries(p.cohosts&&typeof p.cohosts==='object'?p.cohosts:{}).filter(([k,v])=>/^[^@\s]+@[^@\s]+$/.test(k)&&isFinite(+v)).slice(0,20).map(([k,v])=>[k.toLowerCase().slice(0,120),+v])),
   coNames:Object.fromEntries(Object.entries(p.coNames&&typeof p.coNames==='object'?p.coNames:{}).slice(0,20).map(([k,v])=>[String(k).toLowerCase().slice(0,120),String(v).slice(0,30)])),
   budgetOn:!!p.budgetOn,splitOn:!!p.splitOn,mealsOn:!!p.mealsOn,cookOn:!!p.cookOn,meals:(Array.isArray(p.meals)?p.meals:[]).map(cleanMeal).filter(Boolean).slice(0,600),
@@ -1756,8 +1768,49 @@ function renameIn(t,o,n){if(!o||!n||o===n)return;const sw=x=>x===o?n:x,arr=a=>Ar
   for(const v of t.votes||[])if(v.who===o)v.who=n;for(const q of t.polls||[])if(q.who===o)q.who=n;for(const k of t.tasks||[])if(k.whoName===o){k.whoName=n;k.u=now}
   for(const m of t.meals||[]){if(m.by===o)m.by=n;if(m.from===o)m.from=n;if(m.cook.includes(o))m.cook=arr(m.cook);m.u=now}
   t.crew=t.crew.filter(x=>x!==n)}
+/* ---------- Crew in den Trip-Einstellungen: Profile anlegen und einzeln verwalten ---------- */
+let TD={rows:[]},PF=null;
+const tcKey=n=>String(n).trim().toLowerCase();
+function tcOpen(t){TD={rows:(t?t.crew:[]).map((n,i)=>({id:'r'+i,orig:n,name:n,av:(t.av||{})[n]||'',diet:cleanDiet((t.diet||{})[n])}))};$('tcIn').value='';tcDraw()}
+function tcSum(r){const d=r.diet,l=d?[...d.tags.map(k=>DIETS[k][0]),d.note].filter(Boolean):[];return l.length?l.join(' · '):'Keine Vorlieben oder Allergien eingetragen'}
+function tcDraw(){const R=TD.rows;$('tcCount').textContent=R.length?'· '+R.length+(R.length===1?' Person':' Personen')+' + du':'';
+  $('tcList').innerHTML=R.length?R.map(r=>'<li><button type="button" class="tcp" data-tce="'+r.id+'">'+avHtml(r.av,r.name,40)+'<span class="tx"><b>'+esc(r.name)+'</b><small>'+(r.orig&&r.orig!==r.name?'vorher „'+esc(r.orig)+'“ · ':!r.orig?'neu · ':'')+esc(tcSum(r))+'</small></span><i>Bearbeiten</i></button><button type="button" class="tcx" data-tcx="'+r.id+'" aria-label="'+esc(r.name)+' entfernen" title="Entfernen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>').join(''):'<li class="empty">Noch niemand eingetragen.</li>'}
+function tcHostName(){return(OWNER||!FB)?($('tHost').value.trim()||HOSTNAME):((tripEdit&&tripEdit.host)||HOSTNAME)}
+function tcClash(n,skip){const k=tcKey(n);if(k===tcKey(tcHostName()))return'So heißt du selbst in diesem Trip.';return TD.rows.some(r=>r.id!==skip&&tcKey(r.name)===k)?'„'+n+'“ gibt es schon in der Crew.':''}
+function tcAddName(n){n=String(n||'').trim().replace(/\s+/g,' ').slice(0,30);if(!n)return'';const c=tcClash(n);if(c)return c;if(TD.rows.length>=30)return'Mehr als 30 Personen gehen nicht.';
+  TD.rows.push({id:'n'+Date.now().toString(36)+TD.rows.length,orig:'',name:n,av:'',diet:null});return''}
+function tcAddFromInput(){const m=tcAddName($('tcIn').value);if(m){$('tErr').textContent=m;return}$('tErr').textContent='';$('tcIn').value='';tcDraw();$('tcIn').focus()}
+$('tcAdd').onclick=tcAddFromInput;$('tcIn').oninput=()=>{if($('tErr').textContent)$('tErr').textContent=''};
+$('tcIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tcAddFromInput()}};
+function tcRemove(r){if(!r)return false;if(r.orig&&!confirm('„'+r.name+'“ aus der Crew entfernen?\n\nVorschläge, Kommentare und Packlisten-Einträge bleiben erhalten. Profilbild sowie Vorlieben & Allergien werden gelöscht. Wirksam wird das mit „Speichern“.'))return false;
+  TD.rows=TD.rows.filter(x=>x!==r);tcDraw();return true}
+$('tcList').onclick=e=>{const x=e.target.closest('[data-tcx]');if(x){tcRemove(TD.rows.find(r=>r.id===x.dataset.tcx));return}const b=e.target.closest('[data-tce]');if(b)pfOpen(TD.rows.find(r=>r.id===b.dataset.tce))};
+function pfOpen(r){if(!r)return;PF={r,av:r.av,tags:[...((r.diet||{}).tags||[])]};$('pfT').textContent='Profil von '+r.name;$('pfName').value=r.name;$('pfNote').value=(r.diet||{}).note||'';
+  $('pfWas').textContent=r.orig&&r.orig!==r.name?'Hieß vorher „'+r.orig+'“':'';$('pfErr').textContent='';pfDraw();$('pfDlg').classList.add('show')}
+function pfDraw(){if(!PF)return;const nm=$('pfName').value.trim()||PF.r.name,a=avParse(PF.av);$('pfAv').innerHTML=avHtml(PF.av,nm,64);$('pfAvN').textContent=a?AVATARS[a.k][0]:'Noch kein Profilbild';$('pfAvBtn').textContent=a?'Profilbild ändern':'Profilbild wählen';
+  $('pfTags').innerHTML=Object.entries(DIETS).map(([k,[l]])=>'<button type="button" data-pft="'+k+'" class="'+(PF.tags.includes(k)?'on':'')+'" aria-pressed="'+PF.tags.includes(k)+'">'+l+'</button>').join('')}
+$('pfName').oninput=pfDraw;
+$('pfTags').onclick=e=>{const b=e.target.closest('[data-pft]');if(!b||!PF)return;const k=b.dataset.pft;PF.tags=PF.tags.includes(k)?PF.tags.filter(x=>x!==k):[...PF.tags,k];pfDraw()};
+$('pfAvBtn').onclick=()=>{if(PF)openAv({name:$('pfName').value.trim()||PF.r.name,val:PF.av,done:v=>{PF.av=v;pfDraw()}})};
+$('pfNo').onclick=()=>{$('pfDlg').classList.remove('show');PF=null};
+$('pfDel').onclick=()=>{if(PF&&tcRemove(PF.r)){$('pfDlg').classList.remove('show');PF=null}};
+$('pfForm').onsubmit=e=>{e.preventDefault();if(!PF)return;const n=$('pfName').value.trim().replace(/\s+/g,' ').slice(0,30);if(!n){$('pfErr').textContent='Bitte einen Namen eingeben.';return}
+  const c=tcClash(n,PF.r.id);if(c){$('pfErr').textContent=c;return}
+  Object.assign(PF.r,{name:n,av:PF.av,diet:cleanDiet({tags:PF.tags,note:$('pfNote').value})});$('pfDlg').classList.remove('show');PF=null;tcDraw()};
+/* Entwurf in den Trip übernehmen: Umbenennungen nehmen alle Beiträge mit, Entfernte verlieren ihr Profil */
+function tcApply(t){t.av=t.av||{};t.diet=t.diet||{};t.ren=t.ren||{};const keep=new Set(TD.rows.filter(r=>r.orig).map(r=>r.orig));
+  for(const n of t.crew)if(!keep.has(n)){delete t.av[n];delete t.diet[n]}
+  const mv=TD.rows.filter(r=>r.orig&&r.orig!==r.name);mv.forEach((r,i)=>{r.tmp='\u0001'+i;renameIn(t,r.orig,r.tmp)});
+  mv.forEach(r=>{renameIn(t,r.tmp,r.name);for(const k in t.ren)if(t.ren[k]===r.orig)t.ren[k]=r.name;t.ren[r.orig]=r.name;delete t.ren[r.name]});
+  const ks=Object.keys(t.ren);if(ks.length>60)ks.slice(0,ks.length-60).forEach(k=>delete t.ren[k]);
+  t.crew=TD.rows.map(r=>r.name);
+  for(const r of TD.rows){if(avParse(r.av))t.av[r.name]=r.av;else delete t.av[r.name];const d=cleanDiet(r.diet);if(d&&(d.tags.length||d.note))t.diet[r.name]=d;else delete t.diet[r.name]}
+  if(P===t)me=myName()}
+/* Crew-Geräte: Hat der Host jemanden umbenannt, übernimmt das Gerät den neuen Namen */
+function renTo(t,n){let g=0;while(n&&t.ren&&t.ren[n]&&g++<20)n=t.ren[n];return n}
+function renFollow(t){if(HOST||ASHOST||!t.ren)return;const n=renTo(t,NAMES[t.id]);if(n&&n!==NAMES[t.id]&&t.crew.includes(n)){NAMES[t.id]=n;store.set('nordwaerts-names',NAMES);if(P===t){me=n;store.set('nordwaerts-name',n)}}}
 function openTripDlg(t){tripEdit=t||null;$('tT').textContent=t?'Trip-Einstellungen':'Neuer Trip';$('tName').value=t?t.title:'';$('tStart').value=t?t.start:'';$('tEnd').value=t?t.end:'';
-  $('tCrew').value=t?t.crew.join('\n'):'';$('tErr').textContent='';$('tDel').hidden=!t||!OWNER;$('tOk').textContent=t?'Speichern':'Trip anlegen';
+  tcOpen(t);$('tErr').textContent='';$('tDel').hidden=!t||!OWNER;$('tOk').textContent=t?'Speichern':'Trip anlegen';
   $('tHostL').hidden=!OWNER&&!!FB;$('tHost').value=t?(t.host||HOSTNAME):(store.get('nordwaerts-lasthost','')||HOSTNAME);
   $('tInfo').textContent='Halte in der Route können nur innerhalb dieses Zeitraums liegen.';$('tripDlg').classList.add('show');setTimeout(()=>$('tName').focus(),30)}
 $('newTrip').onclick=()=>openTripDlg(null);$('setBtn').onclick=()=>openTripDlg(P);$('tNo').onclick=()=>$('tripDlg').classList.remove('show');
@@ -1766,12 +1819,11 @@ $('tripForm').onsubmit=e=>{e.preventDefault();const title=$('tName').value.trim(
   if(!title||!okD(a)||!okD(b)){$('tErr').textContent='Bitte Name, ersten und letzten Tag angeben.';return}
   if(b<a){$('tErr').textContent='Der letzte Tag liegt vor dem ersten.';return}
   const canHN=OWNER||!FB,hn=canHN?($('tHost').value.trim().replace(/\s+/g,' ').slice(0,30)||HOSTNAME):((tripEdit&&tripEdit.host)||HOSTNAME);
-  const crew=[...new Set($('tCrew').value.split('\n').map(x=>x.trim().slice(0,30)).filter(x=>x&&x!==hn))].slice(0,30);
-  if(canHN&&tripEdit&&hn!==(tripEdit.host||HOSTNAME)&&tripEdit.crew.includes(hn)){$('tErr').textContent='„'+hn+'“ heißt schon jemand aus der Crew. Wähl einen anderen Namen.';return}
-  if(canHN)store.set('nordwaerts-lasthost',hn);
-  if(tripEdit){const t=tripEdit;if(canHN&&hn!==(t.host||HOSTNAME)){renameIn(t,t.host||HOSTNAME,hn);t.host=hn;if(P===t)me=myName()}t.title=title;t.start=a;t.end=b;t.crew=crew;$('tripDlg').classList.remove('show');
+  const crew=TD.rows.map(r=>r.name);if(crew.some(n=>n.toLowerCase()===hn.toLowerCase())){$('tErr').textContent='„'+hn+'“ steht auch in der Crew. Gib der Person oder dir einen anderen Namen.';return}
+    if(canHN)store.set('nordwaerts-lasthost',hn);
+  if(tripEdit){const t=tripEdit;if(canHN&&hn!==(t.host||HOSTNAME)){renameIn(t,t.host||HOSTNAME,hn);t.host=hn;if(P===t)me=myName()}t.title=title;t.start=a;t.end=b;tcApply(t);$('tripDlg').classList.remove('show');
     const out=t.stops.filter(s=>{const sp=span(s);return!s.sug&&sp&&(sp[0]<a||sp[1]>b)}).length;save();if(out)toast(out+' Halt'+(out>1?'e liegen':' liegt')+' jetzt außerhalb des Zeitraums – bitte anpassen');else toast('Gespeichert')}
-  else{const t=cleanTrip({id:nid('t'),title,start:a,end:b,host:hn,crew});T.trips.push(t);$('tripDlg').classList.remove('show');openTrip(t.id);if(FB)syncTrip(t);toast('Trip angelegt – setz jetzt den ersten Punkt')}};
+  else{const t=cleanTrip({id:nid('t'),title,start:a,end:b,host:hn,crew:[]});tcApply(t);T.trips.push(t);$('tripDlg').classList.remove('show');openTrip(t.id);if(FB)syncTrip(t);toast('Trip angelegt – setz jetzt den ersten Punkt')}};
 $('tDel').onclick=()=>{const t=tripEdit;if(!t)return;if($('tDel').dataset.sure!=='1'){$('tDel').dataset.sure='1';$('tDel').textContent='Wirklich löschen?';setTimeout(()=>{$('tDel').dataset.sure='';$('tDel').textContent='Trip löschen'},3000);return}
   if(FB)delTrip(t);T.trips=T.trips.filter(x=>x!==t);$('tripDlg').classList.remove('show');$('tDel').dataset.sure='';$('tDel').textContent='Trip löschen';P=null;T.cur=null;showTrips();persist();toast('Trip gelöscht')};
 
@@ -2063,18 +2115,19 @@ $('vRoute').onclick=e=>{const t=e.target.closest('button,[data-go]');if(!t||!P)r
 
 /* ---------- Profilbilder und Crew ---------- */
 let avPick='',avCol='';
-function avRender(){const val=avPick?avPick+'|'+avCol:'';$('avBig').innerHTML=avHtml(val,me,72);$('avName').textContent=avPick?AVATARS[avPick][0]:'Noch nichts gewählt';
+let AVT=null;
+function avRender(){const val=avPick?avPick+'|'+avCol:'';$('avBig').innerHTML=avHtml(val,AVT?AVT.name:me,72);$('avName').textContent=avPick?AVATARS[avPick][0]:'Noch nichts gewählt';
   $('avPal').innerHTML=AVPAL.map(c=>'<button type="button" role="radio" style="--c:'+c+'" data-col="'+c+'" class="'+(c===avCol?'on':'')+'" aria-checked="'+(c===avCol)+'" aria-label="Farbe '+c+'"></button>').join('');
   $('avGrid').innerHTML=Object.entries(AVATARS).map(([k,a])=>'<button type="button" data-av="'+k+'" class="'+(k===avPick?'on':'')+'" aria-pressed="'+(k===avPick)+'">'+avHtml(k+'|'+(avCol||a[1]),'',52)+a[0]+'</button>').join('')}
-function openAv(){if(!P||!me)return;const a=avParse(P.av[me]);avPick=a?a.k:'';avCol=a?a.c:'';avRender();$('avDlg').classList.add('show')}
+function openAv(tg){AVT=tg&&tg.done?tg:null;if(!AVT&&(!P||!me))return;const a=avParse(AVT?AVT.val:P.av[me]);avPick=a?a.k:'';avCol=a?a.c:'';$('aT').textContent=AVT?'Profilbild für '+AVT.name:'Wähl dein Profilbild';$('avDlg').querySelector('.box>p').hidden=!!AVT;$('avNo').textContent=AVT?'Abbrechen':'Später';$('avOk').textContent=AVT?'Übernehmen':'Speichern';avRender();$('avDlg').classList.add('show')}
 $('avGrid').onclick=e=>{const b=e.target.closest('[data-av]');if(!b)return;avPick=b.dataset.av;if(!avCol)avCol=AVATARS[avPick][1];avRender()};
 $('avPal').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;avCol=b.dataset.col;avRender()};
-$('avOk').onclick=()=>{if(avPick&&P){const v=avPick+'|'+(avCol||AVATARS[avPick][1]);P.av[me]=v;store.set('nordwaerts-avatar',v);save();if(!HOST)toast(FB?'Profilbild gespeichert – alle sehen es jetzt':'Profilbild gespeichert – es geht mit deinem nächsten Link an '+(P.host||'den Host'))}$('avDlg').classList.remove('show')};
-$('avNo').onclick=()=>$('avDlg').classList.remove('show');
+$('avOk').onclick=()=>{if(AVT){if(avPick)AVT.done(avPick+'|'+(avCol||AVATARS[avPick][1]));AVT=null;$('avDlg').classList.remove('show');return}if(avPick&&P){const v=avPick+'|'+(avCol||AVATARS[avPick][1]);P.av[me]=v;store.set('nordwaerts-avatar',v);save();if(!HOST)toast(FB?'Profilbild gespeichert – alle sehen es jetzt':'Profilbild gespeichert – es geht mit deinem nächsten Link an '+(P.host||'den Host'))}$('avDlg').classList.remove('show')};
+$('avNo').onclick=()=>{AVT=null;$('avDlg').classList.remove('show')};
 function renderCrew(){const host=P.host||HOSTNAME,people=[host,...P.crew.filter(n=>n!==host)];
   const st=n=>({sg:P.stops.filter(s=>!s.br&&s.by===n&&(s.sug||n!==host)).length,cm:P.comments.filter(c=>c.who===n&&c.t[0]!=='#').length,br:P.pack.filter(k=>k.whos.includes(n)).length,pk:P.pack.filter(k=>k.by===n).length});
   $('crewList').innerHTML=people.map(n=>{const x=st(n),isMe=n===me,isHost=n===host,joined=isHost||avParse(avOf(n))||x.sg||x.cm||x.pk;
-    return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(HOST&&FB&&!isHost&&lastOnline(n)?onlineTxt(lastOnline(n)):joined?'':'<div class="meta">'+(HOST&&FB&&!isHost?'Noch nicht online gewesen':'Hat sich noch nicht zurückgemeldet')+'</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Trag sie über „Namen bearbeiten“ ein.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
+    return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(HOST&&FB&&!isHost&&lastOnline(n)?onlineTxt(lastOnline(n)):joined?'':'<div class="meta">'+(HOST&&FB&&!isHost?'Noch nicht online gewesen':'Hat sich noch nicht zurückgemeldet')+'</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Leg sie über „Crew verwalten“ an.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
   $('crewEdit').hidden=!HOST;$('crewCount').innerHTML='<span class="tc">'+people.length+'</span>';renderPings();renderTasks();budSync();renderBudget();renderCo()}
 $('crewList').onclick=e=>{if(e.target.closest('[data-myav]'))openAv()};
 $('crewEdit').onclick=()=>openTripDlg(P);
@@ -2113,7 +2166,7 @@ document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e
 /* ---------- Gemeinsame Datenbank (Firebase) ---------- */
 const SYN=new Map(),SUBS=new Map();let synced=false;
 const pid=n=>String(n).replace(/[\/.#$\[\]]/g,'_').slice(0,60)||'_';
-const metaDoc=t=>({title:t.title,start:t.start,end:t.end,host:t.host,crew:t.crew,cohosts:t.cohosts||{},coNames:t.coNames||{},budgetOn:!!t.budgetOn,splitOn:!!t.splitOn,mealsOn:!!t.mealsOn,cookOn:!!t.cookOn});
+const metaDoc=t=>({title:t.title,start:t.start,end:t.end,host:t.host,crew:t.crew,ren:t.ren||{},cohosts:t.cohosts||{},coNames:t.coNames||{},budgetOn:!!t.budgetOn,splitOn:!!t.splitOn,mealsOn:!!t.mealsOn,cookOn:!!t.cookOn});
 const packDoc=x=>{if(x.note)return x;const o={...x};delete o.note;return o};
 const stopDoc=s=>({...s,via:s.via.map(v=>({la:v[0],lo:v[1]}))});
 function wantDocs(t){const m=new Map(),b='trips/'+t.id;if(HOST)m.set(b,metaDoc(t));
@@ -2140,8 +2193,8 @@ function subTrip(t){if(SUBS.has(t.id))return;const b='trips/'+t.id,un=[];
 let ACCESS='member',CO_IDS=[],JOINED=store.get('nordwaerts-joined',{})||{};const WATCH=new Map(),PEND=new Set();
 const saveJoined=()=>store.set('nordwaerts-joined',JOINED);
 function upMeta(id,x){const m=cleanTrip({...x,id});if(HOST&&!OWNER&&!coValid(m,AUTHMAIL)){dropTrip(id);return}let t=T.trips.find(y=>y.id===id);
-  if(!t){t=m;T.trips.push(t)}else Object.assign(t,{title:m.title,start:m.start,end:m.end,host:m.host,crew:m.crew,cohosts:m.cohosts,coNames:m.coNames,budgetOn:m.budgetOn,splitOn:m.splitOn,mealsOn:m.mealsOn,cookOn:m.cookOn});
-  SYN.set('trips/'+id,JSON.stringify(metaDoc(t)));subTrip(t)}
+  if(!t){t=m;T.trips.push(t)}else Object.assign(t,{title:m.title,start:m.start,end:m.end,host:m.host,crew:m.crew,ren:m.ren,cohosts:m.cohosts,coNames:m.coNames,budgetOn:m.budgetOn,splitOn:m.splitOn,mealsOn:m.mealsOn,cookOn:m.cookOn});
+  renFollow(t);SYN.set('trips/'+id,JSON.stringify(metaDoc(t)));subTrip(t)}
 function dropTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;(SUBS.get(id)||[]).forEach(f=>f());SUBS.delete(id);T.trips=T.trips.filter(x=>x!==t);if(P===t){P=null;view='trips'}soon()}
 function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||store.get('nordwaerts-cur',null);if(want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}}
 function startSync(){if(synced)return;synced=true;setStatus('');
@@ -2273,7 +2326,7 @@ const MEMS=new Map();let beatAt=0,beatTrip='';
 function beat(force){if(!FB||HOST||!P||!me||!JOINED[P.id]||document.hidden)return;const now=Date.now();if(!force&&beatTrip===P.id&&now-beatAt<6e4)return;beatAt=now;beatTrip=P.id;
   FB.db.doc('trips/'+P.id+'/members/'+FB.uid).set({k:JOINED[P.id],name:me,seen:now},{merge:true}).catch(e=>console.warn('online',e&&e.code))}
 setInterval(()=>beat(),12e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)beat(true)});
-function lastOnline(n){let t=0;for(const m of MEMS.get(P&&P.id)||[])if(m.name===n)t=Math.max(t,+m.seen||+m.at||0);return t}
+function lastOnline(n){let t=0;const R=(P&&P.ren)||{},to=x=>{let g=0;while(x&&R[x]&&g++<20)x=R[x];return x};for(const m of MEMS.get(P&&P.id)||[])if(m.name===n||to(m.name)===n)t=Math.max(t,+m.seen||+m.at||0);return t}
 function onlineTxt(t){if(!t)return'';const d=Date.now()-t,m=Math.round(d/6e4);if(d<3*6e4)return'<span class="onl on">● online</span>';
   const dt=new Date(t),hm=dt.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}),day=x=>new Date(x).toDateString(),y=new Date(Date.now()-864e5);
   const txt=m<60?'vor '+m+' Min.':day(t)===day(Date.now())?'heute, '+hm:day(t)===y.toDateString()?'gestern, '+hm:d<7*864e5?dt.toLocaleDateString('de-DE',{weekday:'long'})+', '+hm:dt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'2-digit'});

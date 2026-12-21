@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500)
-    h.click('#newTrip');h.fill('#tName','Lofoten');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#newTrip');h.fill('#tName','Lofoten');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     h.click('[data-tab="pack"]')
     h.fill('#pText','Ohrenstöpsel');h.select_option('#pCat','Übernachtung');h.click('#pWho [data-w="~"]');h.locator('#pAdd').screenshot(path=O+'opt_form.png');h.click('#pAddBtn');h.wait_for_timeout(300)
     h.fill('#pText','Schlafsack');h.select_option('#pCat','Übernachtung');h.click('#pAddBtn');h.wait_for_timeout(300)

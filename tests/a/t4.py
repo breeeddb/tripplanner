@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     h.fill('#liMail','schmuel@example.com');h.fill('#liPw','falsch');h.click('#loginForm .ok');h.wait_for_timeout(300);print('err',h.inner_text('#liErr'))
     h.fill('#liPw','geheim');h.click('#loginForm .ok');h.wait_for_timeout(1500)
     print('banner',h.inner_text('#banner')[:120].replace('\n',' | '))
-    h.click('#newTrip');h.fill('#tName','Lofoten 2027');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas');h.click('#tOk');h.wait_for_timeout(800)
+    h.click('#newTrip');h.fill('#tName','Lofoten 2027');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
     h.click('#pinBtn');h.mouse.click(900,450);h.wait_for_timeout(300);h.fill('#fName','Hamburg Hbf');h.fill('#fArr','2027-08-14');h.click('#fOk');h.wait_for_timeout(300)
     h.keyboard.press('Escape');h.click('#pinBtn');h.mouse.click(650,250);h.wait_for_timeout(300);h.fill('#fName','Kopenhagen');h.fill('#fArr','2027-08-15');h.click('#fOk');h.wait_for_timeout(800)
     h.click('[data-leg]');h.fill('#lgNum','ICE 380');h.fill('#lgDep','08:14');h.fill('#lgArr','13:02');h.click('#legForm .ok');h.wait_for_timeout(800)

@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
     h.goto(B+'host.html');h.wait_for_timeout(1200);login(h,'schmuel@example.com','geheim')
     h.click('[data-upload]');h.wait_for_timeout(800);h.click('.trip');h.wait_for_timeout(1500)
-    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.fill('#tCrew','Robin\nJonas\nLena');h.click('#tOk');h.wait_for_timeout(600)
+    h.click('#setBtn');h.fill('#tStart','2027-08-14');h.fill('#tEnd','2027-08-28');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Jonas|Lena'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(600)
     # enable vote on stop 3
     h.click('[data-tab="route"]');h.locator('#tl [data-go]').nth(2).click();h.wait_for_timeout(400);h.check('#sheet [data-vtoggle]');h.wait_for_timeout(400)
     stopname=h.locator('#sheet h2').inner_text();print('vote stop',stopname,'| list vbar',h.locator('#tl .vbar').count())
