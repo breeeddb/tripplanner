@@ -14,19 +14,27 @@ def setup(pg):
         return r.abort()
     pg.route('**/*',rt)
 bad=[]
-def gap(h,tag):
-    f=h.locator('#fsBtn').bounding_box();l=h.locator('#legend summary').bounding_box()
-    g=l['y']-(f['y']+f['height']);print(tag,'Abstand Vollbild→Symbole',round(g,1));
-    if g<2:bad.append((tag,g))
+def chk(h,tag):
+    if not h.evaluate("document.getElementById('stylesBox').classList.contains('open')"):
+        vis=h.locator('#legend').is_visible();print(tag,'zu: Symbole sichtbar',vis)
+        if vis:bad.append((tag,'zu sichtbar'))
+        h.click('#lyrBtn');h.wait_for_timeout(300)
+    inside=h.evaluate("!!document.querySelector('#stylesBox #legend')");h.click('#legend summary');h.wait_for_timeout(300)
+    m=h.locator('#map').bounding_box();bx=h.locator('#stylesBox').bounding_box();btn=h.locator('#lyrBtn').bounding_box()
+    ok=inside and bx['y']>=m['y']-1 and bx['y']+bx['height']<=m['y']+m['height']+1 and btn['y']+btn['height']<=bx['y']+bx['height']+1
+    print(tag,'Symbole im Feld',inside,'| Feld in der Karte + Knopf sichtbar',ok)
+    if not ok:bad.append((tag,bx,m))
+    h.click('#legend summary');h.wait_for_timeout(100)
+    if h.evaluate("matchMedia('(max-width:820px),(max-height:560px)').matches"):h.click('#lyrBtn');h.wait_for_timeout(200)
 with sync_playwright() as pw:
     b=pw.chromium.launch()
-    for vw,touch in [((390,844),True),((360,740),True),((1280,850),False)]:
+    for vw,touch in [((390,844),True),((360,740),True),((844,390),True),((1280,850),False)]:
         h=b.new_context(viewport={'width':vw[0],'height':vw[1]},is_mobile=touch,has_touch=touch,device_scale_factor=2).new_page();setup(h)
         h.goto(B+'host.html');h.wait_for_timeout(1200);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500)
         (h.click('[data-upload]') if h.locator('[data-upload]').is_visible() else None);h.wait_for_timeout(800);h.locator('.trip').first.click();h.wait_for_timeout(900)
-        gap(h,str(vw));h.click('#fsBtn');h.wait_for_timeout(600);gap(h,str(vw)+' vollbild')
-        if vw[0]==390:h.screenshot(path=O+'legend_fs.png',clip={'x':200,'y':0,'width':190,'height':260})
-        h.click('#fsBtn');h.wait_for_timeout(400);gap(h,str(vw)+' zurück')
+        chk(h,str(vw));h.click('#fsBtn');h.wait_for_timeout(600);chk(h,str(vw)+' vollbild')
+        if vw[0]==390:h.screenshot(path=O+'legend_fs.png')
+        h.click('#fsBtn');h.wait_for_timeout(400)
         h.context.close()
     b.close()
 print(errs if not bad else ['Überlappung',bad]);srv.shutdown()

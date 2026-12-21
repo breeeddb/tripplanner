@@ -53,7 +53,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t38 | „Zuletzt online“: Host sieht es, Crew nicht |
 | b/t39 | Vorschlags-Symbol auf der Karte (Sprechblase mit Glühbirne) |
 | b/t40 | Handy: „Karte & Ebenen“ einklappbar, Computer unverändert |
-| b/t41 | „Symbole“ liegt immer unter dem Vollbild-Knopf (Handy, Vollbild) |
+| b/t41 | „Symbole“ stehen im Feld „Karte & Ebenen“, eingeklappt unsichtbar, aufgeklappt bleibt das Feld in der Karte (Handy hoch/quer, PC, Vollbild) |
 | b/t42 | Statistik pro Person (eigene Abreise), „Alle Trips sichern“ + Wiederherstellen + Erinnerung, „Neu seit deinem letzten Besuch“, Kopf-Knöpfe am Computer in einer Zeile |
 | b/t43 | Crew verwalten: Person anlegen, doppelte Namen abfangen, Profil (Name, Profilbild, Vorlieben & Allergien), Umbenennen nimmt Beiträge mit, Entfernen mit Rückfrage, Abbrechen verwirft, neuer Trip mit Profil |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
