@@ -765,6 +765,60 @@ button:not(:disabled),summary,[role=button],label:has(>input[type=checkbox]),lab
 .tabs small .pvb.miss{background:var(--acc)}
 .tabs small .pvb svg{width:13px;height:13px}
 @media(max-width:820px){.tabs small .pvb{height:19px;font-size:11.5px}}
+
+/* Packliste: Filter hinter einem Knopf, aktiver Filter als Chip daneben */
+.pfbar{display:flex;align-items:center;gap:8px;margin-top:14px;scroll-margin-top:12px}.pfbar[hidden]{display:none}
+.pfbtn,.pfact{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.pfbtn svg{flex:none}.pfbtn .ch{margin-right:-3px;color:var(--mute);transition:rotate .3s cubic-bezier(.3,.9,.3,1)}.pfbtn.open .ch{rotate:180deg}
+.pfbtn.open{border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}
+.pfbtn{flex:none}#pFAct{display:flex;min-width:0}
+.pfact{min-width:0;padding:0 10px 0 14px;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pfact span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfact i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--bg) 70%,transparent)}
+.pfact small{flex:none;display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--bg) 22%,transparent)}
+.pfact svg{flex:none;opacity:.8}.pfact.neu{animation:pfIn .42s cubic-bezier(.28,1.5,.5,1)}
+.pfbox{display:grid;grid-template-rows:0fr;transition:grid-template-rows .36s cubic-bezier(.4,0,.2,1)}
+.pfbox>div{min-height:0;overflow:hidden}.pfbox.open{grid-template-rows:1fr;transition:grid-template-rows .44s cubic-bezier(.2,.9,.25,1)}
+.pfbox>div{border-radius:18px;background:color-mix(in srgb,var(--ink) 4%,var(--card));box-shadow:inset 0 0 0 1px var(--line);margin-top:0;opacity:0;transition:margin-top .36s cubic-bezier(.4,0,.2,1),opacity .14s ease .2s}.pfbox.open>div{margin-top:10px;opacity:1;transition:margin-top .44s cubic-bezier(.2,.9,.25,1),opacity .1s ease}
+.pfbox .pfil{margin:0!important;padding:13px!important}
+@media(hover:hover){.pfbtn:hover{border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}.pfact:hover svg{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pfbox,.pfbtn .ch{transition:none}.pfact.neu{animation:none}}
+
+/* Filter: Feld wächst aus dem Knopf, Einträge ploppen nacheinander auf; beim Schließen zieht es sich dorthin zurück */
+.pfbox .pfil{transform-origin:52px 0;scale:.88;translate:0 -10px;opacity:0;transition:scale .3s cubic-bezier(.4,0,.7,.3),translate .3s cubic-bezier(.4,0,.7,.3),opacity .22s ease .04s}
+.pfbox.open .pfil{scale:1;translate:0 0;opacity:1;transition:scale .46s cubic-bezier(.25,1.25,.4,1),translate .4s cubic-bezier(.2,.9,.25,1),opacity .18s ease}
+.pfbox.auf .pfil button{animation:pfPlop .4s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(70ms + var(--i,0)*28ms)}
+@keyframes pfPlop{from{opacity:0;transform:translateY(-8px) scale(.7)}}
+.pfbtn .k1,.pfbtn .k2{transition:transform .42s cubic-bezier(.3,1.4,.5,1)}.pfbtn.open .k1{transform:translateX(-8px)}.pfbtn.open .k2{transform:translateX(8px)}
+.pfbtn:active{scale:.96}.pfbtn{transition:background-color .2s ease,border-color .2s ease,scale .2s ease}
+@media(prefers-reduced-motion:reduce){.pfbox,.pfbox.open,.pfbox>div,.pfbox.open>div,.pfbox .pfil,.pfbox.open .pfil,.pfbtn .k1,.pfbtn .k2{transition:none}.pfbox.auf .pfil button{animation:none}}
+/* Schalter in Dialogen: die Regeln für Textfelder dürfen ihn nicht verformen */
+.box input.sw{width:44px;min-width:44px;height:26px;min-height:26px;padding:0;border:0;border-radius:13px}
+.box input.sw:not(:checked){background:color-mix(in srgb,var(--ink) 22%,transparent)}
+#keyDlg .danger{border-radius:22px;padding:0 18px}#keyDlg label.vtog{gap:14px;margin:0;border-radius:14px;padding:12px 14px;line-height:1.35}
+/* Teilen */
+.box.share{gap:14px}.box.share [hidden]{display:none!important}
+.shtop{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.shx{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-6px -6px -6px 0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background-color .2s ease}
+.shmain{display:grid;gap:10px;min-width:0}
+.box .shlab{font-size:14px;margin:2px 0 -4px}
+.shurl{display:flex;align-items:center;min-width:0;height:50px;padding:0 5px 0 0;border:1px solid var(--line);border-radius:15px;background:var(--bg)}
+.shurl:focus-within{border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}
+.box .shurl input{flex:1;min-width:0;width:0;height:100%;padding:0 10px 0 14px;border:0;outline:0;background:none;font-size:15px;color:var(--mute);text-overflow:ellipsis}
+.shurl button{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px 0 11px;border:0;border-radius:11px;background:color-mix(in srgb,var(--ink) 10%,var(--card));color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;transition:background-color .2s ease,color .2s ease}
+.shurl button.done{background:#1f8a5c;color:#fff}
+.shwa{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:15px;background:var(--acc);color:#fff;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px color-mix(in srgb,var(--acc) 28%,transparent);transition:filter .2s ease,scale .2s ease}.shwa:active{scale:.98}
+.box .shlock{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4}.shlock svg{flex:none;margin-top:1px}
+.shgrp{display:grid;gap:7px;min-width:0}.shgrp h3{margin:0;font:inherit;font-size:13px;font-weight:700;color:var(--mute)}
+.shrows{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:color-mix(in srgb,var(--ink) 3%,var(--card))}
+.box .shr{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:9px 12px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .2s ease}
+.shr+.shr{border-top:1px solid var(--line)!important}
+.shr .ri{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.shr.warn .ri{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acct)}
+.shr .rt{display:grid;gap:1px;min-width:0}.shr b{font-size:15px;line-height:1.25}.shr small{font-size:13px;font-weight:400;line-height:1.3;color:var(--mute)}
+.shpaste{display:grid;gap:8px}.shpaste .ok{justify-self:end;min-height:44px}
+.shx:focus-visible,.shurl button:focus-visible,.shwa:focus-visible,.shr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.shr:focus-visible{outline-offset:-3px}
+@media(hover:hover){.shx:hover,.shr:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}.shurl button:not(.done):hover{background:color-mix(in srgb,var(--ink) 18%,var(--card))}.shwa:hover{filter:brightness(1.08)}}
 </style>
 </head>
 <body>
@@ -860,7 +914,8 @@ button:not(:disabled),summary,[role=button],label:has(>input[type=checkbox]),lab
       </form>
       <div id="pOpenHint"></div>
       <div class="prio" id="pPrio"></div>
-      <div class="pfil" id="pFil" role="group" aria-label="Packliste filtern"></div>
+      <div class="pfbar" id="pFBar"><button type="button" class="pfbtn" id="pFBtn" aria-expanded="false" aria-controls="pFBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle class="k1" cx="16" cy="7" r="2.6" fill="var(--card)" stroke="currentColor" stroke-width="2.2"/><circle class="k2" cx="8" cy="17" r="2.6" fill="var(--card)" stroke="currentColor" stroke-width="2.2"/></svg>Filter<svg class="ch" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="pFAct"></span></div>
+      <div class="pfbox" id="pFBox" inert><div><div class="pfil" id="pFil" role="group" aria-label="Packliste filtern"></div></div></div>
       <div id="pList"></div>
       <div class="ptools"><button class="no" id="pExp">Exportieren · drucken · teilen</button><button class="no" id="pReset">Alle Haken entfernen</button></div>
     </section>
@@ -1117,13 +1172,20 @@ button:not(:disabled),summary,[role=button],label:has(>input[type=checkbox]),lab
 </div>
 <div class="dlg" id="shareDlg" role="dialog" aria-modal="true" aria-labelledby="sT">
   <div class="box share">
-    <h2 id="sT">Teilen</h2>
+    <div class="shtop"><h2 id="sT">Teilen</h2><button class="shx" id="sNo" type="button" aria-label="Schließen" title="Schließen"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <p id="shareTxt"></p>
-    <label>Link zu diesem Trip<div class="row"><input id="shareUrl" readonly><button class="ok" id="copyBtn" type="button">Kopieren</button></div></label>
-    <p class="meta" id="keyInfo" hidden></p>
-    <div class="row" style="flex-wrap:wrap;gap:8px"><a class="ok" id="waBtn" hidden target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Per WhatsApp senden</a><button class="no" id="saveFile" type="button">Als Datei speichern</button><label class="no" style="display:inline-flex;align-items:center;cursor:pointer">Datei laden<input type="file" id="loadFile" accept=".json,application/json" hidden></label></div>
-    <label><span id="pasteL">Link einfügen</span><textarea id="pasteIn" placeholder="Link hier einfügen …"></textarea></label>
-    <div class="btns"><button class="no" id="newKey" type="button" hidden>Neuen Link erzeugen</button><button class="no" id="sNo" type="button">Schließen</button><button class="ok" id="pasteGo" type="button">Einfügen</button></div>
+    <div class="shmain">
+      <label class="shlab" for="shareUrl">Link zu diesem Trip</label>
+      <div class="shurl"><input id="shareUrl" readonly><button id="copyBtn" type="button"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></svg><span>Kopieren</span></button></div>
+      <a class="shwa" id="waBtn" hidden target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5L10 14M20.5 3.5L14 20.5l-4-6.5-6.5-4z"/></svg>Per WhatsApp senden</a>
+      <p class="shlock" id="keyInfo" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><span></span></p>
+    </div>
+    <div class="shpaste"><label for="pasteIn"><span id="pasteL">Link einfügen</span></label><textarea id="pasteIn" placeholder="Link hier einfügen …"></textarea><button class="ok" id="pasteGo" type="button">Einfügen</button></div>
+    <div class="shgrp"><h3>Trip als Datei</h3>
+      <div class="shrows"><button class="shr" id="saveFile" type="button"><span class="ri"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg></span><span class="rt"><b>Datei speichern</b><small>Sicherungskopie auf dein Gerät</small></span></button>
+      <label class="shr"><span class="ri"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M5 19.5h14"/></svg></span><span class="rt"><b>Datei laden</b><small>Gespeicherten Trip wieder öffnen</small></span><input type="file" id="loadFile" accept=".json,application/json" hidden></label></div></div>
+    <div class="shgrp" id="newKeyG"><h3>Sicherheit</h3>
+      <div class="shrows"><button class="shr warn" id="newKey" type="button" hidden><span class="ri"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.300-5.400M19.5 3.5v4h-4"/></svg></span><span class="rt"><b>Neuen Link erzeugen</b><small>Nur wenn der alte in falsche Hände geraten ist</small></span></button></div></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1835,7 +1897,9 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
   const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
   $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span>'+(pFilter==='who'?'<button type="button" class="ohb alt" data-pf="all">Alle zeigen</button>':'<button type="button" class="ohb" data-pf="who">Zeigen<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')+'</div>':'';
-  const fOld=$('pFil').dataset.f;$('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button type="button" data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+(fOld&&fOld!==pFilter?(pFilter===k?' zin':fOld===k?' zout':''):'')+(PCATS.includes(k)?' pc':'')+'" aria-pressed="'+(pFilter===k)+'"'+(PCATS.includes(k)?' style="--c:'+PCI[k][0]+'"':'')+'>'+(PCATS.includes(k)?'<i></i>':'')+esc(n)+'<small>'+v+'</small></button>').join('');$('pFil').dataset.f=pFilter;if(fOld&&fOld!==pFilter){PSHUT.clear();$('pList').classList.remove('pfade');void $('pList').offsetWidth;$('pList').classList.add('pfade')}
+  const fOld=$('pFil').dataset.f;$('pFil').innerHTML=[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button type="button" data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+(fOld&&fOld!==pFilter?(pFilter===k?' zin':fOld===k?' zout':''):'')+(PCATS.includes(k)?' pc':'')+'" aria-pressed="'+(pFilter===k)+'"'+(PCATS.includes(k)?' style="--c:'+PCI[k][0]+'"':'')+'>'+(PCATS.includes(k)?'<i></i>':'')+esc(n)+'<small>'+v+'</small></button>').join('');{const al=pFilter==='all',o=$('pFil').querySelector('.on'),n=al?'':pFilter==='unc'?'Ohne Kategorie':{open:'Noch offen',mine:'Bringe ich mit',who:'Noch nicht verteilt'}[pFilter]||pFilter;$('pFBar').hidden=!items.length;if(!items.length)pfSet(false);
+    $('pFAct').innerHTML=al?'':'<button type="button" class="pfact'+(fOld&&fOld!==pFilter?' neu':'')+'" title="Filter entfernen" aria-label="Filter „'+esc(n)+'“ entfernen"'+(PCATS.includes(pFilter)?' style="--c:'+PCI[pFilter][0]+'"':'')+'>'+(PCATS.includes(pFilter)?'<i></i>':'')+'<span>'+esc(n)+'</span><small>'+(o?o.querySelector('small').textContent:'')+'</small><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>'}
+  $('pFil').dataset.f=pFilter;if(fOld&&fOld!==pFilter){PSHUT.clear();$('pList').classList.remove('pfade');void $('pList').offsetWidth;$('pList').classList.add('pfade')}
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#c4371f';
     const dn=it.filter(k=>c[k.id]).length,ck=cat||'_',col2=pFilter==='all'?!POPEN.has(ck):PSHUT.has(ck);
@@ -1852,7 +1916,7 @@ $('pText').addEventListener('focus',()=>pExp(true));$('pText').addEventListener(
 $('pMore').addEventListener('pointerdown',()=>{pDirty=true});$('pMore').addEventListener('input',()=>{pDirty=true});
 $('pAdd').addEventListener('focusout',()=>setTimeout(()=>{if(!$('pAdd').contains(document.activeElement)&&!$('pText').value.trim()&&!pDirty)pExp(false)},180));
 document.addEventListener('pointerdown',e=>{if($('pAdd').classList.contains('exp')&&!e.target.closest('#pAdd')&&!$('pText').value.trim()){pDirty=false;setTimeout(()=>{if(!$('pAdd').contains(document.activeElement))pExp(false)},180)}});
-$('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFil').scrollIntoView({block:'nearest',behavior:'smooth'})}};
+$('pOpenHint').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack();$('pFBar').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 const normLink=v=>{v=String(v||'').trim();if(!v)return'';if(/^http:\/\//i.test(v))v='https://'+v.slice(7);if(!/^https:\/\//i.test(v))v='https://'+v;return /^https:\/\/[^\s<>"]+\.[^\s<>"]+$/.test(v)?v.slice(0,400):null};
 function addPack(e){if(e)e.preventDefault();if(!P)return;const t=$('pText').value.trim().slice(0,80);
   if(!t){toast('Schreib zuerst, was mitmuss – z. B. „Regenjacke“');$('pText').focus();return}
@@ -1902,7 +1966,12 @@ const onPClick=e=>{const op=e.target.closest('[data-opt],[data-optx]');if(op){e.
 const st=e.target.closest('[data-star]');if(st&&HOST){const k=P.pack.find(x=>x.id===st.dataset.star);if(k){k.prio=!k.prio;k.u=Date.now();save();toast(k.prio?'Auf die Prioritätsliste gesetzt':'Von der Prioritätsliste genommen')}return}
   const ed=e.target.closest('[data-pedit]');if(ed){const k=P.pack.find(x=>x.id===ed.dataset.pedit);if(k&&canEdit(k))openPe(k)}};
 for(const id of['pList','pPrio']){$(id).addEventListener('change',onChk);$(id).addEventListener('click',onPClick)}
-$('pFil').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){pFilter=b.dataset.pf;renderPack()}};
+function pfSet(on){const x=$('pFBox');clearTimeout(x._w);if(on!==x.classList.contains('open')){clearTimeout(x._t);x.classList.toggle('auf',on);if(on){[...$('pFil').children].forEach((b,i)=>b.style.setProperty('--i',i));x._t=setTimeout(()=>x.classList.remove('auf'),800)}}
+  x.classList.toggle('open',on);x.inert=!on;$('pFBtn').classList.toggle('open',on);$('pFBtn').setAttribute('aria-expanded',on)}
+$('pFBtn').onclick=()=>pfSet(!$('pFBox').classList.contains('open'));
+$('pFAct').onclick=e=>{if(e.target.closest('.pfact')){pFilter='all';pfSet(false);renderPack();$('pFBtn').focus({preventScroll:true})}};
+$('pFil').onclick=e=>{const b=e.target.closest('[data-pf]');if(b){const x=$('pFBox');pFilter=b.dataset.pf;x.classList.remove('auf');renderPack();$('pFBtn').focus({preventScroll:true});clearTimeout(x._w);x._w=setTimeout(()=>pfSet(false),RM()?0:190)}};
+$('pFBox').addEventListener('keydown',e=>{if(e.key==='Escape'){pfSet(false);$('pFBtn').focus()}});
 function openPe(k){pEdit=k.id;PST.peWho={whos:k.whos.slice(),cnt:{...k.cnt},qty:k.qty};$('peText').value=k.text;$('peNote').value=k.note||'';linkBox('peLinks',k.links);$('peCat').innerHTML='<option value="">– Ohne Kategorie –</option>'+PCATS.map(c=>'<option>'+c+'</option>').join('');$('peCat').value=k.cat;
   wpick('peWho');$('pePrio').checked=k.prio;$('pePrioL').hidden=!HOST;$('peDel').hidden=!HOST;$('peErr').textContent='';$('peDlg').classList.add('show');setTimeout(()=>autoF('peText'),30)}
 $('peNo').onclick=()=>$('peDlg').classList.remove('show');
@@ -2693,17 +2762,17 @@ async function unpack(t){const bytes=b64dec(t.slice(1));
 const payload=()=>{const t=JSON.parse(JSON.stringify(P));if(!HOST){t.stops=t.stops.filter(s=>!s.sug||s.by===me)}return{trip:t,from:me,host:HOST,sent:Date.now()}};
 async function shareLink(){return location.href.split('#')[0].split('?')[0].replace(/host\.html$/,'index.html')+'#p='+await pack(payload())}
 $('shareBtn').onclick=async()=>{if(!P)return;
-  if(FB){$('newKey').hidden=!HOST;$('keyInfo').hidden=!HOST;$('keyInfo').textContent='Nur wer diesen Link hat, sieht „'+P.title+'“ – deine anderen Trips bleiben unsichtbar. Gerät er in falsche Hände: „Neuen Link erzeugen“.';
+  if(FB){$('newKey').hidden=$('newKeyG').hidden=!HOST;$('keyInfo').hidden=!HOST;$('keyInfo').querySelector('span').textContent='Nur wer diesen Link hat, sieht den Trip. Deine anderen Trips bleiben unsichtbar.';
     const base=location.href.split('#')[0].split('?')[0].replace(/host\.html$/,'index.html').replace(/\/$/,'/index.html')+'?trip='+encodeURIComponent(P.id);let url=base;
     if(HOST){$('shareUrl').value='Link wird erstellt …';try{url=base+'&k='+await tripKey(P.id)}catch(e){console.warn(e);$('shareUrl').value='Link konnte nicht erstellt werden – Internetverbindung prüfen.';$('shareDlg').classList.add('show');return}}
     else{const k=JOINED[P.id];if(k)url=base+'&k='+k}
-    $('shareTxt').textContent='Schick diesen Link einmal an die Mitreisenden von „'+P.title+'“. Alles Weitere synchronisiert sich automatisch – Vorschläge, Kommentare und die Packliste siehst du sofort, und deine Änderungen sehen die anderen live.';
-    $('shareUrl').value=url;$('pasteL').parentElement.hidden=true;$('pasteGo').hidden=true;$('loadFile').parentElement.hidden=!HOST;$('waBtn').hidden=false;$('waBtn').href='https://wa.me/?text='+encodeURIComponent('Unsere Reiseplanung „'+P.title+'“: '+url);
+    $('shareTxt').textContent='Schick den Link einmal an alle, die bei „'+P.title+'“ mitreisen. Danach sind alle automatisch auf dem neuesten Stand.';
+    $('shareUrl').value=url;$('pasteL').closest('.shpaste').hidden=true;$('loadFile').parentElement.hidden=!HOST;$('waBtn').hidden=false;$('waBtn').href='https://wa.me/?text='+encodeURIComponent('Unsere Reiseplanung „'+P.title+'“: '+url);
     $('shareDlg').classList.add('show');return}
-  $('pasteL').parentElement.hidden=false;$('pasteGo').hidden=false;$('waBtn').hidden=true;$('newKey').hidden=true;$('keyInfo').hidden=true;
+  $('pasteL').closest('.shpaste').hidden=false;$('waBtn').hidden=true;$('newKey').hidden=$('newKeyG').hidden=true;$('keyInfo').hidden=true;
   $('shareTxt').textContent=HOST?'Schick diesen Link an die Mitreisenden von „'+P.title+'“. Sie wählen beim Öffnen ihren Namen und können Zwischenstopps vorschlagen, kommentieren und Sachen auf die Packliste setzen. Das schicken sie dir mit ihrem eigenen Link zurück – füg ihn unten ein. Nach Änderungen einfach einen neuen Link schicken.':'Schick diesen Link an '+(P.host||'den Host')+'. Darin stecken deine Vorschläge, Kommentare und Packlisten-Einträge. Bekommst du einen neuen Link vom Host, öffne ihn einfach oder füg ihn unten ein.';
   $('pasteL').textContent=HOST?'Link von Mitreisenden einfügen':'Neuen Link vom Host einfügen';
-  $('shareDlg').classList.add('show');$('shareUrl').value='…';try{$('shareUrl').value=await shareLink();if(!HOST){SENT[P.id]=Date.now();store.set('nordwaerts-sent',SENT)}}catch(e){$('shareUrl').value='Link konnte nicht erstellt werden – nutze „Als Datei speichern“.'}};
+  $('shareDlg').classList.add('show');$('shareUrl').value='…';try{$('shareUrl').value=await shareLink();if(!HOST){SENT[P.id]=Date.now();store.set('nordwaerts-sent',SENT)}}catch(e){$('shareUrl').value='Link konnte nicht erstellt werden – nutze „Datei speichern“.'}};
 $('sNo').onclick=()=>{$('shareDlg').classList.remove('show');render()};
 const kyOk=()=>{const v=$('kyIn').value.trim().toUpperCase().replace(/UE/g,'Ü');$('kyOk').disabled=!($('kyChk').checked&&v==='ZURÜCKSETZEN')};
 $('newKey').onclick=async()=>{if(!HOST||!FB||!P)return;$('kyTrip').textContent='„'+P.title+'“';$('kyChk').checked=false;$('kyIn').value='';$('kyErr').textContent='';$('kyWho').textContent='Alle Mitreisenden verlieren sofort den Zugriff.';kyOk();$('keyDlg').classList.add('show');setTimeout(()=>$('kyNo').focus(),30);
@@ -2713,7 +2782,7 @@ $('keyForm').onsubmit=async e=>{e.preventDefault();kyOk();if($('kyOk').disabled|
   const id=P.id;try{const k=await tripKey(id,true);const q=await FB.db.collection('trips/'+id+'/members').get();await Promise.all(q.docs.map(d=>FB.db.doc('trips/'+id+'/members/'+d.id).delete().catch(()=>{})));
     const url=$('shareUrl').value.replace(/&k=[A-Za-z0-9]+/,'')+'&k='+k;$('shareUrl').value=url;$('waBtn').href='https://wa.me/?text='+encodeURIComponent('Unsere Reiseplanung „'+P.title+'“: '+url);$('keyDlg').classList.remove('show');toast('Neuer Link erstellt – schick ihn an alle Mitreisenden')}catch(e){console.warn(e);$('kyErr').textContent='Das hat nicht geklappt – Internetverbindung prüfen und nochmal versuchen.'}
   $('kyOk').textContent='Link zurücksetzen';kyOk()};
-$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);toast('Link kopiert')}catch(e){$('shareUrl').select();toast('Markiert – jetzt kopieren')}};
+$('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);toast('Link kopiert');const cb=$('copyBtn'),cs=cb.querySelector('span');cb.classList.add('done');cs.textContent='Kopiert';clearTimeout(cb._t);cb._t=setTimeout(()=>{cb.classList.remove('done');cs.textContent='Kopieren'},1800)}catch(e){$('shareUrl').select();toast('Markiert – jetzt kopieren')}};
 $('saveFile').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'}));a.download=(P.title||'trip').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
 $('loadFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(FB&&HOST){const t=cleanTrip(o.trip||o);t.host=t.host||HOSTNAME;const ex=T.trips.findIndex(x=>x.id===t.id);if(ex>=0)T.trips[ex]=t;else T.trips.push(t);syncTrip(t);openTrip(t.id);toast('Trip aus Datei geladen')}else receive(o)}catch(err){toast('Die Datei konnte nicht gelesen werden')}e.target.value='';$('shareDlg').classList.remove('show')};
 $('pasteGo').onclick=async()=>{const t=$('pasteIn').value.trim();if(!t)return;try{const m=t.match(/#p=([A-Za-z0-9_-]+)/);receive(m?await unpack(m[1]):JSON.parse(t));$('pasteIn').value='';$('shareDlg').classList.remove('show')}catch(e){toast('Das sieht nicht nach einem Trip-Link aus')}};

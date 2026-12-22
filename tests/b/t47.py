@@ -38,8 +38,6 @@ with sync_playwright() as pw:
         X("P.polls=[{id:'q1',q:'Welches Hostel?',opts:['A','B'],until:'',closed:false,who:'x',at:Date.now()}];render()");h.evaluate("document.querySelector('[data-tab=route]').click()");h.wait_for_timeout(200);r=h.locator('.poll:visible').count();h.evaluate("document.querySelector('[data-tab=crew]').click()");h.wait_for_timeout(300);ok('Abstimmung im Crew-Reiter statt Route',r==0 and h.locator('.poll:visible').count()==1)
         if w in(390,1366):h.locator('#vCrew').screenshot(path=O+f'crew_poll_{w}.png')
         X("P.pack=cleanTrip({pack:[{id:'a',text:'Jacke',cat:'Kleidung'},{id:'b',text:'Zelt',cat:'Ausrüstung'}]}).pack;render()");h.evaluate("document.querySelector('[data-tab=pack]').click()");h.wait_for_timeout(300);h.evaluate("document.querySelector('#pFil [data-pf=Kleidung]').click()");an=h.evaluate("['zin','zout'].map(c=>{const e=document.querySelector('#pFil .'+c);return e&&getComputedStyle(e,'::before').animationName})");ok('Filter zoomt',an==['pfIn','pfOut'],an)
-        if w==390:
-            for k in range(3):h.locator('#pFil').screenshot(path=O+f'filter_{k}.png')
         h.context.close()
     b.close()
 print(bad);srv.shutdown()
