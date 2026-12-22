@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     stopname=h.locator('#sheet h2').inner_text();print('vote stop',stopname,'| list vbar',h.locator('#tl .vbar').count())
     h.keyboard.press('Escape')
     # poll
-    h.click('[data-pnew]');h.fill('#poQ','Wohin am Dienstag?');h.locator('#poOpts input').nth(0).fill('Reinebringen');h.locator('#poOpts input').nth(1).fill('Kvalvika Beach');h.fill('#poDay','2027-08-17');h.click('#pollForm .ok');h.wait_for_timeout(400)
+    h.click('[data-tab="crew"]');h.click('[data-pnew]');h.fill('#poQ','Wohin am Dienstag?');h.locator('#poOpts input').nth(0).fill('Reinebringen');h.locator('#poOpts input').nth(1).fill('Kvalvika Beach');h.fill('#poDay','2027-08-17');h.click('#pollForm .ok');h.wait_for_timeout(400)
     print('host poll',h.inner_text('#pollBox').replace('\n',' | ')[:200])
     # tasks
     h.click('[data-tab="crew"]');h.fill('#tkT','Fähre Bodø buchen');h.click('#tkForm .ok');h.wait_for_timeout(300)
@@ -47,10 +47,10 @@ with sync_playwright() as pw:
     j.click('#todoBar');j.wait_for_timeout(300);print('jonas todos',[x.inner_text().split('\n')[1] for x in j.locator('#tdList .tdi').all()]);j.click('#tdClose')
     j.click('[data-tab="route"]');j.wait_for_timeout(300)
     j.locator('#tl .vbar .vb.up').first.click();j.wait_for_timeout(400);print('jonas voted',j.locator('#tl .vbar').first.inner_text().replace('\n',' '))
-    j.locator('.popt').nth(1).click();j.wait_for_timeout(400);print('jonas poll',[x.inner_text().replace('\n',' ') for x in j.locator('.popt').all()])
+    j.click('[data-tab="crew"]');j.wait_for_timeout(300);j.locator('.popt').nth(1).click();j.wait_for_timeout(400);print('jonas poll',[x.inner_text().replace('\n',' ') for x in j.locator('.popt').all()])
     j.screenshot(path=O+'m_poll_crew.png')
     # idea
-    j.locator('#tl [data-go]',has_text=stopname).first.click();j.wait_for_timeout(400);j.click('#sheet [data-newidea]');j.wait_for_timeout(300);print('hint',j.inner_text('#hint')[:60])
+    j.click('[data-tab="route"]');j.wait_for_timeout(300);j.locator('#tl [data-go]',has_text=stopname).first.click();j.wait_for_timeout(400);j.click('#sheet [data-newidea]');j.wait_for_timeout(300);print('hint',j.inner_text('#hint')[:60])
     box=j.locator('#map').bounding_box();j.mouse.click(box['x']+box['width']*0.45,box['y']+box['height']*0.4);j.wait_for_timeout(800)
     j.fill('#fName','Nusfjord');j.click('#fOk');j.wait_for_timeout(800)
     print('sheet after idea',j.locator('#sheet h2').inner_text(),'| ideas',[x.inner_text().replace('\n',' ')[:50] for x in j.locator('#sheet .idea').all()])
