@@ -58,6 +58,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t43 | Crew verwalten: Person anlegen, doppelte Namen abfangen, Profil (Name, Vorlieben & Allergien; Profilbild nur ansehen), Umbenennen nimmt Beiträge mit, Entfernen mit Rückfrage, Abbrechen verwirft, neuer Trip mit Profil |
 | b/t44 | Blindpunkte: Fahrt im Fenster wählen (auch bei Hin- und Rückfahrt), auf der Karte bzw. Linie setzen, Marker mit Fahrt-Nummer, Antippen öffnet Fenster, Entfernen (PC und Handy) |
 | b/t45 | Nahverkehr: Linienweg zuerst über U-Bahn/Stadtbahn, sonst Straßenbahn, sonst Luftlinie (OpenStreetMap-Abfrage nachgestellt) |
+| b/t46 | Sicherheit: Code in Namen (Crew-Vorschlag, OpenStreetMap-Ort) erscheint auf der Karte nur als Text und wird nie ausgeführt |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.
