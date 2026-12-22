@@ -749,6 +749,22 @@ button:not(:disabled),summary,[role=button],label:has(>input[type=checkbox]),lab
 .bar2 .pbtn{transition:opacity .18s ease,visibility 0s,background-color .2s,color .2s}
 .bar2 .pbtn.cov{opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s}
 @media (prefers-reduced-motion:reduce){.srch,.bar2 .pbtn{transition:none}}
+
+/* To-do-Karte der Crew */
+.todobar{width:auto;margin:10px;min-height:56px;padding:8px 10px 8px 9px;gap:12px;border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));border-radius:16px;background:color-mix(in srgb,var(--acc) 7%,var(--card));color:var(--ink);box-shadow:0 1px 4px #0000000f;transition:background-color .2s ease,border-color .2s ease}
+.todobar .tn{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:12px;background:var(--acc);color:#fff;font-size:17px;box-shadow:0 2px 8px color-mix(in srgb,var(--acc) 35%,transparent)}
+.todobar .tx{flex:1;min-width:0;display:grid;gap:1px}
+.todobar .tx b{font-size:15.5px;line-height:1.25}
+.todobar .tx small{font-size:13px;font-weight:500;line-height:1.3;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todobar .ar{flex:none;margin:0;color:var(--mute);transition:translate .2s ease}
+.todobar.done{border-color:color-mix(in srgb,#1f8a5c 30%,var(--line));background:color-mix(in srgb,#1f8a5c 8%,var(--card));color:var(--ink)}
+.todobar.done .tn{background:#1f8a5c;box-shadow:none}
+@media(hover:hover){.todobar:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}.todobar.done:hover{border-color:#1f8a5c}.todobar:hover .ar{translate:3px 0}}
+/* Crew-Reiter: laufende Abstimmungen (blau = läuft, rot = eigene Stimme fehlt) */
+.tabs small .pvb{display:inline-flex;align-items:center;gap:2px;height:21px;padding:0 7px 0 5px;border-radius:11px;background:#1f5fbf;color:#fff;font-size:12px;font-weight:800;line-height:1;box-shadow:0 0 0 2px var(--bg)}
+.tabs small .pvb.miss{background:var(--acc)}
+.tabs small .pvb svg{width:13px;height:13px}
+@media(max-width:820px){.tabs small .pvb{height:19px;font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -1985,7 +2001,8 @@ function todos(){if(!P||HOST||!me)return[];const o=[];
   const nr=route().filter(x=>(x.u||0)>(SEENR[P.id]||0)).length;if(nr)o.push({ic:'⇢',t:SEENR[P.id]?'Die Route wurde geändert':'Reise & Route ansehen',s:SEENR[P.id]?nr+(nr===1?' Halt ist':' Halte sind')+' neu oder geändert.':'Schau dir alle Halte und Verbindungen an.',act:'route'});
   return o}
 function renderTodoBar(){const b=$('todoBar');if(view!=='trip'||HOST||!P||!me){b.hidden=true;return}const n=todos().length;b.hidden=false;b.classList.toggle('done',!n);
-  b.innerHTML=n?'<span class="tn">'+n+'</span>Deine To-dos – '+(n===1?'1 Sache':n+' Sachen')+' offen<span class="ar">›</span>':'<span class="tn">✓</span>Alles erledigt – deine To-dos ansehen<span class="ar">›</span>'}
+  const x=n?todos()[0]:null,nx=x?(x.ping?'Erinnerung von '+(x.ping.who||P.host||'Host'):x.t):'';
+  b.innerHTML='<span class="tn">'+(n||'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')+'</span><span class="tx"><b>'+(n?(n===1?'To-do offen':'To-dos offen'):'Alles erledigt')+'</b><small>'+(n?'Als Nächstes: '+esc(nx):'Gerade gibt es für dich nichts zu tun')+'</small></span><svg class="ar" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 function goAct(a){$('todoDlg').classList.remove('show');if(a==='avatar'){openAv();return}if(a){tab=a==='poll'?'crew':a;render();const v={pack:'vPack',notes:'vNotes',route:'vRoute',info:'vInfo',crew:'vCrew',poll:'pollBox'}[a];v&&$(v).scrollIntoView({block:'start'})}}
 function renderTodoDlg(){const o=todos();$('tdSub').textContent=o.length?'Tippe auf eine Aufgabe, um direkt dorthin zu kommen.':'';
   $('tdList').innerHTML=o.length?o.map(x=>{if(x.ping){const p=x.ping,first=p.kinds.map(k=>TKIND[k]).find(Boolean);
@@ -2544,7 +2561,8 @@ function renderCrew(){const host=P.host||HOSTNAME,people=[host,...P.crew.filter(
   const st=n=>({sg:P.stops.filter(s=>!s.br&&s.by===n&&(s.sug||n!==host)).length,cm:P.comments.filter(c=>c.who===n&&c.t[0]!=='#').length,br:P.pack.filter(k=>k.whos.includes(n)).length,pk:P.pack.filter(k=>k.by===n).length});
   $('crewList').innerHTML=people.map(n=>{const x=st(n),isMe=n===me,isHost=n===host,joined=isHost||avParse(avOf(n))||x.sg||x.cm||x.pk;
     return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(HOST&&FB&&!isHost&&lastOnline(n)?onlineTxt(lastOnline(n)):joined?(HOST&&FB&&!isHost?'<div class="meta">Zuletzt online: noch unbekannt – erscheint, sobald '+esc(n)+' die Seite das nächste Mal öffnet</div>':''):'<div class="meta">'+(HOST&&FB&&!isHost?'Noch nicht online gewesen':'Hat sich noch nicht zurückgemeldet')+'</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Leg sie über „Crew verwalten“ an.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
-  $('crewEdit').hidden=!HOST;$('crewCount').innerHTML='<span class="tc">'+people.length+'</span>';renderPings();renderTasks();budSync();renderBudget();renderCo()}
+  $('crewEdit').hidden=!HOST;{const pr=(P.polls||[]).filter(q=>!pClosed(q)),mv=pr.filter(q=>myVote('poll:'+q.id)===null).length,t=pr.length+(pr.length===1?' Abstimmung läuft':' Abstimmungen laufen')+(mv?' – deine Stimme fehlt noch':'');
+    $('crewCount').innerHTML='<span class="tc" title="'+people.length+' Personen">'+people.length+'</span>'+(pr.length?'<span class="pvb'+(mv?' miss':'')+'" role="img" title="'+t+'" aria-label="'+t+'">'+POLLIC+pr.length+'</span>':'')}renderPings();renderTasks();budSync();renderBudget();renderCo()}
 $('crewList').onclick=e=>{if(e.target.closest('[data-myav]'))openAv()};
 $('crewEdit').onclick=()=>openTripDlg(P);
 
