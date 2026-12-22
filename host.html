@@ -642,6 +642,75 @@ html{-webkit-tap-highlight-color:transparent}
 a,button,label,summary,select,input,[role=button],[data-tab],[data-pf]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button:not(:disabled):active,a.mbtn:active{filter:brightness(.93)}
 @media (hover:none){button:not(:disabled):active{scale:.97}}
+
+/* Reiter: statt Gleiten zoomt der alte Reiter heraus und der neue federnd herein */
+.tglide{display:none!important}
+.tabs button{isolation:isolate}
+.tabs button::before{content:'';position:absolute;inset:-1.5px;z-index:-1;border-radius:inherit;background:var(--c);box-shadow:0 4px 12px color-mix(in srgb,var(--c) 38%,transparent);opacity:0;scale:.55;transition:scale .2s cubic-bezier(.5,0,.75,0),opacity .18s ease-in;pointer-events:none}
+.tabs button.on::before{opacity:1;scale:1;transition:scale .46s cubic-bezier(.28,1.55,.5,1),opacity .16s ease-out}
+.tabs button.on{transition:color .18s ease .06s,transform .15s ease}
+.tabs button.on .ti{animation:tiPop .5s cubic-bezier(.28,1.6,.5,1)}
+@keyframes tiPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.tabs button::before,.tabs button.on::before{transition:opacity .15s!important;scale:1}.tabs button.on .ti{animation:none}}
+
+/* „Zeigen“ im gelben Hinweis: kräftig abgesetzt */
+.ohint .ohb{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px 0 14px;border-radius:18px;border:0;background:#3b2a00;color:#ffd34d;font:inherit;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 2px 6px #3b2a0040;transition:background-color .2s,color .2s,transform .15s}
+.ohint .ohb:hover{background:#5a4100;color:#fff}.ohint .ohb svg{transition:translate .2s ease}.ohint .ohb:hover svg{translate:2px 0}
+.ohint .ohb.alt{background:transparent;color:#3b2a00;box-shadow:inset 0 0 0 1.5px #3b2a00;padding:0 14px}
+.ohint .ohb.alt:hover{background:#3b2a0014}
+@media (prefers-color-scheme:dark){.ohint .ohb{background:#f5b800;color:#2a1e00;box-shadow:0 2px 8px #0006}.ohint .ohb:hover{background:#ffd34d;color:#2a1e00}.ohint .ohb.alt{background:transparent;color:#ffd34d;box-shadow:inset 0 0 0 1.5px #ffd34d}}
+
+/* Kartenstil-Vorschauen: gestochen scharfe Mini-Karten statt verschwommener Verläufe */
+.sty button span.stv{position:relative;overflow:hidden;background:none!important;border:0!important;box-shadow:inset 0 0 0 1px #0000001f;transition:box-shadow .2s ease,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.sty button span.stv svg{display:block;width:100%;height:100%}
+.sty button.on span.stv{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--acc)}
+.sty button:hover span.stv{transform:scale(1.04)}
+.sty button.on span.stv{transform:none}
+#stylesBox .sty{padding:2px 4px 4px}
+#stylesBox .sty button{gap:6px}
+
+/* Abstimmungen im Stil der Route */
+.polls{display:grid;gap:10px;margin-bottom:12px}
+.poll{margin:0!important;padding:12px 12px 10px!important;border-radius:16px!important;border:1px solid var(--line);background:var(--card);box-shadow:0 1px 3px #0000000d;position:relative}
+.poll.todo{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 10%,transparent)}
+.phd{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.pico{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acct)}
+.poll.closed .pico{background:color-mix(in srgb,#1f8a5c 15%,transparent);color:#1f8a5c}
+.ptx{min-width:0;flex:1}
+.poll .pq{font-weight:700;font-size:16px;line-height:1.25;margin:1px 0 4px!important}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:600;color:var(--mute)}
+.pmeta>span{display:inline-flex;align-items:center;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pmeta .pst{background:color-mix(in srgb,#1f5fbf 13%,transparent);color:light-dark(#1f4f99,#9cc1ff)}
+.pmeta .pst.end{background:color-mix(in srgb,#1f8a5c 15%,transparent);color:light-dark(#17603f,#8fe0b6)}
+.pmeta .pnudge{background:var(--acc);color:#fff}
+.popts{display:grid;gap:6px}
+.popt{position:relative;overflow:hidden;display:flex!important;align-items:center;gap:10px;width:100%;min-height:46px!important;margin:0!important;padding:0 12px!important;border-radius:12px!important;border:1.5px solid var(--line)!important;background:var(--bg)!important;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer;transition:border-color .2s,transform .15s}
+.popt:not(:disabled):hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))!important}
+.popt .bar{position:absolute;left:0;top:0;bottom:0;width:var(--pc)!important;background:color-mix(in srgb,var(--ink) 7%,transparent)!important;z-index:0;transition:width .6s cubic-bezier(.3,.9,.3,1)}
+.popt.mine{border-color:var(--acc)!important}
+.popt.mine .bar{background:color-mix(in srgb,var(--acc) 16%,transparent)!important}
+.popt.win{border-color:#1f8a5c!important}.popt.win .bar{background:color-mix(in srgb,#1f8a5c 20%,transparent)!important}
+.popt>span{position:relative;z-index:1}
+.prad{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--ink) 30%,transparent);display:grid;place-items:center;background:var(--card);transition:border-color .2s,background-color .2s}
+.prad::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff;scale:0;transition:scale .3s cubic-bezier(.3,1.7,.5,1)}
+.popt.mine .prad{border-color:var(--acc);background:var(--acc)}.popt.mine .prad::after{scale:1}
+.popt:disabled .prad{display:none}
+.popt .pl{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.pwin{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:9px;background:#1f8a5c;color:#fff;font-size:11px;font-weight:700;vertical-align:1px}
+.pav{display:flex;align-items:center}.pav>*{margin-left:-6px;box-shadow:0 0 0 2px var(--bg);border-radius:50%}.pav>*:first-child{margin-left:0}
+.pav i{font-style:normal;font-size:11px;font-weight:700;color:var(--mute);margin-left:4px!important;box-shadow:none}
+.popt .pc{font-weight:700;font-size:13px;white-space:nowrap;color:var(--mute);min-width:38px;text-align:right}
+.popt.mine .pc,.popt.win .pc{color:var(--ink)}
+.poll .tools{display:flex;justify-content:flex-end;gap:6px;margin-top:10px!important;padding-top:8px;border-top:1px dashed var(--line)}
+.poll .tools button{min-height:30px;background:none!important;border:0!important;color:var(--mute)!important;padding:0 10px!important;border-radius:10px!important}
+.poll .tools button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)!important;color:var(--ink)!important}
+.poll .tools .del{color:light-dark(#b3261e,#ff8a80)!important}
+.pold{border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 60%,transparent);padding:2px 12px}
+.pold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:42px;font-weight:600;color:var(--mute)}
+.pold>summary::-webkit-details-marker{display:none}
+.pold>summary::before{content:'';flex:none;width:7px;height:7px;margin:0 3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .3s}
+.pold[open]>summary::before{transform:rotate(45deg)}
+.pold[open]{padding-bottom:12px}.pold .poll{margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -758,7 +827,7 @@ button:not(:disabled):active,a.mbtn:active{filter:brightness(.93)}
     <div class="lyrMenu" id="lyrMenu" role="group" aria-label="Karte, Ebenen und Symbole">
     <div class="sty" id="sty" role="group" aria-label="Kartenstil"></div>
     <div class="tog" role="group" aria-label="Ebenen"><div class="tgh">Ebenen</div><label class="lrow"><span class="li" style="--c:#1f8a5c"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z M12 12.5a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lt">Orte &amp; Lokale<span class="pst" id="poiSt" hidden></span></span><input type="checkbox" class="sw" role="switch" id="tPoi" checked></label><label class="lrow"><span class="li" style="--c:#c4371f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lt">Fahrtrichtung</span><input type="checkbox" class="sw" role="switch" id="tDir"></label><label class="lrow"><span class="li" style="--c:#5f6b73"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3L5 21M16 3l3 18M6.6 8h10.8M5.9 13h12.2M5.1 18h13.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="lt">Bahnlinien</span><input type="checkbox" class="sw" role="switch" id="tRail"></label><label class="lrow"><span class="li" style="--c:#2b4fbf"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor" font-family="Barlow,sans-serif">Aa</text></svg></span><span class="lt">Namen auf Satellit</span><input type="checkbox" class="sw" role="switch" id="tLbl" checked></label></div>
-    <details class="legend" id="legend"><summary><span class="lgsh"><span class="li" style="--c:#5b6b75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.8" fill="currentColor"/><circle cx="4.5" cy="12" r="1.8" fill="currentColor"/><circle cx="4.5" cy="18" r="1.8" fill="currentColor"/></svg></span><span class="lt">Symbole<small>Was bedeuten die Zeichen?</small></span><span class="lgc" aria-hidden="true">›</span></span><span class="lgbk"><span aria-hidden="true">‹</span> Zurück zu Karte &amp; Ebenen</span></summary><div class="lgh">Symbole</div><ul id="legendL"></ul></details>
+    <details class="legend" id="legend"><summary><span class="lgsh"><span class="li" style="--c:#5b6b75"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.8" fill="currentColor"/><circle cx="4.5" cy="12" r="1.8" fill="currentColor"/><circle cx="4.5" cy="18" r="1.8" fill="currentColor"/></svg></span><span class="lt">Symbole</span><span class="lgc" aria-hidden="true">›</span></span><span class="lgbk"><span aria-hidden="true">‹</span> Zurück zu Karte &amp; Ebenen</span></summary><div class="lgh">Symbole</div><ul id="legendL"></ul></details>
     </div>
     <button type="button" class="lyrBtn" id="lyrBtn" aria-expanded="false" aria-controls="lyrMenu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Karte, Ebenen &amp; Symbole</span><svg class="lch" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
@@ -1269,9 +1338,9 @@ function fsApply(on){document.body.classList.toggle('fs',on);requestAnimationFra
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs'))setFs(false)});
 const CA='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende © <a href="https://carto.com/attributions">CARTO</a>';
 const STY={
- osm:{n:'Karte',p:'linear-gradient(135deg,#f3f3f1,#dcdcda 55%,#c9ced3)',gray:1,l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Karte © Esri, HERE, Garmin, © OpenStreetMap-Mitwirkende',className:'base'})},
- sat:{n:'Satellit',p:'linear-gradient(135deg,#3d4b2c,#6b6a45 45%,#1f3b4d)',l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Satellit © Esri, Maxar, Earthstar Geographics',className:'base'}),sat:true},
- topo:{n:'Gelände',p:'linear-gradient(135deg,#e8e2c8,#b8cfa0 50%,#d9c3a0)',l:()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap (CC-BY-SA), © OpenStreetMap-Mitwirkende',className:'base'})}};
+ osm:{n:'Karte',p:'',ic:'<svg viewBox="0 0 60 38" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="38" fill="#eceae6"/><rect x="37" y="3" width="18" height="11" rx="2" fill="#d7dfcf"/><path d="M0 27C13 23 22 31 34 28S52 21 60 23V38H0Z" fill="#c9d6e0"/><g fill="none" stroke-linecap="round"><path d="M-2 13 62 8M19-2l6 42M41-2 37 27M-2 22l24-3" stroke="#cfccc5" stroke-width="5"/><path d="M-2 13 62 8M19-2l6 42" stroke="#fff" stroke-width="3.6"/><path d="M41-2 37 27M-2 22l24-3" stroke="#fff" stroke-width="2.4"/><path d="M-2 13 62 8" stroke="#e3e0da" stroke-width="1.4"/></g></svg>',gray:1,l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:19,attribution:'Karte © Esri, HERE, Garmin, © OpenStreetMap-Mitwirkende',className:'base'})},
+ sat:{n:'Satellit',p:'',ic:'<svg viewBox="0 0 60 38" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="38" fill="#3d4a2c"/><path d="M0 0h25l-6 15H0z" fill="#57663a"/><path d="M25 0h35v10l-38 7z" fill="#6f6a44"/><path d="M0 15h19l3 2-4 9H0z" fill="#4a5a30"/><path d="M22 17l38-7v12L30 26z" fill="#7d7a4f"/><path d="M42 0h10l-4 11-9 2z" fill="#8a8558"/><path d="M0 31C14 25 25 35 39 29S55 22 60 24" fill="none" stroke="#1d3a4c" stroke-width="5"/><path d="M0 31C14 25 25 35 39 29S55 22 60 24" fill="none" stroke="#2c5469" stroke-width="2"/><g fill="#2c3a20"><circle cx="20" cy="9" r="1.5"/><circle cx="23" cy="7.5" r="1.2"/><circle cx="55" cy="6" r="1.6"/><circle cx="14" cy="21" r="1.3"/></g><g fill="#2c3a20"><circle cx="8" cy="7" r="2"/><circle cx="12" cy="9" r="1.6"/><circle cx="50" cy="17" r="1.8"/><circle cx="33" cy="12" r="1.4"/></g></svg>',l:()=>L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Satellit © Esri, Maxar, Earthstar Geographics',className:'base'}),sat:true},
+ topo:{n:'Gelände',p:'',ic:'<svg viewBox="0 0 60 38" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="38" fill="#efe8cf"/><path d="M0 30C10 26 18 34 30 33S48 28 60 31V38H0z" fill="#cfe0b6"/><path d="M0 4c8 3 14-2 22 1" fill="none" stroke="#9cc1d6" stroke-width="1.6"/><g fill="none" stroke="#b38a5e" stroke-width=".9"><ellipse cx="40" cy="14" rx="19" ry="11.5"/><ellipse cx="40" cy="14" rx="14" ry="8.3"/><ellipse cx="40.5" cy="13.5" rx="9" ry="5.4"/><ellipse cx="41" cy="13" rx="4.2" ry="2.6"/><ellipse cx="11" cy="25" rx="9" ry="6"/><ellipse cx="11" cy="25" rx="5" ry="3.3"/></g><path d="M41 10.2l2.2 3.6h-4.4z" fill="#7b5a36"/></svg>',l:()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap (CC-BY-SA), © OpenStreetMap-Mitwirkende',className:'base'})}};
 let style=store.get('nordwaerts-style','osm');if(!STY[style])style='osm';
 let base=null,tileErr=0;
 const satLbl=L.layerGroup([L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,opacity:.8}),L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18})]);
@@ -1280,7 +1349,7 @@ function setStyle(k){style=k;store.set('nordwaerts-style',k);if(base)base.remove
   map.getContainer().classList.toggle('st-gray',!!STY[k].gray);
   base.on('tileerror',()=>{if(++tileErr===8)toast('Kartenbilder laden nicht. Prüfe die Internetverbindung oder wähle einen anderen Kartenstil.')});
   if(STY[k].sat&&$('tLbl').checked)satLbl.addTo(map);else satLbl.remove();
-  $('sty').innerHTML=Object.entries(STY).map(([key,v])=>'<button class="'+(key===k?'on':'')+'" data-sty="'+key+'" aria-pressed="'+(key===k)+'"><span style="--p:'+v.p+'"></span>'+v.n+'</button>').join('');
+  $('sty').innerHTML=Object.entries(STY).map(([key,v])=>'<button class="'+(key===k?'on':'')+'" data-sty="'+key+'" aria-pressed="'+(key===k)+'"><span class="stv">'+v.ic+'</span>'+v.n+'</button>').join('');
   $('tLbl').parentElement.style.display=STY[k].sat?'':'none'}
 $('sty').onclick=e=>{const b=e.target.closest('[data-sty]');if(b)setStyle(b.dataset.sty)};
 $('tLbl').onchange=()=>setStyle(style);
@@ -1709,7 +1778,7 @@ function renderPack(){const items=P.pack,c=chk(),mine=items.filter(forMe),done=m
   const rest=items.filter(k=>!k.prio),cnt=f=>rest.filter(f).length,unc=rest.filter(k=>!k.cat).length;
   const cats=PCATS.filter(cat=>rest.some(k=>k.cat===cat));
   const opn=items.filter(isOpen);if(pFilter==='who'&&!opn.length)pFilter='all';if(!['all','open','mine','unc','who'].includes(pFilter)&&!cats.includes(pFilter))pFilter='all';
-  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span>'+(pFilter==='who'?'<button class="no" data-pf="all">Alle zeigen</button>':'<button class="no" data-pf="who">Zeigen</button>')+'</div>':'';
+  $('pOpenHint').innerHTML=opn.length?'<div class="ohint" role="status"><span class="ic">'+OPENSVG+'</span><b>'+(opn.length===1?'1 Sache ist':opn.length+' Sachen sind')+' noch nicht verteilt</b><span class="names">'+opn.slice(0,4).map(k=>esc(k.text)+(k.qty>1&&leftOf(k)<k.qty?' ('+leftOf(k)+' von '+k.qty+' offen)':k.qty>1?' ('+k.qty+'×)':'')).join(' · ')+(opn.length>4?' · …':'')+'</span>'+(pFilter==='who'?'<button type="button" class="ohb alt" data-pf="all">Alle zeigen</button>':'<button type="button" class="ohb" data-pf="who">Zeigen<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>')+'</div>':'';
   const fOld=$('pFil').dataset.f;$('pFil').innerHTML='<span class="fglide" aria-hidden="true"></span>'+[['all','Alle',cnt(()=>1)],['open','Noch offen',cnt(k=>forMe(k)&&!c[k.id])],['mine','Bringe ich mit',cnt(k=>k.whos.includes(me))],...(opn.length?[['who','Noch nicht verteilt',opn.length]]:[]),...(unc?[['unc','Ohne Kategorie',unc]]:[]),...cats.map(cat=>[cat,cat,cnt(k=>k.cat===cat)])].map(([k,n,v])=>'<button type="button" data-pf="'+esc(k)+'" class="'+(pFilter===k?'on':'')+(PCATS.includes(k)?' pc':'')+'" aria-pressed="'+(pFilter===k)+'"'+(PCATS.includes(k)?' style="--c:'+PCI[k][0]+'"':'')+'>'+(PCATS.includes(k)?'<i></i>':'')+esc(n)+'<small>'+v+'</small></button>').join('');$('pFil').dataset.f=pFilter;fGlide(fOld!==pFilter);if(fOld&&fOld!==pFilter){PSHUT.clear();$('pList').classList.remove('pfade');void $('pList').offsetWidth;$('pList').classList.add('pfade')}
   const pass=k=>pFilter==='all'||(pFilter==='who'?isOpen(k):pFilter==='open'?forMe(k)&&!c[k.id]:pFilter==='mine'?k.whos.includes(me):pFilter==='unc'?!k.cat:k.cat===pFilter);
   let h='';for(const cat of['',...PCATS]){const it=rest.filter(k=>k.cat===cat&&pass(k));if(!it.length)continue;const col=cat?PCI[cat][0]:'#c4371f';
@@ -1929,11 +1998,12 @@ document.addEventListener('click',e=>{const g=e.target.closest('.mitb [data-go]'
 /* Abstimmungen */
 const pClosed=q=>q.closed||(q.until&&todayISO()>q.until);
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const POLLIC='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function pollCard(q){const vs=votesOf('poll:'+q.id),tot=vs.length,m=myVote('poll:'+q.id),cl=pClosed(q),cnt=q.opts.map((_,i)=>vs.filter(v=>v.v===i).length),mx=Math.max(0,...cnt);
-  return'<div class="poll"><div class="pq">'+esc(q.q)+'</div><div class="meta">'+(cl?'Beendet':'Läuft'+(q.until?' bis '+esc(dL(q.until)):''))+' · '+tot+(tot===1?' Stimme':' Stimmen')+(cl||m!==null?'':' · tippe auf deine Wahl')+'</div>'+
-   q.opts.map((o,i)=>{const pc=tot?Math.round(cnt[i]/tot*100):0;return'<button type="button" class="popt'+(m===i?' mine':'')+(cl&&cnt[i]===mx&&mx>0?' win':'')+'" data-pv="'+esc(q.id)+'" data-pi="'+i+'"'+(cl?' disabled':'')+' aria-pressed="'+(m===i)+'"><span class="bar" style="width:'+pc+'%"></span><span class="pl">'+(m===i?'✓ ':'')+esc(o)+'</span><span class="pc">'+cnt[i]+' · '+pc+' %</span></button>'}).join('')+
-   (tot?'<details><summary>Wer hat was gewählt?</summary>'+q.opts.map((o,i)=>cnt[i]?'<div class="who"><b>'+esc(o)+':</b> '+vs.filter(v=>v.v===i).map(v=>esc(v.who||'?')).join(', ')+'</div>':'').join('')+'</details>':'')+
-   (HOST?'<div class="tools"><button type="button" data-pclose="'+esc(q.id)+'">'+(q.closed?'Wieder öffnen':'Beenden')+'</button><button type="button" class="del" data-pdel2="'+esc(q.id)+'">Löschen</button></div>':'')+'</div>'}
+  const who=i=>vs.filter(v=>v.v===i).map(v=>v.who||'?'),avs=i=>{const w=who(i);return w.length?'<span class="pav" title="'+esc(w.join(', '))+'">'+w.slice(0,3).map(n=>avHtml(avOf(n),n,20)).join('')+(w.length>3?'<i>+'+(w.length-3)+'</i>':'')+'</span>':''};
+  return'<article class="poll'+(cl?' closed':'')+(m===null&&!cl?' todo':'')+'"><header class="phd"><span class="pico">'+POLLIC+'</span><div class="ptx"><div class="pq">'+esc(q.q)+'</div><div class="pmeta"><span class="pst'+(cl?' end':'')+'">'+(cl?'Beendet':'Läuft'+(q.until?' bis '+esc(dL(q.until)):''))+'</span><span>'+tot+(tot===1?' Stimme':' Stimmen')+'</span>'+(m===null&&!cl?'<span class="pnudge">Deine Stimme fehlt</span>':'')+'</div></div></header>'+
+   '<div class="popts">'+q.opts.map((o,i)=>{const pc=tot?Math.round(cnt[i]/tot*100):0,win=cl&&cnt[i]===mx&&mx>0;return'<button type="button" class="popt'+(m===i?' mine':'')+(win?' win':'')+'" data-pv="'+esc(q.id)+'" data-pi="'+i+'"'+(cl?' disabled':'')+' aria-pressed="'+(m===i)+'" style="--pc:'+pc+'%"><span class="bar"></span><span class="prad" aria-hidden="true"></span><span class="pl">'+esc(o)+(win?' <b class="pwin">Gewonnen</b>':'')+'</span>'+avs(i)+'<span class="pc">'+pc+' %</span></button>'}).join('')+'</div>'+
+   (HOST?'<footer class="tools"><button type="button" data-pclose="'+esc(q.id)+'">'+(q.closed?'Wieder öffnen':'Beenden')+'</button><button type="button" class="del" data-pdel2="'+esc(q.id)+'">Löschen</button></footer>':'')+'</article>'}
 function renderPolls(){const b=$('pollBox');if(!P){b.innerHTML='';return}const Q=(P.polls||[]).slice().sort((a,b)=>b.at-a.at),op=Q.filter(q=>!pClosed(q)),cl=Q.filter(pClosed);
   if(!Q.length&&!HOST){b.innerHTML='';return}
   b.innerHTML='<div class="sec"><h2>Abstimmungen'+(op.length?'<span class="count">'+op.length+'</span>':'')+'</h2>'+(HOST?'<button class="ib" data-pnew>+ Neue</button>':'')+'</div><div class="polls">'+op.map(pollCard).join('')+
