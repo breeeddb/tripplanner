@@ -87,6 +87,7 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           payer, fw[] (für wen), sh{} (einzelne Anteile), cat, ti, day.
                           Die Crew ändert eigene Ausgaben durch Löschen + Neuanlegen
                           (mehr erlauben die Regeln nicht).
+                          pl{n, lat, lng, id}: Ort auf der Karte; id nur bei Punkten im Trip.
                           ph[]: Fotos dazu. Jedes Foto ist ein eigenes Dokument
                           { t:'#img', d:Bild als Text, höchstens ca. 400 KB }. Fotos werden beim
                           Laden des Trips ausgelassen (where t != '#img') und erst beim Ansehen geholt.
