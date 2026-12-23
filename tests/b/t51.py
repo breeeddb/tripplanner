@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     X=lambda p,c:p.evaluate('c=>X(c)',c)
     h=seite(1366,900,False,'light','2027-04-10T10:00:00+02:00',True);h.click('[data-upload]');h.wait_for_timeout(700);h.locator('.trip').first.click();h.wait_for_timeout(700)
     ok('ohne Zeitraum keine Heute-Karte',not h.is_visible('#nowBx'));X(h,SET);h.wait_for_timeout(2500)
-    t=h.inner_text('#nowBx').replace('\n',' ');ok('Countdown','82' in t and 'Bald geht' in t,t)
+    t=h.inner_text('#nowBx').replace('\n',' ');ok('Countdown','82' in t and 'Langsam wird’s konkret' in t,t);W=X(h,'[400,366,365,233,181,180,91,90,31,30,15,14,8,7,4,3,2,1].map(cdSay)');ok('Spruch passt zur Zeit bis zum Start',W[0]==W[1]!=W[2]==W[3]==W[4]!=W[5]==W[6]!=W[7]==W[8]!=W[9]==W[10]!=W[11]==W[12]!=W[13]==W[14]=='Bald geht’s los'!=W[15]==W[16]!=W[17]=='Morgen geht’s los' and W[3]=='Noch Zeit zum Planen',W)
     ok('typisches Wetter am Halt','14° / 8°' in h.inner_text('#tl'),h.locator('.wxc').all_inner_texts());ok('Wetter wird gemerkt',len(WXN)>0);n=len(WXN);X(h,'render()');h.wait_for_timeout(600);ok('kein erneuter Abruf',len(WXN)==n,n)
     t=h.inner_text('#bkBx').replace('\n',' ');ok('Buchungen: Übersicht','0 von 7 gebucht' in t and '7 ohne Angabe' in t,t)
     h.click('[data-bklist]');h.wait_for_timeout(200);ok('Liste vollständig',h.locator('#blList li').count()==7,h.locator('#blList b').all_inner_texts())

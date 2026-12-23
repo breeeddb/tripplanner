@@ -67,7 +67,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t52 | Termin finden, Trip als Vorlage, Trip ohne Termin |
 | b/t53 | Reiter: Zahlen verdecken weder Symbole noch Namen, auf allen Breiten |
 | b/t54 | Fotos zu Ausgaben: verkleinern, speichern, ansehen, Rechte, löschen, Sicherung |
-| b/t55 | „Bezahlt“: Rückfrage, dort gedrückt halten, Zurücklaufen, Rückfragen im Stil der Seite |
+| b/t55 | „Bezahlt“ und „Löschen“ in der Kasse: Rückfrage, dort gedrückt halten, Zurücklaufen, Rückfragen im Stil der Seite |
 | b/t56 | Fenster auf dem Handy: Hintergrund scrollt nicht mit; Reisekasse pro Trip an/aus |
 | b/t57 | Ausgaben mit Punkten auf der Karte verknüpfen, Betrag pro Person |
 | b/t58 | Feld bei mehreren Halten an einer Stelle: Inhalt, Lesbarkeit hell/dunkel, lange Listen, kein Kartenknopf darüber |
