@@ -859,7 +859,7 @@ button.bks{cursor:pointer}.bkl{display:flex;flex-wrap:wrap;align-items:center;ga
 .kst{display:flex;align-items:center;gap:10px;padding:11px 12px}.kst+.kst{border-top:1px solid var(--line)}.kst .tx{flex:1;min-width:0;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}.kst .tx b{font-weight:700}.kst .am{font-weight:800;font-size:16px;white-space:nowrap}.kst .ok{background:#1f7a4f;flex:none}
 .kpl{display:flex;align-items:center;gap:10px;padding:8px 12px}.kpl+.kpl{border-top:1px solid var(--line)}.kpl .tx{flex:1;min-width:0}.kpl .tx b{font-size:14.5px}.kpl .tx small{display:block;font-size:12.5px;color:var(--mute)}.kpl .am{font-weight:700;white-space:nowrap}.kpl .am.p{color:var(--okfg)}.kpl .am.neg{color:var(--acct)}
 .kday{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}
-.kex{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 12px;border:0;background:none;color:var(--ink);font:inherit;text-align:left}button.kex{cursor:pointer}.kex+.kex{border-top:1px solid var(--line)}.kex .tx{flex:1;min-width:0}.kex .tx b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.kex .tx small{display:block;margin-top:1px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}.kex .am{text-align:right;font-weight:700;white-space:nowrap}.kex .am small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
+.kex{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:9px 12px;border:0;background:none;color:var(--ink);font:inherit;text-align:left}.kex+.kex{border-top:1px solid var(--line)}.kex .tx{flex:1;min-width:0}.kex .tx b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.kex .tx small{display:block;margin-top:1px;font-size:13px;color:var(--mute);overflow-wrap:anywhere}.kex .am{text-align:right;font-weight:700;white-space:nowrap}.kex .am small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
 .kmix{display:flex;height:9px;border-radius:5px;overflow:hidden;gap:2px;margin:2px 0 8px}.kmix i{background:var(--c)}.kml{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}.kml span{display:inline-flex;align-items:center;gap:6px}.kml i{width:9px;height:9px;border-radius:50%;background:var(--c)}.kml b{color:var(--ink)}
 .kamt{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px}.box .kamt input{font-size:22px;font-weight:700;min-height:52px}.box .kamt select{min-height:52px;font-weight:700}
 .krate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;color:var(--mute)}.box .krate input{width:104px;min-height:40px}.krate b{color:var(--ink)}
@@ -881,8 +881,8 @@ button.bks{cursor:pointer}.bkl{display:flex;flex-wrap:wrap;align-items:center;ga
 .sech{display:flex;gap:6px;align-items:center}.sech .ib{border-radius:17px;padding:0 12px;font-weight:600}
 .trip .cdn{display:inline-block;margin-top:5px;padding:1px 9px;border-radius:9px;background:color-mix(in srgb,var(--c) 17%,transparent);font-size:12.5px;font-weight:700}
 #bkDlg,#wxDlg{z-index:3001}#fdDlg{z-index:3001}
-@media(hover:hover){.kex:is(button):hover,.blist button.blr:hover,.blist a.blr:hover,.bkc:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.nwh .nav button:not(:disabled):hover{background:#ffffff2e}}
-.kex:focus-visible,.blr:focus-visible,.bkc:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}.fgrid .d:focus-visible,.seg4 button:focus-visible,.kcats button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(hover:hover){.blist button.blr:hover,.blist a.blr:hover,.bkc:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.nwh .nav button:not(:disabled):hover{background:#ffffff2e}}
+.blr:focus-visible,.bkc:focus-visible{outline:2px solid var(--acc);outline-offset:-3px}.fgrid .d:focus-visible,.seg4 button:focus-visible,.kcats button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 /* Reiter: Symbol über dem Namen, damit nichts abgeschnitten wird */
 .nbx{margin-top:14px}#bkBx .nbx{margin-top:0}.fwin .pp2>span{display:inline-flex}.fmon .ib{border-radius:17px;padding:0 12px}
 #kaDlg .lbl,#fdDlg .lbl{font-size:14px;font-weight:600;margin-bottom:-6px}
@@ -939,7 +939,7 @@ html:has(.dlg.show){overflow:hidden}.dlg,.dlg .box{overscroll-behavior:contain}
 .pinic{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.kplc .pinic{width:24px;height:24px;color:light-dark(#0f766e,#7fd4cb)}
 .kplc button{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink)}
 .kplb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:1.5px dashed color-mix(in srgb,var(--ink) 32%,var(--line));border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700}
-.kxr{flex-wrap:wrap}.kxr .kex{flex:1 1 0}.kxp{display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 72px);min-height:36px;margin:-6px 12px 9px 60px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:light-dark(#0f766e,#7fd4cb);font:inherit;font-size:13px;font-weight:700}.kxp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kxp .pinic{width:17px;height:17px}.kxr::after{content:none}.kxbr{flex-basis:100%;height:0}
+.kxr{flex-wrap:wrap}.kxr .kex{flex:1 1 0}.kxp{display:inline-flex;align-items:center;gap:5px;min-width:0;min-height:36px;padding:0 12px 0 8px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:light-dark(#0f766e,#7fd4cb);font:inherit;font-size:13px;font-weight:700}.kxp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kxp .pinic{width:17px;height:17px}.kxf{display:flex;align-items:center;gap:8px;flex:0 0 100%;min-width:0;padding:0 12px 10px 58px;margin-top:-3px}.kxe{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:36px;margin-left:auto;padding:0 13px 0 10px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700}.kxe svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.xpop .kxe{padding:0;width:38px;justify-content:center;margin-left:0}.xpop .kxe span{display:none}.xpop .xr span{flex:1;min-width:0;overflow-wrap:anywhere}.kxe:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #plDlg{z-index:3120}#plDlg .box{display:flex;flex-direction:column;overflow:hidden;height:min(620px,92dvh)}#plDlg .box>*{flex:none}#plList{flex:1 1 auto!important;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:0 6px}
 #plList h3{margin:12px 0 5px;font:inherit;font-size:13px;font-weight:700;color:var(--mute)}#plList h3:first-child{margin-top:0}
 #plList .lic{width:34px;height:34px;border-radius:11px}
@@ -947,7 +947,7 @@ html:has(.dlg.show){overflow:hidden}.dlg,.dlg .box{overscroll-behavior:contain}
 .sxp{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0 8px}.sxb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 16px 0 12px;border:0;border-radius:21px;background:#0f766e;color:#fff;font:inherit;font-size:14.5px;font-weight:700}.shs{float:right;font-size:14px;color:var(--ink)}
 .xpm{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0f766e;border:2.5px solid #fff;box-shadow:0 2px 7px #0006;color:#fff}.xpm svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .xpop{display:grid;gap:4px;min-width:200px}.xpop .xr{display:flex;justify-content:space-between;gap:14px;width:100%;min-height:38px;align-items:center;padding:0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;text-align:left}.xpop .xr b{white-space:nowrap}.pp .kap,.kap{display:block;width:100%;margin-top:7px;min-height:40px;padding:0 14px;border:0;border-radius:20px;background:#0f766e;color:#fff;font:inherit;font-weight:700}
-@media(hover:hover){.kplb:hover,.kxp:hover,.kplc button:hover{background:color-mix(in srgb,var(--ink) 7%,var(--card))}}
+@media(hover:hover){.kplb:hover,.kxp:hover,.kxe:hover,.kplc button:hover{background:color-mix(in srgb,var(--ink) 7%,var(--card))}}
 @media(prefers-reduced-motion:reduce){#cfH.nudge{animation:none}}
 /* Felder auf der Karte: gleiche Farben und Rundungen wie der Rest, auch im dunklen Design */
 .leaflet-popup-content-wrapper{border-radius:18px;padding:0;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 34px #0003,0 2px 8px #0002}
@@ -1628,7 +1628,10 @@ $('mtog').onclick=()=>{const m=$('mast'),els=[...m.querySelectorAll('.clp')];m.c
   MINI=!MINI;store.set('nordwaerts-mini',MINI?1:0);render();
   clearTimeout(m._t);m._t=setTimeout(()=>{m.classList.remove('anim');els.forEach(e=>e.style.removeProperty('--mh'));map.invalidateSize()},560);setTimeout(()=>map.invalidateSize(),60);setTimeout(()=>map.invalidateSize(),300)};
 const firstTab=id=>!HOST&&!SEEN[id]?'info':'route';
-let view=P?'trip':'trips',tab=P?firstTab(P.id):'route';
+/* Beim Neuladen auf der Seite bleiben, auf der man war: Übersicht oder Trip. Ein Einladungs-Link öffnet weiterhin seinen Trip */
+const viewKeep=v=>{try{sessionStorage.setItem('nordwaerts-view',v)}catch(e){}};
+const HOMEKEEP=(()=>{try{const n=performance.getEntriesByType('navigation')[0];return!!n&&n.type==='reload'&&sessionStorage.getItem('nordwaerts-view')==='trips'}catch(e){return false}})();
+let view=P&&!HOMEKEEP?'trip':'trips',tab=P?firstTab(P.id):'route';
 const NAMES=store.get('nordwaerts-names',{});
 const myName=()=>HOST?(OWNER?(P&&P.host||HOSTNAME):coName(P,AUTHMAIL)):ASHOST?(P&&P.host||HOSTNAME):(P&&NAMES[P.id])||store.get('nordwaerts-name','');
 let me=myName();
@@ -1666,10 +1669,10 @@ const byId=id=>P&&P.stops.find(s=>s.id===id);
 const inTrip=d=>!P||!P.start||!P.end||!d||(d>=P.start&&d<=P.end);
 const tripDays=t=>t.start&&t.end?dDiff(t.start,t.end)+1:0;
 const tcol=t=>TCOL[Math.max(0,T.trips.indexOf(t))%TCOL.length];
-function openTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;if(P&&P!==t&&view==='trip')lvTouch(P);P=t;T.cur=id;view='trip';sel=null;fitted=false;rebase();tab=firstTab(id);
+function openTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;if(P&&P!==t&&view==='trip')lvTouch(P);P=t;T.cur=id;view='trip';viewKeep('trip');sel=null;fitted=false;rebase();tab=firstTab(id);
   F=FILT[id]&&okD(FILT[id][0])?FILT[id]:null;me=myName();persist();render();
   if(!HOST&&(!me||(P.crew.length&&!P.crew.includes(me))))askName()}
-function showTrips(){if(P&&view==='trip')lvTouch(P);view='trips';sel=null;fitted=false;render()}
+function showTrips(){if(P&&view==='trip')lvTouch(P);view='trips';viewKeep('trips');sel=null;fitted=false;render()}
 if(P)F=FILT[P.id]&&okD(FILT[P.id][0])?FILT[P.id]:null;
 
 /* ---------- Karte und Stile ---------- */
@@ -2941,7 +2944,7 @@ function upMeta(id,x){const m=cleanTrip({...x,id});if(HOST&&!OWNER&&!coValid(m,A
   if(!t){t=m;T.trips.push(t)}else Object.assign(t,{title:m.title,start:m.start,end:m.end,host:m.host,crew:m.crew,ren:m.ren,cohosts:m.cohosts,coNames:m.coNames,budgetOn:m.budgetOn,splitOn:m.splitOn,mealsOn:m.mealsOn,cookOn:m.cookOn,find:m.find,kasseOn:m.kasseOn});
   renFollow(t);SYN.set('trips/'+id,JSON.stringify(metaDoc(t)));if(HOST&&OWNER&&!t.host){t.host=HOSTNAME;setTimeout(()=>syncTrip(t),0)}subTrip(t)}
 function dropTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;(SUBS.get(id)||[]).forEach(f=>f());SUBS.delete(id);for(const k of[...SYN.keys()])if(k==='trips/'+id||k.startsWith('trips/'+id+'/'))SYN.delete(k);T.trips=T.trips.filter(x=>x!==t);if(P===t){P=null;view='trips'}soon()}
-function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||store.get('nordwaerts-cur',null);if(want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}}
+function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||store.get('nordwaerts-cur',null);if(!HOMEKEEP&&want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}}
 function startSync(){if(synced)return;synced=true;setStatus('');
   if(ACCESS==='all'){
     FB.db.collection('trips').onSnapshot(snap=>{const seen=new Set();
@@ -3138,7 +3141,7 @@ $('bkBox').addEventListener('change',async e=>{if(e.target.id!=='bkLoad'||!OWNER
   for(const x of miss){const t=cleanTrip(x);t.host=t.host||HOSTNAME;T.trips.push(t);if(FB){syncTrip(t);const L3=o.imgs&&Array.isArray(o.imgs[t.id])?o.imgs[t.id]:[];for(const x of L3.slice(0,2000))if(x&&/^[\w-]{1,40}$/.test(x.id)&&phOk(x.d))phRef(t.id,x.id).set({t:'#img',d:x.d,who:String(x.who||'').slice(0,30),at:+x.at||0,byUid:String(x.byUid||'').slice(0,64)}).catch(()=>{})}}persist();render();toast(miss.length===1?'1 Trip wiederhergestellt':miss.length+' Trips wiederhergestellt')});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input.sw')){t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');clearTimeout(t._sq);t._sq=setTimeout(()=>t.classList.remove('sq'),460)}},true);
 /* Aktualisieren: neue Programmversion holen, fehlgeschlagene Strecken erneut versuchen, Seite neu laden (Daten bleiben erhalten) */
-document.addEventListener('click',async e=>{const b=e.target.closest('#rfBtn');if(!b||b.classList.contains('busy'))return;b.classList.add('busy');b.querySelector('span').textContent='Wird aktualisiert …';
+document.addEventListener('click',async e=>{const b=e.target.closest('#rfBtn');if(!b||b.classList.contains('busy'))return;viewKeep('trips');b.classList.add('busy');b.querySelector('span').textContent='Wird aktualisiert …';
   try{for(const k in RC)if(RC[k]&&RC[k].fail)delete RC[k];store.set('nordwaerts-routes',RC)}catch(err){}
   try{if(FB&&FB.db&&FB.db.waitForPendingWrites)await Promise.race([FB.db.waitForPendingWrites(),new Promise(r=>setTimeout(r,3000))])}catch(err){}
   try{const reg='serviceWorker'in navigator&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update();const w=reg.waiting||reg.installing;if(w&&navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());w.postMessage('skipWaiting');setTimeout(()=>location.reload(),2500);return}}}catch(err){}
@@ -3171,6 +3174,9 @@ const kOn=t=>!!t&&t.kasseOn!==false;
 const expsOf=t=>(t.comments||[]).filter(c=>c.t==='#exp');
 const eur=c=>fmtP(c/100,'EUR'),kC=c=>Math.round(c.amt/c.rate*100);
 const kMine=c=>HOST||(c.byUid&&FB?c.byUid===UID():c.who===me);
+/* Bearbeiten nur über den eigenen Knopf: der Host bei allen Einträgen, die Crew nur bei selbst eingetragenen (die Datenbank-Regeln verlangen dasselbe) */
+const PENI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/></svg>',BINI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const kEd=(c,at)=>{if(!kMine(c))return'';const p=c.k==='pay',n=p?c.payer+' an '+c.fw[0]:c.ti||KCAT[c.cat][0];return'<button type="button" class="kxe" '+at+'="'+esc(c.id)+'" aria-label="'+(p?'Zahlung ':'')+'„'+esc(n)+'“ '+(p?'löschen':'bearbeiten')+'">'+(p?BINI+'<span>Löschen</span>':PENI+'<span>Bearbeiten</span>')+'</button>'};
 /* Centgenaue Aufteilung: Restcents reihum, damit niemand immer den Cent mehr zahlt */
 function kShares(c){const E=kC(c),own=Object.keys(c.sh).length>0,w=c.fw.map(n=>own?c.sh[n]||0:1),W=w.reduce((a,b)=>a+b,0)||1,h=[...c.id].reduce((a,x)=>a+x.charCodeAt(0),0)%c.fw.length;let left=E;
   const r=c.fw.map((n,i)=>{const e=E*w[i]/W,f=Math.floor(e+1e-9);left-=f;return{n,f,d:Math.round((e-f)*1e6),o:(i+h)%c.fw.length}});
@@ -3193,8 +3199,8 @@ function renderKasse(){if(!P)return;if(HB&&HB.ok)return;const X=expsOf(P).sort((
     h+='<div class="sec"><h2>Stand pro Person</h2></div><div class="nbx">'+[...B].sort((a,b)=>b[1]-a[1]).map(([n,v])=>{const sp=ex.filter(c=>c.payer===n).reduce((a,c)=>a+kC(c),0);return'<div class="kpl">'+avHtml(avOf(n),n,32)+'<span class="tx"><b>'+esc(n)+(n===me?' (du)':'')+'</b><small>hat '+eur(sp)+' bezahlt</small></span><span class="am '+(v>0?'p':v<0?'neg':'')+'">'+(v>0?'+':v<0?'−':'')+eur(Math.abs(v))+'</span></div>'}).join('')+'</div>';
     h+='<div class="sec"><h2>Ausgaben</h2></div>';let d0=null;
     X.forEach((c,i)=>{const ph=FB&&c.ph?c.ph.length:0;if(c.day!==d0){h+=(i?'</div>':'')+'<div class="kday">'+(c.day?dL(c.day):'Ohne Datum')+'</div><div class="nbx">';d0=c.day}
-      const ed=kMine(c),all=people().every(n=>c.fw.includes(n)),K=KCAT[c.cat],tag=ed?'button type="button" data-ked="'+esc(c.id)+'"':'div';
-      h+='<div class="kxr"><'+tag+' class="kex">'+(c.k==='pay'?lic(BKS.ok[2],'#1f7a4f'):lic(K[2],K[1]))+'<span class="tx"><b>'+(c.k==='pay'?esc(c.payer)+' an '+esc(c.fw[0]):esc(c.ti||K[0]))+'</b><small>'+(c.k==='pay'?'Ausgleich bezahlt':esc(c.payer===me?'Du hast':c.payer+' hat')+' bezahlt · für '+(all?'alle':esc(c.fw.map(n=>n===me?'dich':n).join(', ')))+(Object.keys(c.sh).length?' (einzeln aufgeteilt)':''))+'</small></span><span class="am">'+eur(kC(c))+(c.cur!=='EUR'?'<small>'+fmtP(c.amt,c.cur)+'</small>':'')+'</span></'+(ed?'button':'div')+'>'+(ph?'<button type="button" class="kph" data-kph="'+esc(c.id)+'" aria-label="'+(ph===1?'Foto':ph+' Fotos')+' ansehen">'+PHIC+(ph>1?ph:'')+'</button>':'')+(c.pl?'<span class="kxbr"></span><button type="button" class="kxp" data-kpl="'+esc(c.id)+'" title="Auf der Karte zeigen">'+PINI+'<span>'+esc(plOf(c).n)+'</span></button>':'')+'</div>'});h+='</div>'}
+      const ed=kEd(c,'data-ked'),all=people().every(n=>c.fw.includes(n)),K=KCAT[c.cat];
+      h+='<div class="kxr"><div class="kex">'+(c.k==='pay'?lic(BKS.ok[2],'#1f7a4f'):lic(K[2],K[1]))+'<span class="tx"><b>'+(c.k==='pay'?esc(c.payer)+' an '+esc(c.fw[0]):esc(c.ti||K[0]))+'</b><small>'+(c.k==='pay'?'Ausgleich bezahlt':esc(c.payer===me?'Du hast':c.payer+' hat')+' bezahlt · für '+(all?'alle':esc(c.fw.map(n=>n===me?'dich':n).join(', ')))+(Object.keys(c.sh).length?' (einzeln aufgeteilt)':''))+'</small></span><span class="am">'+eur(kC(c))+(c.cur!=='EUR'?'<small>'+fmtP(c.amt,c.cur)+'</small>':'')+'</span></div>'+(ph?'<button type="button" class="kph" data-kph="'+esc(c.id)+'" aria-label="'+(ph===1?'Foto':ph+' Fotos')+' ansehen">'+PHIC+(ph>1?ph:'')+'</button>':'')+(c.pl||ed?'<div class="kxf">'+(c.pl?'<button type="button" class="kxp" data-kpl="'+esc(c.id)+'" title="Auf der Karte zeigen">'+PINI+'<span>'+esc(plOf(c).n)+'</span></button>':'')+ed+'</div>':'')+'</div>'});h+='</div>'}
   $('vKasse').innerHTML=h}
 $('vKasse').onclick=async e=>{const b=e.target.closest('button');if(!b||!P)return;const d=b.dataset;if(!me&&!HOST&&!d.kph&&!d.kpl){askName();return}if(d.kpl){const c=P.comments.find(x=>x.id===d.kpl);if(c)plGo(c);return}
   if(d.kph){const c=P.comments.find(x=>x.id===d.kph);if(c&&c.ph)phOpen(c.ph.map(id=>({id})),0,c.ti||KCAT[c.cat][0]);return}if(d.knew!==undefined)openKa(null);else if(d.ked){const c=P.comments.find(x=>x.id===d.ked);if(!c||!kMine(c))return;if(c.k==='pay')askBox({t:'Zahlung wieder löschen?',v:payPic(c.payer,c.fw[0],kC(c)),p:'Der Betrag ist danach wieder offen.',ok:'Löschen',bad:1},()=>{kDrop(c);save();toast('Zahlung gelöscht')});else openKa(c)}
@@ -3265,7 +3271,7 @@ const R2CAT={museum:'spass',sight:'spass',hike:'spass',beach:'spass',food:'essen
 /* Neue Ausgabe von der Karte aus: Ort, Titel, Kategorie, Währung und – falls eingetragen – der Preis pro Person sind schon ausgefüllt */
 function kaFrom(pl,role){if(!me){askName();return}const s=pl.id&&byId(pl.id),first=s&&!expsOf(P).some(c=>c.pl&&c.pl.id===s.id),pr=first&&s.needp,cc=s&&CC2CUR[ccOf(s)];openKa(null,{pl:cleanPl(pl),ti:pl.n,cat:R2CAT[role]||'sonst',...(pr?{amt:s.needp,cur:s.npcur,per:true}:cc?{cur:cc}:{})})}
 const kaStop=s=>kaFrom({id:s.id,n:s.name,lat:s.lat,lng:s.lng},s.role);
-const xRow=c=>{const K=KCAT[c.cat],ed=kMine(c),all=people().every(n=>c.fw.includes(n)),t=ed?'button':'div';return'<div class="kxr"><'+t+(ed?' type="button" data-xed="'+esc(c.id)+'"':'')+' class="kex">'+lic(K[2],K[1])+'<span class="tx"><b>'+esc(c.ti||K[0])+'</b><small>'+esc(c.payer===me?'Du hast':c.payer+' hat')+' bezahlt · für '+(all?'alle':esc(c.fw.map(n=>n===me?'dich':n).join(', ')))+'</small></span><span class="am">'+eur(kC(c))+(c.cur!=='EUR'?'<small>'+fmtP(c.amt,c.cur)+'</small>':'')+'</span></'+t+'></div>'};
+const xRow=c=>{const K=KCAT[c.cat],ed=kEd(c,'data-xed'),all=people().every(n=>c.fw.includes(n));return'<div class="kxr"><div class="kex">'+lic(K[2],K[1])+'<span class="tx"><b>'+esc(c.ti||K[0])+'</b><small>'+esc(c.payer===me?'Du hast':c.payer+' hat')+' bezahlt · für '+(all?'alle':esc(c.fw.map(n=>n===me?'dich':n).join(', ')))+'</small></span><span class="am">'+eur(kC(c))+(c.cur!=='EUR'?'<small>'+fmtP(c.amt,c.cur)+'</small>':'')+'</span></div>'+(ed?'<div class="kxf">'+ed+'</div>':'')+'</div>'};
 function xpSheet(it){if(!kOn(P))return'';const X=expsOf(P).filter(c=>c.pl&&c.pl.id===it.id).sort((a,b)=>b.at-a.at);return'<h4>Ausgaben'+(X.length?'<span class="shs">'+eur(X.reduce((a,c)=>a+kC(c),0))+'</span>':'')+'</h4>'+(X.length?'<div class="sxp">'+X.map(xRow).join('')+'</div>':'')+'<button type="button" class="sxb" data-xnew><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Ausgabe eintragen</button>'}
 const xEdit=id=>{const c=P&&P.comments.find(x=>x.id===id);if(c&&kMine(c))openKa(c)};
 $('sheet').addEventListener('click',e=>{const b=e.target.closest('[data-xnew],[data-xed]');if(!b||!sel||!P)return;if(b.dataset.xed)xEdit(b.dataset.xed);else{const s=byId(sel);if(s)kaStop(s)}});
@@ -3274,7 +3280,7 @@ const xpL=L.layerGroup().addTo(map);var XPS=[],xpSig='';
 function drawXp(){const on=P&&view==='trip'&&kOn(P),G=new Map();if(on)for(const c of expsOf(P)){const p=plOf(c);if(!p||p.s)continue;const k=p.lat.toFixed(4)+','+p.lng.toFixed(4);if(!G.has(k))G.set(k,{...p,X:[]});G.get(k).X.push(c)}
   const sig=on?P.id+me+JSON.stringify([...G]):'';if(sig===xpSig)return;xpSig=sig;xpL.clearLayers();XPS=[...G.values()];
   XPS.forEach((g,i)=>{const sum=g.X.reduce((a,c)=>a+kC(c),0);g.mk=L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="xpm"><svg viewBox="0 0 24 24" aria-hidden="true">'+LI.cash+'</svg></div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:20}).bindTooltip(g.n+' · '+eur(sum),{direction:'top',offset:[0,-14]})
-    .bindPopup('<div class="pp xpop"><b>'+esc(g.n)+'</b>'+g.X.map(c=>{const t=kMine(c)?'button':'div';return'<'+t+' class="xr"'+(t==='button'?' type="button" data-xed="'+esc(c.id)+'"':'')+'><span>'+esc(c.ti||KCAT[c.cat][0])+'</span><b>'+eur(kC(c))+'</b></'+t+'>'}).join('')+'<button type="button" class="kap" data-xpl="'+i+'">Weitere Ausgabe</button></div>',{offset:[0,-10]}).addTo(xpL)})}
+    .bindPopup('<div class="pp xpop"><b>'+esc(g.n)+'</b>'+g.X.map(c=>'<div class="xr"><span>'+esc(c.ti||KCAT[c.cat][0])+'</span><b>'+eur(kC(c))+'</b>'+kEd(c,'data-xed')+'</div>').join('')+'<button type="button" class="kap" data-xpl="'+i+'">Weitere Ausgabe</button></div>',{offset:[0,-10]}).addTo(xpL)})}
 map.getContainer().addEventListener('click',e=>{const b=e.target.closest('[data-xpl],[data-kapoi],[data-kafound],.leaflet-popup [data-xed]');if(!b||!P)return;const d=b.dataset;let f=null;
   if(d.xed)f=()=>xEdit(d.xed);else if(d.xpl){const g=XPS[+d.xpl];if(g)f=()=>kaFrom({n:g.n,lat:g.lat,lng:g.lng},Object.keys(R2CAT).find(r=>R2CAT[r]===g.X[0].cat))}
   else if(d.kapoi){const x=poiIdx.get(d.kapoi);if(x)f=()=>kaFrom({n:x.name,lat:x.lat,lng:x.lng},PG2ROLE[x.g])}else if(foundHit){const x=foundHit;f=()=>{foundL.clearLayers();kaFrom({n:x.name,lat:x.lat,lng:x.lng},guessRole(x.kind))}}

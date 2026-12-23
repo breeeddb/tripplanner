@@ -86,7 +86,8 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           '#exp' Reisekasse: k=exp|pay, amt+cur, rate (Währung je 1 €),
                           payer, fw[] (für wen), sh{} (einzelne Anteile), cat, ti, day.
                           Die Crew ändert eigene Ausgaben durch Löschen + Neuanlegen
-                          (mehr erlauben die Regeln nicht).
+                          (mehr erlauben die Regeln nicht). Der Host ändert alle Einträge,
+                          who und byUid bleiben dabei beim ursprünglichen Verfasser.
                           pl{n, lat, lng, id}: Ort auf der Karte; id nur bei Punkten im Trip.
                           ph[]: Fotos dazu. Jedes Foto ist ein eigenes Dokument
                           { t:'#img', d:Bild als Text, höchstens ca. 400 KB }. Fotos werden beim
