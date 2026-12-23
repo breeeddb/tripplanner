@@ -62,6 +62,9 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t47 | Suche: Knöpfe weichen aus, „In der Nähe suchen“ zeigt Treffer; Handy: kein automatischer Textcursor, keine blaue Tipp-Markierung; Abstimmungen im Crew-Reiter; Packlisten-Filter zoomt |
 | b/t48 | Crew-Reiter zeigt laufende Abstimmungen (rot = eigene Stimme fehlt, blau = läuft), To-do-Karte der Crew |
 | b/t49 | Packliste: Filter hinter dem Filter-Knopf, aktiver Filter als Chip; Teilen-Fenster, Schalter beim Zurücksetzen des Links |
+| b/t50 | Reisekasse: Aufteilung, Währungen, Ausgleich, Rechte der Crew, Umbenennen |
+| b/t51 | Buchungen, Heute-Ansicht, Wetter, Sonnenzeiten, Kalender-Export |
+| b/t52 | Termin finden, Trip als Vorlage, Trip ohne Termin |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.

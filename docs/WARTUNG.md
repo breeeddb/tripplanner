@@ -70,6 +70,7 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           budgetOn, splitOn, mealsOn, cookOn,
                           ren{alt: neu}: Umbenennungen der Crew. Crew-Geräte übernehmen darüber
                           ihren neuen Namen automatisch.
+                          find{on, from, to, len}: laufende Terminsuche
   secret/key              { k }                    geheimer Einladungsschlüssel (nur Hosts)
   members/{uid}           { k, name, at }          wer den Link geöffnet hat
   stops/{id}              Halte der Route. sug=true: Vorschlag der Crew.
@@ -77,9 +78,17 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           cc: Ländercode (z. B. 'SE') für die Statistik
                           geo: gespeicherte Strecke zum nächsten Halt
                           { k=Streckenschlüssel, p="lat,lng;lat,lng;…", km, ok }
-  comments/{id}           Kommentare. Besondere t-Werte: '#note' Notizen, '#ping'/'#ack' Erinnerungen.
+                          bks/bkd/bkn: Buchung der Unterkunft (Status, Frist, Nummer)
+                          lbs/lbd/lbn: Buchung der Fahrt zum nächsten Halt
+                          Status: open, res, ok, no
+  comments/{id}           Kommentare. Besondere t-Werte: '#note' Notizen, '#ping'/'#ack' Erinnerungen,
+                          '#exp' Reisekasse: k=exp|pay, amt+cur, rate (Währung je 1 €),
+                          payer, fw[] (für wen), sh{} (einzelne Anteile), cat, ti, day.
+                          Die Crew ändert eigene Ausgaben durch Löschen + Neuanlegen
+                          (mehr erlauben die Regeln nicht).
   pack/{id}               Packliste (whos = wer bringt mit, '?' = offen, '~' = freiwillig)
-  people/{pid}            Profilbilder; people/diet_{pid}: Vorlieben & Allergien
+  people/{pid}            Profilbilder; people/diet_{pid}: Vorlieben & Allergien;
+                          people/free_{pid}: freie Tage { y:[…], m:[…] } (frei / vielleicht)
   votes/{id}              Daumen hoch/runter (Ziel z. B. Stopp-ID, 'm:'+Mahlzeit-ID)
   polls/{id}              Abstimmungen
   tasks/{id}              Aufgaben
@@ -100,6 +109,7 @@ coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite
 | `nordwaerts-checks` | Abgehakte Packliste (bewusst privat) |
 | `nordwaerts-name(s)`, `-avatar` | Wer man in welchem Trip ist |
 | `nordwaerts-cc` | Zwischenspeicher: Koordinate → Land |
+| `nordwaerts-wx`, `-fx`, `-lastcur` | Zwischenspeicher: Wetter, Wechselkurse, zuletzt benutzte Währung |
 | IndexedDB `nordwaerts-poi` | Orte & Lokale, 21 Tage zwischengespeichert |
 
 ---
@@ -115,6 +125,8 @@ coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite
 | router.project-osrm.org | Auto- und Busstrecken | wie oben |
 | Overpass (5 Spiegelserver, Liste `OVP`) | Orte & Lokale, Fährlinien, Bahnhöfe | „Orte & Lokale“ lädt nicht nach. Gespeicherte Kacheln bleiben. |
 | photon.komoot.io, Nominatim | Suche; Land eines Halts für die Länder-Patches | Suche findet nichts; neue Länder erscheinen erst später. Bereits erkannte Länder sind am Halt gespeichert (`cc`). |
+| api.open-meteo.com, archive-api.open-meteo.com | Wettervorhersage (16 Tage) und typisches Wetter | Kein Wetter am Halt. Sonnenzeiten rechnet die Seite selbst. |
+| api.frankfurter.dev | Wechselkurse für die Reisekasse | Kurs von Hand eintragen. Bei jeder Ausgabe ist ihr Kurs gespeichert. |
 | Esri (Karte, Satellit), OpenTopoMap, OpenRailwayMap | Kartenbilder | Graue Karte bzw. fehlende Ebene. Andere Kartenart wählen. |
 
 Alle Dienste sind kostenlos und ohne Garantie. Ersatz findet man im Code unter „Karte und Stile“ (Kartenbilder) und „Routen“ (Streckendienste).
