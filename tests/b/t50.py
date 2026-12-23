@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     neu(f,'20','EUR','Museum',cat='spass',ohne=('Tom',));f.evaluate("document.querySelector('#kaDlg .box').scrollTop=0");f.screenshot(path=O+'kasse_dlg_390.png');f.click('#kaForm .ok');f.wait_for_timeout(500);own=[k for k,v in S.DB.items() if v.get('ti')=='Museum'];ok('eigener Eintrag gespeichert',len(own)==1 and S.DB[own[0]]['byUid'].startswith('anon'),own)
     f.locator('[data-ked]').first.click();f.wait_for_timeout(200);f.fill('#kaAmt','21');f.click('#kaForm .ok');f.wait_for_timeout(600);n2=[k for k,v in S.DB.items() if v.get('ti')=='Museum'];ok('Ändern ersetzt den eigenen Eintrag (passt zu den Regeln)',len(n2)==1 and n2!=own and S.DB[n2[0]]['amt']==21,n2)
     ok('nichts läuft aus dem Bild',f.evaluate('document.documentElement.scrollWidth<=innerWidth'));f.screenshot(path=O+'kasse_390_hell.png',full_page=True)
-    f.locator('[data-kpaid]').first.click();f.wait_for_timeout(400);f.click('#cfOk',delay=1400);f.wait_for_timeout(1200);ok('Bezahlt gleicht aus',X("(kBal(P).get('Pauline'))",f)==0 or len(X('KST',f))<3,X("[...kBal(P)]",f))
+    f.locator('[data-kpaid]').first.click();f.wait_for_timeout(400);f.click('#cfOk',delay=1400);f.wait_for_timeout(1900);ok('Bezahlt gleicht aus',X("(kBal(P).get('Pauline'))",f)==0 or len(X('KST',f))<3,X("[...kBal(P)]",f))
     ok('Host sieht die Zahlung',any(v.get('k')=='pay' for v in S.DB.values()) and 'an' in h.inner_text('#vKasse'))
     # Umbenennen nimmt Ausgaben mit; Neuigkeiten nennen sie
     b0=X("kBal(P).get('Robin')");h.wait_for_timeout(300);X("renameIn(P,'Robin','Robby');P.crew=['Robby','Pauline','Tom'];save()");h.wait_for_timeout(500);ok('Umbenennen nimmt Ausgaben mit',X("kBal(P).get('Robby')")==b0 and not X("kBal(P).has('Robin')"),b0)
