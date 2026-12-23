@@ -68,6 +68,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t53 | Reiter: Zahlen verdecken weder Symbole noch Namen, auf allen Breiten |
 | b/t54 | Fotos zu Ausgaben: verkleinern, speichern, ansehen, Rechte, löschen, Sicherung |
 | b/t55 | „Bezahlt“ gedrückt halten, Zurücklaufen, Rückfragen im Stil der Seite |
+| b/t56 | Fenster auf dem Handy: Hintergrund scrollt nicht mit; Reisekasse pro Trip an/aus |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.

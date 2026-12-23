@@ -71,6 +71,7 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           ren{alt: neu}: Umbenennungen der Crew. Crew-Geräte übernehmen darüber
                           ihren neuen Namen automatisch.
                           find{on, from, to, len}: laufende Terminsuche
+                          kasseOn: Reisekasse an/aus (fehlt = an, für ältere Trips)
   secret/key              { k }                    geheimer Einladungsschlüssel (nur Hosts)
   members/{uid}           { k, name, at }          wer den Link geöffnet hat
   stops/{id}              Halte der Route. sug=true: Vorschlag der Crew.
