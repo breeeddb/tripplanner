@@ -86,6 +86,10 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           payer, fw[] (für wen), sh{} (einzelne Anteile), cat, ti, day.
                           Die Crew ändert eigene Ausgaben durch Löschen + Neuanlegen
                           (mehr erlauben die Regeln nicht).
+                          ph[]: Fotos dazu. Jedes Foto ist ein eigenes Dokument
+                          { t:'#img', d:Bild als Text, höchstens ca. 400 KB }. Fotos werden beim
+                          Laden des Trips ausgelassen (where t != '#img') und erst beim Ansehen geholt.
+                          Im Gratis-Tarif (1 GB) ist Platz für mehrere Tausend Fotos.
   pack/{id}               Packliste (whos = wer bringt mit, '?' = offen, '~' = freiwillig)
   people/{pid}            Profilbilder; people/diet_{pid}: Vorlieben & Allergien;
                           people/free_{pid}: freie Tage { y:[…], m:[…] } (frei / vielleicht)
