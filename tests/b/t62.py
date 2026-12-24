@@ -37,6 +37,8 @@ with sync_playwright() as pw:
                 h.evaluate("t=>document.getAnimations().forEach(a=>{if(/^pk/.test(a.animationName||''))a.currentTime=t})",t);r=Z('Zelt').bounding_box();h.screenshot(path=O+f'pack_haken_{w}_{i}.png',clip={'x':0,'y':max(0,r['y']-8),'width':min(w,430),'height':r['height']+16})
             h.evaluate("document.getAnimations().forEach(a=>a.play())")
         h.wait_for_timeout(1300);ok('danach wieder ruhig',h.locator('.pkd,.pkf').count()==0 and 'done' in Z('Zelt').get_attribute('class'))
+        if wild:
+            m=h.evaluate("()=>{const g=[...document.querySelectorAll('.pgrp')].find(e=>e.innerText.includes('Zelt'));g.querySelector('.pcat').click();document.body.offsetWidth;const b=g.querySelector('.pbody');b.getAnimations().forEach(a=>{a.pause();a.currentTime=60});const x=b.getBoundingClientRect(),y=b.firstElementChild.getBoundingClientRect();return[x.height,y.height]}");ok('Zuklappen: keine leere Fläche unter dem Inhalt',10<m[0]<=m[1]+1,m);h.evaluate("document.getAnimations().forEach(a=>a.play())");h.wait_for_timeout(500);X("PCATS.forEach(c=>POPEN.add(c));renderPack()")
         X("pFilter='open';renderPack()");Z('Seil').locator('[data-chk]').click();h.wait_for_timeout(300);h.click('#ckOk');h.wait_for_timeout(200)
         if wild:ok('Noch offen: Zeile bleibt kurz stehen',Z('Seil').count()==1 and h.inner_text('#pDone')=='2')
         h.wait_for_timeout(1300);ok('dann ist sie weg',Z('Seil').count()==0 and h.inner_text('#pDone')=='2' and Z('Regenjacke').count()==1)

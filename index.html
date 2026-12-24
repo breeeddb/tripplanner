@@ -538,7 +538,7 @@ html.vt-fs .mapbox{view-transition-name:mapbox}
 /* Einheitliche Häkchen: abgerundet, Haken ploppt federnd auf */
 input[type=checkbox]:not(.sw){appearance:none;-webkit-appearance:none;flex:none;margin:0;width:22px;height:22px;min-width:0;min-height:0;max-width:22px;max-height:22px;align-self:center;padding:0;border-radius:7px;border:2px solid color-mix(in srgb,var(--ink) 32%,transparent);background:var(--card);display:inline-grid;place-items:center;vertical-align:middle;cursor:pointer;
   transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
-input[type=checkbox]:not(.sw)::before{content:'';width:62%;height:62%;background:#fff;clip-path:polygon(12% 50%,0 64%,40% 100%,100% 22%,86% 8%,39% 70%);transform:scale(0) rotate(-12deg);transition:transform .32s cubic-bezier(.3,1.7,.5,1)}
+input[type=checkbox]:not(.sw)::before{content:'';width:62%;height:62%;background:#fff;clip-path:polygon(12% 46%,0 60%,40% 96%,100% 18%,86% 4%,39% 66%);transform:scale(0) rotate(-12deg);transition:transform .32s cubic-bezier(.3,1.7,.5,1)}
 input[type=checkbox]:not(.sw):hover{border-color:var(--cc,var(--acc))}
 input[type=checkbox]:not(.sw):checked{background:var(--cc,var(--acc));border-color:var(--cc,var(--acc));box-shadow:0 2px 6px color-mix(in srgb,var(--cc,var(--acc)) 35%,transparent)}
 input[type=checkbox]:not(.sw):checked::before{transform:scale(1) rotate(0)}
@@ -631,7 +631,7 @@ li.unassigned+li{border-top:0}
 .pfil button.on::before{opacity:1}
 .pfil button.zin::before{animation:pfIn .42s cubic-bezier(.28,1.5,.5,1)}
 .pfil button.zout::before{animation:pfOut .2s ease-in}
-@keyframes pfIn{from{opacity:0;scale:.6}35%{opacity:1}to{opacity:1;scale:1}}
+@keyframes pfIn{from{opacity:0;scale:.6}14%{opacity:1}to{opacity:1;scale:1}}
 @keyframes pfOut{from{opacity:1;scale:1}to{opacity:0;scale:.6}}
 .pfil button.on{background:transparent!important;border-color:transparent!important;color:var(--bg)!important}
 .pfil button:not(.on):hover{border-color:color-mix(in srgb,var(--ink) 40%,var(--line))}
@@ -973,8 +973,8 @@ html:has(.dlg.show){overflow:hidden}.dlg,.dlg .box{overscroll-behavior:contain}
 @media(hover:hover){.gpl button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.gpl button:hover .ar{translate:3px 0}.leaflet-container a.leaflet-popup-close-button:hover{background:color-mix(in srgb,var(--ink) 17%,transparent);color:var(--ink)}}
 /* Gespeicherte Ausgabe: Der Speichern-Knopf wächst über das ganze Fenster, zeigt kurz die Ausgabe und verschwindet als Kreis */
 #kaDlg.kfa{pointer-events:auto;cursor:pointer}.kfx{position:absolute;left:0;width:100%;z-index:6;display:grid;place-content:center;justify-items:center;overflow:hidden;color:#fff;text-align:center;will-change:clip-path}
-.kfx .lb{position:absolute;translate:-50% -50%;font-weight:700;white-space:nowrap}.kfx .di{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#fff;color:var(--c)}.kfx .di>svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.kfx .kfk{position:absolute;right:-1px;bottom:-1px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1f7a4f;box-shadow:0 0 0 4px #fff}.kfx .kfk svg{display:block;width:22px;height:22px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24}
+.kfx .lb{position:absolute;translate:-50% -50%;font-weight:700;white-space:nowrap}.kfx .di{position:relative;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;background:#fff;color:var(--c)}.kfx .di>svg{grid-area:1/1;width:54px;height:54px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.kfx .kh{color:color-mix(in srgb,var(--c) 80%,#000)}.kfx .di>.kh{stroke-width:2.9;stroke-dasharray:24}
+
 .kfx .am,.kfx .wo{position:relative;z-index:1}.kfx .am{margin-top:20px;font:700 44px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}.kfx .wo{margin-top:7px;padding:0 24px;font-size:17px;font-weight:600;overflow-wrap:anywhere}
 .kfx .bi{position:absolute;display:grid;place-items:center;border-radius:50%;opacity:0;font:700 12px/1 Barlow,sans-serif;color:#6b4300}
 .rmk small{font-size:13px;font-weight:500;color:var(--mute)}.tdi>*:not(.ti){grid-column:2}.tdi.ping .ti{grid-row:span 4}.rmk .off{opacity:.62}.tdk{display:grid;gap:3px;margin-top:5px;padding:8px 11px;border-radius:10px;background:color-mix(in srgb,var(--acc) 9%,transparent);font-size:14.5px}.tdk b{font-size:inherit!important}
@@ -998,6 +998,17 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 .pkd input[type=checkbox]:not(.sw){animation:pkBox .5s cubic-bezier(.3,1.3,.5,1),pkRing .7s ease-out}.pkd input[type=checkbox]:not(.sw)::before{animation:pkTick .42s cubic-bezier(.3,1.5,.5,1) .06s both}
 .pkd label{animation:pkText .5s ease-out .12s both}#pDone.pkn{display:inline-block;animation:pkNum .45s cubic-bezier(.3,1.4,.5,1)}.pkf .pcat span.n{animation:pkNum .5s cubic-bezier(.3,1.4,.5,1) .25s}
 @keyframes pkSweep{from{opacity:0;background-position:-60% 0}25%{opacity:1}65%{opacity:1}to{opacity:0;background-position:190% 0}}@keyframes pkBox{0%{scale:.8}45%{scale:1.16}}@keyframes pkRing{from{box-shadow:0 0 0 0 color-mix(in srgb,#1f8a5c 55%,transparent)}to{box-shadow:0 0 0 11px transparent}}@keyframes pkTick{from{transform:scale(0) rotate(-25deg)}}@keyframes pkText{from{color:var(--ink);opacity:1;text-decoration-color:transparent}}@keyframes pkNum{45%{scale:1.22}}
+/* Auf- und Zuklappen: Der Inhalt einer Kategorie behält seine Höhe und die Karte schneidet ihn ab, sonst bliebe unterwegs eine leere Fläche stehen */
+.pbody{overflow:hidden}.pbody>div{align-self:start}
+/* Filterwahl: Die Schrift wechselt mit dem Hintergrund, damit sie immer lesbar bleibt */
+.pfil button.zin{animation:pfTxI .16s ease-out}.pfil button.zout,.pfil button.zout small{animation:pfTxO .16s ease-in}@keyframes pfTxO{from{color:var(--bg)}}
+/* Suche: Vorschläge erscheinen erst, wenn das Feld seine Breite hat */
+.srch .res.show{animation:reIn .24s cubic-bezier(.2,.9,.3,1) .2s both}@keyframes reIn{from{opacity:0;translate:0 -6px}}
+/* Fenster öffnen weich statt schlagartig (die Rückfrage hat ihre eigene Bewegung) */
+.dlg.show:not(#cfDlg){animation:dgBg .2s ease-out}.dlg.show:not(#cfDlg) .box{animation:dgIn .28s cubic-bezier(.2,.9,.3,1)}@keyframes dgBg{from{background-color:transparent}}@keyframes dgIn{from{opacity:0;translate:0 14px}}
+/* Kartenmenü: Inhalt und Fläche verschwinden gemeinsam; die Zeile mit Zusatztext bleibt gleich hoch */
+#stylesBox:not(.open) #lyrMenu>*{opacity:1;translate:0 0;transition:opacity 0s linear .28s,translate 0s linear .28s}#stylesBox .lrow:has(#tPoi){min-height:42px}
+@media(prefers-reduced-motion:reduce){.pfil button.zout,.pfil button.zout small,.srch .res.show,.dlg.show:not(#cfDlg),.dlg.show:not(#cfDlg) .box{animation:none}}
 </style>
 </head>
 <body>
@@ -3271,28 +3282,33 @@ function fxLoad(){if(Date.now()-FX.at<12*36e5)return Promise.resolve();return fx
 const CC2CUR={NO:'NOK',SE:'SEK',DK:'DKK',CH:'CHF',LI:'CHF',GB:'GBP',PL:'PLN',CZ:'CZK',ZA:'ZAR',NA:'ZAR',LS:'ZAR',SZ:'ZAR',US:'USD',IS:'ISK',HU:'HUF',RO:'RON',TR:'TRY',CA:'CAD',AU:'AUD',NZ:'NZD',JP:'JPY',TH:'THB'};
 function kCurDef(){const l=store.get('nordwaerts-lastcur',{})[P.id];const w=whereOn(todayISO()),c=w&&CC2CUR[ccOf(w)];return l||c||'EUR'}
 /* Gemeinsame Animation beim Hinzufügen (Reisekasse und Packliste). o: B Feld, D Fenster dahinter, b Knopf, c Farbe, dk Anteil der Farbe, ic Symbol, big/txt Text groß, say Zeile darunter, coin Zeichen auf den Münzen, sp Tempo, end(übersprungen).
-   Zeiten in ms: Knopf wächst 0–480, Inhalt 240–900, Kreis zieht sich zusammen ab 1200, weg nach 1780. Antippen überspringt */
+   Zeiten in ms: Knopf wächst 0–480, Inhalt 240–900, Symbol wird zum Haken 680–1080, Kreis zieht sich zusammen ab 1370, weg nach 1950. Antippen überspringt */
 function saveFx(o){const{D,B,b}=o,sp=o.sp||1,r=B.getBoundingClientRect(),q=b.getBoundingClientRect(),w=r.width,h=r.height,cl=(v,m)=>Math.max(0,Math.min(m,v)),A=[],an=(e,k,o)=>{const a=e.animate(k,{fill:'both',...o});a.playbackRate=sp;A.push(a);return a},x=document.createElement('div');
   const T=cl(q.top-r.top,h-20),R=cl(r.right-q.right,w-20),U=cl(r.bottom-q.bottom,h-20),Le=cl(q.left-r.left,w-20),col='color-mix(in srgb,'+o.c+' '+(o.dk||86)+'%,#000)',vt=o.vis?Math.max(0,-r.top):0,vb=o.vis?Math.max(0,r.bottom-innerHeight):0,vo=h-vt-vb>240;
   x.className='kfx';x.setAttribute('role','status');x.style.cssText='top:'+B.scrollTop+'px;height:'+h+'px;--c:'+o.c+(vo?';padding:'+vt+'px 0 '+vb+'px':'');
-  x.innerHTML='<span class="lb" aria-hidden="true" style="left:'+((Le+w-R)/2)+'px;top:'+((T+h-U)/2)+'px">'+esc(b.textContent)+'</span><span class="di" aria-hidden="true"><svg viewBox="0 0 24 24">'+o.ic+'</svg><span class="kfk"><svg viewBox="0 0 24 24"><path d="M5 12.25l4.5 4.5L19 7.25"/></svg></span></span><span class="am'+(o.txt?' txt':'')+'">'+esc(o.big)+'</span><span class="wo">'+esc(o.say)+'</span>';
+  x.innerHTML='<span class="lb" aria-hidden="true" style="left:'+((Le+w-R)/2)+'px;top:'+((T+h-U)/2)+'px">'+esc(b.textContent)+'</span><span class="di" aria-hidden="true"><svg class="ki" viewBox="0 0 24 24">'+o.ic+'</svg><svg class="kh" viewBox="0 0 24 24"><path d="M4.5 12.4l5 5L19.5 6.6"/></svg></span><span class="am'+(o.txt?' txt':'')+'">'+esc(o.big)+'</span><span class="wo">'+esc(o.say)+'</span>';
   /* Ist vom Feld nur wenig zu sehen, rückt es dabei in die Mitte */
   if(o.vis&&!vo)B.scrollIntoView({block:'center',behavior:'smooth'});
-  B.style.height=h+'px';if(D){B.style.width=w+'px';D.classList.add('kfa')}B.classList.add('kfw');B.appendChild(x);const g=s=>x.querySelector(s),di=g('.di'),cx=di.offsetLeft+52,cy=di.offsetTop+52;
+  B.style.height=h+'px';if(D){B.style.width=w+'px';D.classList.add('kfa')}B.classList.add('kfw');B.appendChild(x);const g=s=>x.querySelector(s),di=g('.di');
+  /* Symbol und Haken genau in die Mitte des Kreises rücken, egal wie sie gezeichnet sind */
+  for(const v of[g('.ki'),g('.kh')]){const q=v.getBBox();v.setAttribute('viewBox',(q.x+q.width/2-12)+' '+(q.y+q.height/2-12)+' 24 24')}
+  const cx=di.offsetLeft+52,cy=di.offsetTop+52;
   an(x,{clipPath:['inset('+T+'px '+R+'px '+U+'px '+Le+'px round 24px)','inset(0px 0px 0px 0px round 18px)']},{duration:480,easing:'cubic-bezier(.62,.02,.18,1)'});an(x,{backgroundColor:[getComputedStyle(b).backgroundColor,col]},{duration:210,easing:'ease-out'});an(B,{backgroundColor:[col,col]},{duration:1,delay:470,fill:'forwards'});
   an(g('.lb'),{opacity:[1,0],scale:[1,1.25]},{duration:170,easing:'ease-in'});
-  an(di,{scale:[0,1.14,.96,1],rotate:['-35deg','6deg','-2deg','0deg']},{duration:560,delay:240,easing:'cubic-bezier(.3,.7,.4,1)'});an(g('.kfk'),{scale:[0,1.22,1]},{duration:340,delay:600,easing:'ease-out'});an(g('.kfk path'),{strokeDashoffset:[24,0]},{duration:240,delay:720,easing:'ease-out'});
+  an(di,{scale:[0,1.14,.96,1],rotate:['-35deg','6deg','-2deg','0deg']},{duration:560,delay:240,easing:'cubic-bezier(.3,.7,.4,1)'});
+  an(g('.ki'),{opacity:[1,0],scale:[1,.45]},{duration:160,delay:680,easing:'ease-in'});an(g('.kh path'),{strokeDashoffset:[24,0]},{duration:300,delay:800,easing:'cubic-bezier(.35,0,.25,1)'});an(di,{scale:[1,1.1,1]},{duration:380,delay:790,fill:'none',easing:'ease-out'});
   an(g('.am'),{opacity:[0,1],translate:['0 26px','0 0']},{duration:420,delay:360,easing:'cubic-bezier(.2,1.25,.4,1)'});an(g('.wo'),{opacity:[0,1],translate:['0 20px','0 0']},{duration:400,delay:440,easing:'cubic-bezier(.2,1.2,.4,1)'});
   /* Münzen und Punkte springen hinter dem Kreis hervor */
   for(let i=0;i<18;i++){const m=i%3===0&&!!o.coin,e=document.createElement('i'),z=m?22:6+i%4*2,a=Math.PI*(1.04+.92*i/17),d=86+(i*37%64),dx=Math.cos(a)*Math.min(d*1.15,w/2-16),dy=Math.sin(a)*d;e.className='bi';e.setAttribute('aria-hidden','true');if(m&&o.coin)e.textContent=o.coin;
     e.style.cssText='left:'+(cx-z/2)+'px;top:'+(cy-z/2)+'px;width:'+z+'px;height:'+z+'px;background:'+(m?'#ffd34d':i%3===1?'#ffffffd9':'color-mix(in srgb,'+o.c+' 45%,#fff)');x.insertBefore(e,di);
     an(e,[{translate:'0 0',scale:.3,opacity:0},{opacity:1,offset:.12},{translate:dx+'px '+(dy-14)+'px',scale:1,opacity:1,offset:.55,easing:'ease-in'},{translate:dx*1.12+'px '+(dy+64)+'px',scale:.5,opacity:0}],{duration:820+i%5*40,delay:380,easing:'cubic-bezier(.15,.8,.35,1)'})}
-  for(const e of[g('.am'),g('.wo')])an(e,{opacity:[1,0]},{duration:170,delay:1180,fill:'forwards',easing:'ease-in'});
-  const ra=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy));an(B,{clipPath:['circle('+ra+'px at '+cx+'px '+cy+'px)','circle(73px at '+cx+'px '+cy+'px)']},{duration:360,delay:1200,fill:'forwards',easing:'cubic-bezier(.6,0,.2,1)'});
-  B.style.transformOrigin=cx+'px '+cy+'px';an(B,[{scale:1,translate:'0 0'},{scale:1.1,translate:'0 -10px',offset:.35,easing:'ease-in'},{scale:0,translate:'0 26px'}],{duration:290,delay:1490,fill:'forwards',easing:'ease-out'});
-  if(D)an(D,{backgroundColor:[getComputedStyle(D).backgroundColor,'#0000']},{duration:400,delay:1380,fill:'forwards',easing:'ease'});
+  for(const e of[g('.am'),g('.wo')])an(e,{opacity:[1,0]},{duration:170,delay:1350,fill:'forwards',easing:'ease-in'});
+  if(D)an(B,{boxShadow:[getComputedStyle(B).boxShadow,'0 0 0 0 #0000']},{duration:150,delay:1210,fill:'forwards'});
+  const ra=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy));an(B,{clipPath:['circle('+ra+'px at '+cx+'px '+cy+'px)','circle(66px at '+cx+'px '+cy+'px)']},{duration:360,delay:1370,fill:'forwards',easing:'cubic-bezier(.6,0,.2,1)'});
+  B.style.transformOrigin=cx+'px '+cy+'px';an(B,[{scale:1,translate:'0 0'},{scale:1.1,translate:'0 -10px',offset:.35,easing:'ease-in'},{scale:0,translate:'0 26px'}],{duration:290,delay:1660,fill:'forwards',easing:'ease-out'});
+  if(D)an(D,{backgroundColor:[getComputedStyle(D).backgroundColor,'#0000']},{duration:400,delay:1550,fill:'forwards',easing:'ease'});
   try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}
-  const mid=setTimeout(()=>o.mid&&o.mid(),520/sp),end=sk=>{if(KFX!==end)return;KFX=null;clearTimeout(tm);clearTimeout(mid);if(D)dlgOff(D.id);A.forEach(a=>a.cancel());x.remove();if(D)D.classList.remove('kfa');B.classList.remove('kfw');B.style.height=B.style.width=B.style.transformOrigin='';if(o.end)o.end(sk===true,h)},tm=setTimeout(()=>end(),1790/sp);KFX=end}
+  const mid=setTimeout(()=>o.mid&&o.mid(),520/sp),end=sk=>{if(KFX!==end)return;KFX=null;clearTimeout(tm);clearTimeout(mid);if(D)dlgOff(D.id);A.forEach(a=>a.cancel());x.remove();if(D)D.classList.remove('kfa');B.classList.remove('kfw');B.style.height=B.style.width=B.style.transformOrigin='';if(o.end)o.end(sk===true,h)},tm=setTimeout(()=>end(),1960/sp);KFX=end}
 function kaFx(c,old){const D=$('kaDlg'),B=D.querySelector('.box'),say=old?'Ausgabe geändert':'Ausgabe eingetragen',K=KCAT[c.cat];if(KFX)KFX(true);
   if(RM()||!B.animate){dlgOff('kaDlg');toast(say);return}
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -3332,7 +3348,7 @@ $('kaForm').onsubmit=e=>{e.preventDefault();if(!KA||!P)return;const err=t=>{$('k
 var CFN=null;
 const payPic=(a,b,v)=>'<div class="cfp"><div>'+avHtml(avOf(a),a,58)+'<span>'+esc(a===me?'Du':a)+'</span></div><div class="way"><b>'+eur(v)+'</b><svg viewBox="0 0 74 14" aria-hidden="true"><path d="M2 7h68M64 2l6 5-6 5"/></svg></div><div>'+avHtml(avOf(b),b,58)+'<span>'+esc(b===me?'Du':b)+'</span></div></div>';
 function askBox(o,fn){hbStop();CFN=fn;$('cfDlg').classList.remove('fin','zu');const b=$('cfOk'),t=esc(o.ok||'Ja');$('cfT').textContent=o.t;$('cfV').innerHTML=o.v||(o.bad?'<span class="cfi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>':'');$('cfV').style.display='grid';$('cfP').textContent=o.p||'';
-  b.className='ok'+(o.bad?' bad':'')+(o.hold?' hb':'');b.innerHTML=t+(o.hold?'<span class="f" aria-hidden="true"><b>'+t+'</b><span class="dn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.4l3.1 3.1 6-6.4"/></svg><span>'+esc(o.done||'Erledigt')+'</span></span></span>':'');$('cfH').hidden=!o.hold;$('cfH').className=o.bad?'bad':'';dlgOn('cfDlg');setTimeout(()=>b.focus({preventScroll:true}),30)}
+  b.className='ok'+(o.bad?' bad':'')+(o.hold?' hb':'');b.innerHTML=t+(o.hold?'<span class="f" aria-hidden="true"><b>'+t+'</b><span class="dn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.45 12.1l3.1 3.1 6-6.4"/></svg><span>'+esc(o.done||'Erledigt')+'</span></span></span>':'');$('cfH').hidden=!o.hold;$('cfH').className=o.bad?'bad':'';dlgOn('cfDlg');setTimeout(()=>b.focus({preventScroll:true}),30)}
 /* Mit hold: erst nach 1,1 s Halten bestätigt; Loslassen vorher lässt die Füllung zurücklaufen.
    Ein Klick ohne Finger, Maus oder Taste davor kommt von einer Vorlesehilfe und zählt direkt. */
 var HB=null,HBP=0;const HBMS=1100,HBFIN=1000,cfHold=()=>$('cfOk').classList.contains('hb');
