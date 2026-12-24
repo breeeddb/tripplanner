@@ -1009,6 +1009,11 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 /* Kartenmenü: Inhalt und Fläche verschwinden gemeinsam; die Zeile mit Zusatztext bleibt gleich hoch */
 #stylesBox:not(.open) #lyrMenu>*{opacity:1;translate:0 0;transition:opacity 0s linear .28s,translate 0s linear .28s}#stylesBox .lrow:has(#tPoi){min-height:42px}
 @media(prefers-reduced-motion:reduce){.pfil button.zout,.pfil button.zout small,.srch .res.show,.dlg.show:not(#cfDlg),.dlg.show:not(#cfDlg) .box{animation:none}}
+/* Löschen sieht überall gleich aus: gleiche Farbe, Rundung und Tönung, vom Knopf im Fenster bis zur Rückfrage */
+:root{--dl:light-dark(#b3261e,#ffb4ab);--dlb:light-dark(#b3261e,#c9473a);--dlt:light-dark(color-mix(in srgb,#b3261e 9%,var(--card)),color-mix(in srgb,#b3261e 20%,var(--card)))}
+.btns .rm,#cfOk.hb.bad,.kxe.del{background:var(--dlt);color:var(--dl);border:1.5px solid var(--dlb)}.btns .rm{border-radius:18px;padding:0 16px;font-size:14px;font-weight:600}
+.btns .rm:hover{background:var(--dlt);color:var(--dl)}.ntools button.del,.poll .tools .del{color:var(--dl)!important}
+@media(hover:hover){.btns .rm:hover,.kxe.del:hover{background:color-mix(in srgb,#b3261e 14%,var(--dlt))}}.btns .rm:active{scale:.97}.btns .rm:focus-visible{outline:2px solid var(--dlb);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -3246,7 +3251,7 @@ const kMine=c=>HOST||(c.byUid&&FB?c.byUid===UID():c.who===me);
 /* Bearbeiten nur über den eigenen Knopf: der Host bei allen Einträgen, die Crew nur bei selbst eingetragenen (die Datenbank-Regeln verlangen dasselbe) */
 const BELL='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PENI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/></svg>',BINI='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
-const kEd=(c,at)=>{if(!kMine(c))return'';const p=c.k==='pay',n=p?c.payer+' an '+c.fw[0]:c.ti||KCAT[c.cat][0];return'<button type="button" class="kxe" '+at+'="'+esc(c.id)+'" aria-label="'+(p?'Zahlung ':'')+'„'+esc(n)+'“ '+(p?'löschen':'bearbeiten')+'">'+(p?BINI+'<span>Löschen</span>':PENI+'<span>Bearbeiten</span>')+'</button>'};
+const kEd=(c,at)=>{if(!kMine(c))return'';const p=c.k==='pay',n=p?c.payer+' an '+c.fw[0]:c.ti||KCAT[c.cat][0];return'<button type="button" class="kxe'+(p?' del':'')+'" '+at+'="'+esc(c.id)+'" aria-label="'+(p?'Zahlung ':'')+'„'+esc(n)+'“ '+(p?'löschen':'bearbeiten')+'">'+(p?BINI+'<span>Löschen</span>':PENI+'<span>Bearbeiten</span>')+'</button>'};
 /* Centgenaue Aufteilung: Restcents reihum, damit niemand immer den Cent mehr zahlt */
 function kShares(c){const E=kC(c),own=Object.keys(c.sh).length>0,w=c.fw.map(n=>own?c.sh[n]||0:1),W=w.reduce((a,b)=>a+b,0)||1,h=[...c.id].reduce((a,x)=>a+x.charCodeAt(0),0)%c.fw.length;let left=E;
   const r=c.fw.map((n,i)=>{const e=E*w[i]/W,f=Math.floor(e+1e-9);left-=f;return{n,f,d:Math.round((e-f)*1e6),o:(i+h)%c.fw.length}});
