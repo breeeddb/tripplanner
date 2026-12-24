@@ -72,6 +72,8 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t57 | Ausgaben mit Punkten auf der Karte verknüpfen, Betrag pro Person |
 | b/t58 | Feld bei mehreren Halten an einer Stelle: Inhalt, Lesbarkeit hell/dunkel, lange Listen, kein Kartenknopf darüber |
 | b/t59 | Neuladen bleibt auf der Übersicht oder im Trip; Kasse: „Bearbeiten“ als eigener Knopf, Host bei allen, Crew nur bei eigenen |
+| b/t60 | Ausgabe speichern: Animation über das ganze Fenster, Antippen überspringt, reduzierte Bewegung |
+| b/t61 | Erinnerungen zur Kasse: Ausgaben eintragen, Beträge ausgleichen, nur an Betroffene, erledigt durch „Bezahlt“ |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.

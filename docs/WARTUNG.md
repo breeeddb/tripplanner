@@ -83,6 +83,7 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
                           lbs/lbd/lbn: Buchung der Fahrt zum nächsten Halt
                           Status: open, res, ok, no
   comments/{id}           Kommentare. Besondere t-Werte: '#note' Notizen, '#ping'/'#ack' Erinnerungen,
+                          '#ping' kinds[]: pack, route, notes, info, avatar, exp (Ausgaben eintragen), pay (ausgleichen),
                           '#exp' Reisekasse: k=exp|pay, amt+cur, rate (Währung je 1 €),
                           payer, fw[] (für wen), sh{} (einzelne Anteile), cat, ti, day.
                           Die Crew ändert eigene Ausgaben durch Löschen + Neuanlegen
