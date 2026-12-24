@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tripplanner – Host</title>
+<script>/* Nach „Aktualisieren“: Die Ladeansicht steht schon beim ersten Bild wieder da und läuft an derselben Stelle weiter. rfEnd() blendet sie aus, sobald die Trips da sind; nach 9 Sekunden verschwindet sie in jedem Fall */
+(function(){var H=document.documentElement,K='nordwaerts-rf',on=false,out=false;try{var t=+sessionStorage.getItem(K),d=Date.now()-t;on=t>0&&d>=0&&d<30000;if(on){H.style.setProperty('--rd',-d+'ms');H.classList.add('rfl')}}catch(e){}
+window.rfEnd=function(w){if(!on||out)return;out=true;setTimeout(function(){H.classList.add('rfo');try{sessionStorage.removeItem(K)}catch(e){}setTimeout(function(){H.classList.remove('rfl','rfo');H.style.removeProperty('--rd');on=out=false},420)},w||0)};
+if(on)setTimeout(window.rfEnd,9000)})()</script>
 <link rel="manifest" href="manifest-host.webmanifest">
 <meta name="theme-color" content="#0f2f39">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1014,9 +1018,19 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 .btns .rm,#cfOk.hb.bad,.kxe.del{background:var(--dlt);color:var(--dl);border:1.5px solid var(--dlb)}.btns .rm{border-radius:18px;padding:0 16px;font-size:14px;font-weight:600}
 .btns .rm:hover{background:var(--dlt);color:var(--dl)}.ntools button.del,.poll .tools .del{color:var(--dl)!important}
 @media(hover:hover){.btns .rm:hover,.kxe.del:hover{background:color-mix(in srgb,#b3261e 14%,var(--dlt))}}.btns .rm:active{scale:.97}.btns .rm:focus-visible{outline:2px solid var(--dlb);outline-offset:2px}
+/* Ladeansicht beim Aktualisieren: das Zeichen der App, die Route zeichnet sich Punkt für Punkt. --rd hält sie über das Neuladen hinweg im Takt */
+#rfx{position:fixed;inset:0;z-index:9999;display:none;place-content:center;justify-items:center;gap:20px;background:#0f2f39;color:#fff;touch-action:none;cursor:progress}html.rfl{background:#0f2f39}html.rfl #rfx{display:grid}html.rfi #rfx{animation:rfOpen .5s cubic-bezier(.5,.05,.2,1) both}html.rfo #rfx{opacity:0;transition:opacity .28s ease .12s;pointer-events:none}html.rfo #rfx>*{opacity:0;transition:opacity .16s ease}
+#rfx b{font-size:16px;font-weight:600;letter-spacing:.01em;opacity:.92}.rfm{position:relative;width:132px;height:132px}.rfm i{position:absolute;left:var(--x);top:var(--y);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;will-change:transform,opacity;animation:rfDot 2s ease-in-out calc(var(--rd,0ms) + var(--n)*130ms) infinite backwards}
+.rfm i.s{--x:22%;--y:82%;--n:0;width:22px;height:22px;margin:-11px 0 0 -11px;animation-name:rfStart}.rfm i:nth-child(2){--x:39%;--y:79%;--n:1}.rfm i:nth-child(3){--x:45%;--y:66%;--n:2}.rfm i:nth-child(4){--x:46.5%;--y:52%;--n:3}.rfm i:nth-child(5){--x:50.5%;--y:38%;--n:4}.rfm i:nth-child(6){--x:61%;--y:28%;--n:5}
+.rfm .p{position:absolute;left:78%;top:46%;width:34px;height:46px;margin:-46px 0 0 -17px;transform-origin:50% 100%;will-change:transform,opacity;animation:rfPin 2s ease-in-out calc(var(--rd,0ms) + 720ms) infinite backwards}.rfm .p svg{display:block;width:100%;height:100%}
+@keyframes rfOpen{from{clip-path:circle(0 at var(--rx,50%) var(--ry,30%))}to{clip-path:circle(150vmax at var(--rx,50%) var(--ry,30%))}}
+@keyframes rfDot{0%{opacity:.16;transform:scale(.6)}10%{opacity:1;transform:scale(1.25)}17%,58%{opacity:1;transform:scale(1)}74%,100%{opacity:.16;transform:scale(.6)}}@keyframes rfStart{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.22)}}
+@keyframes rfPin{0%{opacity:0;transform:translateY(-24px) scale(.9)}11%{opacity:1;transform:none}15%{transform:scale(1.08,.9)}20%,42%{opacity:1;transform:none}54%,100%{opacity:0;transform:translateY(-10px) scale(.94)}}
+@media(prefers-reduced-motion:reduce){html.rfi #rfx,.rfm i,.rfm i.s,.rfm .p{animation:none}}
 </style>
 </head>
 <body>
+<div id="rfx" role="status"><div class="rfm" aria-hidden="true"><i class="s"></i><i></i><i></i><i></i><i></i><i></i><span class="p"><svg viewBox="0 0 28 38"><path d="M14 38S0 24 0 14a14 14 0 0 1 28 0c0 10-14 24-14 24z" fill="#d63f22"/><circle cx="14" cy="14" r="5.6" fill="#0f2f39"/></svg></span></div><b>Wird aktualisiert …</b></div>
 <div class="app">
 <aside class="panel">
   <div class="resz" id="resz" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Breite der Planung ändern" title="Ziehen, um die Planung breiter oder schmaler zu machen (doppelt antippen: breit / normal)"><span></span></div>
@@ -3018,7 +3032,7 @@ function upMeta(id,x){const m=cleanTrip({...x,id});if(HOST&&!OWNER&&!coValid(m,A
   if(!t){t=m;T.trips.push(t)}else Object.assign(t,{title:m.title,start:m.start,end:m.end,host:m.host,crew:m.crew,ren:m.ren,cohosts:m.cohosts,coNames:m.coNames,budgetOn:m.budgetOn,splitOn:m.splitOn,mealsOn:m.mealsOn,cookOn:m.cookOn,find:m.find,kasseOn:m.kasseOn});
   renFollow(t);SYN.set('trips/'+id,JSON.stringify(metaDoc(t)));if(HOST&&OWNER&&!t.host){t.host=HOSTNAME;setTimeout(()=>syncTrip(t),0)}subTrip(t)}
 function dropTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;(SUBS.get(id)||[]).forEach(f=>f());SUBS.delete(id);for(const k of[...SYN.keys()])if(k==='trips/'+id||k.startsWith('trips/'+id+'/'))SYN.delete(k);T.trips=T.trips.filter(x=>x!==t);if(P===t){P=null;view='trips'}soon()}
-function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||store.get('nordwaerts-cur',null);if(!HOMEKEEP&&want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}}
+function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||store.get('nordwaerts-cur',null);if(!HOMEKEEP&&want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}rfEnd(450)}
 function startSync(){if(synced)return;synced=true;setStatus('');
   if(ACCESS==='all'){
     FB.db.collection('trips').onSnapshot(snap=>{const seen=new Set();
@@ -3053,11 +3067,11 @@ async function loadFB(){const c=window.NORDWAERTS_FIREBASE;if(!c||!c.apiKey||!c.
   for(const f of['firebase-app-compat.js','firebase-auth-compat.js','firebase-firestore-compat.js'])await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=base+f;sc.onload=ok;sc.onerror=()=>no(new Error('SDK'));document.head.appendChild(sc)});
   firebase.initializeApp(c);const db=firebase.firestore();try{if(db.enablePersistence)await db.enablePersistence({synchronizeTabs:true})}catch(e){console.warn('Offline-Speicher',e&&e.code)}return{db,auth:firebase.auth(),uid:''}}
 async function sha256(t){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return''}}
-function showVerify(u){$('vrP').innerHTML='Wir haben einen Bestätigungslink an <b>'+esc(u.email||'')+'</b> geschickt. Öffne ihn (auch im Spam-Ordner nachsehen) und tippe dann auf „Ich habe bestätigt“. Erst danach hast du Co-Host-Rechte.';$('vrErr').textContent='';$('verDlg').classList.add('show')}
+function showVerify(u){rfEnd(150);$('vrP').innerHTML='Wir haben einen Bestätigungslink an <b>'+esc(u.email||'')+'</b> geschickt. Öffne ihn (auch im Spam-Ordner nachsehen) und tippe dann auf „Ich habe bestätigt“. Erst danach hast du Co-Host-Rechte.';$('vrErr').textContent='';$('verDlg').classList.add('show')}
 $('vrSend').onclick=async()=>{try{await FB.auth.currentUser.sendEmailVerification();$('vrErr').textContent='Link ist unterwegs.'}catch(e){$('vrErr').textContent='Ging nicht: '+(e.code||e.message)}};
 $('vrDone').onclick=async()=>{const u=FB.auth.currentUser;if(!u)return;try{await u.reload()}catch(e){}if(FB.auth.currentUser.emailVerified){$('verDlg').classList.remove('show');try{await FB.auth.currentUser.getIdToken(true)}catch(e){}location.reload()}else $('vrErr').textContent='Noch nicht bestätigt – öffne zuerst den Link in der E-Mail.'};
 $('vrOut').onclick=()=>FB.auth.signOut().then(()=>location.reload());
-function showLogin(msg){$('liErr').textContent=msg||'';$('loginDlg').classList.add('show');setTimeout(()=>autoF('liMail'),30)}
+function showLogin(msg){rfEnd(150);$('liErr').textContent=msg||'';$('loginDlg').classList.add('show');setTimeout(()=>autoF('liMail'),30)}
 let liSignup=false;
 $('liMode').onclick=()=>{liSignup=!liSignup;$('liPw2L').hidden=!liSignup;$('liOk').textContent=liSignup?'Konto erstellen':'Anmelden';$('liMode').textContent=liSignup?'Zurück zur Anmeldung':'Als Co-Host Konto erstellen';
   $('liT').textContent=liSignup?'Co-Host-Konto erstellen':'Host-Anmeldung';$('liP').textContent=liSignup?'Nimm genau die E-Mail-Adresse, mit der dich der Haupt-Host als Co-Host eingetragen hat. Danach bekommst du einen Bestätigungslink per E-Mail.':'Melde dich mit deinem Host-Konto an. Nur damit kannst du Routen, Trips und die Packliste verwalten.';$('liErr').textContent=''};
@@ -3214,14 +3228,18 @@ $('bkBox').addEventListener('change',async e=>{if(e.target.id!=='bkLoad'||!OWNER
   if(!confirm('In der Sicherung'+(o.at?' vom '+new Date(o.at).toLocaleDateString('de-DE'):'')+' '+(raw.length===1?'ist 1 Trip':'sind '+raw.length+' Trips')+'. '+(miss.length===1?'1 davon fehlt':miss.length+' davon fehlen')+' gerade und '+(miss.length===1?'wird':'werden')+' wiederhergestellt:\n\n'+miss.map(x=>'• '+String(x.title||'Trip')).join('\n')+'\n\nVorhandene Trips bleiben unverändert.'))return;
   for(const x of miss){const t=cleanTrip(x);t.host=t.host||HOSTNAME;T.trips.push(t);if(FB){syncTrip(t);const L3=o.imgs&&Array.isArray(o.imgs[t.id])?o.imgs[t.id]:[];for(const x of L3.slice(0,2000))if(x&&/^[\w-]{1,40}$/.test(x.id)&&phOk(x.d))phRef(t.id,x.id).set({t:'#img',d:x.d,who:String(x.who||'').slice(0,30),at:+x.at||0,byUid:String(x.byUid||'').slice(0,64)}).catch(()=>{})}}persist();render();toast(miss.length===1?'1 Trip wiederhergestellt':miss.length+' Trips wiederhergestellt')});
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.matches&&t.matches('input.sw')){t.classList.remove('sq');void t.offsetWidth;t.classList.add('sq');clearTimeout(t._sq);t._sq=setTimeout(()=>t.classList.remove('sq'),460)}},true);
+/* Ladeansicht vom Knopf aus aufziehen; wartet, bis sie die Seite ganz bedeckt */
+function rfShow(b){const H=document.documentElement,r=b.getBoundingClientRect();try{sessionStorage.setItem('nordwaerts-rf',Date.now())}catch(e){return Promise.resolve()}
+  H.style.setProperty('--rd','0ms');H.style.setProperty('--rx',r.left+r.width/2+'px');H.style.setProperty('--ry',r.top+r.height/2+'px');H.classList.add('rfl','rfi');return new Promise(ok=>setTimeout(ok,RM()?120:700))}
 /* Aktualisieren: neue Programmversion holen, fehlgeschlagene Strecken erneut versuchen, Seite neu laden (Daten bleiben erhalten) */
 document.addEventListener('click',async e=>{const b=e.target.closest('#rfBtn');if(!b||b.classList.contains('busy'))return;viewKeep('trips');b.classList.add('busy');b.querySelector('span').textContent='Wird aktualisiert …';
+  const r0=rfShow(b);
   try{for(const k in RC)if(RC[k]&&RC[k].fail)delete RC[k];store.set('nordwaerts-routes',RC)}catch(err){}
   try{if(FB&&FB.db&&FB.db.waitForPendingWrites)await Promise.race([FB.db.waitForPendingWrites(),new Promise(r=>setTimeout(r,3000))])}catch(err){}
-  try{const reg='serviceWorker'in navigator&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update();const w=reg.waiting||reg.installing;if(w&&navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());w.postMessage('skipWaiting');setTimeout(()=>location.reload(),2500);return}}}catch(err){}
-  location.reload()});
+  try{const reg='serviceWorker'in navigator&&await navigator.serviceWorker.getRegistration();if(reg){await reg.update();const w=reg.waiting||reg.installing;if(w&&navigator.serviceWorker.controller){navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());await r0;w.postMessage('skipWaiting');setTimeout(()=>location.reload(),2500);return}}}catch(err){}
+  await r0;location.reload()});
 if('serviceWorker'in navigator&&!window.NO_SW&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(reg=>{
-  const ask=w=>{if(!w||!navigator.serviceWorker.controller)return;if(document.querySelector('.upd'))return;document.body.insertAdjacentHTML('beforeend','<div class="upd" role="status"><span>Neue Version verfügbar</span><button type="button" class="ok">Neu laden</button></div>');document.querySelector('.upd button').onclick=()=>w.postMessage('skipWaiting')};
+  const ask=w=>{if(!w||!navigator.serviceWorker.controller)return;if(document.querySelector('.upd'))return;document.body.insertAdjacentHTML('beforeend','<div class="upd" role="status"><span>Neue Version verfügbar</span><button type="button" class="ok">Neu laden</button></div>');document.querySelector('.upd button').onclick=async e=>{await rfShow(e.currentTarget);w.postMessage('skipWaiting')}};
   if(reg.waiting)ask(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});
   setInterval(()=>reg.update().catch(()=>{}),36e5)}).catch(e=>console.warn('SW',e));
   let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})})}
@@ -3617,7 +3635,7 @@ $('fdForm').onsubmit=e=>{e.preventDefault();if(!P||!HOST)return;const a=$('fdF')
 (async()=>{let fbok=null;try{fbok=await loadFB()}catch(e){toast('Die gemeinsame Datenbank konnte nicht geladen werden – lokaler Modus.')}
   if(fbok){FB=fbok;T={trips:[],cur:store.get('nordwaerts-cur',null)};P=null;view='trips';render();setStatus('Verbinde mit der gemeinsamen Datenbank …');
     if(!HOST&&store.get('nordwaerts-is-host',0))$('banner').insertAdjacentHTML('beforeend','<div class="banner"><b>Crew-Ansicht</b><span>So sehen die Mitreisenden die Seite – ohne Blindpunkte und ohne Host-Werkzeuge. Du machst hier <span class="ashn">'+esc(asHostTxt())+'</span> mit. Neue Punkte landen als Vorschlag auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost>Zur Host-Seite</button></div></div>');
-    FB.auth.onAuthStateChanged(async u=>{if(!u){if(HOST){setStatus('');showLogin()}else FB.auth.signInAnonymously().catch(e=>setStatus('Anmeldung fehlgeschlagen: '+(e.code||e.message)+' – ist „Anonym“ in Firebase aktiviert?'));return}
+    FB.auth.onAuthStateChanged(async u=>{if(!u){if(HOST){setStatus('');showLogin()}else FB.auth.signInAnonymously().catch(e=>(rfEnd(),setStatus)('Anmeldung fehlgeschlagen: '+(e.code||e.message)+' – ist „Anonym“ in Firebase aktiviert?'));return}
       if(HOST&&u.isAnonymous){FB.auth.signOut();return}
       FB.uid=u.uid;$('loginDlg').classList.remove('show');
       if(HOST){AUTHMAIL=String(u.email||'').toLowerCase();const oh=(window.NORDWAERTS_FIREBASE||{}).ownerHash;OWNER=!oh||(await sha256(AUTHMAIL))===oh;
@@ -3628,8 +3646,8 @@ $('fdForm').onsubmit=e=>{e.preventDefault();if(!P||!HOST)return;const a=$('fdF')
       startSync()});
     return}
   const m=location.hash.match(/#p=([A-Za-z0-9_-]+)/);
-  if(!HOST&&store.get('nordwaerts-is-host',0)){$('banner').innerHTML='<div class="banner"><b>Du bist der Host</b><span>Diese Seite ist für die Mitreisenden. Öffne '+(m?'diesen Link':'deine Trips')+' auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost data-hash="'+(m?'#p='+m[1]:'')+'">Zur Host-Seite</button></div></div>';render();return}
-  render();
+  if(!HOST&&store.get('nordwaerts-is-host',0)){$('banner').innerHTML='<div class="banner"><b>Du bist der Host</b><span>Diese Seite ist für die Mitreisenden. Öffne '+(m?'diesen Link':'deine Trips')+' auf deiner Host-Seite.</span><div class="row"><button class="ok" data-gohost data-hash="'+(m?'#p='+m[1]:'')+'">Zur Host-Seite</button></div></div>';render();rfEnd(300);return}
+  render();rfEnd(300);
   if(m){try{receive(await unpack(m[1]))}catch(e){toast('Der Link konnte nicht gelesen werden')}}
   else if(!HOST&&P&&(!me||(P.crew.length&&!P.crew.includes(me))))askName()})();
 }
