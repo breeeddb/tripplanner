@@ -1046,13 +1046,13 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 .lanes{display:grid;gap:15px;margin-top:18px}.lnh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px}.lnh span{color:var(--mute);font-size:14px;white-space:nowrap}.lnh span b{color:var(--ink)}.lane small{font-size:12.5px;color:var(--mute)}
 .lnt{position:relative;height:38px;margin:5px 0 4px;border-radius:19px;background:color-mix(in srgb,var(--c) 11%,var(--card));overflow:hidden}.lnf{position:absolute;left:0;top:0;bottom:0;width:max(38px,var(--w));border-radius:19px;background:var(--c);overflow:hidden}
 .lnp{position:absolute;left:0;right:0;top:11px;height:16px;background:color-mix(in srgb,var(--c) 38%,transparent);-webkit-mask:var(--ms) 0 0/auto 16px repeat-x;mask:var(--ms) 0 0/auto 16px repeat-x}.lnf .lnp{background:#ffffff80}
-.lni{position:absolute;right:3px;top:3px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--c);box-shadow:0 1px 5px #0004}.lni svg{width:20px;height:20px}.flight .lni svg{transform:rotate(90deg)}
-.lane{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cpath d='M3 8h14' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
-.lane.train,.lane.local{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Cpath d='M0 4h12M0 12h12M6 1v14' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
-.lane.ferry{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 5q6-5 12 0t12 0M0 12q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
-.lane.flight{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='16'%3E%3Ccircle cx='5' cy='8' r='2'/%3E%3C/svg%3E")}
-.lane.walk{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cellipse cx='6' cy='4.500' rx='4' ry='2.200'/%3E%3Cellipse cx='19' cy='11.500' rx='4' ry='2.200'/%3E%3C/svg%3E")}
-.lane.bike{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Cpath d='M3 8h15M25 8h.1' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.lni{position:absolute;right:3px;top:3px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--c);box-shadow:0 1px 5px #0004}.lni svg{width:20px;height:20px}.flight .lni svg,.mxl.flight svg{transform:rotate(90deg)}
+.lane,.mxs{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cpath d='M3 8h14' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+:is(.lane,.mxs):is(.train,.local){--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='16'%3E%3Cpath d='M0 4h12M0 12h12M6 1v14' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+:is(.lane,.mxs).ferry{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 5q6-5 12 0t12 0M0 12q6-5 12 0t12 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+:is(.lane,.mxs).flight{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='16'%3E%3Ccircle cx='5' cy='8' r='2'/%3E%3C/svg%3E")}
+:is(.lane,.mxs).walk{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cellipse cx='6' cy='4.500' rx='4' ry='2.200'/%3E%3Cellipse cx='19' cy='11.500' rx='4' ry='2.200'/%3E%3C/svg%3E")}
+:is(.lane,.mxs).bike{--ms:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='16'%3E%3Cpath d='M3 8h15M25 8h.1' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
 .sco{display:flex;gap:12px;align-items:center}.sco p{margin:0;font-size:15.5px;line-height:1.4}.scb{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;margin-top:14px;font-size:14px}.scb i,.scmp i{display:block;height:14px;border-radius:7px;background:linear-gradient(var(--c),var(--c)) 0 0/max(14px,var(--w)) 100% no-repeat,color-mix(in srgb,var(--ink) 7%,transparent)}.scb b{text-align:right;white-space:nowrap}
 .srecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px 18px}.srec{display:flex;gap:12px;align-items:center;min-width:0}.srec .sic{width:42px;height:42px;border-radius:13px}.srec .sic svg{width:23px;height:23px}.srec>div{min-width:0}.srec small,.srec b,.srec div>span{display:block}.srec small,.srec div>span{font-size:13px;color:var(--mute)}.srec b{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
 .scmp{display:grid;gap:12px}.scmp span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-bottom:5px;font-size:15px}.scmp em{font-style:normal;font-size:14px;color:var(--mute)}
@@ -1061,6 +1061,12 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 @keyframes lnGo{from{width:38px}}@keyframes lnBob{20%,60%{translate:0 -2px}40%,80%{translate:0 1px}}@keyframes arGo{from{stroke-dasharray:0 200}}@keyframes mkIn{from{opacity:0}}@keyframes scGo{from{background-size:14px 100%,auto}}
 @media(prefers-reduced-motion:reduce){#stBody.go .lnf,#stBody.go .lni,#stBody.go .sarc .a1,#stBody.go .mk,#stBody.go .scb i,#stBody.go .scmp i{animation:none}}
 @media(max-width:359px){.stbtn .sbr{width:62px;right:10px}.sbt{max-width:60%}.sbk b{font-size:38px}.sbk{font-size:15px;margin-top:8px}}
+/* Kopfbereich im Trip: Zahlen in einem Feld, darunter die Verkehrsmittel als Bahnen */
+.mast .kpis{display:flex;flex-wrap:nowrap;gap:0;margin-top:14px;padding:11px 0;border-radius:16px;background:#ffffff12}.mast .kpis>div{flex:1 1 auto;min-width:0;padding:0 4px;text-align:center;font-size:12.5px;line-height:1.25;color:#c5d6da}.mast .kpis>div+div{border-left:1px solid #ffffff24}.mast .kpis>div[hidden]{display:none}.mast .kpis b{font-size:26px;margin-bottom:3px;font-variant-numeric:tabular-nums}
+.mast .mix{height:30px;gap:3px;margin-top:12px;border-radius:0;background:none;overflow:visible}.mast .mix[hidden],.mast .mixl[hidden]{display:none}.mast .mxs{position:relative;flex:1 1 30px;min-width:30px;height:100%;border-radius:15px;background:var(--c);overflow:hidden}.mxs .lnp{top:7px;right:26px;background:#ffffff66}.mast .mxs .lni{display:grid;width:24px;height:24px;box-shadow:0 1px 4px #0005}.mxs .lni svg{width:16px;height:16px}
+.mast .mixl{gap:5px 14px;margin-top:9px;font-size:13px;color:#c5d6da}.mxl{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.mxl svg{width:16px;height:16px;color:color-mix(in srgb,var(--c) 52%,#fff)}.mxl b{font-weight:600;color:#fff}
+.mxs{container-type:inline-size}@container (max-width:52px){.mxs .lnp{display:none}}
+@container (max-width:310px){.mast .kpis>div{font-size:11.5px;padding:0 2px}.mast .kpis b{font-size:23px}}
 </style>
 </head>
 <body>
@@ -1076,8 +1082,8 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
     <div class="msum" id="msum"></div>
     <div class="tdates clp" id="tdates"></div>
     <div id="tripStats" class="clp">
-      <div class="kpis"><div><b id="kDays">–</b>Tage</div><div><b id="kStops">0</b>Halte</div><div><b id="kKm">0</b>km</div><div><b id="kNights">0</b>Nächte</div><div><b id="kSug">0</b>Vorschläge</div></div>
-      <div class="mix" id="mix"></div><div class="mixl" id="mixl"></div>
+      <div class="kpis"><div><b id="kDays">–</b><span id="kDaysT">Tage</span></div><div><b id="kStops">0</b><span id="kStopsT">Halte</span></div><div><b id="kKm">0</b><span>Kilometer</span></div><div><b id="kNights">0</b><span id="kNightsT">Nächte</span></div><div id="kSugW"><b id="kSug">0</b><span id="kSugT">Vorschläge</span></div></div>
+      <div class="mix" id="mix" role="img"></div><div class="mixl" id="mixl"></div>
       <div class="mbtns"><button class="mbtn" id="shareBtn">Teilen</button><button class="mbtn" id="setBtn" hidden title="Trip-Einstellungen">Einstellungen</button><a class="mbtn" id="crewView" hidden target="_blank" rel="noopener" href="index.html">Crew-Ansicht ↗</a><a class="mbtn" id="gmRoute" target="_blank" rel="noopener" href="https://www.google.com/maps" title="Route in Google Maps öffnen">Maps ↗</a></div>
     </div>
   </header>
@@ -1600,9 +1606,10 @@ const avHtml=(val,name,sz)=>{const a=avParse(val);sz=sz||28;if(!a)return'<span c
   return'<span class="av" style="--c:'+a.c+';--b:'+a.c+';color:'+fgFor(a.c)+';width:'+sz+'px;height:'+sz+'px'+(lum(a.c)>.85?';box-shadow:inset 0 0 0 1px #0002':'')+'" title="'+esc(AVATARS[a.k][0])+'" aria-hidden="true"><svg viewBox="'+(AVVB[a.k]?AVVB[a.k].join(' ')+' '+AVVB[a.k][2]:'0 0 48 48')+'" width="'+Math.round(sz*.66)+'" height="'+Math.round(sz*.66)+'">'+AVATARS[a.k][2]+'</svg></span>'};
 const avOf=n=>P&&P.av?P.av[n]:'';
 const avSmall=n=>'<span class="whoav">'+avHtml(avOf(n),n,18)+'</span>';
-const CURS=['EUR','NOK','SEK','DKK','CHF','GBP','PLN','CZK','ZAR','USD','ISK','HUF','RON','TRY','CAD','AUD','NZD','JPY','THB'],pnum=x=>{const v=+x;return isFinite(v)&&v>0?Math.min(Math.round(v*100)/100,1e6):0},pcur=c=>CURS.includes(c)?c:'EUR';
+const PMAX=1e8;/* größter Betrag; in Forint oder Yen sind Millionen normal */
+const CURS=['EUR','NOK','SEK','DKK','CHF','GBP','PLN','CZK','ZAR','USD','ISK','HUF','RON','TRY','CAD','AUD','NZD','JPY','THB'],pnum=x=>{const v=+x;return isFinite(v)&&v>0?Math.min(Math.round(v*100)/100,PMAX):0},pcur=c=>CURS.includes(c)?c:'EUR';
 const fmtP=(v,c)=>{try{return new Intl.NumberFormat('de-DE',{style:'currency',currency:pcur(c)}).format(v)}catch(e){return v+' '+c}};
-const parseP=t=>{t=String(t||'').trim().replace(/\s|€|eur|nok|sek|dkk|kr/gi,'');if(!t)return 0;if(/,\d{1,2}$/.test(t))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(/,/g,'');const v=+t;return isFinite(v)&&v>=0?v:NaN};
+const parseP=t=>{t=String(t||'').trim().replace(/\s|€|eur|nok|sek|dkk|kr/gi,'');if(!t)return 0;if(/,\d{1,2}$/.test(t)||/^\d{1,3}(\.\d{3})+$/.test(t))/* 1.200 sind zwölfhundert */t=t.replace(/\./g,'').replace(',','.');else t=t.replace(/,/g,'');const v=+t;return isFinite(v)&&v>=0?v:NaN};
 const curOpts=sel=>CURS.map(c=>'<option'+(c===pcur(sel)?' selected':'')+'>'+c+'</option>').join('');
 const priceVal=v=>v?String(v).replace('.',','):'';
 const fareChip=s=>s.lprice?'<div class="fare"><b>Fahrpreis:</b> '+fmtP(s.lprice,s.lpcur)+' <span>pro Person</span></div>':'';
@@ -1672,9 +1679,9 @@ const KCAT={essen:['Essen & Trinken','#b0154f','<path d="M5 3v5a2 2 0 0 0 4 0V3M
 const BKS={open:['Offen','#b35900','<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5l3 2"/>'],res:['Reserviert','#2559b8','<path d="M7 3.5h10V20l-5-4-5 4z"/>'],ok:['Gebucht','#1f7a4f','<path d="M5 12.5l4.5 4.5L19 7.5"/>'],no:['Nicht nötig','#5d6d72','<path d="M6 12h12"/>']};
 /* Ort einer Ausgabe: id = Punkt im Trip (wenn verknüpft), n/lat/lng = Name und Lage beim Eintragen */
 function cleanPl(p){if(!p||typeof p!=='object'||!(Math.abs(+p.lat)<=90)||!(Math.abs(+p.lng)<=180)||p.lat===null||p.lng===null)return null;const n=String(p.n||'').trim().slice(0,80),id=typeof p.id==='string'&&/^[\w-]{1,40}$/.test(p.id)?p.id:'';return{n:n||'Punkt auf der Karte',lat:+(+p.lat).toFixed(5),lng:+(+p.lng).toFixed(5),...(id?{id}:{})}}
-function cleanExp(c){const nm=x=>String(x||'').trim().slice(0,30),amt=pnum(c.amt),pay=c.k==='pay',payer=nm(c.payer),fw=[...new Set((Array.isArray(c.fw)?c.fw:[]).map(nm).filter(Boolean))].slice(0,pay?1:40),cur=pcur(c.cur),rate=cur==='EUR'?1:+c.rate;
+function cleanExp(c){const nm=x=>String(x||'').trim().slice(0,30),amt=pnum(c.amt),pay=c.k==='pay',payer=nm(c.payer),fw=[...new Set((Array.isArray(c.fw)?c.fw:[]).map(nm).filter(Boolean))].slice(0,pay?1:40),cur=pcur(c.cur),rate=cur==='EUR'?1:Math.round(+c.rate*1e6)/1e6;
   if(!amt||!payer||!fw.length||!(rate>0&&rate<1e6))return null;
-  return{id:String(c.id||nid('c')).slice(0,40),t:'#exp',k:pay?'pay':'exp',who:nm(c.who),ti:String(c.ti||'').trim().slice(0,80),cat:KCAT[c.cat]?c.cat:'sonst',amt,cur,rate:Math.round(rate*1e6)/1e6,day:okD(c.day)?c.day:'',payer,fw,
+  return{id:String(c.id||nid('c')).slice(0,40),t:'#exp',k:pay?'pay':'exp',who:nm(c.who),ti:String(c.ti||'').trim().slice(0,80),cat:KCAT[c.cat]?c.cat:'sonst',amt,cur,rate,day:okD(c.day)?c.day:'',payer,fw,
     sh:pay?{}:Object.fromEntries(Object.entries(c.sh&&typeof c.sh==='object'?c.sh:{}).filter(([n,v])=>fw.includes(n)&&pnum(v)).map(([n,v])=>[n,pnum(v)])),...(()=>{const h=[...new Set((Array.isArray(c.ph)?c.ph:[]).filter(x=>typeof x==='string'&&/^[\w-]{1,40}$/.test(x)))].slice(0,PHMAX);return h.length&&!pay?{ph:h}:{}})(),...(()=>{const p=pay?null:cleanPl(c.pl);return p?{pl:p}:{}})(),at:+c.at||0,byUid:String(c.byUid||'').slice(0,64)}}
 const PHMAX=4;
 /* Buchungsstatus am Halt: bks/bkd/bkn = Aufenthalt, lbs/lbd/lbn = Fahrt zum nächsten Halt */
@@ -2684,10 +2691,13 @@ $('allTrips').onclick=showTrips;
 $('meAv').onclick=e=>{if(e.target.closest('[data-myav2]'))openAv()};
 let tripEdit=null;
 /* Host-Namen in einem Trip umbenennen: alle Einträge mitnehmen */
+/* Steht der neue Name schon in der Ausgabe (jemand, der früher dabei war), werden beide Anteile zusammengezählt. Sonst würden die anderen plötzlich mehr zahlen */
+function kMerge(c,o,n){if(!Object.keys(c.sh).length){const z=Math.round(c.amt*100),k=Math.floor(z/c.fw.length);let l=z-k*c.fw.length;for(const x of c.fw)c.sh[x]=(k+(l-->0?1:0))/100}
+  c.sh[n]=Math.round(((c.sh[n]||0)+(c.sh[o]||0))*100)/100;delete c.sh[o]}
 function renameIn(t,o,n){if(!o||!n||o===n)return;const sw=x=>x===o?n:x,arr=a=>Array.isArray(a)?[...new Set(a.map(sw))]:a,mv=m=>{if(m&&m[o]!==undefined&&m[n]===undefined){m[n]=m[o];delete m[o]}},now=Date.now();
   mv(t.av);mv(t.diet);mv(t.free);
   for(const x of t.stops){if(x.by===o){x.by=n;x.u=now}if(x.bwho&&x.bwho.includes(o)){x.bwho=arr(x.bwho);x.u=now}}
-  for(const c of t.comments){if(c.who===o)c.who=n;if(c.t==='#exp'){if(c.payer===o)c.payer=n;c.fw=arr(c.fw);mv(c.sh)}if(Array.isArray(c.to)&&c.to.includes(o))c.to=arr(c.to)}
+  for(const c of t.comments){if(c.who===o)c.who=n;if(c.t==='#exp'){if(c.payer===o)c.payer=n;if(c.fw.includes(o)&&c.fw.includes(n))kMerge(c,o,n);c.fw=arr(c.fw);mv(c.sh)}if(Array.isArray(c.to)&&c.to.includes(o))c.to=arr(c.to)}
   for(const k of t.pack){if(k.by===o)k.by=n;if(k.whos.includes(o)){k.whos=arr(k.whos);mv(k.cnt);k.u=now}}
   for(const v of t.votes||[])if(v.who===o)v.who=n;for(const q of t.polls||[])if(q.who===o)q.who=n;for(const k of t.tasks||[])if(k.whoName===o){k.whoName=n;k.u=now}
   for(const m of t.meals||[]){if(m.by===o)m.by=n;if(m.from===o)m.from=n;if(m.cook.includes(o))m.cook=arr(m.cook);m.u=now}
@@ -3016,12 +3026,15 @@ function render(){
   {const ns=SG.filter(v=>!v.alt).length;$('sugCount').hidden=!ns;$('sugCount').textContent=ns}
   $('title').textContent=P.title;document.title=P.title+' – Tripplanner';
   $('tdates').innerHTML=P.start&&P.end?'<b>'+esc(dRange(P.start,P.end))+'</b>'+(outside?'<span class="warn">'+outside+' Halt'+(outside>1?'e':'')+' außerhalb</span>':''):'<span class="warn">Zeitraum noch nicht festgelegt'+(HOST?' – in den Trip-Einstellungen':'')+'</span>';
-  $('kDays').textContent=tripDays(P)||'–';$('kStops').textContent=R.length;$('kKm').textContent=fmt(total);$('kSug').textContent=SG.length;
+  $('kDays').textContent=tripDays(P)||'–';$('kStops').textContent=R.length;$('kKm').textContent=fmt(total);$('kSug').textContent=SG.length;$('kSugW').hidden=!SG.length;
   $('kNights').textContent=R.reduce((a,s)=>{const sp=span(s);return a+(sp&&sp[1]>sp[0]?dDiff(sp[0],sp[1]):s.nights||0)},0);
   $('msum').textContent=[P.start&&P.end?dRange(P.start,P.end):'',R.length+' Halte',fmt(total)+' km'].filter(Boolean).join(' · ');
-  const ent=Object.entries(per).filter(([,v])=>v>0);
-  $('mix').innerHTML=ent.map(([k,v])=>'<span style="width:'+(v/total*100)+'%;background:'+MODES[k][1]+'"></span>').join('');
-  $('mixl').innerHTML=ent.map(([k,v])=>'<span><i style="background:'+MODES[k][1]+'"></i>'+MODES[k][0]+' '+fmt(v)+' km</span>').join('');
+  {const w=(id,a,b)=>{$(id+'T').textContent=$(id).textContent==='1'?a:b};w('kDays','Tag','Tage');w('kStops','Halt','Halte');w('kNights','Nacht','Nächte');w('kSug','Vorschlag','Vorschläge')}
+  /* Verkehrsmittel wie in der Reisestatistik: je Mittel eine Bahn mit seinem Fahrzeug, die längste zuerst */
+  {const ent=Object.entries(per).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]),km=v=>(v<1?'unter 1':fmt(v))+' km',st=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}e.hidden=!h};
+  st('mix',ent.map(([k,v])=>'<span class="mxs '+k+'" style="--c:'+MODES[k][1]+';flex-grow:'+(v/total*100).toFixed(2)+'"><i class="lnp"></i><span class="lni">'+micSvg(k)+'</span></span>').join(''));
+  $('mix').setAttribute('aria-label','Strecke nach Verkehrsmitteln');
+  st('mixl',ent.map(([k,v])=>'<span class="mxl '+k+'" style="--c:'+MODES[k][1]+'">'+micSvg(k)+MODES[k][0]+' <b>'+km(v)+'</b></span>').join(''))}
   const gr=$('gmRoute');gr.hidden=R.length<2;if(R.length>1)gr.href=gmDir(R,null);
   renderDays(R,{fk,fs,fl,undated});renderPack();renderCrew();renderHello();$('meAv').innerHTML=me?'<button class="lnk" data-myav2 style="padding:0;text-decoration:none" aria-label="Profilbild ändern">'+avHtml(avOf(me),me,30)+'</button>':'';
   if(F&&fitDays&&fb.length){fitDays=false;map.flyToBounds(L.latLngBounds(fb).pad(.2),{duration:.7,maxZoom:12})}
@@ -3463,7 +3476,7 @@ $('kaShr').addEventListener('input',e=>{const n=e.target.dataset.ks;if(n&&KA){KA
 $('kaAmt').oninput=kaSum;$('kaRate').oninput=()=>{if(KA)KA.rt=true;kaSum()};$('kaCur').onchange=()=>{if(KA)KA.rt=false;kaRate()};
 $('kaDel').onclick=()=>{const c=KA&&KA.c;if(!c||!kMine(c))return;askBox({t:'Ausgabe löschen?',p:'„'+(c.ti||KCAT[c.cat][0])+'“ über '+fmtP(c.amt,c.cur)+(c.ph?(c.ph.length===1?' und das Foto dazu verschwinden':' und die Fotos dazu verschwinden'):' verschwindet')+' für alle aus der Kasse.',ok:'Löschen',done:'Gelöscht',bad:1,hold:1},()=>{kDrop(c);dlgOff('kaDlg');KA=null;save();toast('Ausgabe gelöscht');return c.id})};
 $('kaForm').onsubmit=e=>{e.preventDefault();if(!KA||!P)return;const err=t=>{$('kaErr').textContent=t},a=kaTot(),cu=$('kaCur').value,r=cu==='EUR'?1:kaNum($('kaRate').value),o=KA.c;
-  if(!KA.fw.length)return err('Für wen war das? Wähle mindestens eine Person.');if(!(a>0))return err('Bitte den Betrag als Zahl eingeben, z. B. 24,90.');if(!(r>0))return err('Bitte den Kurs eintragen: Wie viel '+cu+' bekommt man für 1 €?');if(!KA.fw.length)return err('Für wen war das? Wähle mindestens eine Person.');
+  if(!KA.fw.length)return err('Für wen war das? Wähle mindestens eine Person.');if(!(a>0))return err('Bitte den Betrag als Zahl eingeben, z. B. 24,90.');if(a>PMAX)return err('Dieser Betrag ist zu groß – bitte prüfe die Zahl.');if(!(r>0))return err('Bitte den Kurs eintragen: Wie viel '+cu+' bekommt man für 1 €?');if(!KA.fw.length)return err('Für wen war das? Wähle mindestens eine Person.');
   let fw=KA.fw,sh={};if(KA.own){const bad=[...$('kaShr').querySelectorAll('input')].some(i=>isNaN(parseP(i.value)));if(bad)return err('Bitte die Anteile als Zahlen eingeben.');fw=fw.filter(n=>KA.sh[n]>0);const s=fw.reduce((x,n)=>x+KA.sh[n],0);if(Math.abs(s-a)>.004)return err('Die Anteile ergeben zusammen '+fmtP(s,cu)+', bezahlt wurden aber '+fmtP(a,cu)+'.');fw.forEach(n=>sh[n]=KA.sh[n])}
   const n=cleanExp({id:o&&HOST?o.id:nid('c'),k:'exp',who:o?o.who:me,ti:$('kaTi').value,cat:KA.cat,amt:a,cur:cu,rate:r,day:$('kaDay').value,payer:KA.payer,fw,sh,ph:KA.ph.map(x=>x.id),pl:KA.pl,at:o?o.at:Date.now(),byUid:o?o.byUid:FB?FB.uid:''});if(PHB)return err('Einen Moment – das Foto wird noch verkleinert.');if(!n)return err('Das konnte nicht gespeichert werden – bitte prüfe den Betrag.');
   /* Die Crew darf in der Datenbank nur eigene Einträge anlegen und löschen, deshalb ersetzt eine Änderung den alten Eintrag */

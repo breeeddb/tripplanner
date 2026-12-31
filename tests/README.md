@@ -79,6 +79,8 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t64 | Abstimmung bearbeiten: Stimmen bleiben bei ihrer Antwort, Rückfrage beim Entfernen |
 | b/t65 | Reisestatistik: großer Knopf, Verkehrsmittel-Bahnen, CO2-Vergleich, Rekorde, Jahreswahl |
 | b/t66 | App-Start: frisch auf der Übersicht, Neuladen bleibt im Trip; Trip löschen mit Warnung und Halten |
+| b/t67 | Reisekasse nachgerechnet: Szenarien von Hand und 3000 Zufallsreisen gegen einen zweiten Rechner |
+| b/t68 | Kopfbereich im Trip: Zahlenfeld, Verkehrsmittel-Bahnen, schmale Handys, leerer Trip |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.
