@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tripplanner</title>
-<script>/* Nach „Aktualisieren“: Die Ladeansicht steht schon beim ersten Bild wieder da und läuft an derselben Stelle weiter. rfEnd() blendet sie aus, sobald die Trips da sind; nach 9 Sekunden verschwindet sie in jedem Fall */
-(function(){var H=document.documentElement,K='nordwaerts-rf',on=false,out=false;try{var t=+sessionStorage.getItem(K),d=Date.now()-t;on=t>0&&d>=0&&d<30000;if(on){H.style.setProperty('--rd',-d+'ms');H.classList.add('rfl')}}catch(e){}
-window.rfEnd=function(w){if(!on||out)return;out=true;setTimeout(function(){H.classList.add('rfo');try{sessionStorage.removeItem(K)}catch(e){}setTimeout(function(){H.classList.remove('rfl','rfo');H.style.removeProperty('--rd');on=out=false},420)},w||0)};
-if(on)setTimeout(window.rfEnd,9000)})()</script>
+<script>/* Ladeansicht: steht schon beim ersten Bild da – beim Start der App mit ihrem Namen (rfs), nach „Aktualisieren“ läuft sie an derselben Stelle weiter. Kommt die App nur aus dem Hintergrund zurück, wird nichts neu geladen und sie erscheint nicht.
+   rfEnd() blendet sie aus, beim Start frühestens, wenn sich die Route einmal gezeichnet hat; nach 12 bzw. 9 Sekunden verschwindet sie in jedem Fall */
+(function(){var H=document.documentElement,K='nordwaerts-rf',on=true,out=false,neu=true,t0=Date.now();try{var t=+sessionStorage.getItem(K),d=t0-t;if(t>0&&d>=0&&d<30000){neu=false;H.style.setProperty('--rd',-d+'ms')}}catch(e){}
+H.classList.add('rfl');if(neu)H.classList.add('rfs');
+window.rfOn=function(){return on&&!out};
+window.rfEnd=function(w){if(!on||out)return;out=true;setTimeout(function(){H.classList.add('rfo');try{sessionStorage.removeItem(K)}catch(e){}setTimeout(function(){H.classList.remove('rfl','rfo','rfs');H.style.removeProperty('--rd');on=out=false},420)},Math.max(w||0,neu?1300-(Date.now()-t0):0))};
+setTimeout(window.rfEnd,neu?12000:9000)})()</script>
 <link rel="manifest" href="manifest-crew.webmanifest">
 <meta name="theme-color" content="#0f2f39">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1024,7 +1027,9 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 @keyframes rfOpen{from{clip-path:circle(0 at var(--rx,50%) var(--ry,30%))}to{clip-path:circle(150vmax at var(--rx,50%) var(--ry,30%))}}
 @keyframes rfDot{0%{opacity:.16;transform:scale(.6)}10%{opacity:1;transform:scale(1.25)}17%,58%{opacity:1;transform:scale(1)}74%,100%{opacity:.16;transform:scale(.6)}}@keyframes rfStart{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.22)}}
 @keyframes rfPin{0%{opacity:0;transform:translateY(-24px) scale(.9)}11%{opacity:1;transform:none}15%{transform:scale(1.08,.9)}20%,42%{opacity:1;transform:none}54%,100%{opacity:0;transform:translateY(-10px) scale(.94)}}
-@media(prefers-reduced-motion:reduce){html.rfi #rfx,.rfm i,.rfm i.s,.rfm .p{animation:none}}
+#rfx .rfa,#rfx small,html.rfs #rfx .rfu{display:none}html.rfs #rfx{gap:0}html.rfs .rfm{width:156px;height:156px}html.rfs #rfx .rfa{display:block;margin-top:14px;font:700 40px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.005em;opacity:1;animation:rfName .5s cubic-bezier(.2,.8,.3,1) .3s backwards}html.rfs #rfx small{display:block;margin-top:10px;font-size:15px;opacity:.85;animation:rfLate .4s ease 5s backwards}html.rfs.rfo #rfx .rfa,html.rfs.rfo #rfx small{opacity:0}
+@keyframes rfName{from{opacity:0;transform:translateY(8px)}}@keyframes rfLate{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){html.rfi #rfx,html.rfs #rfx .rfa,.rfm i,.rfm i.s,.rfm .p{animation:none}}
 /* Abstimmung bearbeiten */
 .poll .tools .pe{display:inline-flex;align-items:center;gap:6px;margin-right:auto;margin-left:-10px;color:var(--ink)!important}.poll .tools .pe svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.poll .tools button{min-height:36px}
 .pon{grid-column:1/-1;margin:-2px 0 4px 4px;font-size:12.5px;color:var(--mute)}.pon.w{color:var(--acct);font-weight:600}
@@ -1070,7 +1075,7 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 </style>
 </head>
 <body>
-<div id="rfx" role="status"><div class="rfm" aria-hidden="true"><i class="s"></i><i></i><i></i><i></i><i></i><i></i><span class="p"><svg viewBox="0 0 28 38"><path d="M14 38S0 24 0 14a14 14 0 0 1 28 0c0 10-14 24-14 24z" fill="#d63f22"/><circle cx="14" cy="14" r="5.6" fill="#0f2f39"/></svg></span></div><b>Wird aktualisiert …</b></div>
+<div id="rfx" role="status"><div class="rfm" aria-hidden="true"><i class="s"></i><i></i><i></i><i></i><i></i><i></i><span class="p"><svg viewBox="0 0 28 38"><path d="M14 38S0 24 0 14a14 14 0 0 1 28 0c0 10-14 24-14 24z" fill="#d63f22"/><circle cx="14" cy="14" r="5.6" fill="#0f2f39"/></svg></span></div><b class="rfu">Wird aktualisiert …</b><b class="rfa">Tripplanner</b><small>Das Laden dauert gerade etwas länger …</small></div>
 <div class="app">
 <aside class="panel">
   <div class="resz" id="resz" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Breite der Planung ändern" title="Ziehen, um die Planung breiter oder schmaler zu machen (doppelt antippen: breit / normal)"><span></span></div>
@@ -3137,10 +3142,10 @@ function subTrip(t){if(SUBS.has(t.id))return;const b='trips/'+t.id,un=[];
   if(HOST)un.push(FB.db.collection(b+'/members').onSnapshot(q=>{MEMS.set(t.id,q.docs.map(d=>d.data()||{}));if(P&&P.id===t.id&&tab==='crew')soon()},e=>console.warn('members',e&&e.code)));
   for(const col of['stops','comments','pack','votes','polls','tasks','meals']){un.push((col==='comments'?FB.db.collection(b+'/'+col).where('t','!=','#img'):FB.db.collection(b+'/'+col)).onSnapshot(snap=>{const tt=T.trips.find(x=>x.id===t.id);if(!tt)return;
     for(const k of[...SYN.keys()])if(k.startsWith(b+'/'+col+'/'))SYN.delete(k);
-    tt[col]=snap.docs.map(d=>{const v=CLEAN[col]({...d.data(),id:d.id});if(v)SYN.set(b+'/'+col+'/'+d.id,JSON.stringify(DOC[col](v)));return v}).filter(Boolean);if(col==='stops'&&P===tt)rebase();GOT.add(tt.id+':'+col);soon()},e=>console.warn(e)))}
+    tt[col]=snap.docs.map(d=>{const v=CLEAN[col]({...d.data(),id:d.id});if(v)SYN.set(b+'/'+col+'/'+d.id,JSON.stringify(DOC[col](v)));return v}).filter(Boolean);if(col==='stops'&&P===tt)rebase();GOT.add(tt.id+':'+col);RDY.add(tt.id+':'+col);soon()},e=>{RDY.add(t.id+':'+col);console.warn(e)}))}
   un.push(FB.db.collection(b+'/people').onSnapshot(snap=>{const tt=T.trips.find(x=>x.id===t.id);if(!tt)return;
     for(const k of[...SYN.keys()])if(k.startsWith(b+'/people/'))SYN.delete(k);const av={};
-    const dt={},fr={};snap.docs.forEach(d=>{const x=d.data();if(x&&x.name&&d.id.startsWith('free_')){const v=cleanFree(x.free);if(v){fr[String(x.name).slice(0,30)]=v;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),free:v}))}}else if(x&&x.name&&d.id.startsWith('diet_')){const v=cleanDiet(x.diet);if(v){dt[String(x.name).slice(0,30)]=v;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),diet:v}))}}else if(x&&x.name&&avParse(x.av)){av[String(x.name).slice(0,30)]=x.av;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),av:x.av}))}});tt.av=av;tt.diet=dt;tt.free=fr;soon()}));
+    const dt={},fr={};snap.docs.forEach(d=>{const x=d.data();if(x&&x.name&&d.id.startsWith('free_')){const v=cleanFree(x.free);if(v){fr[String(x.name).slice(0,30)]=v;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),free:v}))}}else if(x&&x.name&&d.id.startsWith('diet_')){const v=cleanDiet(x.diet);if(v){dt[String(x.name).slice(0,30)]=v;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),diet:v}))}}else if(x&&x.name&&avParse(x.av)){av[String(x.name).slice(0,30)]=x.av;SYN.set(b+'/people/'+d.id,JSON.stringify({name:String(x.name).slice(0,30),av:x.av}))}});tt.av=av;tt.diet=dt;tt.free=fr;RDY.add(tt.id+':people');soon()},e=>{RDY.add(t.id+':people');console.warn(e)}));
   SUBS.set(t.id,un)}
 /* Zugriff: Owner sieht alles, Co-Hosts ihre Trips (Index), Crew nur Trips mit gültigem Einladungs-Link */
 let ACCESS='member',CO_IDS=[],JOINED=store.get('nordwaerts-joined',{})||{};const WATCH=new Map(),PEND=new Set();
@@ -3149,7 +3154,13 @@ function upMeta(id,x){const m=cleanTrip({...x,id});if(HOST&&!OWNER&&!coValid(m,A
   if(!t){t=m;T.trips.push(t)}else Object.assign(t,{title:m.title,start:m.start,end:m.end,host:m.host,crew:m.crew,ren:m.ren,cohosts:m.cohosts,coNames:m.coNames,budgetOn:m.budgetOn,splitOn:m.splitOn,mealsOn:m.mealsOn,cookOn:m.cookOn,find:m.find,kasseOn:m.kasseOn});
   renFollow(t);SYN.set('trips/'+id,JSON.stringify(metaDoc(t)));if(HOST&&OWNER&&!t.host){t.host=HOSTNAME;setTimeout(()=>syncTrip(t),0)}subTrip(t)}
 function dropTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;(SUBS.get(id)||[]).forEach(f=>f());SUBS.delete(id);for(const k of[...SYN.keys()])if(k==='trips/'+id||k.startsWith('trips/'+id+'/'))SYN.delete(k);T.trips=T.trips.filter(x=>x!==t);if(P===t){P=null;view='trips'}soon()}
-function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||(TRIPKEEP?store.get('nordwaerts-cur',null):null);if(!HOMEKEEP&&want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}rfEnd(450)}
+function firstOpen(){if(firstLoad)return;firstLoad=true;const want=new URLSearchParams(location.search).get('trip')||(TRIPKEEP?store.get('nordwaerts-cur',null):null);if(!HOMEKEEP&&want&&T.trips.some(t=>t.id===want))openTrip(want);else{view='trips';render()}rfCalm()}
+/* Die Trips sind da, ihre Halte, Ausgaben usw. kommen einzeln nach. Die Ladeansicht bleibt, bis alles da ist und sich nichts mehr verschiebt – höchstens 5 Sekunden, auf Kartenbilder und Schrift höchstens 1,5 */
+const RDY=new Set(),RDC=['stops','comments','pack','votes','polls','tasks','meals','people'];
+function rfCalm(){const t0=Date.now();let alt='',n=0,t1=0;(function f(){if(!rfOn())return;const now=Date.now(),da=T.trips.every(t=>RDC.every(c=>RDY.has(t.id+':'+c)));if(da&&!t1)t1=now;
+  const sc=$('scroll'),sig=[view,$('mast').offsetHeight,sc.scrollHeight,sc.scrollTop,$('tripList').innerHTML.length,$('stats').innerHTML.length,$('tl').innerHTML.length,document.querySelectorAll('.dlg.show').length].join();n=sig===alt?n+1:0;alt=sig;
+  const mb=$('map').getBoundingClientRect(),bild=now-t1>1500||(document.fonts.status!=='loading'&&!(mb.height&&mb.top<innerHeight&&base&&base.isLoading&&base.isLoading())&&!document.querySelector('.leaflet-zoom-anim,.leaflet-pan-anim'));
+  if(now-t0>5000||(da&&n>=3&&bild))return rfEnd(0);setTimeout(f,100)})()}
 function startSync(){if(synced)return;synced=true;setStatus('');
   if(ACCESS==='all'){
     FB.db.collection('trips').onSnapshot(snap=>{const seen=new Set();
@@ -3359,7 +3370,7 @@ if('serviceWorker'in navigator&&!window.NO_SW&&(location.protocol==='https:'||lo
   const ask=w=>{if(!w||!navigator.serviceWorker.controller)return;if(document.querySelector('.upd'))return;document.body.insertAdjacentHTML('beforeend','<div class="upd" role="status"><span>Neue Version verfügbar</span><button type="button" class="ok">Neu laden</button></div>');document.querySelector('.upd button').onclick=async e=>{await rfShow(e.currentTarget);w.postMessage('skipWaiting')}};
   if(reg.waiting)ask(reg.waiting);reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed')ask(w)})});
   setInterval(()=>reg.update().catch(()=>{}),36e5)}).catch(e=>console.warn('SW',e));
-  let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload()})})}
+  let rl=!navigator.serviceWorker.controller;/* beim allerersten Besuch nicht gleich noch einmal laden */navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl){rl=false;return}rl=true;location.reload()})})}
 
 /* iPhones beachten overflow:hidden nicht immer: Wischen im Fenster stoppen, wenn dort nichts (mehr) zu scrollen ist */
 var TSX=0,TSY=0;
