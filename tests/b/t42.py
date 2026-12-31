@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     # 1) Statistik pro Person
     X("showTrips()");h.wait_for_timeout(300)
     full=X("(()=>{const Q=myPart(T.trips[0]);return JSON.stringify([Q.S.length,Q.L.length,Q.own])})()")
-    k0=h.inner_text('.sgrid')
+    h.click('#stOpen');h.wait_for_timeout(1500);k0=h.inner_text('.sgrid')
     X("""(()=>{const t=T.trips[0],R=tStops(t);t.splitOn=true;t.stops.push({id:'bx1',name:'Berlin',lat:52.52,lng:13.40,mode:'train',br:'b1',bk:'out',bat:R[2].id,bwho:[nameIn(t)],bo:0,u:Date.now(),via:[],nights:0,order:99});renderStats()})()""")
     part=X("(()=>{const Q=myPart(T.trips[0]);return JSON.stringify([Q.S.length,Q.L.length,Q.own])})()")
     k1=h.inner_text('.sgrid');hint=h.is_visible('text=zählt nur deine Strecke')
@@ -30,6 +30,7 @@ with sync_playwright() as pw:
     other=X("(()=>{const Q=myPart(T.trips[0]);return JSON.stringify([Q.S.length,Q.L.length,Q.own])})()")
     X("T.trips[0].stops=T.trips[0].stops.filter(s=>s.id!=='bx1');T.trips[0].splitOn=false;renderStats()")
     print('Statistik ganz',full,'| mit eigener Abreise',part,'Hinweis',hint,'| Abreise von anderem',other)
+    h.click('[data-dx=stDlg]');h.wait_for_timeout(200)
     print(' Kacheln vorher:',k0.replace('\n',' '));print(' Kacheln nachher:',k1.replace('\n',' '))
     # 2) Sicherung
     print('Sicherung-Box:',h.inner_text('#bkBox').replace('\n',' | '))
