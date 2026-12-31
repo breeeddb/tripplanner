@@ -98,7 +98,8 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
   people/{pid}            Profilbilder; people/diet_{pid}: Vorlieben & Allergien;
                           people/free_{pid}: freie Tage { y:[…], m:[…] } (frei / vielleicht)
   votes/{id}              Daumen hoch/runter (Ziel z. B. Stopp-ID, 'm:'+Mahlzeit-ID)
-  polls/{id}              Abstimmungen
+  polls/{id}              Abstimmungen (opts Antworten; ks feste Nummer je Antwort, auf die die Stimmen zeigen;
+                          kn nächste freie Nummer; ohne ks gilt die Reihenfolge)
   tasks/{id}              Aufgaben
   meals/{id}              Speiseplan. 'm'+Datum+Slot = geplant; sug=true = Vorschlag
   private/{uid}           anonyme Budget-Angabe

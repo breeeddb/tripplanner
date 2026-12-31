@@ -1027,6 +1027,9 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 @keyframes rfDot{0%{opacity:.16;transform:scale(.6)}10%{opacity:1;transform:scale(1.25)}17%,58%{opacity:1;transform:scale(1)}74%,100%{opacity:.16;transform:scale(.6)}}@keyframes rfStart{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.22)}}
 @keyframes rfPin{0%{opacity:0;transform:translateY(-24px) scale(.9)}11%{opacity:1;transform:none}15%{transform:scale(1.08,.9)}20%,42%{opacity:1;transform:none}54%,100%{opacity:0;transform:translateY(-10px) scale(.94)}}
 @media(prefers-reduced-motion:reduce){html.rfi #rfx,.rfm i,.rfm i.s,.rfm .p{animation:none}}
+/* Abstimmung bearbeiten */
+.poll .tools .pe{display:inline-flex;align-items:center;gap:6px;margin-right:auto;margin-left:-10px;color:var(--ink)!important}.poll .tools .pe svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.poll .tools button{min-height:36px}
+.pon{grid-column:1/-1;margin:-2px 0 4px 4px;font-size:12.5px;color:var(--mute)}.pon.w{color:var(--acct);font-weight:600}
 </style>
 </head>
 <body>
@@ -1289,13 +1292,13 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 </div>
 <div class="dlg" id="pollDlg" role="dialog" aria-modal="true" aria-labelledby="poT">
   <form class="box" id="pollForm" novalidate><h2 id="poT">Neue Abstimmung</h2>
-    <p class="meta">Die Crew wählt eine Antwort und kann sie ändern, solange die Abstimmung läuft.</p>
+    <p class="meta" id="poP">Die Crew wählt eine Antwort und kann sie ändern, solange die Abstimmung läuft.</p>
     <label>Frage<input id="poQ" maxlength="140" placeholder="z. B. Wohin am Dienstag?"></label>
     <div class="lbl">Antworten</div><div id="poOpts" class="poopts"></div>
     <div class="porow"><button type="button" class="no" id="poAdd">+ Antwort</button><label class="podate">Tag als Antwort<input type="date" id="poDay"></label></div>
     <label>Läuft bis <span class="opt">(freiwillig)</span><input type="date" id="poUntil"></label>
     <p class="err" id="poErr"></p>
-    <div class="btns"><button type="button" class="no" id="poNo">Abbrechen</button><button class="ok" type="submit">Abstimmung starten</button></div>
+    <div class="btns"><button type="button" class="no" id="poNo">Abbrechen</button><button class="ok" type="submit" id="poOk">Abstimmung starten</button></div>
   </form>
 </div>
 <div class="dlg" id="brDlg" role="dialog" aria-modal="true" aria-labelledby="brT">
@@ -1654,8 +1657,10 @@ function cleanTrip(p){const o={id:String(p.id||nid('t')).slice(0,40),title:Strin
   free:Object.fromEntries(Object.entries(p.free&&typeof p.free==='object'?p.free:{}).map(([k,v])=>[String(k).slice(0,30),cleanFree(v)]).filter(([k,v])=>v).slice(0,40)),find:cleanFind(p.find)};
   for(const v of Array.isArray(p.votes)?p.votes:[]){if(!v||!v.t||!v.byUid)continue;const val=typeof v.v==='number'&&isFinite(v.v)?Math.round(v.v):typeof v.v==='string'?v.v.slice(0,8):null;if(val===null)continue;
     o.votes.push({id:String(v.id||'').slice(0,140),t:String(v.t).slice(0,60),v:val,who:String(v.who||'').slice(0,30),byUid:String(v.byUid).slice(0,64),at:+v.at||0})}
-  for(const q of Array.isArray(p.polls)?p.polls:[]){if(!q||!q.q)continue;const opts=(Array.isArray(q.opts)?q.opts:[]).map(x=>String(x).trim().slice(0,80)).filter(Boolean).slice(0,8);if(opts.length<2)continue;
-    o.polls.push({id:String(q.id||nid('q')).slice(0,40),q:String(q.q).slice(0,140),opts,until:okD(q.until)?q.until:'',closed:!!q.closed,who:String(q.who||'').slice(0,30),at:+q.at||0})}
+  for(const q of Array.isArray(p.polls)?p.polls:[]){if(!q||!q.q)continue;const ro=(Array.isArray(q.opts)?q.opts:[]).map((x,i)=>[String(x).trim().slice(0,80),i]).filter(x=>x[0]).slice(0,8),opts=ro.map(x=>x[0]);if(opts.length<2)continue;
+    /* ks: feste Nummer je Antwort (daran hängen die Stimmen), kn: nächste freie Nummer. Fehlt beides, gilt die Reihenfolge */
+    const ks=Array.isArray(q.ks)?ro.map(x=>Number.isInteger(q.ks[x[1]])?q.ks[x[1]]:-1):null,kv=ks&&ks.every(k=>k>=0&&k<1000)&&new Set(ks).size===ks.length;
+    o.polls.push({id:String(q.id||nid('q')).slice(0,40),q:String(q.q).slice(0,140),opts,...(kv?{ks,kn:Math.max(...ks)+1>(+q.kn||0)?Math.max(...ks)+1:Math.min(1000,Math.floor(+q.kn))}:{}),until:okD(q.until)?q.until:'',closed:!!q.closed,who:String(q.who||'').slice(0,30),at:+q.at||0})}
   for(const k of Array.isArray(p.tasks)?p.tasks:[]){if(!k||!k.title)continue;
     o.tasks.push({id:String(k.id||nid('a')).slice(0,40),title:String(k.title).slice(0,120),note:String(k.note||'').slice(0,400),open:!!k.open,whoName:String(k.whoName||'').slice(0,30),whoUid:String(k.whoUid||'').slice(0,64),done:!!k.done,at:+k.at||0,u:+k.u||0})}
   if(o.start&&o.end&&o.end<o.start)o.end=o.start;
@@ -2386,7 +2391,7 @@ function todos(){if(!P||HOST||!me)return[];const o=[];
   if(!SEEN[P.id])o.push({ic:'i',t:'Infos lesen',s:'Kurz erklärt, was du hier machen kannst.',act:'info'});
   const c=chk(),mine=P.pack.filter(k=>forMe(k)),left=mine.filter(k=>!c[k.id]).length;if(left)o.push({ic:'✓',t:'Packliste: '+left+' von '+mine.length+' noch nicht eingepackt',s:'Hak ab, was du schon eingepackt hast.',act:'pack'});
   const opn=P.pack.filter(isOpen).length;if(opn)o.push({ic:'?',t:opn+(opn===1?' Sache ist':' Sachen sind')+' noch nicht verteilt',s:'Kannst du etwas davon mitbringen? Tippe dort auf „Ich bring’s mit“.',act:'pack'});
-  for(const q of P.polls||[])if(!pClosed(q)&&myVote('poll:'+q.id)===null)o.push({ic:'?',t:'Abstimmung: '+q.q,s:(q.until?'Läuft bis '+dL(q.until)+'. ':'')+'Deine Stimme zählt.',act:'poll'});
+  for(const q of P.polls||[])if(!pClosed(q)&&myPoll(q)===null)o.push({ic:'?',t:'Abstimmung: '+q.q,s:(q.until?'Läuft bis '+dL(q.until)+'. ':'')+'Deine Stimme zählt.',act:'poll'});
   if(P.find&&P.find.on){const v=(P.free||{})[me];if(!v||!(v.y.length||v.m.length))o.push({ic:'?',t:'Trag ein, wann du kannst',s:'Wir suchen einen Zeitraum für '+P.find.len+(P.find.len===1?' Tag':' Tage')+'.',act:'free'})}
   if(kOn(P)&&P.end&&todayISO()>P.end&&!o.some(x=>x.ping&&x.k.includes('pay')))for(const[a,b,v]of kSettle(kBal(P)))if(a===me)o.push({ic:'€',t:'Reisekasse: '+eur(v)+' an '+b,s:'Tippe in der Kasse auf „Bezahlt“, wenn du es erledigt hast.',act:'kasse'});
   for(const k of P.tasks||[])if(!k.done&&myTask(k))o.push({ic:'☐',t:'Aufgabe: '+k.title,s:k.open?'Du kümmerst dich darum – hak sie ab, wenn sie erledigt ist.':(P.host||'Der Host')+' hat sie dir gegeben – sag Bescheid, wenn sie erledigt ist.',act:'crew'});
@@ -2453,30 +2458,48 @@ document.addEventListener('click',e=>{const g=e.target.closest('.mitb [data-go]'
 const pClosed=q=>q.closed||(q.until&&todayISO()>q.until);
 const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const POLLIC='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
-function pollCard(q){const vs=votesOf('poll:'+q.id),tot=vs.length,m=myVote('poll:'+q.id),cl=pClosed(q),cnt=q.opts.map((_,i)=>vs.filter(v=>v.v===i).length),mx=Math.max(0,...cnt);
-  const who=i=>vs.filter(v=>v.v===i).map(v=>v.who||'?'),avs=i=>{const w=who(i);return w.length?'<span class="pav" title="'+esc(w.join(', '))+'">'+w.slice(0,3).map(n=>avHtml(avOf(n),n,20)).join('')+(w.length>3?'<i>+'+(w.length-3)+'</i>':'')+'</span>':''};
+const pKey=(q,i)=>q.ks?q.ks[i]:i,pollVotes=q=>votesOf('poll:'+q.id).filter(v=>q.ks?q.ks.includes(v.v):v.v>=0&&v.v<q.opts.length),myPoll=q=>{const v=pollVotes(q).find(v=>v.byUid===UID());return v?v.v:null};
+function pollCard(q){const vs=pollVotes(q),tot=vs.length,m=myPoll(q),cl=pClosed(q),cnt=q.opts.map((_,i)=>vs.filter(v=>v.v===pKey(q,i)).length),mx=Math.max(0,...cnt);
+  const who=i=>vs.filter(v=>v.v===pKey(q,i)).map(v=>v.who||'?'),avs=i=>{const w=who(i);return w.length?'<span class="pav" title="'+esc(w.join(', '))+'">'+w.slice(0,3).map(n=>avHtml(avOf(n),n,20)).join('')+(w.length>3?'<i>+'+(w.length-3)+'</i>':'')+'</span>':''};
   return'<article class="poll'+(cl?' closed':'')+(m===null&&!cl?' todo':'')+'"><header class="phd"><span class="pico">'+POLLIC+'</span><div class="ptx"><div class="pq">'+esc(q.q)+'</div><div class="pmeta"><span class="pst'+(cl?' end':'')+'">'+(cl?'Beendet':'Läuft'+(q.until?' bis '+esc(dL(q.until)):''))+'</span><span>'+tot+(tot===1?' Stimme':' Stimmen')+'</span>'+(m===null&&!cl?'<span class="pnudge">Deine Stimme fehlt</span>':'')+'</div></div></header>'+
-   '<div class="popts">'+q.opts.map((o,i)=>{const pc=tot?Math.round(cnt[i]/tot*100):0,win=cl&&cnt[i]===mx&&mx>0;return'<button type="button" class="popt'+(m===i?' mine':'')+(win?' win':'')+'" data-pv="'+esc(q.id)+'" data-pi="'+i+'"'+(cl?' disabled':'')+' aria-pressed="'+(m===i)+'" style="--pc:'+pc+'%"><span class="bar"></span><span class="prad" aria-hidden="true"></span><span class="pl">'+esc(o)+(win?' <b class="pwin">Gewonnen</b>':'')+'</span>'+avs(i)+'<span class="pc">'+pc+' %</span></button>'}).join('')+'</div>'+
-   (HOST?'<footer class="tools"><button type="button" data-pclose="'+esc(q.id)+'">'+(q.closed?'Wieder öffnen':'Beenden')+'</button><button type="button" class="del" data-pdel2="'+esc(q.id)+'">Löschen</button></footer>':'')+'</article>'}
+   '<div class="popts">'+q.opts.map((o,i)=>{const pc=tot?Math.round(cnt[i]/tot*100):0,win=cl&&cnt[i]===mx&&mx>0,k=pKey(q,i);return'<button type="button" class="popt'+(m===k?' mine':'')+(win?' win':'')+'" data-pv="'+esc(q.id)+'" data-pi="'+k+'"'+(cl?' disabled':'')+' aria-pressed="'+(m===k)+'" style="--pc:'+pc+'%"><span class="bar"></span><span class="prad" aria-hidden="true"></span><span class="pl">'+esc(o)+(win?' <b class="pwin">Gewonnen</b>':'')+'</span>'+avs(i)+'<span class="pc">'+pc+' %</span></button>'}).join('')+'</div>'+
+   (HOST?'<footer class="tools"><button type="button" class="pe" data-pedit="'+esc(q.id)+'" aria-label="Abstimmung „'+esc(q.q)+'“ bearbeiten">'+PENI+'Bearbeiten</button><button type="button" data-pclose="'+esc(q.id)+'">'+(q.closed?'Wieder öffnen':'Beenden')+'</button><button type="button" class="del" data-pdel2="'+esc(q.id)+'">Löschen</button></footer>':'')+'</article>'}
 function renderPolls(){const b=$('pollBox');if(!P){b.innerHTML='';return}const Q=(P.polls||[]).slice().sort((a,b)=>b.at-a.at),op=Q.filter(q=>!pClosed(q)),cl=Q.filter(pClosed);
   if(!Q.length&&!HOST){b.innerHTML='';return}
   b.innerHTML='<div class="sec"><h2>Abstimmungen'+(op.length?'<span class="count">'+op.length+'</span>':'')+'</h2>'+(HOST?'<button class="ib" data-pnew>+ Neue</button>':'')+'</div><div class="polls">'+op.map(pollCard).join('')+
    (cl.length?'<details class="pold"><summary class="meta">Beendete Abstimmungen ('+cl.length+')</summary>'+cl.map(pollCard).join('')+'</details>':'')+(HOST&&!Q.length?'<p class="meta">Lass die Crew entscheiden, z. B. „Hostel A oder B?“ oder welcher Tag fürs Wandern.</p>':'')+'</div>'}
 $('pollBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!P)return;const d=b.dataset;
   if(d.pnew!==undefined&&HOST){openPollDlg();return}
-  if(d.pv){const q=P.polls.find(x=>x.id===d.pv);if(!q||pClosed(q))return;const i=+d.pi;setVote('poll:'+q.id,myVote('poll:'+q.id)===i?null:i);return}
+  if(d.pv){const q=P.polls.find(x=>x.id===d.pv);if(!q||pClosed(q))return;const i=+d.pi;setVote('poll:'+q.id,myPoll(q)===i?null:i);return}
+  if(d.pedit&&HOST){const q=P.polls.find(x=>x.id===d.pedit);if(q)openPollDlg(q);return}
   if(d.pclose&&HOST){const q=P.polls.find(x=>x.id===d.pclose);if(q){q.closed=!q.closed;if(!q.closed&&q.until&&todayISO()>q.until)q.until='';save()}return}
   if(d.pdel2&&HOST){const q=P.polls.find(x=>x.id===d.pdel2);if(!q||!confirm('Abstimmung „'+q.q+'“ löschen?'))return;P.polls=P.polls.filter(x=>x!==q);P.votes=P.votes.filter(v=>v.t!=='poll:'+q.id);save();toast('Abstimmung gelöscht')}});
-function poRow(v){return'<div class="lrow"><input maxlength="80" value="'+esc(v||'')+'" placeholder="Antwort" aria-label="Antwort"><button type="button" class="lx" data-pox aria-label="Antwort entfernen">✕</button></div>'}
-function openPollDlg(){$('poQ').value='';$('poUntil').value='';$('poDay').value='';$('poErr').textContent='';$('poOpts').innerHTML=poRow('')+poRow('');if(P.start){$('poDay').min=P.start;$('poDay').max=P.end||''}$('pollDlg').classList.add('show');setTimeout(()=>autoF('poQ'),30)}
+/* k: Nummer einer schon gespeicherten Antwort, n: Stimmen dafür */
+let POE=null;
+function poRow(v,k,n){const has=k!==undefined;return'<div class="lrow"'+(has?' data-k="'+k+'" data-n="'+n+'" data-o="'+esc(v)+'"':'')+'><input maxlength="80" value="'+esc(v||'')+'" placeholder="Antwort" aria-label="Antwort"><button type="button" class="lx" data-pox aria-label="Antwort entfernen">✕</button>'+(n?'<small class="pon">'+poN(n)+'</small>':'')+'</div>'}
+const poN=n=>n===1?'1 Stimme':n+' Stimmen',PODEF=$('poP').textContent;
+function openPollDlg(q){POE=q?q.id:null;$('poT').textContent=q?'Abstimmung bearbeiten':'Neue Abstimmung';$('poOk').textContent=q?'Speichern':'Abstimmung starten';$('poP').textContent=q?'Schon abgegebene Stimmen bleiben bei ihrer Antwort.':PODEF;
+  $('poQ').value=q?q.q:'';$('poUntil').value=q?q.until:'';$('poDay').value='';$('poErr').textContent='';const vs=q?pollVotes(q):[];
+  $('poOpts').innerHTML=q?q.opts.map((o,i)=>poRow(o,pKey(q,i),vs.filter(v=>v.v===pKey(q,i)).length)).join(''):poRow('')+poRow('');
+  if(P.start){$('poDay').min=P.start;$('poDay').max=P.end||''}$('pollDlg').classList.add('show');if(!q)setTimeout(()=>autoF('poQ'),30)}
+/* Wird eine Antwort mit Stimmen umbenannt, steht dabei, was mit den Stimmen passiert */
+$('poOpts').addEventListener('input',e=>{const r=e.target.closest('.lrow'),h=r&&r.querySelector('.pon');if(!h)return;const n=+r.dataset.n,v=e.target.value.trim();h.textContent=!v?(n===1?'1 Stimme geht verloren':n+' Stimmen gehen verloren'):v!==r.dataset.o?(n===1?'1 Stimme zählt':n+' Stimmen zählen')+' dann für diesen Text':poN(n);h.classList.toggle('w',v!==r.dataset.o)});
 $('poAdd').onclick=()=>{if($('poOpts').children.length>=8){toast('Höchstens 8 Antworten');return}$('poOpts').insertAdjacentHTML('beforeend',poRow(''));$('poOpts').lastElementChild.querySelector('input').focus()};
-$('poOpts').onclick=e=>{const x=e.target.closest('[data-pox]');if(x&&$('poOpts').children.length>2)x.parentElement.remove()};
+$('poOpts').onclick=e=>{const x=e.target.closest('[data-pox]');if(!x)return;if($('poOpts').children.length>2)x.parentElement.remove();else toast('Mindestens zwei Antworten')};
 $('poDay').onchange=()=>{const v=$('poDay').value;if(!okD(v))return;const lbl=new Date(v+'T12:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit'});const ins=[...$('poOpts').querySelectorAll('input')],empty=ins.find(i=>!i.value.trim());
   if(empty)empty.value=lbl;else if(ins.length<8)$('poOpts').insertAdjacentHTML('beforeend',poRow(lbl));$('poDay').value=''};
 $('poNo').onclick=()=>$('pollDlg').classList.remove('show');
-$('pollForm').onsubmit=e=>{e.preventDefault();const q=$('poQ').value.trim(),opts=[...$('poOpts').querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean);
+$('pollForm').onsubmit=e=>{e.preventDefault();if(!P||!HOST)return;const q=$('poQ').value.trim(),R=[...$('poOpts').querySelectorAll('.lrow')].map(r=>({t:r.querySelector('input').value.trim(),k:r.dataset.k===undefined?-1:+r.dataset.k})).filter(r=>r.t).slice(0,8),opts=R.map(r=>r.t),un=okD($('poUntil').value)?$('poUntil').value:'',old=POE?(P.polls||[]).find(x=>x.id===POE):null;
   if(!q){$('poErr').textContent='Schreib eine Frage.';return}if(opts.length<2){$('poErr').textContent='Gib mindestens zwei Antworten an.';return}if(new Set(opts).size!==opts.length){$('poErr').textContent='Zwei Antworten sind gleich.';return}
-  P.polls=P.polls||[];P.polls.push({id:nid('q'),q,opts:opts.slice(0,8),until:okD($('poUntil').value)?$('poUntil').value:'',closed:false,who:me||'',at:Date.now()});$('pollDlg').classList.remove('show');save();toast('Abstimmung gestartet')};
+  if(!POE){P.polls=P.polls||[];P.polls.push({id:nid('q'),q,opts,until:un,closed:false,who:me||'',at:Date.now()});$('pollDlg').classList.remove('show');save();toast('Abstimmung gestartet');return}
+  if(!old){$('pollDlg').classList.remove('show');toast('Diese Abstimmung gibt es nicht mehr');return}
+  if(un&&un!==old.until&&un<todayISO()){$('poErr').textContent='Das Enddatum liegt in der Vergangenheit.';return}
+  const cur=old.opts.map((_,i)=>pKey(old,i)),keep=new Set(R.map(r=>r.k)),lost=pollVotes(old).filter(v=>!keep.has(v.v)),id=old.id;
+  const go=()=>{const x=P&&(P.polls||[]).find(x=>x.id===id);if(!x)return;let kn=Math.max(x.kn||0,...cur.map(k=>k+1));const ks=R.map(r=>r.k>=0?r.k:kn++);
+    x.q=q;x.opts=opts;x.until=un;if(x.ks||ks.some((k,i)=>k!==i)||ks.length<cur.length){x.ks=ks;x.kn=kn}
+    P.votes=(P.votes||[]).filter(v=>v.t!=='poll:'+id||ks.includes(v.v));$('pollDlg').classList.remove('show');save();toast('Abstimmung geändert')};
+  if(!lost.length){go();return}
+  const w=[...new Set(lost.map(v=>v.who||'?'))];askBox({t:lost.length===1?'1 Stimme entfernen?':lost.length+' Stimmen entfernen?',p:'Du hast eine Antwort entfernt, für die schon abgestimmt wurde. '+(w.length>3?w.slice(0,3).join(', ')+' und '+(w.length-3)+' weitere':w.length>1?w.slice(0,-1).join(', ')+' und '+w[w.length-1]:w[0])+(w.length===1?' muss':' müssen')+' dann neu abstimmen.',ok:'Speichern',bad:1},go)};
 
 /* Aufgaben */
 const myTask=k=>(k.whoUid&&k.whoUid===UID())||(!!k.whoName&&k.whoName===me);
@@ -2962,7 +2985,7 @@ function renderCrew(){const host=P.host||HOSTNAME,people=[host,...P.crew.filter(
   const st=n=>({sg:P.stops.filter(s=>!s.br&&s.by===n&&(s.sug||n!==host)).length,cm:P.comments.filter(c=>c.who===n&&c.t[0]!=='#').length,br:P.pack.filter(k=>k.whos.includes(n)).length,pk:P.pack.filter(k=>k.by===n).length});
   $('crewList').innerHTML=people.map(n=>{const x=st(n),isMe=n===me,isHost=n===host,joined=isHost||avParse(avOf(n))||x.sg||x.cm||x.pk;
     return'<li class="mate'+(joined?'':' away')+'">'+avHtml(avOf(n),n,56)+'<div><h3>'+esc(n)+(isHost?'<span class="tag">Host</span>':'')+(isMe?'<span class="tag me">Du</span>':'')+'</h3><div class="stats">'+(isHost?'<span>plant die Route</span>':'<span><b>'+x.sg+'</b> Vorschl'+(x.sg===1?'ag':'äge')+'</span>')+'<span><b>'+x.cm+'</b> Kommentar'+(x.cm===1?'':'e')+'</span><span>bringt <b>'+x.br+'</b> mit</span></div>'+(HOST&&FB&&!isHost&&lastOnline(n)?onlineTxt(lastOnline(n)):joined?(HOST&&FB&&!isHost?'<div class="meta">Zuletzt online: noch unbekannt – erscheint, sobald '+esc(n)+' die Seite das nächste Mal öffnet</div>':''):'<div class="meta">'+(HOST&&FB&&!isHost?'Noch nicht online gewesen':'Hat sich noch nicht zurückgemeldet')+'</div>')+'</div>'+(isMe?'<button class="no" data-myav>Profilbild</button>':'<span></span>')+'</li>'}).join('')+(P.crew.length?'':'<li class="empty">'+(HOST?'Noch keine Mitreisenden eingetragen. Leg sie über „Crew verwalten“ an.':'Der Host hat noch keine Mitreisenden eingetragen.')+'</li>');
-  $('crewEdit').hidden=!HOST;{const pr=(P.polls||[]).filter(q=>!pClosed(q)),mv=pr.filter(q=>myVote('poll:'+q.id)===null).length,t=pr.length+(pr.length===1?' Abstimmung läuft':' Abstimmungen laufen')+(mv?' – deine Stimme fehlt noch':'');
+  $('crewEdit').hidden=!HOST;{const pr=(P.polls||[]).filter(q=>!pClosed(q)),mv=pr.filter(q=>myPoll(q)===null).length,t=pr.length+(pr.length===1?' Abstimmung läuft':' Abstimmungen laufen')+(mv?' – deine Stimme fehlt noch':'');
     $('crewCount').innerHTML='<span class="tc" title="'+people.length+' Personen">'+people.length+'</span>'+(pr.length?'<span class="pvb'+(mv?' miss':'')+'" role="img" title="'+t+'" aria-label="'+t+'">'+POLLIC+pr.length+'</span>':'')}renderPings();renderFree();renderTasks();budSync();renderBudget();renderCo()}
 $('crewList').onclick=e=>{if(e.target.closest('[data-myav]'))openAv()};
 $('crewEdit').onclick=()=>openTripDlg(P);
