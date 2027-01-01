@@ -3029,10 +3029,10 @@ function brSec(b,n,skip){const ch=brChain(b),my=n===me,inn=b.kind==='in',mit=b.w
 $('brBox').addEventListener('change',e=>{if(e.target.id==='brOn'&&HOST){P.splitOn=e.target.checked;FOC=null;save();toast(P.splitOn?'Jeder kann jetzt seine eigene An- und Abreise eintragen':'Eigene An- und Abreise ist aus')}});
 $('vRoute').addEventListener('click',e=>{const t=e.target.closest('[data-bfoc],[data-bfit],[data-bacc],[data-bdel],[data-bred],[data-bfor],[data-bst]');if(!t||!P)return;const d=t.dataset,b=branches().find(x=>x.id===(d.bfit||d.bacc||d.bdel||d.bred));
   if(d.bfoc!==undefined){FOC=d.bfoc;render();brFit();const r=$('brBar');if(t.closest('#brBox')||t.closest('.tl')){const y=(r.hidden?$('tl'):r).getBoundingClientRect().top;if(y<0||y>innerHeight*.7)(r.hidden?$('tl'):r).scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})}return}
-  if(d.bst){const x=byId(d.bst);if(x)map.flyTo([x.lat,x.lng],Math.max(map.getZoom(),11),{duration:.6});return}
+  if(d.bst){const x=byId(d.bst);if(x){map.flyTo([x.lat,x.lng],Math.max(map.getZoom(),11),{duration:.6});toMap()}return}
   if(d.bfor){const[k,...r]=d.bfor.split('|');brOpen(r.join('|'),k);return}
   if(!b)return;
-  if(d.bfit){const ch=brChain(b),pts=[...b.stops,...(ch.at?[ch.at]:[])].map(x=>[x.lat,x.lng]);pts.length>1?map.flyToBounds(L.latLngBounds(pts).pad(.25),{duration:.7}):map.flyTo(pts[0],11,{duration:.7});return}
+  if(d.bfit){const ch=brChain(b),pts=[...b.stops,...(ch.at?[ch.at]:[])].map(x=>[x.lat,x.lng]);pts.length>1?map.flyToBounds(L.latLngBounds(pts).pad(.25),{duration:.7}):map.flyTo(pts[0],11,{duration:.7});toMap();return}
   if(d.bred){openBrDlg(b.id);return}
   if(d.bacc&&HOST){const now=Date.now();b.stops.forEach(x=>{x.sug=false;x.u=now});save();toast('Weg übernommen');return}
   if(d.bdel&&brCan(b))brDel(b)});
@@ -3175,7 +3175,9 @@ function tGlide(){const tb=$('tabs'),g=$('tglide'),b=tb&&tb.querySelector('butto
   if(tgFirst)g.classList.add('now');g.style.opacity='1';g.style.width=b.offsetWidth+'px';g.style.height=b.offsetHeight+'px';g.style.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)';g.style.setProperty('--gc',st);
   if(tgFirst){void g.offsetWidth;g.classList.remove('now');tgFirst=false}}
 if(window.ResizeObserver)new ResizeObserver(()=>{const g=$('tglide');g.classList.add('now');tGlide();requestAnimationFrame(()=>g.classList.remove('now'))}).observe($('tabs'));
-$('fitBtn').onclick=()=>{const R=P?brPts():[];if(R.length)map.flyToBounds(L.latLngBounds(R.map(s=>[s.lat,s.lng])).pad(.15),{duration:.7})};
+/* Auf dem Handy liegt die Karte über dem Inhalt: nach oben scrollen, sonst sieht man nicht, was sich auf ihr tut */
+function toMap(){const r=$('map').getBoundingClientRect();if(r.top<-20||r.top>innerHeight*.5)scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
+$('fitBtn').onclick=()=>{const R=P?brPts():[];if(!R.length){toast('Die Route hat noch keine Halte');return}closeSheet();if(R.length>1)brFit();else map.flyTo([R[0].lat,R[0].lng],11,{duration:.7});toMap()};
 $('vRoute').onclick=e=>{const t=e.target.closest('button,[data-go]');if(!t||!P)return;const ds=t.dataset;
   if(!HOST&&(ds.mode||ds.acc||ds.up||ds.dn||ds.via||ds.viaclr||ds.leg))return;
   if(ds.via){if(viaFor===ds.via)setVia(null);else{const v=byId(ds.via);if(v)viaGo(v)}return}

@@ -74,6 +74,12 @@ with sync_playwright() as pw:
     t.locator('.brp button').first.click();t.wait_for_timeout(300)
     # Tage-Filter, Karte
     ok('Karte: nur der eigene Weg',t.locator('.pin.bp').count()==4,t.locator('.pin.bp').count())
+    # „Auf der Karte“ und Antippen eines eigenen Halts: Karte kommt ins Bild und zeigt die Route
+    Z="()=>{const r=document.getElementById('map').getBoundingClientRect();return r.top>-20&&r.bottom>200}"
+    for w,hh in((390,844),(820,1100),(1280,900)):
+        t.set_viewport_size({'width':w,'height':hh});X(t,"map.setView([0,0],3,{animate:false})");t.evaluate("document.getElementById('fitBtn').scrollIntoView({block:'center'})");t.wait_for_timeout(300);v0=t.evaluate(Z);t.click('#fitBtn');t.wait_for_timeout(1600)
+        ok(f'{w} px: „Auf der Karte“ zeigt die eigene Route',t.evaluate(Z) and X(t,"brPts().every(p=>map.getBounds().contains([p.lat,p.lng]))"),('vorher sichtbar',v0))
+    t.set_viewport_size({'width':390,'height':844});t.locator('[data-bst]').first.scroll_into_view_if_needed();t.wait_for_timeout(300);t.locator('[data-bst]').first.click();t.wait_for_timeout(1500);ok('Halt der Anreise antippen zeigt ihn auf der Karte',t.evaluate(Z) and X(t,"map.getBounds().contains([50.943,6.9589])"))
     # Tom löscht die Anreise wieder
     t.click('.bsec [data-bfor="in|Tom"]');t.wait_for_timeout(300);t.click('#brRm');ok('Rückfrage',ja(t)=='Doch mit der Gruppe?');t.wait_for_timeout(700);ok('Tom fährt wieder von Anfang an mit','Würzburg' in f(t,'#tl') and t.locator('.bask').count()==1 and not t.is_visible('#brDlg') and len([x for x in D() if x[4]=='Tom'])==2,D())
     # Früher vom Host bestätigter Weg (sug=false): ändern und löschen muss für die Crew weiter gehen
