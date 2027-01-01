@@ -27,10 +27,10 @@ def nm(pg):
 def trips(pg):
     nm(pg)
     if pg.is_visible('#allTrips'):pg.click('#allTrips');pg.wait_for_timeout(400)
-    return [x.inner_text().split('\n')[0] for x in pg.locator('.trip').all()]
+    return [x.inner_text().strip().split('\n')[0] for x in pg.locator('.hh .ht,.trip').all()]
 def share(h,title):
     if h.is_visible('#allTrips'):h.click('#allTrips');h.wait_for_timeout(300)
-    h.locator('.trip',has_text=title).click();h.wait_for_timeout(800);h.click('#shareBtn');h.wait_for_timeout(800);u=h.input_value('#shareUrl');return u
+    h.locator('.hh,.trip',has_text=title).click();h.wait_for_timeout(800);h.click('#shareBtn');h.wait_for_timeout(800);u=h.input_value('#shareUrl');return u
 with sync_playwright() as pw:
     b=pw.chromium.launch()
     h=b.new_context(viewport={'width':1280,'height':900}).new_page();setup(h,'H')
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     r.evaluate("window.__verify('robin@example.com')");r.click('#vrDone');r.wait_for_timeout(1500)
     if r.is_visible('#liMail'):login(r,'robin@example.com','robinpass1')
     r.wait_for_timeout(1500);print('robin trips',trips(r),'denied',r.evaluate('window.__denied'))
-    r.locator('.trip').first.click();r.wait_for_timeout(800);r.click('#shareBtn');r.wait_for_timeout(800);print('robin share has key','&k=' in r.input_value('#shareUrl'));r.click('#sNo')
+    r.locator('.hh,.trip').first.click();r.wait_for_timeout(800);r.click('#shareBtn');r.wait_for_timeout(800);print('robin share has key','&k=' in r.input_value('#shareUrl'));r.click('#sNo')
     # host deletes trip B -> secret gone
     b.close()
 print(errs);srv.shutdown()

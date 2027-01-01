@@ -1072,6 +1072,27 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
 .mast .mixl{gap:5px 14px;margin-top:9px;font-size:13px;color:#c5d6da}.mxl{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.mxl svg{width:16px;height:16px;color:color-mix(in srgb,var(--c) 52%,#fff)}.mxl b{font-weight:600;color:#fff}
 .mxs{container-type:inline-size}@container (max-width:52px){.mxs .lnp{display:none}}
 @container (max-width:310px){.mast .kpis>div{font-size:11.5px;padding:0 2px}.mast .kpis b{font-size:23px}}
+/* Hauptseite: Karte bis an den Rand, darauf die nächste Reise als Karte. Aktualisieren und Profil oben rechts */
+.hvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.hub .who,body.hub .mast.hero .tdates{display:none}body.hub .mast.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hubHero:empty,body.hub .tdates:empty{display:none}.hno{margin:8px 0 0;font-size:15px;line-height:1.4;color:#dfe9ec}
+.hh{display:block;width:100%;padding:0;border:0;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer}.hh>span{display:block}.hh:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:12px}
+.hh .he{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#c5d6da}.he>i{width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid #fff}.he em{margin-left:auto;padding:2px 10px;border-radius:11px;background:#ffffff24;color:#fff;font-style:normal;font-size:13px}
+.hh .ht{margin-top:5px;font:700 32px/1.06 "Barlow Condensed",sans-serif;color:#f3efe4;overflow-wrap:anywhere}.hh .hm{margin-top:5px;font-size:14.5px;color:#c5d6da}
+.hh .hr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.hc{display:flex;align-items:center;gap:9px;min-width:0;font-size:15px;font-weight:600;line-height:1.25}.hc b{flex:none;font:700 46px/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.hc small{display:block;font-size:13px;font-weight:400;color:#c5d6da}
+.hg{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:0 16px 0 19px;border-radius:23px;background:var(--acc);font-size:16px;font-weight:600;transition:scale .15s ease}.hg svg{transition:translate .25s ease}.hh:active .hg{scale:.96}@media(hover:hover){.hh:hover .hg svg{translate:3px 0}}
+.hh .hp{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff24;font-size:13px;color:#c5d6da}.hp>i{flex:1;height:6px;border-radius:3px;background:#ffffff26;overflow:hidden}.hp u{display:block;height:100%;border-radius:3px;background:#7fd0a8}
+.hubtr{position:absolute;z-index:1060;top:12px;right:68px;display:flex;gap:8px}.hubtr[hidden],.hubal[hidden],.mem[hidden],body.fs .hubtr{display:none}
+.hubtr .hbt{position:relative;display:grid;place-items:center;width:46px;height:46px;min-height:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0002,0 6px 18px #00000014;cursor:pointer;transition:scale .15s ease}.hubtr .hbt:active{scale:.94}.hubtr .hbt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}#meBtn .av{width:100%!important;height:100%!important;margin:0}#meBtn{border-width:2px;border-color:var(--card)}
+.mem{position:absolute;top:calc(100% + 8px);right:0;width:232px;padding:14px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 14px 40px #0004,0 3px 10px #0002;transform-origin:calc(100% - 22px) 0;animation:memIn .28s cubic-bezier(.2,.9,.3,1.1)}@keyframes memIn{from{opacity:0;transform:scale(.8)}}
+.memh{display:flex;align-items:center;gap:11px}.memh b{display:block;font-size:17px;overflow-wrap:anywhere}.memh small{font-size:13px;color:var(--mute)}.mem p{margin:11px 0 0;font-size:13px;line-height:1.4;color:var(--mute)}.mem button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin-top:12px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--ink) 6%,var(--card));color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+body.hub .lyrBtn{min-height:42px}body.hub .styles:not(.open) .lyrBtn{width:42px;padding:0;justify-content:center;border-radius:50%}body.hub .styles:not(.open) .lyrBtn>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}body.hub .styles:not(.open) .lch{display:none}
+.hubal{position:absolute;z-index:999;left:70px;top:14px;min-height:42px;padding:0 16px;border:0;border-radius:21px;background:var(--card);color:var(--ink);box-shadow:0 2px 10px #0003;font:600 14px Barlow,sans-serif;cursor:pointer}.hubal:active{scale:.97}.hubal:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tpin{box-sizing:border-box}.tpin.tg{border-width:4px}.tpop{display:grid;gap:3px;min-width:min(210px,calc(100vw - 110px))}.tpop b{padding-right:34px;font:700 20px/1.15 "Barlow Condensed",sans-serif}.tpop span{color:var(--mute)}.tpop button{min-height:42px;margin-top:9px;border:0;border-radius:21px;background:var(--acc);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
+@media(max-width:699px){body.hub .app{grid-template-rows:clamp(330px,54svh,460px) auto}body.hub .mapbox{min-height:0}body.hub .panel{z-index:1050}body.hub .mast{margin:-58px 12px 0;padding:16px 17px 17px;border-radius:22px;box-shadow:0 10px 30px #0000003d}
+.hubtr{top:8px;right:8px}.hubtr .hbt{width:42px;height:42px}body.hub .bar2{z-index:1060}body.hub:not(.fs) #map .leaflet-control-zoom{display:none}body.hub:not(.fs) #map .fsctl{margin-top:58px}
+body.hub:not(.fs) #map .leaflet-bottom{bottom:60px}body.hub:not(.fs) .styles,body.hub:not(.fs) .hubal{bottom:84px}.hubal{left:58px;top:auto;bottom:22px}body.fs .hubal{bottom:calc(env(safe-area-inset-bottom,0px) + 26px);left:calc(env(safe-area-inset-left,0px) + 62px)}.styles.open~.hubal{display:none}body.hub .scroll{padding-top:14px}}
+@media(max-width:350px){.hh .ht{font-size:28px}.hc b{font-size:38px}.hg{padding:0 12px 0 15px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.mem{animation:none}}
 </style>
 </head>
 <body>
@@ -1086,6 +1107,7 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
     <h1 id="title">Tripplanner</h1>
     <div class="msum" id="msum"></div>
     <div class="tdates clp" id="tdates"></div>
+    <div id="hubHero" hidden></div>
     <div id="tripStats" class="clp">
       <div class="kpis"><div><b id="kDays">–</b><span id="kDaysT">Tage</span></div><div><b id="kStops">0</b><span id="kStopsT">Halte</span></div><div><b id="kKm">0</b><span>Kilometer</span></div><div><b id="kNights">0</b><span id="kNightsT">Nächte</span></div><div id="kSugW"><b id="kSug">0</b><span id="kSugT">Vorschläge</span></div></div>
       <div class="mix" id="mix" role="img"></div><div class="mixl" id="mixl"></div>
@@ -1098,7 +1120,7 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
     <div id="banner"></div><div id="hello"></div>
 
     <section id="vTrips" hidden>
-      <div class="sec"><h2>Deine Trips</h2></div>
+      <div class="sec" id="tlHead"><h2 id="tlH">Deine Trips</h2></div>
       <ul class="trips" id="tripList"></ul>
       <div style="margin-top:12px" id="newTripWrap"><button class="newtrip" id="newTrip">+ Neuen Trip planen</button></div>
       <div id="stats"></div>
@@ -1200,6 +1222,8 @@ body.fs .bpick{top:max(12px,calc(env(safe-area-inset-top,0px) + 8px))}@media (po
     </div>
     <button type="button" class="lyrBtn" id="lyrBtn" aria-expanded="false" aria-controls="lyrMenu"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Karte, Ebenen &amp; Symbole</span><svg class="lch" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
+  <button type="button" class="hubal" id="hubAll" aria-pressed="false" hidden></button>
+  <div class="hubtr" id="hubTr" hidden><button type="button" class="hbt rfb" id="rfBtn" title="Alles neu laden und aktualisieren"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hvh">Aktualisieren</span></button><button type="button" class="hbt" id="meBtn" aria-expanded="false" aria-controls="meMenu" title="Dein Profil"></button><div class="mem" id="meMenu" hidden></div></div>
   <div class="hint" id="hint">Tippe auf die Karte, um den Punkt zu setzen</div>
   <aside class="sheet" id="sheet" aria-live="polite"></aside>
 </section>
@@ -2609,9 +2633,9 @@ $('coBox').addEventListener('click',e=>{const b=e.target.closest('[data-cox]');i
 $('pReset').onclick=()=>{if(P){CHK[P.id]={};store.set('nordwaerts-checks',CHK);renderPack()}};
 
 /* ---------- Trip-Übersicht und Einstellungen ---------- */
-function renderTrips(){const L2=T.trips.slice().sort((a,b)=>(a.start||'9999')<(b.start||'9999')?-1:1);
+function renderTrips(){const nx=nextTrip(),L2=T.trips.filter(t=>t!==nx).sort((a,b)=>{/* Vergangenes ans Ende */const td=todayISO(),k=t=>(okD(t.end)&&t.end<td?'z':'')+(t.start||'9999');return k(a)<k(b)?-1:1});
   $('tripList').innerHTML=L2.map(t=>{const R=t.stops.filter(s=>!s.sug&&!s.br),sg=t.stops.filter(s=>s.sug&&!s.br).length,c=CHK[t.id]||{},mine=t.pack.filter(k=>!k.whos.length||k.whos.includes(HOST?(OWNER?(t.host||HOSTNAME):coName(t,AUTHMAIL)):NAMES[t.id])),dn=mine.filter(k=>c[k.id]).length;
-    return'<li><button class="trip" data-trip="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="band"></span><span><h3>'+esc(t.title)+'</h3><div class="meta">'+(t.start&&t.end?dRange(t.start,t.end)+' · '+tripDays(t)+' Tage':'Zeitraum noch offen')+' · '+R.length+(R.length===1?' Halt':' Halte')+(sg?' · '+sg+(sg===1?' Vorschlag':' Vorschläge'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</div>'+cdTxt(t)+(()=>{const n=newsOf(t,lvOf(t)).length;return n?'<div class="meta nw">● '+n+(n===1?' Neuigkeit':' Neuigkeiten')+' seit deinem letzten Besuch</div>':''})()+(mine.length?'<div class="meta">Packliste: '+dn+' von '+mine.length+'</div><div class="bar"><span style="width:'+dn/mine.length*100+'%"></span></div>':'')+'</span></button></li>'}).join('')||'<li class="empty">'+(HOST?'Noch keine Trips.':'Noch keine Trips. Öffne den Link, den dir der Host geschickt hat.')+'</li>';
+    return'<li><button class="trip" data-trip="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="band"></span><span><h3>'+esc(t.title)+'</h3><div class="meta">'+(t.start&&t.end?dRange(t.start,t.end)+' · '+tripDays(t)+' Tage':'Zeitraum noch offen')+' · '+R.length+(R.length===1?' Halt':' Halte')+(sg?' · '+sg+(sg===1?' Vorschlag':' Vorschläge'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</div>'+cdTxt(t)+(()=>{const n=newsOf(t,lvOf(t)).length;return n?'<div class="meta nw">● '+n+(n===1?' Neuigkeit':' Neuigkeiten')+' seit deinem letzten Besuch</div>':''})()+(mine.length?'<div class="meta">Packliste: '+dn+' von '+mine.length+'</div><div class="bar"><span style="width:'+dn/mine.length*100+'%"></span></div>':'')+'</span></button></li>'}).join('')||(nx?'':'<li class="empty">'+(HOST?'Noch keine Trips.':'Noch keine Trips. Öffne den Link, den dir der Host geschickt hat.')+'</li>');$('tlH').textContent=nx?(L2.length===1?'Weitere Reise':'Weitere Reisen'):'Deine Trips';$('tlHead').hidden=!!nx&&!L2.length;
   renderStats();appUi();bkUi();$('newTripWrap').hidden=!HOST||!OWNER;if(HOST&&!OWNER&&!T.trips.length)$('tripList').insertAdjacentHTML('beforeend','<li class="empty">Du bist für keinen Trip (mehr) als Co-Host eingetragen. Frag '+esc(HOSTNAME)+', ob er dich einträgt.</li>')}
 $('tripList').onclick=e=>{const b=e.target.closest('[data-trip]');if(b)openTrip(b.dataset.trip)};
 /* ---------- Statistik & Länder-Patches ---------- */
@@ -2811,11 +2835,44 @@ function drawArrows(){arrowL.clearLayers();if(!$('tDir').checked||!LEGS.length)r
   addEventListener('resize',()=>{const sv=+store.get('nordwaerts-pw',0);if(sv&&innerWidth>=700)setW(sv)})})();
 map.getContainer().addEventListener('click',e=>{const b=e.target.closest('[data-gopen]');if(b){map.closePopup();openSheet(b.dataset.gopen)}});
 function pinIcon(role,badge,sug,isSel){return L.divIcon({className:'',html:'<div class="pin'+(sug?' s':'')+(isSel?' sel':'')+'" style="--c:'+rc(role)+'"'+(sug?' title="Vorschlag"':'')+'>'+ic(role)+(sug?'<small>'+BULB+'</small>':badge?'<small>'+badge+'</small>':'')+'</div>',iconSize:[34,34],iconAnchor:sug?[3,31]:[17,17]})}
-function renderOverviewMap(){const b=[];
-  for(const t of T.trips){const R=t.stops.filter(s=>!s.sug).sort((a,c)=>a.order-c.order),col=tcol(t);if(!R.length)continue;
-    for(let i=0;i<R.length-1;i++){const r=leg(R[i],R[i+1],R[i].mode,true);L.polyline(r.pts,{color:col,weight:3.5,opacity:.85,interactive:false}).addTo(routeL)}
-    R.forEach(s=>{b.push([s.lat,s.lng]);L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="tpin" style="--c:'+col+'"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(t.title+': '+s.name,{direction:'top'}).on('click',()=>openTrip(t.id)).addTo(pinL)})}
-  if(!fitted&&b.length){fitted=true;map.fitBounds(L.latLngBounds(b).pad(.15))}}
+/* ---------- Hauptseite: die nächste Reise groß, ihre Route auf der Karte ---------- */
+/* Läuft gerade eine Reise, ist sie es; sonst die, die als Nächstes beginnt. Ohne Datum gibt es keine */
+const nextTrip=()=>{const td=todayISO();return T.trips.filter(t=>okD(t.start)&&(okD(t.end)?t.end:t.start)>=td).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0)[0]||null};
+let hubAll=false,hubSig='';const HUBM=()=>matchMedia('(max-width:699px)').matches;
+/* Die Welt ist nie kleiner als das Kartenfeld, sonst bliebe über dem Nordpol ein leerer Streifen */
+const mapMin=()=>{const h=map.getSize().y;if(h>0)map.setMinZoom(Math.max(0,Math.ceil(Math.log2(h/256)*2)/2))};
+map.options.maxBoundsViscosity=1;mapMin();map.setMaxBounds([[-85.05,-1e4],[85.05,1e4]]);map.on('resize',mapMin);
+function hubSet(on){const b=document.body;if(b.classList.contains('hub')===on)return;b.classList.toggle('hub',on);hubSig='';ovMoved=false;$('hubTr').hidden=!on;if(!on){$('hubHero').hidden=true;$('hubAll').hidden=true;meShow(false)}map.invalidateSize({animate:false,pan:false})}
+const hubMe=()=>{const n=HOST&&OWNER?HOSTNAME:$('meName').textContent.replace('…','');for(const t of T.trips){const k=nameIn(t);if(k&&t.av&&t.av[k])return{n:n||k,av:t.av[k]}}return{n,av:''}};
+function renderHub(){const t=nextTrip(),x=$('hubHero'),put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}},m=hubMe(),AR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
+  put($('meBtn'),avHtml(m.av,m.n,42)+'<span class="hvh">Dein Profil</span>');
+  put($('meMenu'),'<div class="memh">'+avHtml(m.av,m.n,44)+'<span><b>'+esc(m.n||'Du')+'</b><small>'+(HOST?(OWNER?'Host':'Co-Host'):'Crew')+'</small></span></div>'+(T.trips.length?'<p>Dein Bild änderst du in einer Reise unter „Crew“.</p>':'')+(HOST&&FB?'<button type="button" id="meOut"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></svg>Abmelden</button>':''));
+  const two=!!t&&T.trips.filter(y=>tStops(y).length).length>1;if(!two)hubAll=false;$('hubAll').hidden=!two;put($('hubAll'),hubAll?'Nur nächste Reise':'Alle Reisen');$('hubAll').setAttribute('aria-pressed',String(hubAll));
+  $('mast').classList.toggle('hero',!!t);x.hidden=false;
+  if(!t){put(x,HOST&&OWNER?'<p class="hno">'+(T.trips.length?'Trag bei einer Reise den Zeitraum ein, dann siehst du hier den Countdown.':'Plane deine erste Reise, dann erscheint sie hier.')+'</p>':'');return}
+  const td=todayISO(),n=dDiff(td,t.start),len=tripDays(t),S=tStops(t).length,nw=newsOf(t,lvOf(t)).length,c=CHK[t.id]||{},my=nameIn(t),pk=t.pack.filter(k=>!k.whos.length||k.whos.includes(my)),dn=pk.filter(k=>c[k.id]).length;
+  put(x,'<button type="button" class="hh" data-hh="'+esc(t.id)+'" style="--c:'+tcol(t)+'"><span class="he"><i></i>'+(n>0?'Nächste Reise':'Ihr seid unterwegs')+(nw?'<em>'+nw+(nw===1?' Neuigkeit':' Neuigkeiten')+'</em>':'')+'</span><span class="ht">'+esc(t.title)+'</span><span class="hm">'+(okD(t.end)?dRange(t.start,t.end):dL(t.start))+(S?' · '+S+(S===1?' Halt':' Halte'):'')+(t.crew.length?' · '+(t.crew.length+1)+' Personen':'')+'</span><span class="hr"><span class="hc"><b>'+(n>0?n:'Tag '+(1-n))+'</b><span>'+(n>0?(n===1?'Tag':'Tage'):len?'von '+len:'')+(n>0?'<small>'+cdSay(n)+'</small>':'')+'</span></span><span class="hg">Öffnen'+AR+'</span></span>'+(pk.length?'<span class="hp"><span>Packliste</span><i><u style="width:'+(dn/pk.length*100).toFixed(1)+'%"></u></i><span>'+dn+' von '+pk.length+'</span></span>':'')+'</button>')}
+$('hubHero').onclick=e=>{const b=e.target.closest('[data-hh]');if(b)openTrip(b.dataset.hh)};
+$('hubAll').onclick=()=>{hubAll=!hubAll;ovMoved=false;map.closePopup();render()};
+function meShow(on){const m=$('meMenu');if(m.hidden===!on)return;m.hidden=!on;$('meBtn').setAttribute('aria-expanded',String(on))}
+$('meBtn').onclick=()=>meShow($('meMenu').hidden);
+$('meMenu').onclick=e=>{if(e.target.closest('#meOut'))$('logoutBtn').onclick()};
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#hubTr'))meShow(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('meMenu').hidden){meShow(false);$('meBtn').focus()}});
+map.getContainer().addEventListener('click',e=>{const b=e.target.closest('[data-topen]');if(b){map.closePopup();openTrip(b.dataset.topen)}});
+/* Nur neu zeichnen, wenn sich an den Reisen etwas geändert hat; solange ein Namensfeld offen ist, erst danach – sonst würde es beim Nachladen von Strecken zuklappen */
+let ovSig='',ovLate=false;const ovNow=()=>(hubAll?'a':'1')+T.trips.map(t=>{const R=tStops(t);return[t.id,tcol(t),t.title,t.start,t.end,R.map((s,i)=>s.lat+','+s.lng+s.name+(i<R.length-1?s.mode+leg(s,R[i+1],s.mode,true).pts.length:'')).join()].join('|')}).join('#');
+function ovKeep(){const n=ovNow();if(document.body.classList.contains('hub')&&fitted&&ovSig){if(n===ovSig)return true;if(document.querySelector('.leaflet-popup .tpop')){ovLate=true;return true}}ovSig=n;return false}
+map.on('popupclose',()=>{if(ovLate){ovLate=false;setTimeout(()=>{if(view==='trips'||!P)render()},0)}});
+/* Gedreht, Vollbild oder anderes Fenstermaß: Ausschnitt neu einpassen, außer man hat die Karte selbst verschoben */
+let ovT,ovMoved=false;map.on('dragstart',()=>{ovMoved=true});map.on('resize',()=>{clearTimeout(ovT);ovT=setTimeout(()=>{if((view!=='trips'&&P)||ovMoved||document.querySelector('.leaflet-popup .tpop'))return;fitted=false;render()},120)});
+function renderOverviewMap(){const nx=nextTrip(),one=nx&&!hubAll&&tStops(nx).length?nx:null,b=[],ids=[];
+  for(const t of T.trips){if(one&&t!==one)continue;const R=tStops(t),col=tcol(t);if(!R.length)continue;ids.push(t.id);
+    const pop=()=>'<div class="tpop" style="--c:'+col+'"><b>'+esc(t.title)+'</b><span>'+(t.start&&t.end?dRange(t.start,t.end):'Zeitraum noch offen')+'</span><button type="button" data-topen="'+esc(t.id)+'">Reise öffnen</button></div>',tap=l=>l.bindPopup(pop,{offset:[0,-4]});
+    for(let i=0;i<R.length-1;i++){const r=leg(R[i],R[i+1],R[i].mode,true);if(one){r.pts.forEach(p=>b.push(p));L.polyline(r.pts,{color:'#fff',weight:7,opacity:.85,interactive:false}).addTo(routeL)}
+      L.polyline(r.pts,{color:col,weight:one?4.5:3.5,opacity:one?1:.85,interactive:false}).addTo(routeL);tap(L.polyline(r.pts,{color:col,weight:24,opacity:0}).addTo(routeL))}
+    R.forEach((s,i)=>{b.push([s.lat,s.lng]);const g=one&&(!i||i===R.length-1),w=g?22:one?14:16;tap(L.marker([s.lat,s.lng],{zIndexOffset:g?500:0,icon:L.divIcon({className:'',html:'<div class="tpin'+(g?' tg':'')+'" style="--c:'+col+';width:'+w+'px;height:'+w+'px"></div>',iconSize:[w,w],iconAnchor:[w/2,w/2]})}).bindTooltip(t.title+': '+s.name,{direction:'top'}).addTo(pinL))})}
+  const sig=(one?'1':'a')+ids.join();if(b.length&&(!fitted||sig!==hubSig)){const sm=HUBM(),an=fitted&&!RM();fitted=true;hubSig=sig;map.fitBounds(L.latLngBounds(b),{paddingTopLeft:sm?[28,62]:[70,70],paddingBottomRight:sm?[56,138]:[120,70],maxZoom:11,animate:an})}}
 /* Fertig berechnete, plausible Strecken zentral am Halt speichern, damit alle Geräte dieselbe Linie zeigen */
 let geoT;function geoSync(R){if(!HOST||!P)return;clearTimeout(geoT);geoT=setTimeout(()=>{if(!P)return;const R2=route();let ch=0;
   for(let i=0;i<R2.length-1;i++){const a=R2[i],b=R2[i+1],m=a.mode;if(m==='flight')continue;const k=rkey(a,b,m),c=RC[k];if(a.geo&&a.geo.k===k)continue;if(!c||!c.ok||c.det)continue;
@@ -2990,14 +3047,14 @@ $('brForm').onsubmit=e=>{e.preventDefault();if(!BD||!P)return;const I=BD.items;
 
 function render(){
   if(P&&(!BASE||BASE.id!==P.id))rebase();
-  routeL.clearLayers();pinL.clearLayers();PINS=[];stopL.clearLayers();LEGS=[];drawXp();
-  const tv=view==='trips'||!P;
+  const ovOk=(view==='trips'||!P)&&ovKeep();if(!ovOk){routeL.clearLayers();pinL.clearLayers()}PINS=[];stopL.clearLayers();LEGS=[];drawXp();
+  const tv=view==='trips'||!P;hubSet(tv);
   $('vTrips').hidden=!tv;$('tabs').hidden=tv;$('tripStats').hidden=tv;$('mtog').hidden=tv;$('mast').classList.toggle('mini',!tv&&MINI);$('mtog').setAttribute('aria-expanded',String(tv||!MINI));$('mtog').title=MINI?'Kopfbereich wieder groß anzeigen':'Kopfbereich verkleinern';$('allTrips').hidden=tv;
   $('meName').textContent=(tv?(HOST?HOSTNAME:store.get('nordwaerts-name','')):me)||'…';$('meTag').hidden=!HOST;$('logoutBtn').hidden=!(HOST&&FB);$('nameBtn').hidden=HOST||ASHOST||tv;
   $('pinBtn').textContent=pinMode?'Abbrechen':(HOST?'+ Punkt setzen':'+ Vorschlag setzen');$('pinBtn').hidden=tv;$('blindBtn').hidden=tv||!HOST||route().length<2;$('blindBtn').classList.toggle('on',!!viaFor);$('blindBtn').textContent=viaFor?'Fertig':'◇ Blindpunkt';$('undoBtn').hidden=tv||!canUndo();
   document.querySelectorAll('.ashn').forEach(e=>e.textContent=asHostTxt());
-  if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML='<span>'+T.trips.length+' Trip'+(T.trips.length===1?'':'s')+'</span><button type="button" class="rfb" id="rfBtn" title="Alles neu laden und aktualisieren"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 1 0-2.34 5.66\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M20 4v7h-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Aktualisieren</span></button>';document.title='Tripplanner';
-    $('vRoute').hidden=$('vPack').hidden=$('vNotes').hidden=$('vCrew').hidden=$('vInfo').hidden=$('vMeals').hidden=$('vKasse').hidden=true;$('todoBar').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();renderOverviewMap();renderSheet();return}
+  if(tv){$('title').textContent=HOST?'Deine Reisen':'Eure Reisen';$('tdates').innerHTML=T.trips.length?'<span>'+T.trips.length+(T.trips.length===1?' Reise':' Reisen')+'</span>':'';renderHub();document.title='Tripplanner';
+    $('vRoute').hidden=$('vPack').hidden=$('vNotes').hidden=$('vCrew').hidden=$('vInfo').hidden=$('vMeals').hidden=$('vKasse').hidden=true;$('todoBar').hidden=true;$('hello').innerHTML='';$('meAv').innerHTML='';renderTrips();if(!ovOk)renderOverviewMap();renderSheet();return}
   renderPolls();renderTodoBar();if(!HOST&&P){const now=Date.now();if(tab==='notes'&&(SEENN[P.id]||0)<now-1000){SEENN[P.id]=now;store.set('nordwaerts-seen-notes',SEENN)}if(tab==='route'&&!$('vRoute').hidden&&(SEENR[P.id]||0)<now-1000&&todoSeenRoute()){SEENR[P.id]=now;store.set('nordwaerts-seen-route',SEENR)}}
   $('vRoute').hidden=tab!=='route';$('vPack').hidden=tab!=='pack';$('vNotes').hidden=tab!=='notes';if(tab==='notes')renderNotes();{const nn=P?notesOf(P).length:0;$('noteCount').innerHTML=nn?'<span class="tc">'+nn+'</span>':''}{const mv=!!P&&(HOST||P.mealsOn);$('mealTab').hidden=!mv;if(!mv&&tab==='meals')tab='route';$('vMeals').hidden=tab!=='meals';if(tab==='meals')renderMeals();const ms=mv?(P.meals||[]).filter(m=>m.sug).length:0;$('mealCount').innerHTML=ms&&HOST?'<span class="tc">'+ms+'</span>':''}{const kv=kOn(P);$('kasTab').hidden=!kv;if(!kv&&tab==='kasse')tab='route'}{const n=[...$('tabs').querySelectorAll('button')].filter(b=>!b.hidden).length;$('tabs').style.setProperty('--n',n);$('tabs').classList.toggle('many',n>5);$('tabs').style.setProperty('--h',Math.ceil(n/2))}$('vKasse').hidden=tab!=='kasse';if(tab==='kasse')renderKasse();$('vCrew').hidden=tab!=='crew';$('vInfo').hidden=tab!=='info';if(tab==='info'){renderInfo();if(!HOST&&P&&!SEEN[P.id]){SEEN[P.id]=1;store.set('nordwaerts-seeninfo',SEEN)}}
   requestAnimationFrame(()=>tGlide());document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
