@@ -1,5 +1,6 @@
 import os,sys,datetime as D
 sys.path.insert(0,'.')
+from fragen import ja
 # Termin finden, Trip als Vorlage, Trip ohne Termin
 import srv as S
 from playwright.sync_api import sync_playwright
@@ -33,7 +34,7 @@ with sync_playwright() as pw:
     g.wait_for_timeout(1400);g.click('[data-fm="1"]');g.wait_for_timeout(300);t=g.locator('.fwin').first.inner_text().replace('\n',' ');ok('320 px ohne Überlauf',g.evaluate('document.documentElement.scrollWidth<=innerWidth'))
     X("P.free['Schmül']={y:['2027-07-21','2027-07-22','2027-07-23','2027-07-24','2027-07-25','2027-07-26'],m:[]};save()");h.wait_for_timeout(600);h.click('[data-fm="1"]');h.wait_for_timeout(300);t=h.locator('.fwin').first.inner_text().replace('\n',' ');ok('bester Zeitraum','21.07' in t and '25.07' in t and '2 von 3 können, 1 vielleicht' in t,t);h.locator('#freeBox').screenshot(path=O+'termin_pc.png');g.wait_for_timeout(300);g.locator('#freeBox').screenshot(path=O+'termin_320_dunkel.png')
     ok('keine Übernahme durch die Crew',g.locator('[data-ftake]').count()==0)
-    h.locator('[data-ftake]').first.click();h.wait_for_timeout(600);r=X("[P.start,P.end,P.find.on,route()[0].arr,route()[7].arr,route()[7].dep,P.meals[0].id,P.meals[0].day]");ok('Zeitraum übernommen, Halte und Essen verschoben',r==['2027-07-21','2027-07-25',False,'2027-07-21','2027-07-25','2027-07-27','m20270723d','2027-07-23'],r);ok('alte Mahlzeit nicht mehr in der Datenbank','trips/lofoten/meals/m20270703d' not in S.DB)
+    h.locator('[data-ftake]').first.click();ja(h);h.wait_for_timeout(600);r=X("[P.start,P.end,P.find.on,route()[0].arr,route()[7].arr,route()[7].dep,P.meals[0].id,P.meals[0].day]");ok('Zeitraum übernommen, Halte und Essen verschoben',r==['2027-07-21','2027-07-25',False,'2027-07-21','2027-07-25','2027-07-27','m20270723d','2027-07-23'],r);ok('alte Mahlzeit nicht mehr in der Datenbank','trips/lofoten/meals/m20270703d' not in S.DB)
     X("P.end='2027-07-30';save()")
     # Vorlage
     h.click('#setBtn');h.wait_for_timeout(200);h.click('#tUse');h.wait_for_timeout(300);ok('Vorlage vorgewählt',h.input_value('#tTpl')=='lofoten' and h.is_visible('#tTplO'),h.inner_text('#tTplO').replace('\n',' '));h.fill('#tName','Schweden 2028');h.fill('#tStart','2028-06-01');h.fill('#tEnd','2028-06-10');h.check('#tpC');h.screenshot(path=O+'vorlage_dlg.png');h.click('#tOk');h.wait_for_timeout(900)

@@ -1,5 +1,6 @@
 import os,sys,json
 sys.path.insert(0,'.')
+from fragen import ja
 from srv import start
 from playwright.sync_api import sync_playwright
 srv=start(8842);B='http://127.0.0.1:8842/';errs=[];O=os.environ.get('OUT','out')+'/'
@@ -38,8 +39,7 @@ with sync_playwright() as pw:
     f=d.value.path();o=json.load(open(f));print('Datei',d.value.suggested_filename,'Trips',len(o['trips']),o['kind'])
     print('nachher:',h.inner_text('#bkBox').split('\n')[1])
     n0=X("T.trips.length");X("(()=>{const t=T.trips[0];T.trips=T.trips.filter(x=>x!==t);render()})()");h.wait_for_timeout(300)
-    h.once('dialog',lambda dl:(print('Rückfrage:',dl.message.replace('\n',' / ')),dl.accept()))
-    h.set_input_files('#bkLoad',f);h.wait_for_timeout(600);print('Trips vorher',n0,'nach Wiederherstellen',X("T.trips.length"))
+    h.set_input_files('#bkLoad',f);print('Rückfrage:',ja(h));h.wait_for_timeout(300);print('Trips vorher',n0,'nach Wiederherstellen',X("T.trips.length"))
     h.set_input_files('#bkLoad',f);h.wait_for_timeout(400);print('Zweites Laden:',h.inner_text('#toast'))
     h.evaluate("()=>X(\"store.set('nordwaerts-backup',Date.now()-40*864e5);T.trips[0].stops[0].u=Date.now();bkUi()\")");print('Erinnerung (alt):',h.is_visible('.bkbox.due'),h.inner_text('#bkBox').split('\n')[1])
     h.screenshot(path=O+'sicherung.png',full_page=True)

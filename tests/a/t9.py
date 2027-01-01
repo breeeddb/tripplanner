@@ -1,6 +1,7 @@
 import os
 import sys
 sys.path.insert(0,'.')
+from fragen import ja
 from srv import start,DB
 from playwright.sync_api import sync_playwright
 srv=start(8796);B='http://127.0.0.1:8796/';errs=[]
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
     h.wait_for_timeout(800);print('host sees',[x.inner_text().replace('\n',' / ')[:60] for x in h.locator('#nList .note').all()])
     h.locator('#nList .note',has_text='Supermarkt').locator('[data-nedit]').click();h.wait_for_timeout(200);h.fill('[data-nform] .fx','Coop Extra hat bis 23 Uhr offen');h.click('[data-nform] .ok');h.wait_for_timeout(1000)
     print('crew after host edit',f.locator('#nList .note',has_text='Supermarkt').inner_text().replace('\n',' / '))
-    h.locator('#nList .note',has_text='Hütte').locator('[data-ndel]').click();h.wait_for_timeout(1000);print('crew after delete',f.locator('#nList .note').count(),'db',len([v for k,v in DB.items() if '/comments/' in k and v.get('t')=='#note']))
+    h.locator('#nList .note',has_text='Hütte').locator('[data-ndel]').click();ja(h);h.wait_for_timeout(1000);print('crew after delete',f.locator('#nList .note').count(),'db',len([v for k,v in DB.items() if '/comments/' in k and v.get('t')=='#note']))
     f.locator('#tabs').screenshot(path=os.environ.get('OUT','out')+'/n_tabs.png');f.evaluate("document.getElementById('vNotes').scrollIntoView()");f.screenshot(path=os.environ.get('OUT','out')+'/n_crew.png')
     b.close()
 print(errs);srv.shutdown()

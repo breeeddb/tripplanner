@@ -1,5 +1,6 @@
 import os,sys,json
 sys.path.insert(0,'.')
+from fragen import ja
 from srv import start
 from playwright.sync_api import sync_playwright
 srv=start(8843);B='http://127.0.0.1:8843/';errs=[];O=os.environ.get('OUT','out')+'/'
@@ -33,7 +34,7 @@ with sync_playwright() as pw:
     h.screenshot(path=O+'crew_profil.png');h.click('#pfForm .ok');h.wait_for_timeout(200)
     print('Liste nachher:',h.inner_text('#tcList').replace('\n',' | '))
     # Jonas entfernen (Rückfrage)
-    h.once('dialog',lambda d:(print('Rückfrage:',d.message.split('\n')[0]),d.accept()));h.locator('[data-tcx]').nth(1).click();h.wait_for_timeout(200)
+    h.locator('[data-tcx]').nth(1).click();print('Rückfrage:',ja(h));h.wait_for_timeout(200)
     h.click('#tOk');h.wait_for_timeout(600);print('Fehler:',h.inner_text('#tErr'))
     print('Crew:',X("JSON.stringify(P.crew)"),'Umbenannt:',X("JSON.stringify(P.ren)"))
     print('Kommentar jetzt von:',X("P.comments.find(c=>c.id==='cR').who"),'Packliste:',X("JSON.stringify(P.pack.find(k=>k.id==='kR').whos)"))

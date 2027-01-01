@@ -1,5 +1,6 @@
 import os,sys,json,base64,struct
 sys.path.insert(0,'.')
+from fragen import ja
 # Fotos in der Reisekasse: verkleinern, speichern, ansehen, Rechte, löschen, Sicherung
 import srv as S
 from playwright.sync_api import sync_playwright
@@ -55,6 +56,6 @@ with sync_playwright() as pw:
     with h.expect_download() as dl:h.click('#bkSave')
     p=O+'sicherung.json';dl.value.save_as(p);J=json.load(open(p));ok('Sicherung enthält die Fotos',len(J['imgs']['lofoten'])==2)
     h.wait_for_timeout(300);X("(()=>{const t=T.trips[0];delTrip(t);T.trips=[];P=null;showTrips()})()");h.wait_for_timeout(800);ok('Trip löschen löscht auch die Fotos',not any(k.startswith('trips/lofoten/comments') for k in S.DB),[k for k in S.DB][:5])
-    h.set_input_files('#bkLoad',p);h.wait_for_timeout(1200);ok('Wiederherstellen bringt sie zurück',sum(v.get('t')=='#img' for v in S.DB.values())==2 and any(v.get('ph') for v in S.DB.values()),([(k,v.get('t'),v.get('ph')) for k,v in S.DB.items() if 'comments' in k],h.inner_text('#toast'),[t for t in S.DB if t.count('/')==1]))
+    h.set_input_files('#bkLoad',p);ja(h);h.wait_for_timeout(1200);ok('Wiederherstellen bringt sie zurück',sum(v.get('t')=='#img' for v in S.DB.values())==2 and any(v.get('ph') for v in S.DB.values()),([(k,v.get('t'),v.get('ph')) for k,v in S.DB.items() if 'comments' in k],h.inner_text('#toast'),[t for t in S.DB if t.count('/')==1]))
     b.close()
 print(bad);srv.shutdown()

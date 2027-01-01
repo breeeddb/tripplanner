@@ -75,7 +75,9 @@ trips/{tripId}            Titel, Daten, host, crew[], cohosts{email: ablauf|0}, 
   secret/key              { k }                    geheimer Einladungsschlüssel (nur Hosts)
   members/{uid}           { k, name, at }          wer den Link geöffnet hat
   stops/{id}              Halte der Route. sug=true: Vorschlag der Crew.
-                          br/bk/bat/bwho/bo: getrennte An-/Abreise.
+                          br/bk/bat/bwho/bo: eigene An-/Abreise. Trägt jemand seinen
+                          eigenen Weg ein (by steht in bwho), gilt er sofort, auch wenn
+                          sug=true ist – nur so darf die Crew laut Regeln schreiben.
                           cc: Ländercode (z. B. 'SE') für die Statistik
                           geo: gespeicherte Strecke zum nächsten Halt
                           { k=Streckenschlüssel, p="lat,lng;lat,lng;…", km, ok }

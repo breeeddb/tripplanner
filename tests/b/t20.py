@@ -1,6 +1,7 @@
 import os
 import sys
 sys.path.insert(0,'.')
+from fragen import ja
 from srv import start,DB
 from playwright.sync_api import sync_playwright
 srv=start(8810);B='http://127.0.0.1:8810/';errs=[];O=os.environ.get('OUT','out')+'/'
@@ -82,6 +83,6 @@ with sync_playwright() as pw:
     r.click('[data-tab="route"]');r.locator('[data-leg]').first.click();r.fill('#lgNum','ICE 999');r.click('#legForm .ok');r.wait_for_timeout(600)
     print('robin edit synced to host',h.locator('#tl .lnum').first.inner_text().replace('\n',' '))
     # remove cohost
-    h.click('[data-tab="crew"]');h.click('#coBox [data-cox]');h.wait_for_timeout(1200);print('robin trips after removal',r.locator('.hh,.trip').count(),r.inner_text('#vTrips')[:100].replace('\n',' '))
+    h.click('[data-tab="crew"]');h.click('#coBox [data-cox]');ja(h);h.wait_for_timeout(1200);print('robin trips after removal',r.locator('.hh,.trip').count(),r.inner_text('#vTrips')[:100].replace('\n',' '))
     b.close()
 print(errs);srv.shutdown()

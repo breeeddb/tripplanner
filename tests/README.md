@@ -83,6 +83,7 @@ Die Tests geben außerdem ihre Beobachtungen aus, z. B. welche Daten in der Date
 | b/t68 | Kopfbereich im Trip: Zahlenfeld, Verkehrsmittel-Bahnen, schmale Handys, leerer Trip |
 | b/t69 | Ladebildschirm beim App-Start: sofort da, weg erst wenn alles geladen ist, danach springt nichts mehr |
 | b/t70 | Hauptseite: nächste Reise groß, Route auf der Karte, runde Knöpfe, kein leerer Streifen |
+| b/t71 | Alle Rückfragen im Design der App: Löschen nur mit Halten, Abbrechen ändert nichts |
 | b/t36 | Trip-Übersicht zeigt keine Reiter-Inhalte des zuletzt offenen Trips |
 
 Gruppe **a** nutzt eine Konfiguration ohne Owner-Kennzeichen (jede Anmeldung gilt als Owner). Gruppe **b** hat das Kennzeichen von `schmuel@example.com`. `harness/mock2.js` bildet außerdem die wichtigsten Datenbank-Regeln nach (Mitgliedschaft, Schlüssel, Co-Hosts). Die **echten** Firestore-Regeln lassen sich damit nicht prüfen. Dafür bräuchte man den Firebase-Emulator.

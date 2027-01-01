@@ -1,5 +1,6 @@
 import os,sys
 sys.path.insert(0,'.')
+from fragen import ja
 from srv import start,DB
 from playwright.sync_api import sync_playwright
 srv=start(8825);B='http://127.0.0.1:8825/';errs=[]
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
     print('pin option for crew',c.locator('[data-nform] .fp').count())
     c.locator('[data-nform] .fx').fill('von Jonas (geändert)');c.locator('[data-nform] button[type=submit]').click();c.wait_for_timeout(800)
     print('after edit',notes())
-    c.locator('#nList article',has_text='Meine Notiz').locator('[data-ndel]').click();c.wait_for_timeout(800)
+    c.locator('#nList article',has_text='Meine Notiz').locator('[data-ndel]').click();ja(c);c.wait_for_timeout(800)
     print('after delete',notes())
     h.wait_for_timeout(800);print('host sees',[x.inner_text().split('\n')[0] for x in h.locator('#nList article').all()])
     b.close()
