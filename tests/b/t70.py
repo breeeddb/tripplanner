@@ -45,6 +45,10 @@ with sync_playwright() as pw:
     h.set_viewport_size({'width':390,'height':844});h.wait_for_timeout(300);set_(40,54,200,214)
     t=h.inner_text('#hubHero').replace('\n',' ');ok('Karte der nächsten Reise',all(x in t for x in('Nächste Reise','Nordkap','40 Tage','3 Halte','2 Personen','Öffnen')),t)
     ok('Liste: nur die weiteren, Vergangenes zuletzt',h.locator('.trip h3').all_inner_texts()==['Südafrika mit einem ziemlich langen Namen','Alt'] and h.inner_text('#tlH')=='Weitere Reisen')
+    for w,H in((390,844),(1280,800)):
+        h.set_viewport_size({'width':w,'height':H});h.wait_for_timeout(400)
+        ok(f'{w} auf der Karte liegen nur Kartenknöpfe',h.evaluate("(()=>{const m=document.querySelector('.mapbox').getBoundingClientRect();return['#rfBtn','#meBtn'].every(q=>{const e=document.querySelector(q),r=e.getBoundingClientRect();return r.width>=42&&!e.closest('.mapbox')&&(r.bottom<=m.top||r.right<=m.left)})})()"))
+    h.set_viewport_size({'width':390,'height':844});h.evaluate("scrollTo(0,500)");h.wait_for_timeout(300);ok('Kopfzeile bleibt beim Scrollen oben',abs(h.locator('.hubtop').bounding_box()['y'])<1)
     h.evaluate("scrollTo(0,0)");h.click('#meBtn');h.wait_for_timeout(350);ok('Profilmenü mit Abmelden',h.is_visible('#meOut') and 'Schmül' in h.inner_text('#meMenu') and 'Host' in h.inner_text('#meMenu'));h.keyboard.press('Escape');ok('Esc schließt es',not h.is_visible('#meMenu'))
     h.click('#meBtn');h.mouse.click(195,300);h.wait_for_timeout(200);ok('Tippen daneben schließt es',not h.is_visible('#meMenu'))
     h.click('#hubAll');h.wait_for_timeout(800);bb=max([e.bounding_box() for e in h.locator('.tpin').all()],key=lambda b:b['y']);h.mouse.click(bb['x']+bb['width']/2,bb['y']+bb['height']/2);h.wait_for_timeout(900)
