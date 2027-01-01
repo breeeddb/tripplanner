@@ -60,9 +60,15 @@ with sync_playwright() as pw:
     ok('Überweisungen bringen alle auf 0',set(d.values())=={0} and len(ks)<=3 and all(s[a]<0<s[z] for a,z,v in ks),ks)
     h.screenshot(path=O+'t67.png',full_page=True)
     t=h.inner_text('#vKasse');ok('Anzeige passt zum Saldo',f"{abs(s['Schmül'])/100:.2f}".replace('.',',')+' €' in t.replace('\u00a0',' '))
+    # Großes Feld: jeder sieht seine Überweisungen, an wen und von wem
+    for n in N:
+        X("me='%s';renderKasse()"%n);z=[x.replace('\u00a0',' ').split('\n') for x in h.locator('.kah .kwl li').all_inner_texts()];z=sorted([y for y in (q.strip() for q in ' '.join(x).split(' ')) if y] for x in z)
+        w=sorted([('an '+b_ if a_==n else 'von '+a_)+f" {v/100:.2f} €".replace('.',',') for a_,b_,v in ks if n in(a_,b_)]);g=sorted(' '.join(x[x.index('an') if 'an' in x else x.index('von'):]) for x in z)
+        ok(f'großes Feld für {n}',g==w and len(w)>0 and abs(sum(v if b_==n else -v for a_,b_,v in ks if n in(a_,b_)))==abs(s[n]),(g,w))
+    X("me='Schmül';renderKasse()")
     for _ in range(len(ks)):
         X("(()=>{const i=0;payAsk(i);const f=CFN;CFN=null;dlgOff('cfDlg');f();return 1})()");h.wait_for_timeout(250)
-    ok('alles als bezahlt markiert: alle auf 0',set(bal().values())=={0} and 'Alles ausgeglichen' in h.inner_text('#vKasse'),bal());soll.update(bal())
+    ok('alles als bezahlt markiert: alle auf 0',set(bal().values())=={0} and 'Alles ausgeglichen' in h.inner_text('#vKasse') and not h.locator('.kwl').count(),bal());soll.update(bal())
     neu('8','Tom',['Robin']);pruef('neue Ausgabe nach dem Ausgleich: nur sie ist offen',Tom=533,Schmül=-267,Pauline=-267)
     X("(()=>{const e=expsOf(P).filter(c=>c.k==='exp').find(c=>c.amt===60);openKa(e)})()");h.wait_for_timeout(200);h.click('#kaFor [data-kf="Pauline"]');h.click('#kaForm .ok');h.wait_for_timeout(350);pruef('nachträglich geändert: 60 € nur noch Schmül und Robin',Pauline=2000,Schmül=-1000,Robin=-1000)
     # Eingaben
