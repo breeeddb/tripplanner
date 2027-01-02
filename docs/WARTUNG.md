@@ -135,12 +135,14 @@ coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite
 | **Firebase** (Google) | Daten, Anmeldung | Kein Abgleich mehr. Die Seite zeigt „Datenbank nicht erreichbar“. |
 | unpkg.com, gstatic.com | Leaflet- und Firebase-Bibliothek | Seite lädt nicht. Notfalls Dateien selbst ins Repo legen und Pfade ändern. |
 | brouter.de | Bahn-, Rad- und Fußstrecken | Neue Strecken nur als Luftlinie. **Gespeicherte Strecken bleiben.** |
-| router.project-osrm.org | Auto- und Busstrecken | wie oben |
+| router.project-osrm.org, Ersatz routing.openstreetmap.de | Auto- und Busstrecken, Nahverkehr ohne Gleise, Landweg zum Fähranleger | wie oben |
 | Overpass (5 Spiegelserver, Liste `OVP`) | Orte & Lokale, Fährlinien, Bahnhöfe | „Orte & Lokale“ lädt nicht nach. Gespeicherte Kacheln bleiben. |
 | photon.komoot.io, Nominatim | Suche; Land eines Halts für die Länder-Patches | Suche findet nichts; neue Länder erscheinen erst später. Bereits erkannte Länder sind am Halt gespeichert (`cc`). |
 | api.open-meteo.com, archive-api.open-meteo.com | Wettervorhersage (16 Tage) und typisches Wetter | Kein Wetter am Halt. Sonnenzeiten rechnet die Seite selbst. |
 | api.frankfurter.dev | Wechselkurse für die Reisekasse | Kurs von Hand eintragen. Bei jeder Ausgabe ist ihr Kurs gespeichert. |
 | Esri (Karte, Satellit), OpenTopoMap, OpenRailwayMap | Kartenbilder | Graue Karte bzw. fehlende Ebene. Andere Kartenart wählen. |
+
+**So werden Strecken gespeichert:** `simp()` lässt auf Geraden fast alle Punkte weg und behält sie in Kurven (Abweichung 3 bis 8 m, höchstens 4000 Punkte). Am Halt liegt sie als `geo.e` (genau, Google-Polyline) und `geo.p` (grob, für ältere App-Versionen). Ältere Strecken ohne `geo.e` lädt die App des Hosts beim Öffnen des Trips einmal nach; bis dahin und bei Ausfall bleibt die alte Linie. Eine bestätigte Strecke wird nicht ersetzt, wenn die neue Länge um mehr als 15 % abweicht.
 
 Alle Dienste sind kostenlos und ohne Garantie. Ersatz findet man im Code unter „Karte und Stile“ (Kartenbilder) und „Routen“ (Streckendienste).
 
