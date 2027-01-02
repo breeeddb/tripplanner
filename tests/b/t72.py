@@ -44,7 +44,19 @@ with sync_playwright() as pw:
         ok('Silvester und allein',has('win','nye') and no('win','solo') and no('dez','nye') and has('dez','solo'),[r['win'],r['dez']])
         ok('Weltreise',has('nz','anti','sued','k6','nomad','zeit','insel','stein','aeq') and no('nz','eis','gruen'),r['nz']);ok('Länder-Sammlungen',has('zw','zwerg') and no('zw5','zwerg') and has('wk','wiki') and no('nz','wiki'))
         ok('zehn Reisen, dieselbe Person',has('zehn','r10','unz','team') and no('neun','r10','unz'));ok('Hattrick',has('hat','hat') and no('neun','hat'));ok('Spitzbergen, 1.001 Nächte',has('eis','eis','kap') and has('nn','n1001','nomad'),[r['eis'],r['nn']])
-        ok('48 verschiedene Abzeichen',X("new Set(abAll().map(b=>b.id)).size+new Set(abAll().map(b=>b.n)).size")==96)
+        # Legendäre: erst bei voller Zahl, nicht schon kurz davor
+        g=X("""(()=>{const keep=T.trips,Y=+todayISO().slice(0,4)-1;let n=0;const tr=(a,b,S)=>cleanTrip({id:'y'+n++,title:'y',start:a,end:b,host:'Schmül',crew:[],stops:S.map((x,i)=>({id:'y'+n+'_'+i,name:'n',lat:x[0],lng:x[1],cc:x[2]||'DE',mode:x[3]||'flight',nights:0,role:'stop',order:i+1,u:1}))});
+          const ev=L=>{T.trips=L;const o=abAll().filter(b=>b.st==='on'&&b.ra===2).map(b=>b.id);T.trips=keep;return o.join()},land=C=>tr(Y+'-01-01',Y+'-03-01',C.map((c,i)=>[i%2?10:10.01,10+i/100,c])),
+          ST=[...new Set([...KONT.flatMap(k=>k[1].split(' ')),'AF','AM','AZ','BD','BH','BN','BT','CN','GE','ID','IL','IN','IQ','IR','JO','JP','KG','KH','KP','KR','KW','KZ','LA','LB','LK','MM','MN','MV','MY','NP','OM','PH','PK','PS','QA','SA','SG','SY','TH','TJ','TL','TM','TR','UZ','VN','YE','AE'])].filter(c=>!NOST.includes(c)),
+          um=(m,end)=>tr(Y+'-01-01',end,[0,1,2,3].flatMap(r=>[-170,-85,0,85,170].map(l=>[l===0?1:2,l,'DE',m]))),hin=n2=>tr(Y+'-01-01',Y+'-01-20',Array.from({length:n2},(_,i)=>[i%2?60:-30,0,'DE','flight']));
+          const o={n:ST.length,alle:ev([land(ST)]),fast:ev([land(ST.slice(1).concat('GL','HK','FO'))]),eu:ev([land(EUS)]),euFast:ev([land(EUS.slice(1))]),
+           sieben:ev([land(['DE','JP','ZA','US','BR','AU']),tr(Y+'-04-01',Y+'-04-20',[[-54,-68,'AR'],[-64.8,-63,'']])]),sechs:ev([land(['DE','JP','ZA','US','BR','AU'])]),pole:ev([tr(Y+'-04-01',Y+'-04-20',[[50,8],[78.2,15.6,'NO']]),tr(Y+'-05-01',Y+'-05-20',[[50,8],[-66,-63,'']])]),
+           zug80:ev([um('train',Y+'-03-15')]),zug90:ev([um('train',Y+'-04-15')]),flug:ev([um('flight',Y+'-03-15')]),jahr:ev([tr(Y+'-01-01',Y+'-12-'+((Y%4===0)?'30':'31'),[[50,8],[51,8]])]),jahrFast:ev([tr(Y+'-01-02',Y+'-12-'+((Y%4===0)?'30':'31'),[[50,8],[51,8]])]),
+           hundert:ev(Array.from({length:100},()=>tr(Y+'-01-01',Y+'-01-02',[[50,8],[51,8]])))};return o})()""")
+        ok('195 Staaten, 45 in Europa',g['n']==195 and 'w195' in g['alle'] and 'w195' not in g['fast'] and 'eu' in g['eu'].split(',') and 'eu' not in g['euFast'].split(','),g)
+        ok('sieben Kontinente, Pole',g['sieben']=='k7' and g['sechs']=='' and g['pole']=='pole');ok('80 Tage nur ohne Flug und in der Zeit','t80' in g['zug80'] and 'ring' in g['zug80'] and 't80' not in g['zug90'] and g['flug']=='')
+        ok('ein Jahr, hundert Reisen',g['jahr']=='j365' and g['jahrFast']=='' and g['hundert']=='r100')
+        ok('57 verschiedene Abzeichen',X("new Set(abAll().map(b=>b.id)).size+new Set(abAll().map(b=>b.n)).size")==114)
         # alle drei
         X(DATA.replace('KEEP','[0,1,2]'));h.wait_for_timeout(300)
         q=X("""(()=>{const S=F=>{const D=statData({s:'',y:'',t:'',p:'',...F});return{km:D.km,done:D.done,st:D.stops,n:D.nights,d:D.days,L:D.L.map(t=>t.id).join(),C:[...D.C].map(([c,e])=>c+(e.past?'+':'-')).sort().join()}};return{a:S({}),d:S({s:'d'}),p:S({s:'p'}),pau:S({p:'pauline'}),lauf:S({t:'lauf'}),ld:S({t:'lauf',s:'d'}),beide:S({p:'Tom',t:'neu'})}})()""")
@@ -54,10 +66,10 @@ with sync_playwright() as pw:
         e=X("Object.fromEntries(abAll().map(b=>[b.id,b.st+(b.tr?':'+b.tr.id:'')]))")
         ok('Abzeichen',e['eins']=='on:alt' and e['pol']=='on:lauf' and e['aeq']=='pl:neu' and e['kont']=='pl:neu' and e['km1']=='on:lauf' and e['boden']=='' and e['lang']=='pl:lauf' and e['km40']=='',e)
         ok('Hinweis auf dem Knopf','neue Abzeichen' in h.inner_text('#stOpen') and 'Abzeichen' in h.inner_text('.sbm'),h.inner_text('.sbn'))
-        h.click('#stOpen');h.wait_for_timeout(1500);ok('öffnet mit den Abzeichen, neue markiert',h.locator('.abk').count()==48 and h.locator('.abk.neu').count()==h.locator('.abk.on').count()>0);h.screenshot(path=O+f'abz_{w}_{cs}.png');ok('danach kein Hinweis mehr',h.locator('.sbn').count()==0)
+        h.click('#stOpen');h.wait_for_timeout(1500);ok('öffnet mit den Abzeichen, neue markiert',h.locator('.abk').count()==57 and h.locator('.abk.neu').count()==h.locator('.abk.on').count()>0);h.screenshot(path=O+f'abz_{w}_{cs}.png');ok('danach kein Hinweis mehr',h.locator('.sbn').count()==0)
         h.click('[data-ab=pol]');h.wait_for_timeout(300);ok('Einzelheiten','Freigeschaltet mit „Nordkap“' in h.inner_text('#abBox'));h.keyboard.press('Escape');h.wait_for_timeout(150);ok('Escape schließt nur das Abzeichen',h.locator('#abDlg.show').count()==0 and h.locator('#stDlg.show').count()==1)
         h.click('[data-ab=km40]');h.wait_for_timeout(200);t=h.inner_text('#abBox');ok('Fortschritt','von 40.075 km' in t and 'Mit deinen Plänen' in t,t.replace('\n',' '));h.click('[data-dx=abDlg]');h.wait_for_timeout(200)
-        ok('jedes Abzeichen hat Infos',X("abAll().every(b=>(ABI[b.id]||'').length>20)&&Object.keys(ABI).length===48"))
+        ok('jedes Abzeichen hat Infos',X("abAll().every(b=>(ABI[b.id]||'').length>20)&&Object.keys(ABI).length===57"))
         h.click('[data-ab=wiki]');h.wait_for_timeout(200);ok('Infofeld zeigt, was fehlt',h.locator('.abf li').count()==5 and h.locator('.abf li.on').count()==2 and 'Gut zu wissen' in h.inner_text('#abBox'),h.inner_text('#abBox').replace('\n',' '));h.click('[data-dx=abDlg]');h.wait_for_timeout(200)
         h.click('[data-stab=st]');h.wait_for_timeout(1400);ok('Karte: gereist voll, geplant schraffiert',h.locator('.lmw path.on').count()==3 and h.locator('.lmw path.pl').count()==1 and h.locator('.lmf').count()==4)
         V=lambda:[float(x) for x in h.get_attribute('.lmw>svg','viewBox').split()]
