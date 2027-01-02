@@ -1646,6 +1646,8 @@ const ROLES={
  start:['Start','#1f8a5c','M5 21V4M5 4h11l-2 4 2 4H5'],
  stop:['Zwischenstopp','#6b7f8a','M3 12h5M16 12h5M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
  transfer:['Umstieg','#2b4fbf','M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4'],
+ geton:['Einstieg','#0c7c8c','M11 4h7.5A1.5 1.5 0 0 1 20 5.500V18h-9M13 18v2.500M18 18v2.500M14.500 9H20M2 11h10.500M8.500 7l4 4-4 4'],
+ getoff:['Ausstieg','#9a5b1f','M13 4H5.500A1.500 1.500 0 0 0 4 5.500V18h9M6 18v2.500M11 18v2.500M4 9h5.500M11.500 11H22M18 7l4 4-4 4'],
  stay:['Aufenthalt','#6a4fb3','M3 19V6M3 14h18v5M7 14v-2a2 2 0 0 1 2-2h3v4M14 10h4a3 3 0 0 1 3 3v1'],
  goal:['Ziel','#c4371f','M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z'],
  hike:['Wanderung','#8a6a1c','M3 20l6-11 4 6 2-3 6 8z'],
@@ -1656,6 +1658,8 @@ const ROLES={
  museum:['Museum','#7b3f61','M3 9l9-5 9 5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20h18'],
  camp:['Campingplatz','#5d8a2b','M2 20h20M12 4L3 20M12 4l9 16M12 20l-3.5-7M12 20l3.5-7'],
  wc:['Öffentliche Toilette','#00897b','M2 8l1.8 8 2.2-6 2.2 6L10 8M21 9.2a4 4 0 1 0 0 5.6']};
+/* Ein- und Ausstieg bei Bus, Bahn und Co.: reine Fahrpunkte wie der Umstieg, außer man übernachtet dort */
+const PTM=['local','train','bus','ferry','flight'],isFahr=s=>s.role==='transfer'||(s.role==='geton'||s.role==='getoff')&&!(s.nights>0);
 const ic=r=>'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(ROLES[r]||ROLES.stop)[2]+'"/></svg>';
 const rc=r=>(ROLES[r]||ROLES.stop)[1],rn=r=>(ROLES[r]||ROLES.stop)[0];
 const MIC={
@@ -2221,7 +2225,7 @@ map.getContainer().addEventListener('click',e=>{const be=e.target.closest('[data
   if(vh&&HOST){const s=byId(vh.dataset.viahere);map.closePopup();if(s&&lineLL){addVia(s,lineLL.lat,lineLL.lng);toast('Blindpunkt eingefügt – zum Verschieben ziehen')}return}
   if(vd&&HOST){const[id,vi]=vd.dataset.viadel.split('|'),s=byId(id);map.closePopup();if(s&&s.via[+vi]){s.via.splice(+vi,1);s.u=Date.now();save();toast('Blindpunkt entfernt – mit „Zurück“ wiederherstellbar')}return}
   if(e.target.closest('[data-addfound]')&&foundHit){map.closePopup();openForm({kind:'new',lat:+foundHit.lat.toFixed(5),lng:+foundHit.lng.toFixed(5),name:foundHit.name,role:guessRole(foundHit.kind)});foundL.clearLayers()}});
-const guessRole=k=>({station:'transfer',halt:'transfer',ferry_terminal:'transfer',beach:'beach',peak:'hike',museum:'museum',camp_site:'camp',toilets:'wc',restaurant:'food',cafe:'food',hotel:'stay',guest_house:'stay',hostel:'stay',attraction:'sight',viewpoint:'sight'})[k]||'stop';
+const guessRole=k=>({station:'transfer',halt:'transfer',ferry_terminal:'transfer',bus_stop:'geton',tram_stop:'geton',subway_entrance:'geton',platform:'geton',beach:'beach',peak:'hike',museum:'museum',camp_site:'camp',toilets:'wc',restaurant:'food',cafe:'food',hotel:'stay',guest_house:'stay',hostel:'stay',attraction:'sight',viewpoint:'sight'})[k]||'stop';
 /* composedPath: der angetippte Knopf kann beim Neuzeichnen der Liste schon verschwunden sein */
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('srch')))$('res').classList.remove('show')});
 
@@ -2295,7 +2299,9 @@ $('form').onsubmit=e=>{e.preventDefault();const f=form;if(!f)return;const altId=
   if(s){Object.assign(byId(s.id)||s,d);sel=s.id}
   else{const n={id:nid('s'),lat:f.lat,lng:f.lng,mode:'car',by:me,byUid:FB?FB.uid:'',num:'',tdep:'',tarr:'',via:[],...d};if(altId){n.alt=altId;n.sug=true;n.order=null;toast('Deine Idee für „'+byId(altId).name+'“ ist da – die anderen können jetzt abstimmen')}P.stops.push(n);sel=altId||n.id}altFor=null;
   {/* Neuer Halt in der Route: am Ende kommt die neue Fahrt standardmäßig mit dem Auto, dazwischen übernimmt er das Verkehrsmittel der geteilten Fahrt */
-   const x=byId(sel),R=route(),i=x?R.indexOf(x):-1;if(x&&!wasIn&&i>=0){if(i===R.length-1&&i>0)R[i-1].mode='car';else if(i>0)x.mode=R[i-1].mode;else x.mode='car'}}
+   const x=byId(sel),R=route(),i=x?R.indexOf(x):-1;if(x&&!wasIn&&i>=0){const v=R[i-1],w=R[i+1];if(!w&&v)v.mode=v.role==='geton'&&PTM.includes(v.mode)?v.mode:x.role==='getoff'?'local':v.role==='getoff'&&kmBetween(v,x)<5||x.role==='geton'&&kmBetween(v,x)<2?'walk':'car';else if(v)x.mode=v.mode;else x.mode='car';
+   /* Nach dem Einstieg geht es öffentlich weiter, nach dem Ausstieg auf kurzen Wegen zu Fuß */
+   if(x.role==='geton'&&!PTM.includes(x.mode))x.mode='local';else if(x.role==='getoff'&&(!w||kmBetween(x,w)<5))x.mode='walk'}}
   if(f.kind==='accept')toast(name+' ist jetzt in der Route');save()};
 function drop(id){P.stops=P.stops.filter(x=>x.id!==id);P.comments=P.comments.filter(c=>c.t!==id);if(HOST)P.gone.push(id)}
 $('fDel').onclick=()=>{const f=form;if(!f||!f.src){closeForm();return}const id=f.src.id,n=P.comments.filter(c=>c.t===id).length;
@@ -3380,7 +3386,7 @@ function brDraw(){const R=route(),k=BD.kind,autoRole=i=>k==='in'?(i===0?'start':
   {const o=[...new Set(J.flatMap(jw))].map(dd);$('brAtH').textContent=J.length?'Fehlt der Ort, an dem ihr '+(inn?'euch trefft':'euch trennt')+'? Er muss zuerst als Zwischenstopp in der '+(inn?'Anreise':'Abreise')+' von '+(o.length>1?o.slice(0,-1).join(', ')+' oder '+o[o.length-1]:o[0])+' stehen.':inn?'Ihr trefft euch schon unterwegs? Dann trägt zuerst einer seine Anreise ein. Danach stehen seine Halte hier zur Wahl.':'Ihr fahrt ein Stück gemeinsam heim? Dann trägt zuerst einer seine Abreise ein. Danach stehen seine Halte hier zur Wahl.'}
   $('brAt').innerHTML=(J.length?'<optgroup label="'+(inn?'Schon unterwegs':'Erst auf dem Heimweg')+'">'+J.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===BD.at?' selected':'')+'>'+esc(x.name)+' · mit '+esc(brUnd(jw(x).map(dd)))+'</option>').join('')+'</optgroup><optgroup label="Route der Gruppe">':'')+R.map((x,i)=>'<option value="'+esc(x.id)+'"'+(x.id===BD.at?' selected':'')+'>'+(i+1)+'. '+esc(x.name)+(span(x)?' ('+dS(span(x)[inn?0:1])+')':'')+'</option>').join('')+(J.length?'</optgroup>':'');
   const at=byId(BD.at),n=BD.items.length,sel=(m,i)=>'<li class="lg"><span class="bm" style="--c:'+(MODES[m]||MODES.train)[1]+'">'+micSvg(m)+'</span><select data-bmode="'+i+'" aria-label="Verkehrsmittel">'+Object.entries(MODES).map(([q,[nm]])=>'<option value="'+q+'"'+(q===m?' selected':'')+'>'+nm+'</option>').join('')+'</select></li>',
-    row=(x,i)=>'<li><span class="dot" style="background:'+rc(x.role||autoRole(i))+'"></span><span class="nm">'+esc(x.name)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+(i===(inn?0:n-1)?'<small>'+(inn?'Start':'Ziel')+'</small>':'<select data-brole="'+i+'" aria-label="Art des Halts">'+['start','transfer','stop','stay','goal'].map(q=>'<option value="'+q+'"'+((x.role||autoRole(i))===q?' selected':'')+'>'+ROLES[q][0]+'</option>').join('')+'</select>')+'</span><span class="ctl">'+(n>1?'<button type="button" data-bup="'+i+'" aria-label="Nach oben"'+(i?'':' disabled')+'>↑</button><button type="button" data-bdn="'+i+'" aria-label="Nach unten"'+(i<n-1?'':' disabled')+'>↓</button>':'')+'<button type="button" data-bx="'+i+'" aria-label="Entfernen">✕</button></span></li>',
+    row=(x,i)=>'<li><span class="dot" style="background:'+rc(x.role||autoRole(i))+'"></span><span class="nm">'+esc(x.name)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+(i===(inn?0:n-1)?'<small>'+(inn?'Start':'Ziel')+'</small>':'<select data-brole="'+i+'" aria-label="Art des Halts">'+['start','geton','transfer','getoff','stop','stay','goal'].map(q=>'<option value="'+q+'"'+((x.role||autoRole(i))===q?' selected':'')+'>'+ROLES[q][0]+'</option>').join('')+'</select>')+'</span><span class="ctl">'+(n>1?'<button type="button" data-bup="'+i+'" aria-label="Nach oben"'+(i?'':' disabled')+'>↑</button><button type="button" data-bdn="'+i+'" aria-label="Nach unten"'+(i<n-1?'':' disabled')+'>↓</button>':'')+'<button type="button" data-bx="'+i+'" aria-label="Entfernen">✕</button></span></li>',
     fix='<li class="fix"><span class="dot"></span><span class="nm">'+esc(at?at.name:'?')+'<small>'+(jx?(inn?'Ab hier gemeinsam mit ':'Bis hier gemeinsam mit ')+esc(brUnd(jn.map(dd))):k==='in'?'Hier kommt ihr zusammen':'Hier trennt ihr euch')+'</small></span><span></span></li>';
   let h='';if(k==='in'){BD.items.forEach((x,i)=>{h+=row(x,i)+sel(x.mode,i)});h+=fix}else{h=fix;BD.items.forEach((x,i)=>{h+=sel(x.mode,i)+row(x,i)})}
   $('brList').innerHTML=n?h:'';$('brQ').placeholder=n?'Zwischenstopp hinzufügen …':'Ort oder Bahnhof suchen …';
@@ -3980,7 +3986,7 @@ function payAsk(i){const k=KST[i];if(!k||HB)return;const[a,z,v]=k,id=P.id;askBox
 /* ---------- Ausgaben und Karte ---------- */
 const PINP='<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',PINI='<svg class="pinic" viewBox="0 0 24 24" aria-hidden="true">'+PINP+'</svg>';
 const plOf=c=>{if(!c.pl)return null;const s=c.pl.id&&byId(c.pl.id);return s?{s,n:s.name,lat:s.lat,lng:s.lng}:{n:c.pl.n,lat:c.pl.lat,lng:c.pl.lng}};
-const R2CAT={museum:'spass',sight:'spass',hike:'spass',beach:'spass',food:'essen',shop:'einkauf',stay:'schlaf',camp:'schlaf',transfer:'fahrt'};
+const R2CAT={museum:'spass',sight:'spass',hike:'spass',beach:'spass',food:'essen',shop:'einkauf',stay:'schlaf',camp:'schlaf',transfer:'fahrt',geton:'fahrt',getoff:'fahrt'};
 /* Neue Ausgabe von der Karte aus: Ort, Titel, Kategorie, Währung und – falls eingetragen – der Preis pro Person sind schon ausgefüllt */
 function kaFrom(pl,role){if(!me){askName();return}const s=pl.id&&byId(pl.id),first=s&&!expsOf(P).some(c=>c.pl&&c.pl.id===s.id),pr=first&&s.needp,cc=s&&CC2CUR[ccOf(s)];openKa(null,{pl:cleanPl(pl),ti:pl.n,cat:R2CAT[role]||'sonst',...(pr?{amt:s.needp,cur:s.npcur,per:true}:cc?{cur:cc}:{})})}
 const kaStop=s=>kaFrom({id:s.id,n:s.name,lat:s.lat,lng:s.lng},s.role);
@@ -4086,12 +4092,12 @@ const wT=v=>Math.round(v).toString().replace('-','−')+'°';
 const wxDays=s=>{const sp=span(s);if(!sp)return[];const o=[];for(let d=sp[0];d<=sp[1]&&o.length<31;d=addD(d,1))o.push(d);return o};
 const wxCK=s=>wxKey(s)+'|'+wxDays(s)[0].slice(5);
 const wxFx=(s,d)=>{const e=WX[wxKey(s)];return e&&e.d&&e.d[d]&&d>=addD(todayISO(),-1)?e.d[d]:null},wxCl=s=>{const D=wxDays(s);return D.length?WX[wxCK(s)]||null:null},wxTz=s=>{const a=WX[wxKey(s)],b=wxCl(s);return(a&&a.tz)||(b&&b.tz)||''};
-function wxChip(s){const D=wxDays(s);if(!D.length||s.role==='transfer')return'';return'<div><button type="button" class="wxc" data-wx="'+esc(s.id)+'" title="Wetter und Sonnenzeiten">'+wxTxt(s)+'</button></div>'}
+function wxChip(s){const D=wxDays(s);if(!D.length||isFahr(s))return'';return'<div><button type="button" class="wxc" data-wx="'+esc(s.id)+'" title="Wetter und Sonnenzeiten">'+wxTxt(s)+'</button></div>'}
 function wxTxt(s){const F2=wxDays(s).map(d=>wxFx(s,d)).filter(Boolean);if(F2.length){const hi=Math.max(...F2.map(x=>x[1])),lo=Math.min(...F2.map(x=>x[2])),c=wCode(Math.max(...F2.map(x=>x[0]))),p=Math.max(...F2.map(x=>x[4]||0));return wIc(c[0])+wT(hi)+' / '+wT(lo)+'<small>'+(p>=20?p+' % Regen':F2.length>1?'Vorhersage':c[1])+'</small>'}
   const c=wxCl(s);if(c&&c.r!==undefined)return wIc(c.r>=.5?(c.hi<1.5?'snow':'rain'):c.r>=.25?'part':'sun')+wT(c.hi)+' / '+wT(c.lo)+'<small>meist um diese Zeit</small>';return''}
 function wxPaint(){document.querySelectorAll('.wxc[data-wx]').forEach(b=>{const s=byId(b.dataset.wx);if(s)b.innerHTML=wxTxt(s)});if(P&&view==='trip')renderNow()}
 function wxNeed(R){if(!P||navigator.onLine===false||Date.now()<wxStop)return;const td=todayISO(),lim=addD(td,14),now=Date.now();
-  for(const s of R){if(s.role==='transfer')continue;const D=wxDays(s);if(!D.length||D[D.length-1]<td)continue;const k=wxKey(s);
+  for(const s of R){if(isFahr(s))continue;const D=wxDays(s);if(!D.length||D[D.length-1]<td)continue;const k=wxKey(s);
     if(D[0]<=lim){const e=WX[k];if(!e||now-e.at>3*36e5){if(!wxQ.some(q=>q.k===k))wxQ.push({k,s,t:'f'})}}
     else{const ck=wxCK(s),e=WX[ck];if((!e||now-e.at>120*864e5)&&!wxQ.some(q=>q.k===ck))wxQ.push({k:ck,s,t:'c',d:D})}}
   wxPump()}
