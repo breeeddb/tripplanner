@@ -3600,7 +3600,7 @@ function receive(o){const raw=o&&o.trip?o.trip:o;if(!raw||!raw.stops){toast('Das
   else{if(!local){inc.host=inc.host||from;T.trips.push(inc);persist();openTrip(inc.id);toast('Trip „'+inc.title+'“ von '+(inc.host||'deinem Host')+' geöffnet');return}
     if(T.cur!==local.id)openTrip(local.id);incoming={inc,from};
     $('banner').innerHTML='<div class="banner"><b>Neuer Stand von '+esc(from||inc.host||'deinem Host')+'</b><span>„'+esc(inc.title)+'“ · '+inc.stops.filter(s=>!s.sug).length+' Halte. Deine eigenen Vorschläge und Einträge bleiben erhalten.</span><div class="row"><button class="ok" data-upd>Neuesten Stand übernehmen</button><button class="no" data-ignore>Ignorieren</button></div></div>'}
-  if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+  if(location.hash)history.replaceState(history.state,'',location.pathname+location.search)}
 $('banner').onclick=e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.upload!==undefined){for(const lt of LOCAL){if(!T.trips.some(x=>x.id===lt.id)){T.trips.push(lt);syncTrip(lt)}}$('banner').innerHTML='';toast(LOCAL.length+' Trip'+(LOCAL.length===1?'':'s')+' hochgeladen');render();return}
   if(t.dataset.ignore!==undefined&&FB){$('banner').innerHTML='';return}
@@ -4108,6 +4108,37 @@ $('freeBox').addEventListener('click',e=>{const b=e.target.closest('button');if(
 function openFd(){const f=P.find,td=todayISO();$('fdF').value=f?f.from:P.start?addD(P.start,-14)>td?addD(P.start,-14):P.start:td;$('fdZ').value=f?f.to:P.end?addD(P.end,14):addD(td,90);$('fdL').value=f?f.len:tripDays(P)||7;$('fdErr').textContent='';dlgOn('fdDlg')}
 $('fdForm').onsubmit=e=>{e.preventDefault();if(!P||!HOST)return;const a=$('fdF').value,z=$('fdZ').value,n=parseInt($('fdL').value);if(!okD(a)||!okD(z)||z<a){$('fdErr').textContent='Bitte einen gültigen Zeitraum angeben.';return}if(dDiff(a,z)>365){$('fdErr').textContent='Höchstens ein Jahr am Stück.';return}if(!(n>0)||n>dDiff(a,z)+1){$('fdErr').textContent='Die Reise passt nicht in den Zeitraum. Bitte weniger Tage oder einen längeren Zeitraum angeben.';return}
   const nw=!P.find||!P.find.on;P.find=cleanFind({on:true,from:a,to:z,len:n});FM=0;dlgOff('fdDlg');tab='crew';save();toast(nw?'Terminsuche läuft – die Crew sieht sie bei ihren To-dos':'Gespeichert')};
+
+/* ---------- Zurück-Geste (Android) ----------
+   Ohne das hier schließt die Zurück-Geste die App sofort. Deshalb liegen ein paar Einträge auf Vorrat im Verlauf; jedes Zurück verbraucht einen und macht einen Schritt:
+   offenes Fenster schließen → Kartenmodus beenden → Reise verlassen → auf der Hauptseite nachfragen.
+   Neue Einträge nur nach einer Berührung: Chrome überspringt Einträge, die eine Seite ohne Zutun des Nutzers anlegt. */
+const ANDR=/Android/i.test(navigator.userAgent),ZN=8;let zPos=(history.state&&history.state.zr)||0,zMute=0,zExit=false,zOut=0,zDirty='',zText=null;
+function zArm(){if(!ANDR||Date.now()<zOut)return;if(zExit){if($('cfDlg').classList.contains('show'))return;zExit=false}while(zPos<ZN)history.pushState({zr:++zPos},'')}
+/* Zum untersten Eintrag springen, damit das nächste Zurück die App wirklich schließt */
+function zBase(){if(!zPos)return;zMute++;history.go(-zPos);zPos=0}
+const zTop=()=>[...document.querySelectorAll('.dlg.show')].map((d,i)=>[d,+getComputedStyle(d).zIndex||0,i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0])[0];
+const ZMUST=['nameDlg','loginDlg','verDlg'],ZFORM=['dlg','tripDlg','kaDlg','mealDlg','pollDlg','remDlg','legDlg','peDlg','brDlg','cqDlg','pfDlg','dietDlg','icDlg','avDlg','fdDlg','blDlg','bkDlg'];
+function zShut(d){const b=d.querySelector('[data-dx="'+d.id+'"]')||d.querySelector('button[id$="No"]');if(b)b.click();if(d.classList.contains('show'))d.classList.remove('show')}
+function zAskExit(){zExit=true;const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+  askBox({v:cfIc('back'),t:app?'App schließen?':'Seite verlassen?',p:'Wenn du noch einmal zurückwischst, wird sie geschlossen.',ok:app?'App schließen':'Verlassen'},()=>{zOut=Date.now()+6000;zBase();setTimeout(()=>{window.close();if(!app)history.back();setTimeout(()=>{if(!document.hidden)toast('Wische jetzt noch einmal zurück')},500)},120)});zBase()}
+/* Ein Schritt zurück: das Oberste zuerst */
+function zBack(){const d=zTop(),has=(i,c)=>$(i).classList.contains(c);
+  if(d&&!ZMUST.includes(d.id)){if(d.id===zDirty&&ZFORM.includes(d.id)){askBox({v:cfIc('back'),t:'Eingaben verwerfen?',p:'Was du hier eingetragen hast, ist noch nicht gespeichert.',ok:'Verwerfen'},()=>{zDirty='';zShut(d)});return}zShut(d);return}
+  if(d){zAskExit();return}
+  if(kaPick){kaPickEnd();return}if(brPick){brPickEnd();return}if(viaFor){setVia(null);return}if(pinMode){setPin(false);return}
+  if(!$('meMenu').hidden){meShow(false);return}if(has('sbox','open')){srchClose();return}if(has('res','show')){$('res').classList.remove('show');return}
+  if(has('stylesBox','open')&&SMALL()){lyrSet(false);return}if(has('pFBox','open')&&!$('vPack').hidden&&view==='trip'){pfSet(false);return}
+  if(has('sheet','show')){closeSheet();return}if(document.body.classList.contains('fs')){setFs(false);return}
+  if(view==='trip'&&P){const go=()=>{zText=null;nEdit=null;showTrips();scrollTo(0,0)},x=zText;if(x&&x.isConnected&&x.offsetParent&&x.value.trim()&&x.value!==x.defaultValue){askBox({v:cfIc('back'),t:'Reise verlassen?',p:'Dein Text ist noch nicht gespeichert.',ok:'Verlassen'},go);return}go();return}
+  zAskExit()}
+if(ANDR){for(const e of['pointerup','click','keydown'])addEventListener(e,()=>setTimeout(zArm,0),true);
+  addEventListener('popstate',e=>{const n=(e.state&&e.state.zr)||0;if(zMute){zMute--;zPos=n;return}const back=n<zPos;zPos=n;if(back)zBack()});
+  /* Merken, ob in einem Fenster etwas eingetragen wurde */
+  const mark=e=>{const x=e.target;if(!x.closest)return;const d=x.closest('.dlg');if(d){if(e.type!=='click'||(x.closest('button')&&!x.closest('button').id&&!x.closest('[data-dx]')))zDirty=d.id}else if(e.type==='input'&&x.id!=='q'&&/^(TEXTAREA|INPUT)$/.test(x.tagName))zText=x};
+  addEventListener('input',mark,true);addEventListener('change',mark,true);addEventListener('click',mark,true);
+  const ob=new MutationObserver(L=>{for(const m of L)if(m.target.id===zDirty&&!/\bshow\b/.test(m.oldValue||'')&&m.target.classList.contains('show')||m.target.id===zDirty&&!m.target.classList.contains('show'))zDirty=''});
+  document.querySelectorAll('.dlg').forEach(d=>ob.observe(d,{attributes:true,attributeFilter:['class'],attributeOldValue:true}))}
 
 /* ---------- Start ---------- */
 (async()=>{let fbok=null;try{fbok=await loadFB()}catch(e){toast('Die gemeinsame Datenbank konnte nicht geladen werden – lokaler Modus.')}

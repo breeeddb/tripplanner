@@ -156,7 +156,7 @@ Alle Dienste sind kostenlos und ohne Garantie. Ersatz findet man im Code unter �
 
 Der Code ist in Abschnitte gegliedert, die mit `/* ---------- Name ---------- */` beginnen. Mit der Suche in jedem Editor findet man sie:
 
-Grunddaten · Zustand: mehrere Trips · Zurück (Rückgängig) · Karte und Stile · Orte & Lokale · Routen · Suche · Punkte setzen · Verbindung: Nummer und Zeiten · Detailkarte · Reisetage · Packliste · Notizen · To-dos & Erinnerungen · Mitbestimmen (Stimmen, Abstimmungen, Aufgaben, Budget) · Trip-Übersicht und Einstellungen · Darstellung (zeichnet alles: `render()`) · Speiseplan · Getrennte An- & Abreise · Profilbilder und Crew · Info · Name · Gemeinsame Datenbank (Firebase) · Teilen · Start
+Grunddaten · Zustand: mehrere Trips · Zurück (Rückgängig) · Karte und Stile · Orte & Lokale · Routen · Suche · Punkte setzen · Verbindung: Nummer und Zeiten · Detailkarte · Reisetage · Packliste · Notizen · To-dos & Erinnerungen · Mitbestimmen (Stimmen, Abstimmungen, Aufgaben, Budget) · Trip-Übersicht und Einstellungen · Darstellung (zeichnet alles: `render()`) · Speiseplan · Getrennte An- & Abreise · Profilbilder und Crew · Info · Name · Gemeinsame Datenbank (Firebase) · Teilen · Zurück-Geste (Android) · Start
 
 Wichtige Grundregeln im Code:
 
@@ -165,6 +165,7 @@ Wichtige Grundregeln im Code:
 - Die Hilfsfunktionen `$` und `esc` geben Text immer über `esc()` aus (Schutz vor eingeschleustem HTML). Bei neuen Ausgaben unbedingt beibehalten.
 - **Statistik:** `statData(F)` rechnet mit dem Filter `F` (`s` gereist/geplant, `y` Jahr, `t` Reise, `p` Mitreisende). Als gereist zählt alles bis zum letzten Halt, der laut Datum schon erreicht ist (`doneOf()`).
 - **Abzeichen** stehen in der Liste `ABZ`. Sie werden immer aus den Reisen berechnet und nicht in der Datenbank gespeichert. Ein neues Abzeichen ist eine neue Zeile dort.
+- **Zurück-Geste (nur Android):** `zBack()` macht einen Schritt zurück. Neue Fenster (`.dlg`) werden automatisch erkannt. Neue Kartenmodi oder Menüs dort eintragen. Formulare, bei denen Eingaben verloren gehen können, in `ZFORM` aufnehmen.
 - Nach jeder Änderung `sh tools/make_host.sh` ausführen.
 
 ---
