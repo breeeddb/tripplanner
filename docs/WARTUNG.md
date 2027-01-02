@@ -120,6 +120,7 @@ coidx/{email}             Liste der Trips eines Co-Hosts (pflegt die Owner-Seite
 | `nordwaerts-checks` | Abgehakte Packliste (bewusst privat) |
 | `nordwaerts-name(s)`, `-avatar` | Wer man in welchem Trip ist |
 | `nordwaerts-cc` | Zwischenspeicher: Koordinate → Land |
+| `nordwaerts-adr` | Adressen der Punkte (bis zu 400). Sie kommen aus der Position und stehen nicht in der Datenbank |
 | `nordwaerts-abz` | Abzeichen, die auf diesem Gerät schon angesehen wurden (sonst steht „Neues Abzeichen“ am Statistik-Knopf) |
 | `nordwaerts-wx`, `-fx`, `-lastcur` | Zwischenspeicher: Wetter, Wechselkurse, zuletzt benutzte Währung |
 | IndexedDB `nordwaerts-poi` | Orte & Lokale, 21 Tage zwischengespeichert |
@@ -165,7 +166,8 @@ Wichtige Grundregeln im Code:
 - Die Hilfsfunktionen `$` und `esc` geben Text immer über `esc()` aus (Schutz vor eingeschleustem HTML). Bei neuen Ausgaben unbedingt beibehalten.
 - **Statistik:** `statData(F)` rechnet mit dem Filter `F` (`s` gereist/geplant, `y` Jahr, `t` Reise, `p` Mitreisende). Als gereist zählt alles bis zum letzten Halt, der laut Datum schon erreicht ist (`doneOf()`).
 - **Abzeichen** stehen in der Liste `ABZ`. Sie werden immer aus den Reisen berechnet und nicht in der Datenbank gespeichert. Ein neues Abzeichen ist eine neue Zeile dort.
-- **Zurück-Geste (nur Android):** `zBack()` macht einen Schritt zurück. Neue Fenster (`.dlg`) werden automatisch erkannt. Neue Kartenmodi oder Menüs dort eintragen. Formulare, bei denen Eingaben verloren gehen können, in `ZFORM` aufnehmen.
+- **Zurück-Geste (nur Android):** `zBack()` macht einen Schritt zurück. Ausgelöst wird es über `CloseWatcher`, in älteren Browsern über Einträge im Verlauf. Wichtig: In der App nirgends `history.pushState` oder Seitenwechsel einbauen, sonst kann der Knopf „App schließen“ sie nicht mehr selbst schließen. Neue Fenster (`.dlg`) werden automatisch erkannt. Neue Kartenmodi oder Menüs dort eintragen. Formulare, bei denen Eingaben verloren gehen können, in `ZFORM` aufnehmen.
+- **Gemeinsam an- und abreisen:** `bat` eines eigenen Wegs zeigt auf einen Halt der Route oder auf einen Halt im Weg einer anderen Person. `branches()` hängt das gemeinsame Stück an: `own` sind die selbst eingetragenen Halte, `stops` der ganze Weg. Beim Ändern und Löschen immer nur `own` anfassen.
 - Nach jeder Änderung `sh tools/make_host.sh` ausführen.
 
 ---

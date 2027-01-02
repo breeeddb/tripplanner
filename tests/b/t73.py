@@ -14,8 +14,8 @@ def rt(r):
 def ok(n,v,x=''):
     print(('ok    ' if v else 'FEHLER'),n,x)
     if not v:bad.append(n)
-def start(b,ua,cs='light'):
-    S.DB.clear();h=b.new_context(viewport={'width':390,'height':780},is_mobile=True,has_touch=True,device_scale_factor=2,user_agent=ua,color_scheme=cs,reduced_motion='reduce').new_page();h.on('pageerror',lambda e:bad.append(str(e)[:250]));h.route('**/*',rt);h.goto('about:blank');h.goto(B+'host.html');h.wait_for_timeout(1500);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500);h.click('[data-upload]');h.wait_for_timeout(600);return h
+def start(b,ua,cs='light',cw=False):
+    S.DB.clear();h=b.new_context(viewport={'width':390,'height':780},is_mobile=True,has_touch=True,device_scale_factor=2,user_agent=ua,color_scheme=cs,reduced_motion='reduce').new_page();h.add_init_script("addEventListener('keydown',e=>{if(e.key==='Escape')e.stopImmediatePropagation()},true)" if cw else 'delete window.CloseWatcher');h.on('pageerror',lambda e:bad.append(str(e)[:250]));h.route('**/*',rt);h.goto('about:blank');h.goto(B+'host.html');h.wait_for_timeout(1500);h.fill('#liMail','schmuel@example.com');h.fill('#liPw','geheim');h.click('#liOk');h.wait_for_timeout(1500);h.click('[data-upload]');h.wait_for_timeout(600);return h
 with sync_playwright() as pw:
     b=pw.chromium.launch();h=start(b,UA);X=lambda c:h.evaluate('c=>X(c)',c)
     def back():h.evaluate('setTimeout(()=>history.back(),10)');h.wait_for_timeout(350)
@@ -56,6 +56,19 @@ with sync_playwright() as pw:
     ok('nach dem Neuladen',X('zPos')==8 and X('view')=='trip',X('zPos'));back();ok('Zurück nach dem Neuladen',h.url.startswith(B) and X('view')=='trips',h.url);h.context.close()
     # Anmeldung offen: Zurück schließt sie nicht, sondern fragt
     h=start(b,UA);X("showTrips();showLogin()");h.mouse.click(195,770);h.wait_for_timeout(100);back();ok('Anmeldung bleibt',show('loginDlg') and show('cfDlg'));h.context.close()
+    # Weg 1: CloseWatcher. Escape löst im Test dieselbe Anfrage aus wie die Zurück-Geste (die Escape-Behandlung der App ist dafür abgeschaltet)
+    h=start(b,UA,cw=True);esc=lambda:(h.keyboard.press('Escape'),h.wait_for_timeout(300))
+    ok('CW: Verlauf bleibt leer',X('ZCW')==True and X('zPos')==0);n0=h.evaluate('history.length')
+    X("showTrips();openTrip('lofoten');openTripDlg(P);dlgOn('abDlg')");h.wait_for_timeout(200);esc();ok('CW: oberstes Fenster zu',show('tripDlg') and not show('abDlg'));esc();ok('CW: nächstes Fenster zu',not show('tripDlg') and X('view')=='trip')
+    esc();ok('CW: zur Hauptseite',X('view')=='trips' and not show('cfDlg'));esc();ok('CW: fragt',show('cfDlg'));ok('CW: nächstes Zurück geht an Android',X('zW.length')==0);esc();ok('CW: nichts fängt es mehr ab',show('cfDlg'))
+    h.click('#cfDlg .no');h.wait_for_timeout(200);ok('CW: nach Abbrechen wieder geschützt',not show('cfDlg') and X('zW.length')>=1);ok('CW: keine neuen Verlaufseinträge',h.evaluate('history.length')==n0)
+    # Ohne jede Berührung zwischendurch: viele Zurück hintereinander, jedes genau ein Schritt
+    for i in range(3):h.mouse.click(5,5);h.wait_for_timeout(300)
+    X("openTrip('lofoten');openTripDlg(P);dlgOn('stDlg');dlgOn('abDlg')");r=[]
+    for i in range(5):esc();r.append(X("(zTop()?zTop().id:'-')+':'+view"))
+    ok('CW: fünf schnelle Zurück, je ein Schritt',r==['stDlg:trip','tripDlg:trip','-:trip','-:trips','cfDlg:trips'],r);h.click('#cfDlg .no');h.wait_for_timeout(200)
+    for i in range(12):h.mouse.click(5,5)
+    h.wait_for_timeout(100);ok('CW: begrenzt',X('zW.length')<=8);h.context.close()
     # Andere Geräte bleiben unberührt
     h=start(b,'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1');h.mouse.click(5,5);h.wait_for_timeout(100);ok('iPhone: kein Eingriff in den Verlauf',X('zPos')==0 and h.evaluate('history.state')==None);h.context.close()
     b.close()

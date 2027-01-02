@@ -1139,6 +1139,9 @@ button.patch{min-width:0;padding:6px 2px;border:0;border-radius:14px;background:
 #abBox .abfi{margin:14px 0 4px;padding:12px 14px;border-radius:13px;background:color-mix(in srgb,var(--ink) 6%,transparent);text-align:left}.abfi b{display:block;margin-bottom:3px;font-size:13px;color:var(--mute)}#abBox .abfi p{margin:0;font-size:15px;line-height:1.45}
 .abf{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:12px 0 0;padding:0;list-style:none}.abf li{display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 11px;border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:16px;font-size:13.5px;font-weight:600;color:var(--mute)}.abf li.on{border:1.5px solid #1f7a4f;color:var(--ink)}.abf li.on::after{content:"✓";color:light-dark(#1f7a4f,#6fd3a2);font-weight:800}.abf img{width:20px;height:20px;border-radius:50%;object-fit:cover}.abf li.pl{border-color:#c88a00;color:var(--ink)}.abf small{font-weight:600;font-size:12px;color:var(--mute)}.abf li:not(.on,.pl) img{filter:grayscale(1);opacity:.6}
 .abeu{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 0;padding:0;list-style:none}.abeu li{width:25px;height:25px;border-radius:50%;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden;position:relative;font-size:9px}.abeu img{display:block;width:100%;height:100%;object-fit:cover}.abeu li:not(.on,.pl){opacity:.45}.abeu li:not(.on,.pl) img{filter:grayscale(1)}.abeu li.pl{box-shadow:0 0 0 2px #c88a00}.abeu li.on{box-shadow:0 0 0 2.5px #1f7a4f}
+.brh{display:block;margin-top:7px;font-weight:400;font-size:13.5px;line-height:1.4;color:var(--mute)}.bjh{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 14px;border:1.5px solid var(--line);border-radius:18px;background:none;color:var(--ink);font:600 14px Barlow,sans-serif;cursor:pointer}.bjoin.bjm{margin:0;padding:12px 8px;color:light-dark(#1f7a4f,#6fd3a2)}.bjm::before,.bjm::after{background:currentColor;opacity:.45}
+.adr{display:flex;align-items:center;gap:10px;margin:10px 0;padding:9px 8px 9px 14px;border-radius:13px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.adrt{flex:1;min-width:0}.adrt b{display:block;font:600 15px/1.3 Barlow,sans-serif;overflow-wrap:anywhere}.adrt small{display:block;font-size:13.5px;line-height:1.35;color:var(--mute);overflow-wrap:anywhere}button.adrc{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:11px;background:none;color:var(--mute);cursor:pointer}.adrc svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+a.navb{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;margin:10px 0;padding:0 18px;border-radius:23px;background:light-dark(#1f5fbf,#2f6fd0);color:#fff;font:700 15.5px Barlow,sans-serif;text-decoration:none}.navb svg{flex:none;width:19px;height:19px;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}.leaflet-popup .adr{margin:7px 0 0;padding:5px 2px 5px 10px;min-width:200px}.leaflet-popup .adrt b{display:block;padding:0;font:600 14px/1.3 Barlow,sans-serif}.leaflet-popup .adrt small{font-size:12.5px}.leaflet-popup button.adrc{width:38px;height:38px}.leaflet-popup a.navb{min-height:40px;margin:7px 0 0;padding:0 12px;border-radius:20px;color:#fff;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -1418,7 +1421,7 @@ button.patch{min-width:0;padding:6px 2px;border:0;border-radius:14px;background:
   <form class="box" id="brForm" novalidate><h2 id="brT">Eigener Weg</h2><p class="meta" id="brSub"></p>
     <div class="brs" id="brSA"><div class="lbl"><i class="bno"></i><span id="brAL"></span></div><ol class="bchain" id="brList"></ol>
       <div class="bsearch"><div class="bsrow"><input id="brQ" autocomplete="off" aria-labelledby="brAL"><button type="button" class="no" id="brMap" title="Ort auf der Karte antippen">📍 Karte</button></div><div class="bres" id="brRes"></div></div></div>
-    <label class="brs" id="brSB"><span class="lbl"><i class="bno"></i><span id="brAtL"></span></span><select id="brAt"></select></label>
+    <label class="brs" id="brSB"><span class="lbl"><i class="bno"></i><span id="brAtL"></span></span><select id="brAt" aria-describedby="brAtH"></select><small class="brh" id="brAtH"></small></label>
     <div class="brs" id="brSC"><div class="lbl"><i class="bno"></i><span id="brCL"></span></div><div class="wpick" id="brWho"></div></div>
     <p class="bsum" id="brSum" hidden></p>
     <p class="err" id="brErr"></p>
@@ -1557,6 +1560,7 @@ button.patch{min-width:0;padding:6px 2px;border:0;border-radius:14px;background:
     <h2 id="dT">Neuer Halt</h2>
     <p id="dSub"></p>
     <label>Überschrift<input id="fName" required maxlength="80"></label>
+    <div id="fAddr"></div>
     <fieldset class="roles" id="fRoles"><legend>Was ist hier geplant?</legend></fieldset>
     <label>Beschreibung<textarea id="fDesc" maxlength="1500" placeholder="Was machen wir dort? Unterkunft, Zeiten, Kosten, Link …"></textarea></label>
     <label id="fNeedL">Wird für den Aufenthalt etwas benötigt? <span class="opt">(freiwillig)</span><input id="fNeed" maxlength="150" placeholder="z. B. Reservierung, Bargeld, Schlafsack, Ausweis"></label>
@@ -1741,6 +1745,27 @@ const gmView=(la,lo,z,sat)=>GM+'@?api=1&map_action=map&center='+(+la).toFixed(5)
 const gmPlace=(la,lo)=>GM+'search/?api=1&query='+(+la).toFixed(5)+','+(+lo).toFixed(5);
 const GTM={train:'transit',local:'transit',bus:'transit',ferry:'transit',car:'driving',walk:'walking',bike:'bicycling'};
 const gmDir=(pts,mode)=>{const o=pts[0],d=pts[pts.length-1],w=pts.slice(1,-1).slice(0,9);return GM+'dir/?api=1&origin='+o.lat+','+o.lng+'&destination='+d.lat+','+d.lng+(w.length?'&waypoints='+w.map(x=>x.lat+','+x.lng).join('%7C'):'')+(GTM[mode]&&!(w.length&&GTM[mode]==='transit')?'&travelmode='+GTM[mode]:'')};
+/* ---------- Adresse eines Punktes ----------
+   Kommt aus der Position (Photon) und steht nicht in der Datenbank: So stimmt sie auch nach dem Verschieben und für ältere Punkte. Jedes Gerät merkt sich bis zu 400, damit sie offline da sind. */
+let ADR=store.get('nordwaerts-adr',{}),adrQ=[],adrBusy=false;const adrKey=(la,lo)=>(+la).toFixed(5)+','+(+lo).toFixed(5);
+const adrGeo=(la,lo)=>Math.abs(la).toFixed(5).replace('.',',')+'° '+(la<0?'S':'N')+', '+Math.abs(lo).toFixed(5).replace('.',',')+'° '+(lo<0?'W':'O');
+function adrTxt(f,la,lo){const p=f&&f.properties;if(!p)return null;const g=(f.geometry||{}).coordinates,street=p.street||(p.osm_key==='highway'||p.type==='street'?p.name:''),far=!street&&g&&kmBetween({lat:la,lng:lo},{lat:+g[1],lng:+g[0]})>.12,
+  a=street?street+(p.housenumber?' '+p.housenumber:''):p.housenumber?(p.locality||p.district||p.city||'')+' '+p.housenumber:p.name?(far?'Nahe ':'')+p.name:p.locality||p.district||'',ort=[p.postcode,p.city||p.locality||p.district||p.county].filter(Boolean).join(' ');
+  const L=[a.trim(),ort!==a.trim()?ort:'',p.country].filter(Boolean).map(x=>String(x).slice(0,90));return L.length?{a:L[0],b:L.slice(1).join(', ')}:null}
+function adrGet(la,lo,now){const k=adrKey(la,lo);if(!ADR[k]&&!adrQ.some(q=>q[0]===k)){adrQ[now?'unshift':'push']([k,+la,+lo]);adrRun()}return ADR[k]||null}
+async function adrRun(){if(adrBusy)return;adrBusy=true;while(adrQ.length){const[k,la,lo]=adrQ[0];let v=null,off=false;
+    try{const r=await fetch('https://photon.komoot.io/reverse?lat='+la+'&lon='+lo+'&lang=de');if(!r.ok)throw 0;v=adrTxt(((await r.json()).features||[])[0],la,lo)}catch(e){off=true}
+    adrQ=adrQ.filter(q=>q[0]!==k);if(v){ADR[k]=v;const K=Object.keys(ADR);if(K.length>400)K.slice(0,K.length-400).forEach(x=>delete ADR[x]);store.set('nordwaerts-adr',ADR)}adrFill(k,v);if(off){adrQ.forEach(q=>adrFill(q[0],null));adrQ=[];break}await new Promise(r=>setTimeout(r,350))}adrBusy=false}
+const ADRC='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="8.500" width="11.500" height="11.500" rx="2.500"/><path d="M15.500 8.500V6.500a2.500 2.500 0 0 0-2.500-2.500H6.500A2.500 2.500 0 0 0 4 6.500V13a2.500 2.500 0 0 0 2.500 2.500h2"/></svg>',
+  adrIn=(k,v,wait)=>{const[la,lo]=k.split(',');return'<span class="adrt">'+(v?'<b>'+esc(v.a)+'</b>'+(v.b?'<small>'+esc(v.b)+'</small>':''):wait?'<small>Adresse wird gesucht …</small>':'<b>'+adrGeo(+la,+lo)+'</b><small>Keine Adresse gefunden</small>')+'</span>'+(v||!wait?'<button type="button" class="adrc" data-adrc="'+esc(v?[v.a,v.b].filter(Boolean).join(', '):k)+'" aria-label="Adresse kopieren" title="Kopieren">'+ADRC+'</button>':'')},
+  adrHtml=(la,lo)=>{const k=adrKey(la,lo),v=ADR[k];return'<div class="adr" data-adr="'+k+'">'+adrIn(k,v,true)+'</div>'},
+  adrFill=(k,v)=>document.querySelectorAll('[data-adr="'+k+'"]').forEach(e=>{e.innerHTML=adrIn(k,v,false);if(e.closest('.leaflet-popup')&&map._popup&&map._popup.isOpen())map._popup.update()}),
+  /* Öffnet in Google Maps den Weg vom eigenen Standort zu genau diesem Punkt */
+  navA=(la,lo)=>'<a class="navb" href="'+esc(GM+'dir/?api=1&destination='+(+la).toFixed(5)+','+(+lo).toFixed(5))+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L3 10.500l7.500 3L13.500 21z"/></svg>Dorthin mit Google Maps</a>';
+/* Fehlende Adressen auf dem Bildschirm und dann in Ruhe die der ganzen Reise holen */
+const adrNeed=root=>(root||document).querySelectorAll('[data-adr]').forEach(e=>{if(!e.querySelector('.adrc')){const[a,b]=e.dataset.adr.split(',');adrGet(a,b,true)}});
+function adrTrip(){if(!P||view!=='trip'||navigator.onLine===false)return;P.stops.forEach(s=>adrGet(s.lat,s.lng))}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-adrc]');if(!b)return;e.preventDefault();e.stopPropagation();try{await navigator.clipboard.writeText(b.dataset.adrc);toast('Adresse kopiert')}catch(x){toast('Kopieren ging nicht')}},true);
 const ext=(href,t)=>'<a class="gl" href="'+esc(href)+'" target="_blank" rel="noopener">'+t+' ↗</a>';
 
 /* ---------- Zustand: mehrere Trips ---------- */
@@ -1850,11 +1875,21 @@ const route=()=>P?P.stops.filter(s=>!s.sug&&!s.br).sort((a,b)=>a.order-b.order):
 const sugs=()=>P?P.stops.filter(s=>s.sug&&!s.br):[];
 function branches(t){t=t||P;if(!t)return[];const m=new Map();for(const x of t.stops)if(x.br){if(!m.has(x.br))m.set(x.br,[]);m.get(x.br).push(x)}
   /* Wer selbst mitfährt, trägt seinen Weg ohne Zustimmung ein: In der Datenbank bleibt er mit sug:true gespeichert (nur so darf die Crew schreiben), gilt aber sofort. raw = so gespeichert, sug = wartet wirklich noch auf den Host */
-  const A=[...m].map(([id,st])=>{st.sort((a,b)=>a.bo-b.bo);const f=st[0],raw=st.some(x=>x.sug);return{id,kind:f.bk,at:f.bat,who:f.bwho,raw,sug:raw&&!(f.by&&f.bwho.includes(f.by)),by:f.by,byUid:f.byUid,u:Math.max(...st.map(x=>x.u||0)),stops:st}});
+  const A=[...m].map(([id,st])=>{st.sort((a,b)=>a.bo-b.bo);const f=st[0],raw=st.some(x=>x.sug);return{id,kind:f.bk,at:f.bat,bat:f.bat,own:st,join:null,who0:f.bwho,who:f.bwho,raw,sug:raw&&!(f.by&&f.bwho.includes(f.by)),by:f.by,byUid:f.byUid,u:Math.max(...st.map(x=>x.u||0)),stops:st}});
   /* Mehrere Wege in dieselbe Richtung: Der selbst eingetragene zählt, sonst der neueste */
   const rk=(b,n)=>(b.by===n?1e15:0)+b.u,G=A.filter(b=>!b.sug),W=new Map(G.map(b=>[b,b.who.filter(n=>!G.some(o=>o!==b&&o.kind===b.kind&&o.who.includes(n)&&(rk(o,n)>rk(b,n)||(rk(o,n)===rk(b,n)&&o.id>b.id))))]));
   W.forEach((w,b)=>{b.who=w});
-  return A.filter(b=>b.sug||b.who.length).sort((a,b)=>(a.kind===b.kind?0:a.kind==='in'?-1:1)||a.stops[0].u-b.stops[0].u)}
+  /* Treffen unterwegs: bat zeigt entweder auf einen Halt der Route oder auf einen Halt im Weg einer anderen Person (join). Dann gehört deren restlicher Weg dazu.
+     own = selbst eingetragene Halte, stops = ganzer Weg, at = Halt, an dem die Gruppe erreicht oder verlassen wird */
+  const OF=new Map(G.flatMap(b=>b.own.map(x=>[x.id,b]))),ex=(b,seen)=>{const alone={stops:b.own,at:b.bat,join:null};if(t.stops.some(x=>x.id===b.bat&&!x.br))return alone;
+    let c=OF.get(b.bat),x=c&&c.own.find(y=>y.id===b.bat);if(c&&!c.who.length)for(const o of G){const y=o!==b&&o.kind===c.kind&&o.who.some(n=>c.who0.includes(n))&&o.own.find(y=>kmBetween(y,x)<.3);if(y){c=o;x=y;break}}
+    if(!c||c.kind!==b.kind||c===b||seen.includes(c))return alone;const e=ex(c,[...seen,b]),i=e.stops.indexOf(x);return{stops:b.kind==='in'?b.own.concat(e.stops.slice(i)):e.stops.slice(0,i+1).concat(b.own),at:e.at,join:{x,b:c}}};
+  const E=A.map(b=>ex(b,[b]));A.forEach((b,i)=>Object.assign(b,E[i]));
+  return A.filter(b=>b.sug||b.who.length).sort((a,b)=>(a.kind===b.kind?0:a.kind==='in'?-1:1)||a.own[0].u-b.own[0].u)}
+/* Wer ist am Treffpunkt noch dabei? */
+const brAtStop=(BR,k,x,not)=>[...new Set(BR.filter(o=>!o.sug&&o.kind===k&&o.id!==not&&o.stops.includes(x)).flatMap(o=>o.who))];
+const brWith=(BR,b)=>b.join?brAtStop(BR,b.kind,b.join.x,b.id).filter(n=>!b.who.includes(n)):[];
+const brOwnLeg=(b,k)=>b.kind==='in'?k<b.own.length:k>=b.stops.length-b.own.length;
 /* Welcher Teil der gemeinsamen Route gehört zu Person n? a = eigene Anreise, z = eigene Abreise, i0–i1 = Halte mit der Gruppe */
 function brRange(BR,n,R){const f=k=>n?BR.find(b=>b.kind===k&&!b.sug&&b.who.includes(n)):null,a=f('in')||null,z=f('out')||null,ix=b=>b?R.findIndex(x=>x.id===b.at):-1,j=ix(a),k=ix(z);return{a,z,i0:j<0?0:j,i1:k<0?R.length-1:k}}
 function brChain(b){const at=byId(b.at),A=at&&!at.sug&&!at.br?{lat:at.lat,lng:at.lng,name:at.name}:null,o=[];
@@ -1865,7 +1900,7 @@ const inTrip=d=>!P||!P.start||!P.end||!d||(d>=P.start&&d<=P.end);
 const tripDays=t=>t.start&&t.end?dDiff(t.start,t.end)+1:0;
 const tcol=t=>TCOL[Math.max(0,T.trips.indexOf(t))%TCOL.length];
 function openTrip(id){const t=T.trips.find(x=>x.id===id);if(!t)return;if(P&&P!==t&&view==='trip')lvTouch(P);P=t;T.cur=id;view='trip';viewKeep('trip');sel=null;fitted=false;FOC=null;rebase();tab=firstTab(id);
-  F=FILT[id]&&okD(FILT[id][0])?FILT[id]:null;me=myName();persist();render();
+  F=FILT[id]&&okD(FILT[id][0])?FILT[id]:null;me=myName();persist();render();clearTimeout(openTrip._a);openTrip._a=setTimeout(adrTrip,3000);
   if(!HOST&&(!me||(P.crew.length&&!P.crew.includes(me))))askName()}
 function showTrips(){if(P&&view==='trip')lvTouch(P);view='trips';viewKeep('trips');sel=null;fitted=false;render()}
 if(P)F=FILT[P.id]&&okD(FILT[P.id][0])?FILT[P.id]:null;
@@ -1873,10 +1908,13 @@ if(P)F=FILT[P.id]&&okD(FILT[P.id][0])?FILT[P.id]:null;
 /* ---------- Karte und Stile ---------- */
 /* Karten-Hinweise zeigen Namen aus der Crew und aus OpenStreetMap: Text immer als reinen Text einsetzen, nie als HTML */
 {const bt=L.Layer.prototype.bindTooltip;L.Layer.prototype.bindTooltip=function(c,o){if(typeof c==='string'){const e=document.createElement('span');e.textContent=c;c=e}return bt.call(this,c,o)}}
+/* Leaflet setzt den Inhalt bei jedem update() neu: bekannte Adressen gleich wieder einsetzen */
+{const UC=L.Popup.prototype._updateContent;L.Popup.prototype._updateContent=function(){UC.call(this);if(this._contentNode)this._contentNode.querySelectorAll('[data-adr]').forEach(a=>{const v=ADR[a.dataset.adr];if(v)a.innerHTML=adrIn(a.dataset.adr,v)})}}
 /* Felder auf der Karte rücken so weit herein, dass kein Kartenknopf darüber liegt */
 {const PU=L.Popup.prototype.update;L.Popup.prototype.update=function(){const m=this._map;if(m){const el=m.getContainer(),r=el.getBoundingClientRect(),q=(s,k,d)=>{const x=document.querySelector(s);if(!x)return d;const b=x.getBoundingClientRect();return b.width?k(b):d},o=this.options;
   const top=Math.max(8,q('#pinBtn',b=>b.bottom-r.top,0),q('#blindBtn',b=>b.bottom-r.top,0),q('#sMag',b=>b.bottom-r.top,0))+8,bot=Math.max(8,q('#lyrBtn',b=>r.bottom-b.top,0)),right=q('.leaflet-control-zoom',b=>r.right-b.left,0)+6,left=q('#undoBtn',b=>b.right-r.left,0)+4;
-  o.autoPanPaddingTopLeft=[r.width-left-right>=276?left:6,Math.min(top,r.height*.3)];o.autoPanPaddingBottomRight=[right,8];el.style.setProperty('--gl',Math.max(148,Math.round(r.height-top-bot-105))+'px')}
+  const pl=r.width-left-right>=276?left:6;if(o._mw===undefined)o._mw=o.maxWidth||300;o.maxWidth=Math.max(210,Math.min(o._mw,r.width-pl-right-38));
+  o.autoPanPaddingTopLeft=[pl,Math.min(top,r.height*.3)];o.autoPanPaddingBottomRight=[right,8];el.style.setProperty('--gl',Math.max(148,Math.round(r.height-top-bot-105))+'px')}
   return PU.call(this)}}
 const map=L.map('map',{zoomSnap:.5,zoomControl:false,worldCopyJump:true}).setView([58,12],4);
 L.control.zoom({position:'topright',zoomInText:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg>',zoomOutText:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 12h13"/></svg>',zoomInTitle:'Vergrößern',zoomOutTitle:'Verkleinern'}).addTo(map);
@@ -1944,7 +1982,7 @@ async function overpass(body,signal,rounds=1){let err;for(let rd=0;rd<rounds;rd+
     catch(e){if(signal&&signal.aborted)throw{name:'AbortError'};err=e}finally{clearTimeout(tm);if(signal)signal.removeEventListener('abort',off)}}}throw err||new Error('overpass')}
 const POIZ=13.5;const poiSt=t=>{const e=$('poiSt');if(e){e.textContent=t;e.hidden=!t}};
 function bboxStr(b){return b.getSouth().toFixed(4)+','+b.getWest().toFixed(4)+','+b.getNorth().toFixed(4)+','+b.getEast().toFixed(4)}
-function poiPopup(x){return'<div class="pp"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.kind)+(x.cuisine?' · '+esc(x.cuisine.replace(/;/g,', ')):'')+'</span>'+(x.addr?'<span class="meta">'+esc(x.addr)+'</span>':'')+(x.hours?'<span class="meta">Öffnungszeiten: '+esc(x.hours)+'</span>':'')+(/^https:\/\//.test(x.web)?'<span class="meta"><a href="'+esc(x.web)+'" target="_blank" rel="noopener">Webseite ↗</a></span>':'')+(P?'<button class="ok" style="margin-top:8px" data-addpoi="'+esc(x.id)+'">'+(HOST?'Als Punkt übernehmen':'Vorschlagen')+'</button>'+(kOn(P)?'<button type="button" class="kap" data-kapoi="'+esc(x.id)+'">Ausgabe eintragen</button>':''):'')+'</div>'}
+function poiPopup(x){return'<div class="pp"><b>'+esc(x.name)+'</b><span class="meta">'+esc(x.kind)+(x.cuisine?' · '+esc(x.cuisine.replace(/;/g,', ')):'')+'</span>'+(x.addr?'<span class="meta">'+esc(x.addr)+'</span>':adrHtml(x.lat,x.lng))+(x.hours?'<span class="meta">Öffnungszeiten: '+esc(x.hours)+'</span>':'')+(/^https:\/\//.test(x.web)?'<span class="meta"><a href="'+esc(x.web)+'" target="_blank" rel="noopener">Webseite ↗</a></span>':'')+navA(x.lat,x.lng)+(P?'<button class="ok" style="margin-top:8px" data-addpoi="'+esc(x.id)+'">'+(HOST?'Als Punkt übernehmen':'Vorschlagen')+'</button>'+(kOn(P)?'<button type="button" class="kap" data-kapoi="'+esc(x.id)+'">Ausgabe eintragen</button>':''):'')+'</div>'}
 const poiIdx=new Map();
 /* Orte & Lokale: feste Kacheln (Zoom 14), einmal laden, im Speicher + IndexedDB behalten (21 Tage), nur Sichtbares zeichnen */
 const PT=14,PTTL=21*864e5,POIMAX=420,pTiles=new Map(),pAll=new Map(),pMk=new Map(),pFail=new Map();let pQ=[],pBusy=false,pExtra=[],pPre=new Set();
@@ -1986,7 +2024,7 @@ let preT;function poiPrefetch(){clearTimeout(preT);preT=setTimeout(async()=>{if(
   const need=miss.filter(k=>!pTiles.has(k)||(got[k]&&now-got[k].t>PTTL));need.forEach(k=>pPre.add(k));pQ=[...pQ,...need.filter(k=>!pQ.includes(k))];poiPump();poiRender()},4000)}
 $('poiSt')&&($('poiSt').onclick=e=>{e.preventDefault();pFail.clear();loadPoi()});
 map.on('moveend',loadPoi);$('tPoi').onchange=()=>{loadPoi();if($('tPoi').checked)poiPrefetch()};setTimeout(loadPoi,600);
-map.on('popupopen',e=>{const el=e.popup.getElement();const b=el&&el.querySelector('[data-addpoi]');if(b)b.onclick=()=>{const x=poiIdx.get(b.dataset.addpoi);if(!x)return;map.closePopup();openForm({kind:'new',lat:+x.lat.toFixed(5),lng:+x.lng.toFixed(5),name:x.name,role:PG2ROLE[x.g]||'stop',desc:[x.kind,x.addr,x.hours?'Öffnungszeiten: '+x.hours:''].filter(Boolean).join('\n')})}});
+map.on('popupopen',e=>{const el=e.popup.getElement();if(el){el.querySelectorAll('[data-adr]').forEach(a=>{const v=ADR[a.dataset.adr];if(v)a.innerHTML=adrIn(a.dataset.adr,v)});adrNeed(el)}const b=el&&el.querySelector('[data-addpoi]');if(b)b.onclick=()=>{const x=poiIdx.get(b.dataset.addpoi);if(!x)return;map.closePopup();openForm({kind:'new',lat:+x.lat.toFixed(5),lng:+x.lng.toFixed(5),name:x.name,role:PG2ROLE[x.g]||'stop',desc:[x.kind,x.addr,x.hours?'Öffnungszeiten: '+x.hours:''].filter(Boolean).join('\n')})}});
 async function nearby(g){$('res').innerHTML='<div class="rh">'+esc(PG[g][0])+' in der Nähe</div><div class="rh" style="font-weight:400">Suche …</div>';$('res').classList.add('show');
   if(map.getZoom()<11){$('res').innerHTML='<div class="rh">'+esc(PG[g][0])+'</div><div class="rh" style="font-weight:400">Zoom näher an einen Ort heran, dann suche ich dort.</div>'+catChips();return}
   try{const b=map.getBounds(),bb=bboxStr(b),c=map.getCenter(),vt=map.getZoom()>=POIZ-1?visTiles(0):[];const cached=vt.length&&vt.length<=64&&vt.every(k=>pTiles.has(k));const q='[out:json][timeout:20];('+PG[g][3].split(';').map(x=>x+'('+bb+');').join('')+');out center 300;';
@@ -2119,10 +2157,14 @@ $('q').addEventListener('focus',()=>{if($('q').value.trim().length<2){$('res').i
 $('q').addEventListener('keydown',e=>{const bs=[...$('res').querySelectorAll('button[data-k]')];
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!bs.length)return;sIdx=(sIdx+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs.forEach((b,i)=>b.classList.toggle('hl',i===sIdx));bs[sIdx].scrollIntoView({block:'nearest'})}
   else if(e.key==='Enter'){e.preventDefault();const b=bs[sIdx>=0?sIdx:0];if(b)b.click()}});
+/* Name eines Suchtreffers. Hausadressen haben keinen Namen, nur Straße und Hausnummer (in Dörfern manchmal nur Ort und Nummer). Der getippte Text ist die letzte Notlösung */
+const phNm=(p,q)=>String(p.name||[p.street||p.housenumber&&(p.locality||p.district||p.city),p.housenumber].filter(Boolean).join(' ')||p.city||p.county||p.state||p.country||q),
+  phSub=(p,n)=>[KIND[p.osm_value],[p.postcode,p.city!==n&&p.city].filter(Boolean).join(' ')||p.county||'',p.country!==n&&p.country].filter(Boolean).join(' · '),
+  nomNm=h=>{const d=String(h.display_name||'').split(',').map(x=>x.trim());return h.name||(/^\d+\s?[a-z]?$/i.test(d[0])&&d[1]?d[1]+' '+d[0]:d[0])};
 async function search(q){try{sCtl&&sCtl.abort();sCtl=new AbortController();const c=map.getCenter();
   let r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lang=de&limit=10&lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3),{signal:sCtl.signal});
-  let hits=[];if(r.ok){const j=await r.json();hits=(j.features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;return{name:p.name||[p.street,p.housenumber].filter(Boolean).join(' ')||q,sub:[p.street&&p.name&&p.name!==p.street?p.street+(p.housenumber?' '+p.housenumber:''):'',p.postcode,p.city&&p.city!==p.name?p.city:'',p.state,p.country].filter(Boolean).join(', '),lat:g[1],lng:g[0],kind:p.osm_value||'',ext:p.extent}})}
-  if(!hits.length){r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=de&limit=8&q='+encodeURIComponent(q),{signal:sCtl.signal});if(r.ok){const j=await r.json();hits=j.map(h=>({name:h.name||h.display_name.split(',')[0],sub:h.display_name,lat:+h.lat,lng:+h.lon,kind:h.type}))}}
+  let hits=[];if(r.ok){const j=await r.json();hits=(j.features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;return{name:phNm(p,q),sub:[p.street&&p.name&&p.name!==p.street?p.street+(p.housenumber?' '+p.housenumber:''):'',p.postcode,p.city&&p.city!==p.name?p.city:'',p.state,p.country].filter(Boolean).join(', '),lat:g[1],lng:g[0],kind:p.osm_value||'',ext:p.extent}})}
+  if(!hits.length){r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&accept-language=de&limit=8&q='+encodeURIComponent(q),{signal:sCtl.signal});if(r.ok){const j=await r.json();hits=j.map(h=>({name:nomNm(h),sub:h.display_name,lat:+h.lat,lng:+h.lon,kind:h.type}))}}
   if($('q').value.trim()===q)renderRes(q,hits)}catch(e){if(e.name!=='AbortError')renderRes(q,[])}}
 const KIND={city:'Stadt',town:'Stadt',village:'Dorf',hamlet:'Weiler',station:'Bahnhof',halt:'Haltepunkt',beach:'Strand',peak:'Gipfel',museum:'Museum',camp_site:'Campingplatz',toilets:'Toilette',restaurant:'Restaurant',cafe:'Café',hotel:'Hotel',house:'Haus',residential:'Straße',ferry_terminal:'Fährhafen',island:'Insel',attraction:'Sehenswürdigkeit',viewpoint:'Aussichtspunkt',bus_stop:'Bushaltestelle'};
 function renderRes(q,hits){const ql=q.toLowerCase(),own=(P?P.stops:[]).filter(s=>!s.br&&(s.name+' '+s.desc).toLowerCase().includes(ql)).slice(0,5);sHits=hits||[];sIdx=-1;
@@ -2134,7 +2176,7 @@ $('res').onclick=e=>{const cb=e.target.closest('[data-cat]');if(cb){$('q').blur(
   const x=sHits[+b.dataset.i];if(!x)return;foundL.clearLayers();foundHit=x;
   if(x.poi){const p=poiIdx.get(x.poi);map.flyTo([x.lat,x.lng],Math.max(map.getZoom(),16),{duration:.8});L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="found"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(foundL).bindPopup(poiPopup(p)).openPopup();return}
   const mk=L.marker([x.lat,x.lng],{icon:L.divIcon({className:'',html:'<div class="found"></div>',iconSize:[18,18],iconAnchor:[9,9]})}).addTo(foundL);
-  mk.bindPopup('<b>'+esc(x.name)+'</b><br><span class="meta">'+esc(x.sub||'')+'</span>'+(P?'<br><button class="ok" style="margin-top:8px" data-addfound>'+(HOST?'Als Punkt übernehmen':'Als Vorschlag übernehmen')+'</button>'+(kOn(P)?'<button type="button" class="kap" data-kafound>Ausgabe eintragen</button>':''):'')).openPopup();
+  mk.bindPopup('<b>'+esc(x.name)+'</b><br><span class="meta">'+esc(x.sub||'')+'</span>'+navA(x.lat,x.lng)+(P?'<button class="ok" style="margin-top:8px" data-addfound>'+(HOST?'Als Punkt übernehmen':'Als Vorschlag übernehmen')+'</button>'+(kOn(P)?'<button type="button" class="kap" data-kafound>Ausgabe eintragen</button>':''):'')).openPopup();
   if(x.ext&&x.ext.length===4)map.flyToBounds([[x.ext[1],x.ext[0]],[x.ext[3],x.ext[2]]],{duration:.8,maxZoom:16});else map.flyTo([x.lat,x.lng],15,{duration:.8})};
 map.getContainer().addEventListener('click',e=>{const be=e.target.closest('[data-bred]');if(be){map.closePopup();openBrDlg(be.dataset.bred);return}const vh=e.target.closest('[data-viahere]'),vd=e.target.closest('[data-viadel]');
   if(vh&&HOST){const s=byId(vh.dataset.viahere);map.closePopup();if(s&&lineLL){addVia(s,lineLL.lat,lineLL.lng);toast('Blindpunkt eingefügt – zum Verschieben ziehen')}return}
@@ -2196,7 +2238,7 @@ function openForm(f){if(!P)return;form=f;const R=route(),s=f.src||{},ed=f.kind==
     if(ed&&s.sug)$('fPos').value='sug';$('posL').style.display=''}
   else{$('fPos').innerHTML='<option value="sug">Als Vorschlag</option>';$('posL').style.display='none'}
   $('fDel').style.display=ed&&(HOST||s.by===me)?'':'none';$('fOk').textContent=acc?'In Route übernehmen':HOST?'Speichern':(ed?'Speichern':'Vorschlagen');
-  $('dlg').classList.add('show');setTimeout(()=>autoF('fName'),30)}
+  {const la=s.lat??f.lat,lo=s.lng??f.lng;$('fAddr').innerHTML=isFinite(la)&&isFinite(lo)?adrHtml(la,lo):'';adrNeed($('fAddr'))}$('dlg').classList.add('show');setTimeout(()=>autoF('fName'),30)}
 const closeForm=()=>{$('dlg').classList.remove('show');form=null};
 $('fNo').onclick=closeForm;
 function orderFor(pos,selfId){const R=route().filter(x=>x.id!==selfId);if(!R.length)return 1;
@@ -2243,12 +2285,12 @@ function renderSheet(){const sh=$('sheet');const it=sel&&byId(sel);if(!it||view!
   let btn=HOST?(isSug?'<button class="ok" data-acc>In Route übernehmen</button><button class="no" data-rej>Verwerfen</button>':'')+'<button class="no" data-edit>Bearbeiten</button>'+(!isSug&&bkStay(it)&&!it.bks?'<button class="no" type="button" data-bkedit="'+esc(it.id)+'|stay">Buchung</button>':''):(isSug&&it.by===me?'<button class="no" data-edit>Bearbeiten</button><button class="no" data-rej>Zurückziehen</button>':'');
   sh.style.setProperty('--c',rc(it.role));
   sh.innerHTML='<div class="shd"><span class="role">'+ic(it.role)+esc(rn(it.role))+(isSug?' · Vorschlag':'')+'</span><button class="x" data-close aria-label="Schließen">×</button><h2>'+esc(it.name)+'</h2><div class="meta">'+meta+'</div></div>'+
-   '<div class="sbody">'+needChip(it.need,'Benötigt für den Aufenthalt',it.needp,it.npcur)+(prev&&(prev.lneed||prev.lneedp)?needChip(prev.lneed,'Für die Anreise',prev.lneedp,prev.lncur):'')+(isSug?'':bkChip(it,'stay')+wxChip(it))+'<h4>Beschreibung</h4><div class="desc'+(it.desc?'':' none')+'">'+(it.desc?esc(it.desc):'Noch keine Beschreibung.')+'</div>'+
-   '<div class="glinks">'+ext(gmPlace(it.lat,it.lng),'In Google Maps')+ext(gmView(it.lat,it.lng,17,true),'Google-Satellit')+'</div>'+
+   '<div class="sbody">'+adrHtml(it.lat,it.lng)+navA(it.lat,it.lng)+needChip(it.need,'Benötigt für den Aufenthalt',it.needp,it.npcur)+(prev&&(prev.lneed||prev.lneedp)?needChip(prev.lneed,'Für die Anreise',prev.lneedp,prev.lncur):'')+(isSug?'':bkChip(it,'stay')+wxChip(it))+'<h4>Beschreibung</h4><div class="desc'+(it.desc?'':' none')+'">'+(it.desc?esc(it.desc):'Noch keine Beschreibung.')+'</div>'+
+   '<div class="glinks">'+ext(gmPlace(it.lat,it.lng),'Ort in Google Maps ansehen')+ext(gmView(it.lat,it.lng,17,true),'Google-Satellit')+'</div>'+
    '<div class="sbtns">'+btn+'<button class="no" data-zoom>Ganz nah ran</button></div>'+(isSug?'<div style="margin:10px 0">'+vbar(it.id,it.alt&&byId(it.alt)?'Idee statt „'+esc(byId(it.alt).name)+'“':'Gefällt dir der Vorschlag?')+'</div>':mitbBlock(it))+
    xpSheet(it)+'<h4>Kommentare ('+cms.length+')</h4><ul class="cm">'+(cms.map(c=>'<li>'+(HOST||c.who===me?'<button class="del" data-dc="'+esc(c.id)+'">löschen</button>':'')+''+avSmall(c.who)+'<b>'+esc(c.who||'?')+'</b><time>'+esc(when(c.at))+'</time><p>'+esc(c.text)+'</p>'+reacts(c.id)+'</li>').join('')||'<li class="meta">Noch keine Kommentare.</li>')+'</ul>'+
    '<form class="cform" id="cform"><textarea id="cIn" maxlength="800" placeholder="Kommentar als '+esc(me||'…')+'" aria-label="Kommentar"></textarea><button class="ok" type="submit">Senden</button></form></div>';
-  sh.querySelector('#cIn').value=draft;sh.classList.add('show')}
+  sh.querySelector('#cIn').value=draft;sh.classList.add('show');adrNeed(sh)}
 $('sheet').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||!sel)return;const it=byId(sel);if(!it)return;
   if(t.dataset.close!==undefined)closeSheet();
   else if(t.dataset.acc!==undefined&&HOST)openForm({kind:'accept',src:it});
@@ -2727,7 +2769,7 @@ const n1=x=>x.toLocaleString('de-DE',{maximumFractionDigits:x<10?1:0});
 const sameN=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase(),mitOf=t=>[...new Set([t.host||HOSTNAME,...t.crew])].filter(n=>!sameN(n,nameIn(t)));
 /* Was ist schon gereist? Reise vorbei: alles. Läuft sie gerade: alles bis zum letzten Halt, der laut Datum schon erreicht ist */
 function doneOf(t,td){if(okD(t.end)&&t.end<td)return()=>true;if(!okD(t.start)||t.start>td)return()=>false;const R=tStops(t);let k=0;R.forEach((x,i)=>{const s=span(x);if(s&&s[0]<=td)k=i});const S=new Set(R.slice(0,k+1).map(x=>x.id));
-  return x=>{if(S.has(x.id))return true;if(!x.br)return false;const s=span(x);return s?s[0]<=td:x.bk==='in'&&S.has(x.bat)}}
+  const AT=new Map(branches(t).flatMap(b=>b.own.map(x=>[x.id,b.at])));return x=>{if(S.has(x.id))return true;if(!x.br)return false;const s=span(x);return s?s[0]<=td:x.bk==='in'&&S.has(AT.get(x.id))}}
 const tState=(t,td)=>{const past=okD(t.end)&&t.end<td,on=!past&&okD(t.start)&&t.start<=td;return{d:past||on,p:!past}};
 const tFit=(t,F,td)=>(!F.s||tState(t,td)[F.s])&&(!F.y||tYears(t).includes(F.y))&&(!F.t||t.id===F.t)&&(!F.p||mitOf(t).some(n=>sameN(n,F.p)));
 /* Auswahl je Filter: nur was zusammen mit den anderen Filtern noch etwas ergibt */
@@ -3203,14 +3245,15 @@ const brNames=()=>P?[...new Set([P.host||HOSTNAME,...P.crew].filter(Boolean))]:[
 const BRI={in:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h13M11 6l6 6-6 6M21 4v16"/></svg>',out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h13M15 6l6 6-6 6M3 4v16"/></svg>'};
 const ini=w=>w.length?w.slice(0,2).map(n=>n.trim()[0]||'?').join('').toUpperCase()+(w.length>2?'+':''):'?';
 function brCan(b){return HOST||(b.byUid?b.byUid===UID():b.by===me)}
-function drawBranches(BR){for(const b of BR){const off=!!FOCUS&&!b.who.includes(FOCUS);if(off&&!(b.sug&&HOST))continue;const op=off?.2:b.sug?.75:1,ch=brChain(b),who=b.who.join(', ')||'?';
-    for(const[a,z,m]of ch.legs){const c=MODES[m]?MODES[m][1]:MODES.train[1],r=leg(a,z,m),dashed=b.sug||m==='ferry'||m==='flight'||!r.real;
+function drawBranches(BR){for(const b of BR){const off=!!FOCUS&&!b.who.includes(FOCUS);if(off&&!(b.sug&&HOST))continue;const op=off?.2:b.sug?.75:1,ch=brChain(b),who=b.who.join(', ')||'?',foc=!!FOCUS&&b.who.includes(FOCUS),sh=brWith(BR,b);
+    /* Gemeinsame Stücke zeichnet nur, wer sie eingetragen hat; in der eigenen Ansicht gehört der ganze Weg dazu */
+    for(const[k,[a,z,m]]of ch.legs.entries()){const own=brOwnLeg(b,k);if(!own&&!foc)continue;const c=MODES[m]?MODES[m][1]:MODES.train[1],r=leg(a,z,m),dashed=b.sug||m==='ferry'||m==='flight'||!r.real;
       L.polyline(r.pts,{color:'#fff',weight:6.5,opacity:.85*op,interactive:false}).addTo(routeL);
-      L.polyline(r.pts,{color:'#000',weight:16,opacity:0}).bindTooltip((b.kind==='in'?'Anreise ':'Abreise ')+who+(b.sug?' (wartet auf Zustimmung)':'')+' · '+a.name+' → '+z.name+' · '+(MODES[m]||MODES.train)[0]+' · '+fmt(r.km)+' km',{sticky:true}).addTo(routeL);
+      L.polyline(r.pts,{color:'#000',weight:16,opacity:0}).bindTooltip((b.kind==='in'?'Anreise ':'Abreise ')+(own?who:b.who.concat(sh).join(', '))+(b.sug?' (wartet auf Zustimmung)':'')+' · '+a.name+' → '+z.name+' · '+(MODES[m]||MODES.train)[0]+' · '+fmt(r.km)+' km',{sticky:true}).addTo(routeL);
       L.polyline(r.pts,{color:c,weight:3.5,opacity:op,dashArray:b.sug?'2 7':dashed?'7 6':null,lineCap:'round',interactive:false}).addTo(routeL);LEGS.push({pts:r.pts,c,op:op<1?.5:1})}
-    b.stops.forEach(x=>{L.marker([x.lat,x.lng],{draggable:brCan(b),opacity:off?.45:1,zIndexOffset:-200,icon:L.divIcon({className:'',html:'<div class="pin bp'+(b.sug?' s':'')+'" style="--c:'+rc(x.role)+'">'+ic(x.role)+'<small>'+esc(ini(b.who))+'</small></div>',iconSize:[28,28],iconAnchor:[14,14]})})
+    (foc?b.stops:b.own).forEach(x=>{const own=b.own.includes(x),whoN=own?b.who:b.who.concat(sh);L.marker([x.lat,x.lng],{draggable:own&&brCan(b),opacity:off?.45:1,zIndexOffset:-200,icon:L.divIcon({className:'',html:'<div class="pin bp'+(b.sug?' s':'')+'" style="--c:'+rc(x.role)+'">'+ic(x.role)+'<small>'+esc(ini(whoN))+'</small></div>',iconSize:[28,28],iconAnchor:[14,14]})})
       .bindTooltip(x.name+' – '+(b.kind==='in'?'Anreise':'Abreise')+' von '+who+(b.sug?' (Vorschlag)':''),{direction:'top',offset:[0,-14]})
-      .bindPopup('<div class="lpop"><b>'+esc(x.name)+'</b><span class="meta">'+(b.kind==='in'?'Eigene Anreise':'Eigene Abreise')+' von '+esc(who)+(ch.at?(b.kind==='in'?' · trifft die Gruppe in ':' · trennt sich in ')+esc(ch.at.name):'')+(b.sug?' · Vorschlag'+(b.by?' von '+esc(b.by):''):'')+'</span>'+(brCan(b)?'<button class="ok" data-bred="'+esc(b.id)+'">Bearbeiten</button>':'')+'</div>')
+      .bindPopup('<div class="lpop"><b>'+esc(x.name)+'</b><span class="meta">'+(b.kind==='in'?'Eigene Anreise':'Eigene Abreise')+' von '+esc(who)+(ch.at?(b.kind==='in'?' · trifft die Gruppe in ':' · trennt sich in ')+esc(ch.at.name):'')+(b.sug?' · Vorschlag'+(b.by?' von '+esc(b.by):''):'')+'</span>'+adrHtml(x.lat,x.lng)+navA(x.lat,x.lng)+(own&&brCan(b)?'<button class="ok" data-bred="'+esc(b.id)+'">Bearbeiten</button>':'')+'</div>')
       .on('dragend',ev=>{const ll=ev.target.getLatLng();x.lat=+ll.lat.toFixed(5);x.lng=+ll.lng.toFixed(5);x.u=Date.now();save()}).addTo(pinL)})}}
 function renderBranches(BR,R){const box=$('brBox');if(!P){box.innerHTML='';return}
   const sw=on=>'<label class="vtog"><input type="checkbox" class="sw" role="switch" id="brOn"'+(on?' checked':'')+'> <span>Eigene An- &amp; Abreise erlauben<small>'+(on?'Ausschalten blendet alle eigenen Wege aus – sie bleiben gespeichert.':'Für alle, die woanders starten oder anders heimfahren. Jeder trägt seinen Weg selbst ein und sieht dann seine eigene Route.')+'</small></span></label>';
@@ -3218,8 +3261,8 @@ function renderBranches(BR,R){const box=$('brBox');if(!P){box.innerHTML='';retur
   let h='<div class="cbox"><div class="sec"><h2>Wer reist wie?</h2></div>';
   for(const b of BR.filter(x=>x.sug)){const ch=brChain(b);h+='<div class="bcard sg"><div class="bh">'+BRI[b.kind]+(b.kind==='in'?'Anreise':'Abreise')+' wartet auf Zustimmung</div><div class="bwho">'+b.who.map(n=>'<span class="wchip">'+avSmall(n)+esc(n)+'</span>').join('')+'</div><div class="bpath" data-bfit="'+esc(b.id)+'" title="Auf der Karte zeigen">'+brPath(b,ch)+'</div><div class="meta">Vorschlag'+(b.by?' von '+esc(b.by):'')+'</div><div class="sact">'+(HOST?'<button class="ok" data-bacc="'+esc(b.id)+'">Übernehmen</button><button class="no" data-bdel="'+esc(b.id)+'">Verwerfen</button>':brCan(b)?'<button class="no" data-bdel="'+esc(b.id)+'">Zurückziehen</button>':'')+(brCan(b)?'<button class="no" data-bred="'+esc(b.id)+'">Bearbeiten</button>':'')+'</div></div>'}
   if(!R.length)h+='<p class="meta">Sobald die Route Halte hat, kann jeder hier seinen eigenen Weg eintragen.</p>';
-  else h+='<ul class="bwl">'+brNames().map(n=>{const g=brRange(BR,n,R),my=n===me,can=HOST||my,ln=(k,b)=>{const ch=b&&brChain(b),far=b&&(k==='in'?b.stops[0]:b.stops[b.stops.length-1]).name,at=ch&&ch.at?ch.at.name:'';
-      return'<div class="bwr'+(b?' own':'')+'"><span class="bwk">'+(k==='in'?'Hin':'Zurück')+'</span><span>'+(b?(k==='in'?'ab <b>'+esc(far)+'</b>'+(at?', dazu in <b>'+esc(at)+'</b>':''):(at?'bis <b>'+esc(at)+'</b>, dann ':'')+'nach <b>'+esc(far)+'</b>')+(at?'':' <span class="warn2">Treffpunkt fehlt</span>'):'mit der Gruppe')+'</span>'+(can?'<button type="button" data-bfor="'+esc(k+'|'+n)+'" aria-label="'+esc((k==='in'?'Anreise':'Abreise')+' von '+n+(b?' ändern':' eintragen'))+'">'+'Ändern'+'</button>':'')+'</div>'};
+  else h+='<ul class="bwl">'+brNames().map(n=>{const g=brRange(BR,n,R),my=n===me,can=HOST||my,ln=(k,b)=>{const ch=b&&brChain(b),far=b&&(k==='in'?b.stops[0]:b.stops[b.stops.length-1]).name,at=ch&&ch.at?ch.at.name:'',jn=b&&b.join?brWith(BR,b):[],js=jn.length?', mit <b>'+esc(brUnd(jn.map(x=>x===me?'dir':x)))+'</b> '+(k==='in'?'ab':'bis')+' <b>'+esc(b.join.x.name)+'</b>':'';
+      return'<div class="bwr'+(b?' own':'')+'"><span class="bwk">'+(k==='in'?'Hin':'Zurück')+'</span><span>'+(b?(k==='in'?'ab <b>'+esc(far)+'</b>'+js+(at?', dazu in <b>'+esc(at)+'</b>':''):(at?'bis <b>'+esc(at)+'</b>'+js+', dann ':'')+'nach <b>'+esc(far)+'</b>')+(at?'':' <span class="warn2">Treffpunkt fehlt</span>'):'mit der Gruppe')+'</span>'+(can?'<button type="button" data-bfor="'+esc(k+'|'+n)+'" aria-label="'+esc((k==='in'?'Anreise':'Abreise')+' von '+n+(b?' ändern':' eintragen'))+'">'+'Ändern'+'</button>':'')+'</div>'};
     return'<li><button type="button" class="bwn" data-bfoc="'+esc(n)+'" title="Route von '+esc(n)+' zeigen">'+avHtml(avOf(n),n,38)+'<span>'+esc(n)+(my?'<small>Du</small>':'')+'</span></button><div>'+ln('in',g.a)+ln('out',g.z)+'</div></li>'}).join('')+'</ul>';
   if(HOST)h+=sw(true);
   box.innerHTML=h+'</div>'}
@@ -3227,8 +3270,8 @@ function brPath(b,ch){const nm=b.stops.map(x=>'<b>'+esc(x.name)+'</b>'),mic=m=>'
   return b.kind==='in'?b.stops.map((x,k)=>nm[k]+mic(x.mode)).join('')+at:at+b.stops.map((x,k)=>mic(x.mode)+nm[k]).join('')}
 /* Ein Satz, der den Weg erklärt */
 const brUnd=a=>a.length>1?a.slice(0,-1).join(', ')+' und '+a[a.length-1]:a[0]||'';
-function brSay(g,n,R){const my=n===me,at=b=>{const x=brChain(b).at;return x?x.name:''},S=my?'Du':n,p=[];if(g.a){const t=at(g.a);p.push((my?'startest':'startet')+' in '+g.a.stops[0].name+(t?' und '+(my?'triffst':'trifft')+' die Gruppe in '+t:''))}
-  if(g.z){const t=at(g.z),z=g.z.stops[g.z.stops.length-1].name;p.push(t?(my?'trennst dich':'trennt sich')+' in '+t+' und '+(my?'fährst':'fährt')+' nach '+z:(my?'fährst':'fährt')+' am Ende nach '+z)}
+function brSay(g,n,R){const my=n===me,at=b=>{const x=brChain(b).at;return x?x.name:''},S=my?'Du':n,p=[],BR=g.a&&g.a.join||g.z&&g.z.join?branches():[],wi=(b,d)=>{const o=b&&b.join?BR.find(x=>x.id===b.id):null;return o?brUnd(brWith(BR,o).map(x=>x===me?d:x)):''},wa=wi(g.a,'dich'),wz=wi(g.z,'dir');if(g.a){const t=at(g.a);p.push((my?'startest':'startet')+' in '+g.a.stops[0].name+(wa?', '+(my?'triffst':'trifft')+' '+wa+' in '+g.a.join.x.name:'')+(t&&wa?' und die Gruppe in '+t:t?' und '+(my?'triffst':'trifft')+' die Gruppe in '+t:''))}
+  if(g.z){const t=at(g.z),z=g.z.stops[g.z.stops.length-1].name;p.push(t&&wz?(my?'trennst dich':'trennt sich')+' in '+t+' von der Gruppe, '+(my?'fährst':'fährt')+' mit '+wz+' bis '+g.z.join.x.name+' und dann weiter nach '+z:t?(my?'trennst dich':'trennt sich')+' in '+t+' und '+(my?'fährst':'fährt')+' nach '+z:(my?'fährst':'fährt')+' am Ende nach '+z)}
   return p.length?p.map((x,i)=>(i?(my?'Du ':n+' '):S+' ')+x+'.').join(' '):S+' '+(my?'fährst':'fährt')+' die ganze Strecke mit der Gruppe.'}
 /* Umschalter über der Route: meine, die der ganzen Gruppe oder die von jemandem mit eigenem Weg */
 function renderBrBar(BR,R,g){const x=$('brBar'),ow=BR.filter(b=>!b.sug);if(!P.splitOn||!ow.length||!R.length){x.hidden=true;x._h=x.innerHTML='';return}
@@ -3236,60 +3279,73 @@ function renderBrBar(BR,R,g){const x=$('brBar'),ow=BR.filter(b=>!b.sug);if(!P.sp
   const h='<div class="brp" role="group" aria-label="Wessen Route zeigen?">'+(me&&brNames().includes(me)?bt(me,'Meine Route',avHtml(avOf(me),me,26)):'')+bt('','Ganze Gruppe',GI)+oth.map(n=>bt(n,esc(n),avHtml(avOf(n),n,26))).join('')+'</div><p>'+esc(FOCUS?brSay(g,FOCUS,R):'Das ist die gemeinsame Route. Wer unterwegs dazukommt oder sich trennt, steht beim jeweiligen Halt.')+'</p>';
   x.hidden=false;if(x._h!==h){const o=x.querySelector('.brp'),l=o?o.scrollLeft:0;x._h=h;x.innerHTML=h;x.querySelector('.brp').scrollLeft=l}}
 /* Hinweis am Halt: Wer kommt hier dazu, wer trennt sich hier? */
-const brChips=(BR,s)=>BR.filter(b=>!b.sug&&b.at===s.id&&!b.who.includes(FOCUS)).map(b=>{const w=b.who;const far=(b.kind==='in'?b.stops[0]:b.stops[b.stops.length-1]).name,me1=w.length===1&&w[0]===me;
-  return'<button type="button" class="bjc '+b.kind+'" data-bfoc="'+esc(w[0])+'">'+w.slice(0,3).map(avSmall).join('')+'<span><b>'+esc(brUnd(w.map(n=>n===me?'Du':n)))+'</b> '+(b.kind==='in'?(me1?'kommst':w.length>1?'kommen':'kommt')+' hier dazu <small>aus '+esc(far)+'</small>':(me1?'trennst dich hier':w.length>1?'trennen sich hier':'trennt sich hier')+' <small>weiter nach '+esc(far)+'</small>')+'</span></button>'}).join('');
+/* Wer schon unterwegs zusammengekommen ist, kommt hier gemeinsam an: ein Hinweis, und keiner für die Person, deren Route gerade gezeigt wird */
+const brChips=(BR,s)=>{const M=new Map();for(const b of BR)if(!b.sug&&b.at===s.id){const k=b.kind+(b.kind==='in'?b.stops[b.stops.length-1]:b.stops[0]).id;(M.get(k)||M.set(k,[]).get(k)).push(b)}
+  return[...M.values()].filter(G=>!G.some(b=>b.who.includes(FOCUS))).map(G=>{const k=G[0].kind,w=[...new Set(G.flatMap(b=>b.who))],far=brUnd([...new Set(G.map(b=>(k==='in'?b.stops[0]:b.stops[b.stops.length-1]).name))]),me1=w.length===1&&w[0]===me;
+  return'<button type="button" class="bjc '+k+'" data-bfoc="'+esc(w[0])+'">'+w.slice(0,3).map(avSmall).join('')+'<span><b>'+esc(brUnd(w.map(n=>n===me?'Du':n)))+'</b> '+(k==='in'?(me1?'kommst':w.length>1?'kommen':'kommt')+' hier dazu <small>aus '+esc(far)+'</small>':(me1?'trennst dich hier':w.length>1?'trennen sich hier':'trennt sich hier')+' <small>weiter nach '+esc(far)+'</small>')+'</span></button>'}).join('')};
 /* Eigene An- oder Abreise als Teil der Zeitleiste */
-function brSec(b,n,skip){const ch=brChain(b),my=n===me,inn=b.kind==='in',mit=b.who.filter(x=>x!==n);let km=0;const lg=([a,z,m])=>{const r=leg(a,z,m,true);km+=r.km;const c=(MODES[m]||MODES.train)[1],dash=m==='ferry'||m==='flight'||!r.real;
+const brChip2=(BR,b,x,n)=>BR.filter(o=>!o.sug&&o.join&&o.join.x===x&&o.id!==b.id&&!o.who.includes(n)&&!(b.join&&b.join.x===x)).map(o=>{const w=o.who,me1=w.length===1&&w[0]===me,far=(o.kind==='in'?o.stops[0]:o.stops[o.stops.length-1]).name;
+  return'<button type="button" class="bjc '+o.kind+'" data-bfoc="'+esc(w[0])+'">'+w.slice(0,3).map(avSmall).join('')+'<span><b>'+esc(brUnd(w.map(q=>q===me?'Du':q)))+'</b> '+(o.kind==='in'?(me1?'steigst':w.length>1?'steigen':'steigt')+' hier zu <small>aus '+esc(far)+'</small>':(me1?'trennst dich hier':w.length>1?'trennen sich hier':'trennt sich hier')+' <small>weiter nach '+esc(far)+'</small>')+'</span></button>'}).join('');
+function brSec(b,n,skip){const BR=branches(),b2=BR.find(x=>x.id===b.id)||b,ch=brChain(b),sh=brWith(BR,b2),can=x=>n!==me&&!!me&&brNames().includes(me)&&brJoinOk(BR,b.kind,x),my=n===me,inn=b.kind==='in',mit=b.who.filter(x=>x!==n);let km=0;const lg=([a,z,m])=>{const r=leg(a,z,m,true);km+=r.km;const c=(MODES[m]||MODES.train)[1],dash=m==='ferry'||m==='flight'||!r.real;
     return'<li class="leg bo" style="--c:'+c+'"><span class="rail'+(dash?' dash':'')+'"></span><div class="legi"><b style="color:color-mix(in srgb,'+c+' 70%,var(--ink))">'+(MODES[m]||MODES.train)[0]+'</b> · <b>'+fmt(r.km)+' km</b><br>'+ext(gmDir([a,z],m),'Verbindung in Google Maps')+'</div></li>'},
-    st=x=>'<li class="stop bo"><span class="ic" style="--c:'+rc(x.role)+'">'+ic(x.role)+'</span><div><h3 data-bst="'+esc(x.id)+'">'+esc(x.name)+'</h3><div class="meta">'+esc(rn(x.role))+'</div></div><span></span></li>';
-  const body=inn?b.stops.map((x,k)=>st(x)+(ch.legs[k]?lg(ch.legs[k]):'')).join(''):b.stops.map((x,k)=>(ch.at?lg(ch.legs[k]):k?lg(ch.legs[k-1]):'')+st(x)).join('');
+    st=x=>'<li class="stop bo"><span class="ic" style="--c:'+rc(x.role)+'">'+ic(x.role)+'</span><div><h3 data-bst="'+esc(x.id)+'">'+esc(x.name)+'</h3><div class="meta">'+esc(rn(x.role))+'</div>'+brChip2(BR,b2,x,n)+(can(x)?'<button type="button" class="bjh" data-bjn="'+esc(b.kind+'|'+x.id)+'">'+(inn?'Ich steige hier zu':'Ich fahre bis hier mit')+'</button>':'')+'</div><span></span></li>',
+    jx=sh.length?b.join.x:null,mk=jx?'<li class="bjoin bjm bo"><span>'+(inn?'Ab ':'Bis ')+esc(jx.name)+' gemeinsam mit '+esc(brUnd(sh.map(x=>x===me?'dir':x)))+'</span></li>':'';
+  const body=inn?b.stops.map((x,k)=>(x===jx?mk:'')+st(x)+(ch.legs[k]?lg(ch.legs[k]):'')).join(''):b.stops.map((x,k)=>(ch.at?lg(ch.legs[k]):k?lg(ch.legs[k-1]):'')+st(x)+(x===jx?mk:'')).join('');
   const ed=HOST||my||brCan(b),join='<li class="bjoin"><span>'+(inn?'Ab hier mit der Gruppe':'Ab hier ohne die Gruppe')+(skip?'<small>'+(skip===1?'1 Halt':skip+' Halte')+(inn?' davor':' danach')+' ohne '+(my?'dich':esc(n))+'</small>':'')+'</span></li>';
   const head='<li class="bsec bo'+(inn?' b1':'')+'"><span class="bsi">'+BRI[b.kind]+'</span><div><h3>'+(my?'Deine ':'')+(inn?'Anreise':'Abreise')+(my?'':' von '+esc(n))+'</h3><div class="meta">'+fmt(km)+' km'+(mit.length?' · mit '+esc(brUnd(mit.map(x=>x===me?'dir':x))):'')+(my&&b.by&&b.by!==me?' · eingetragen von '+esc(b.by):'')+(ch.at?'':' · <span class="warn2">Der Treffpunkt ist nicht mehr in der Route, bitte neu wählen</span>')+'</div></div>'+(ed?'<button type="button" class="ib" data-bfor="'+esc(b.kind+'|'+n)+'">Ändern</button>':'<span></span>')+'</li>';
   return inn?head+body+join:join+head+body}
 $('brBox').addEventListener('change',e=>{if(e.target.id==='brOn'&&HOST){P.splitOn=e.target.checked;FOC=null;save();toast(P.splitOn?'Jeder kann jetzt seine eigene An- und Abreise eintragen':'Eigene An- und Abreise ist aus')}});
-$('vRoute').addEventListener('click',e=>{const t=e.target.closest('[data-bfoc],[data-bfit],[data-bacc],[data-bdel],[data-bred],[data-bfor],[data-bst]');if(!t||!P)return;const d=t.dataset,b=branches().find(x=>x.id===(d.bfit||d.bacc||d.bdel||d.bred));
+$('vRoute').addEventListener('click',e=>{const t=e.target.closest('[data-bfoc],[data-bfit],[data-bacc],[data-bdel],[data-bred],[data-bfor],[data-bst],[data-bjn]');if(!t||!P)return;const d=t.dataset,b=branches().find(x=>x.id===(d.bfit||d.bacc||d.bdel||d.bred));
   if(d.bfoc!==undefined){FOC=d.bfoc;render();brFit();const r=$('brBar');if(t.closest('#brBox')||t.closest('.tl')){const y=(r.hidden?$('tl'):r).getBoundingClientRect().top;if(y<0||y>innerHeight*.7)(r.hidden?$('tl'):r).scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})}return}
+  if(d.bjn){const[k,id]=d.bjn.split('|');brOpen(me,k,id);return}
   if(d.bst){const x=byId(d.bst);if(x){map.flyTo([x.lat,x.lng],Math.max(map.getZoom(),11),{duration:.6});toMap()}return}
   if(d.bfor){const[k,...r]=d.bfor.split('|');brOpen(r.join('|'),k);return}
   if(!b)return;
   if(d.bfit){const ch=brChain(b),pts=[...b.stops,...(ch.at?[ch.at]:[])].map(x=>[x.lat,x.lng]);pts.length>1?map.flyToBounds(L.latLngBounds(pts).pad(.25),{duration:.7}):map.flyTo(pts[0],11,{duration:.7});toMap();return}
   if(d.bred){openBrDlg(b.id);return}
-  if(d.bacc&&HOST){const now=Date.now();b.stops.forEach(x=>{x.sug=false;x.u=now});save();toast('Weg übernommen');return}
+  if(d.bacc&&HOST){const now=Date.now();b.own.forEach(x=>{x.sug=false;x.u=now});save();toast('Weg übernommen');return}
   if(d.bdel&&brCan(b))brDel(b)});
 /* Punkte, die zur gerade gezeigten Route gehören */
 const brPts=()=>{const R=route(),g=brRange(P.splitOn?branches():[],FOCUS,R);return[...(g.a?g.a.stops:[]),...R.slice(g.i0,g.i1+1),...(g.z?g.z.stops:[])]};
 function brFit(){const p=brPts().map(x=>[x.lat,x.lng]);if(p.length>1)map.flyToBounds(L.latLngBounds(p).pad(.15),{duration:.7})}
-function brDel(b,ok){const id=b.id,del=!b.sug,my=b.who.length===1&&b.who[0]===me,w=b.kind==='in'?'Anreise':'Abreise';
-    askTrip({t:my&&del?'Doch mit der Gruppe?':w+(del?' löschen?':HOST?' verwerfen?':' zurückziehen?'),p:my&&del?'Deine eigene '+w+' verschwindet. Du fährst dann '+(b.kind==='in'?'von Anfang an':'bis zum Ende')+' mit der Gruppe.':'Die eigene '+w+' von '+brUnd(b.who)+' verschwindet für alle.',ok:del?'Löschen':HOST?'Verwerfen':'Zurückziehen',done:'Gelöscht',bad:1,hold:del},()=>{
+/* Wer trifft sich an einem dieser Halte mit jemandem und hängt deshalb davon ab? */
+const brDep=L=>[...new Set(branches().filter(o=>!o.sug&&o.join&&L.includes(o.join.x)).flatMap(o=>o.who))],brNeu=d=>brUnd(d.map(n=>n===me?'Du':n))+(d.length>1?' brauchen':d[0]===me?' brauchst':' braucht')+' dann einen neuen Treffpunkt.';
+function brDel(b,ok){const id=b.id,del=!b.sug,my=b.who.length===1&&b.who[0]===me,w=b.kind==='in'?'Anreise':'Abreise',dep=brDep(b.own);
+    askTrip({t:my&&del?'Doch mit der Gruppe?':w+(del?' löschen?':HOST?' verwerfen?':' zurückziehen?'),p:(my&&del?'Deine eigene '+w+' verschwindet. Du fährst dann '+(b.kind==='in'?'von Anfang an':'bis zum Ende')+' mit der Gruppe.':'Die eigene '+w+' von '+brUnd(b.who)+' verschwindet für alle.')+(dep.length?' '+brNeu(dep):''),ok:del?'Löschen':HOST?'Verwerfen':'Zurückziehen',done:'Gelöscht',bad:1,hold:del},()=>{
       const x=branches().find(y=>y.id===id);if(!x)return -1;
       /* Früher vom Host bestätigte Wege darf die Crew erst löschen, wenn sie wieder als ihre eigenen markiert sind */
-      if(!HOST&&!x.raw){x.stops.forEach(y=>{y.sug=true;y.u=Date.now()});if(FB)syncTrip(P)}
-      x.stops.forEach(y=>drop(y.id));if(ok)ok();save();toast(del?'Eigene '+w+' gelöscht':HOST?'Vorschlag verworfen':'Vorschlag zurückgezogen')})}
+      if(!HOST&&!x.raw){x.own.forEach(y=>{y.sug=true;y.u=Date.now()});if(FB)syncTrip(P)}
+      x.own.forEach(y=>drop(y.id));if(ok)ok();save();toast(del?'Eigene '+w+' gelöscht':HOST?'Vorschlag verworfen':'Vorschlag zurückgezogen')})}
 /* Weg von Person n in eine Richtung: vorhandenen öffnen, sonst neu. Hat ihn jemand anderes eingetragen, legt man eine eigene Fassung an */
-function brOpen(n,k){const R=route(),b=brRange(branches(),n,R)[k==='in'?'a':'z'];if(b&&brCan(b)){openBrDlg(b.id);return}openBrDlg(null,k,n,b)}
+/* Darf man sich an diesen fremden Halt anhängen? Nicht, wenn der fremde Weg schon am eigenen hängt (Kreis). id = Weg, der gerade bearbeitet wird; ohne id der eigene */
+function brJoinOk(BR,k,x,id){const c=BR.find(b=>b.own.includes(x));if(!c||c.sug||c.kind!==k)return false;if(id===undefined){const m=BR.find(b=>b.kind===k&&!b.sug&&b.who.includes(me));id=m?m.id:''}for(let b=c,i=0;b&&i<30;i++){if(b.id===id)return false;b=b.join&&b.join.b}return true}
+function brOpen(n,k,at){if(at){brOpen(n,k);if(BD){BD.at=at;brDraw()}return}const R=route(),b=brRange(branches(),n,R)[k==='in'?'a':'z'];if(b&&brCan(b)){openBrDlg(b.id);return}openBrDlg(null,k,n,b)}
 function openBrDlg(id,kind,who,tpl){const b=id&&branches().find(x=>x.id===id);if(b&&!brCan(b))return;const R=route();if(!R.length){toast('Die Route hat noch keine Halte');return}
-  BD=b?{id:b.id,kind:b.kind,at:b.at,who:[...b.who],items:b.stops.map(x=>({id:x.id,name:x.name,lat:x.lat,lng:x.lng,mode:x.mode,sub:'',role:x.role})),raw:b.raw,by:b.by,byUid:b.byUid,isNew:false}
-    :{id:nid('b'),kind:kind||'in',at:tpl?tpl.at:(kind==='out'?R[R.length-1]:R[0]).id,who:[who||(HOST?'':me)].filter(Boolean),items:tpl?tpl.stops.map(x=>({name:x.name,lat:x.lat,lng:x.lng,mode:x.mode,sub:'',role:x.role})):[],raw:!HOST,by:me,byUid:UID(),isNew:true};
+  BD=b?{id:b.id,kind:b.kind,at:b.bat,who:[...b.who],items:b.own.map(x=>({id:x.id,name:x.name,lat:x.lat,lng:x.lng,mode:x.mode,sub:'',role:x.role})),raw:b.raw,by:b.by,byUid:b.byUid,isNew:false}
+    :{id:nid('b'),kind:kind||'in',at:tpl?tpl.bat:(kind==='out'?R[R.length-1]:R[0]).id,who:[who||(HOST?'':me)].filter(Boolean),items:tpl?tpl.own.map(x=>({name:x.name,lat:x.lat,lng:x.lng,mode:x.mode,sub:'',role:x.role})):[],raw:!HOST,by:me,byUid:UID(),isNew:true};
   if(!HOST&&me&&!BD.who.includes(me)&&BD.by===me)BD.who.unshift(me);
   $('brErr').textContent='';$('brQ').value='';$('brRes').innerHTML='';
   $('brRm').hidden=BD.isNew;brDraw();$('brDlg').classList.add('show')}
 function brDraw(){const R=route(),k=BD.kind,autoRole=i=>k==='in'?(i===0?'start':'transfer'):(i===BD.items.length-1?'goal':'transfer');const inn=k==='in',my=BD.who.length>0&&BD.who.includes(me),one=BD.who.length===1&&!my?BD.who[0]:'';
   $('brT').textContent=my?(inn?'Deine Anreise':'Deine Abreise'):(inn?'Eigene Anreise':'Eigene Abreise')+(BD.who.length?' für '+brUnd(BD.who):'');
-  $('brSub').textContent=(my?(inn?'Trag ein, wo du startest und wo du die Gruppe triffst.':'Trag ein, wo du dich von der Gruppe trennst und wohin du dann fährst.'):inn?'Wo geht es los und wo kommt ihr zusammen?':'Wo trennt ihr euch und wohin geht es danach?')+(HOST?'':' Das gilt sofort, '+(P.host||'der Host')+' muss nichts bestätigen.');
+  $('brSub').textContent=(my?(inn?'Trag ein, wo du startest und wo du die anderen triffst.':'Trag ein, wo du dich von den anderen trennst und wohin du dann fährst.'):inn?'Wo geht es los und wo kommt ihr zusammen?':'Wo trennt ihr euch und wohin geht es danach?')+(HOST?'':' Das gilt sofort, '+(P.host||'der Host')+' muss nichts bestätigen.');
   const ord=inn?['brSA','brSB','brSC']:['brSB','brSA','brSC'];ord.forEach((x,i)=>{$(x).style.order=i+1;$(x).querySelector('.bno').textContent=i+1});
   $('brAL').textContent=inn?(my?'Wo startest du?':one?'Wo startet '+one+'?':'Wo geht es los?'):(my?'Wohin fährst du?':one?'Wohin fährt '+one+'?':'Wohin geht es?');
   $('brCL').textContent=my?'Wer fährt mit dir?':'Wer fährt so?';$('brRm').textContent=my&&BD.who.length===1?'Doch mit der Gruppe':'Löschen';
   $('brWho').innerHTML=brNames().filter(n=>HOST||n!==me||BD.by!==me).map(n=>'<button type="button" data-bw="'+esc(n)+'" class="'+(BD.who.includes(n)?'on':'')+'" aria-pressed="'+BD.who.includes(n)+'">'+avHtml(avOf(n),n,30)+esc(n)+'</button>').join('');
-  $('brAtL').textContent=inn?(my?'Wo triffst du die Gruppe?':'Wo trefft ihr euch?'):(my?'Wo trennst du dich von der Gruppe?':'Wo trennt ihr euch?');
-  if(!R.some(x=>x.id===BD.at))BD.at=(k==='out'?R[R.length-1]:R[0]).id;
-  $('brAt').innerHTML=R.map((x,i)=>'<option value="'+esc(x.id)+'"'+(x.id===BD.at?' selected':'')+'>'+(i+1)+'. '+esc(x.name)+(span(x)?' ('+dS(span(x)[inn?0:1])+')':'')+'</option>').join('');
+  $('brAtL').textContent=inn?(my?'Wo triffst du die anderen?':'Wo trefft ihr euch?'):(my?'Wo trennst du dich von den anderen?':'Wo trennt ihr euch?');
+  /* Halte aus den Wegen der anderen: dort kann man sich schon unterwegs treffen */
+  const BR=branches(),dd=w=>w===me?'dir':w,jw=x=>brAtStop(BR,k,x,BD.id).filter(w=>!BD.who.includes(w)),J=BR.filter(b=>b.who.some(w=>!BD.who.includes(w))).flatMap(b=>b.own).filter(x=>brJoinOk(BR,k,x,BD.id)&&jw(x).length);
+  if(!R.some(x=>x.id===BD.at)&&!J.some(x=>x.id===BD.at))BD.at=(k==='out'?R[R.length-1]:R[0]).id;const jx=J.find(x=>x.id===BD.at),jn=jx?jw(jx):[],W=brUnd(jn.map(w=>inn&&w===me?'dich':dd(w)));
+  {const o=[...new Set(J.flatMap(jw))].map(dd);$('brAtH').textContent=J.length?'Fehlt der Ort, an dem ihr '+(inn?'euch trefft':'euch trennt')+'? Er muss zuerst als Zwischenstopp in der '+(inn?'Anreise':'Abreise')+' von '+(o.length>1?o.slice(0,-1).join(', ')+' oder '+o[o.length-1]:o[0])+' stehen.':inn?'Ihr trefft euch schon unterwegs? Dann trägt zuerst einer seine Anreise ein. Danach stehen seine Halte hier zur Wahl.':'Ihr fahrt ein Stück gemeinsam heim? Dann trägt zuerst einer seine Abreise ein. Danach stehen seine Halte hier zur Wahl.'}
+  $('brAt').innerHTML=(J.length?'<optgroup label="'+(inn?'Schon unterwegs':'Erst auf dem Heimweg')+'">'+J.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===BD.at?' selected':'')+'>'+esc(x.name)+' · mit '+esc(brUnd(jw(x).map(dd)))+'</option>').join('')+'</optgroup><optgroup label="Route der Gruppe">':'')+R.map((x,i)=>'<option value="'+esc(x.id)+'"'+(x.id===BD.at?' selected':'')+'>'+(i+1)+'. '+esc(x.name)+(span(x)?' ('+dS(span(x)[inn?0:1])+')':'')+'</option>').join('')+(J.length?'</optgroup>':'');
   const at=byId(BD.at),n=BD.items.length,sel=(m,i)=>'<li class="lg"><span class="bm" style="--c:'+(MODES[m]||MODES.train)[1]+'">'+micSvg(m)+'</span><select data-bmode="'+i+'" aria-label="Verkehrsmittel">'+Object.entries(MODES).map(([q,[nm]])=>'<option value="'+q+'"'+(q===m?' selected':'')+'>'+nm+'</option>').join('')+'</select></li>',
     row=(x,i)=>'<li><span class="dot" style="background:'+rc(x.role||autoRole(i))+'"></span><span class="nm">'+esc(x.name)+(x.sub?'<small>'+esc(x.sub)+'</small>':'')+(i===(inn?0:n-1)?'<small>'+(inn?'Start':'Ziel')+'</small>':'<select data-brole="'+i+'" aria-label="Art des Halts">'+['start','transfer','stop','stay','goal'].map(q=>'<option value="'+q+'"'+((x.role||autoRole(i))===q?' selected':'')+'>'+ROLES[q][0]+'</option>').join('')+'</select>')+'</span><span class="ctl">'+(n>1?'<button type="button" data-bup="'+i+'" aria-label="Nach oben"'+(i?'':' disabled')+'>↑</button><button type="button" data-bdn="'+i+'" aria-label="Nach unten"'+(i<n-1?'':' disabled')+'>↓</button>':'')+'<button type="button" data-bx="'+i+'" aria-label="Entfernen">✕</button></span></li>',
-    fix='<li class="fix"><span class="dot"></span><span class="nm">'+esc(at?at.name:'?')+'<small>'+(k==='in'?'Hier kommt ihr zusammen':'Hier trennt ihr euch')+'</small></span><span></span></li>';
+    fix='<li class="fix"><span class="dot"></span><span class="nm">'+esc(at?at.name:'?')+'<small>'+(jx?(inn?'Ab hier gemeinsam mit ':'Bis hier gemeinsam mit ')+esc(brUnd(jn.map(dd))):k==='in'?'Hier kommt ihr zusammen':'Hier trennt ihr euch')+'</small></span><span></span></li>';
   let h='';if(k==='in'){BD.items.forEach((x,i)=>{h+=row(x,i)+sel(x.mode,i)});h+=fix}else{h=fix;BD.items.forEach((x,i)=>{h+=sel(x.mode,i)+row(x,i)})}
   $('brList').innerHTML=n?h:'';$('brQ').placeholder=n?'Zwischenstopp hinzufügen …':'Ort oder Bahnhof suchen …';
   {const S=my?'Du':BD.who.length?brUnd(BD.who):'',pl=!my&&BD.who.length>1,v=(d,e,p)=>my?d:pl?p:e,md=[...new Set(BD.items.map(x=>({train:'dem Zug',local:'dem Nahverkehr',bus:'dem Bus',car:'dem Auto',ferry:'der Fähre',flight:'dem Flugzeug',bike:'dem Fahrrad'})[x.mode]).filter(Boolean))],sp=at&&span(at),am=sp?' am '+dS(sp[inn?0:1]):'',mit=md.length?' mit '+brUnd(md):'';
-    $('brSum').hidden=!n||!S;$('brSum').textContent=n&&S&&at?(inn?S+' '+v('fährst','fährt','fahren')+mit+' von '+BD.items[0].name+' nach '+at.name+' und '+v('triffst','trifft','treffen')+' dort'+am+' die Gruppe.':S+' '+v('trennst dich','trennt sich','trennen sich')+am+' in '+at.name+' von der Gruppe und '+v('fährst','fährt','fahren')+mit+' nach '+BD.items[n-1].name+'.'):''}}
+    $('brSum').hidden=!n||!S;const jm=jx&&brChain(BR.find(b=>b.own.includes(jx))).at;$('brSum').textContent=n&&S&&jx?(inn?S+' '+v('fährst','fährt','fahren')+mit+' von '+BD.items[0].name+' nach '+at.name+' und '+v('triffst','trifft','treffen')+' dort '+W+'. Von da geht es gemeinsam weiter'+(jm?' nach '+jm.name+' zur Gruppe':'')+'.':S+' '+v('fährst','fährt','fahren')+(jm?' ab '+jm.name:'')+' gemeinsam mit '+W+' bis '+at.name+'. Von da geht es'+mit+' weiter nach '+BD.items[n-1].name+'.'):n&&S&&at?(inn?S+' '+v('fährst','fährt','fahren')+mit+' von '+BD.items[0].name+' nach '+at.name+' und '+v('triffst','trifft','treffen')+' dort'+am+' die Gruppe.':S+' '+v('trennst dich','trennt sich','trennen sich')+am+' in '+at.name+' von der Gruppe und '+v('fährst','fährt','fahren')+mit+' nach '+BD.items[n-1].name+'.'):''}}
 $('brDlg').addEventListener('click',e=>{const t=e.target.closest('[data-bw],[data-bup],[data-bdn],[data-bx],[data-bhit]');if(!t||!BD)return;const d=t.dataset,I=BD.items;
   if(d.bw!==undefined){const i=BD.who.indexOf(d.bw);if(i<0)BD.who.push(d.bw);else BD.who.splice(i,1);brDraw();return}
   if(d.bup){const i=+d.bup;if(i>0)[I[i-1],I[i]]=[I[i],I[i-1]];brDraw();return}
@@ -3301,7 +3357,7 @@ $('brQ').addEventListener('input',()=>{clearTimeout(bqT);const q=$('brQ').value.
 $('brQ').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('brRes').querySelector('[data-bhit]');if(b)b.click()}});
 async function brSearch(q){try{bqCtl&&bqCtl.abort();bqCtl=new AbortController();$('brRes').innerHTML='<div class="meta">Suche …</div>';const at=byId(BD&&BD.at)||map.getCenter();
   const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lang=de&limit=6&lat='+(+at.lat).toFixed(3)+'&lon='+(+at.lng).toFixed(3),{signal:bqCtl.signal});let hits=[];
-  if(r.ok){const j=await r.json();hits=(j.features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;return{name:p.name||q,sub:[KIND[p.osm_value],p.city&&p.city!==p.name?p.city:'',p.country].filter(Boolean).join(' · '),lat:g[1],lng:g[0]}})}
+  if(r.ok){const j=await r.json();hits=(j.features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;const n=phNm(p,q);return{name:n,sub:phSub(p,n),lat:g[1],lng:g[0]}})}
   if($('brQ').value.trim()!==q)return;bHits=hits;$('brRes').innerHTML=hits.length?hits.map((x,i)=>'<button type="button" data-bhit="'+i+'">'+esc(x.name)+'<small>'+esc(x.sub)+'</small></button>').join(''):'<div class="meta">Nichts gefunden – anders schreiben.</div>'}catch(e){if(e.name!=='AbortError')$('brRes').innerHTML='<div class="meta">Suche gerade nicht erreichbar.</div>'}}
 $('brRm').onclick=()=>{const b=BD&&branches().find(x=>x.id===BD.id);if(b&&brCan(b))brDel(b,()=>{$('brDlg').classList.remove('show');BD=null})};
 $('brNo').onclick=()=>{$('brDlg').classList.remove('show');BD=null};
@@ -3319,11 +3375,11 @@ async function brPickAt(lat,lng){if(brPick==='x')return;brPick='x';pickBar('Ort 
 function brAdd(x){const I=BD.items;x.mode=I.length?I[I.length-1].mode:'train';if(BD.kind==='out'&&I.length)I.splice(I.length-1,0,x);else I.push(x)}
 $('brForm').onsubmit=e=>{e.preventDefault();if(!BD||!P)return;const I=BD.items;
   if(!BD.who.length){$('brErr').textContent='Wähl aus, wer so fährt.';return}if(!I.length){$('brErr').textContent=BD.kind==='in'?'Such den Ort, an dem es losgeht.':'Such den Ort, zu dem es am Ende geht.';return}if(!byId(BD.at)){$('brErr').textContent='Wähl einen Halt aus der Route.';return}
-  const keep=new Set(I.map(x=>x.id).filter(Boolean)),now=Date.now();P.stops.filter(x=>x.br===BD.id&&!keep.has(x.id)).forEach(x=>drop(x.id));
+  const keep=new Set(I.map(x=>x.id).filter(Boolean)),now=Date.now(),gone=P.stops.filter(x=>x.br===BD.id&&!keep.has(x.id)),dep=brDep(gone);gone.forEach(x=>drop(x.id));
   I.forEach((x,k)=>{const role=x.role&&ROLES[x.role]?x.role:BD.kind==='in'?(k===0?'start':'transfer'):(k===I.length-1?'goal':'transfer'),old=x.id&&byId(x.id);
     const o=cleanTrip({stops:[{...(old||{}),id:x.id||nid('s'),name:x.name,lat:x.lat,lng:x.lng,role,mode:x.mode,nights:old?old.nights:0,desc:old?old.desc:'',by:BD.by||me,byUid:BD.byUid||UID(),order:null,sug:HOST?!!BD.raw&&!BD.isNew:true,via:old?old.via:[],br:BD.id,bk:BD.kind,bat:BD.at,bwho:BD.who,bo:k,u:now}]}).stops[0];
     if(old)Object.assign(old,o);else P.stops.push(o)});
-  const wasNew=BD.isNew,kd=BD.kind,f0=BD.who.includes(me)?me:BD.who[0];$('brDlg').classList.remove('show');BD=null;save();FOC=f0;render();brFit();toast(wasNew?(kd==='in'?'Anreise':'Abreise')+' eingetragen – alle sehen sie jetzt':'Gespeichert')};
+  const wasNew=BD.isNew,kd=BD.kind,f0=BD.who.includes(me)?me:BD.who[0];$('brDlg').classList.remove('show');BD=null;save();FOC=f0;render();brFit();toast(dep.length?'Gespeichert. '+brNeu(dep):wasNew?(kd==='in'?'Anreise':'Abreise')+' eingetragen – alle sehen sie jetzt':'Gespeichert')};
 
 function render(){
   if(P&&(!BASE||BASE.id!==P.id))rebase();
@@ -3891,7 +3947,7 @@ const xpL=L.layerGroup().addTo(map);var XPS=[],xpSig='';
 function drawXp(){const on=P&&view==='trip'&&kOn(P),G=new Map();if(on)for(const c of expsOf(P)){const p=plOf(c);if(!p||p.s)continue;const k=p.lat.toFixed(4)+','+p.lng.toFixed(4);if(!G.has(k))G.set(k,{...p,X:[]});G.get(k).X.push(c)}
   const sig=on?P.id+me+JSON.stringify([...G]):'';if(sig===xpSig)return;xpSig=sig;xpL.clearLayers();XPS=[...G.values()];
   XPS.forEach((g,i)=>{const sum=g.X.reduce((a,c)=>a+kC(c),0);g.mk=L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="xpm"><svg viewBox="0 0 24 24" aria-hidden="true">'+LI.cash+'</svg></div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:20}).bindTooltip(g.n+' · '+eur(sum),{direction:'top',offset:[0,-14]})
-    .bindPopup('<div class="pp xpop"><b>'+esc(g.n)+'</b>'+g.X.map(c=>'<div class="xr"><span>'+esc(c.ti||KCAT[c.cat][0])+'</span><b>'+eur(kC(c))+'</b>'+kEd(c,'data-xed')+'</div>').join('')+'<button type="button" class="kap" data-xpl="'+i+'">Weitere Ausgabe</button></div>',{offset:[0,-10]}).addTo(xpL)})}
+    .bindPopup('<div class="pp xpop"><b>'+esc(g.n)+'</b>'+g.X.map(c=>'<div class="xr"><span>'+esc(c.ti||KCAT[c.cat][0])+'</span><b>'+eur(kC(c))+'</b>'+kEd(c,'data-xed')+'</div>').join('')+adrHtml(g.lat,g.lng)+navA(g.lat,g.lng)+'<button type="button" class="kap" data-xpl="'+i+'">Weitere Ausgabe</button></div>',{offset:[0,-10]}).addTo(xpL)})}
 map.getContainer().addEventListener('click',e=>{const b=e.target.closest('[data-xpl],[data-kapoi],[data-kafound],.leaflet-popup [data-xed]');if(!b||!P)return;const d=b.dataset;let f=null;
   if(d.xed)f=()=>xEdit(d.xed);else if(d.xpl){const g=XPS[+d.xpl];if(g)f=()=>kaFrom({n:g.n,lat:g.lat,lng:g.lng},Object.keys(R2CAT).find(r=>R2CAT[r]===g.X[0].cat))}
   else if(d.kapoi){const x=poiIdx.get(d.kapoi);if(x)f=()=>kaFrom({n:x.name,lat:x.lat,lng:x.lng},PG2ROLE[x.g])}else if(foundHit){const x=foundHit;f=()=>{foundL.clearLayers();kaFrom({n:x.name,lat:x.lat,lng:x.lng},guessRole(x.kind))}}
@@ -3908,7 +3964,7 @@ function plList(q,hits){const l=q.toLowerCase(),m=x=>!l||x.toLowerCase().include
   if(old.length)h+='<h3>Schon benutzt</h3><ul class="blist">'+old.slice(0,8).map(p=>plRow(i++,lic(LI.cash,'#0f766e'),p.n,'Ort aus der Kasse')).join('')+'</ul>';
   if(l.length>1)h+='<h3>Orte und Adressen</h3>'+(hits===null?'<p class="meta">Suche …</p>':hits.length?'<ul class="blist">'+hits.map(p=>plRow(i++,lic(PINP,'#2559b8'),p.n,p.sub)).join('')+'</ul>':'<p class="meta">Nichts gefunden. Du kannst den Ort auch auf der Karte antippen.</p>');
   $('plList').innerHTML=h||'<p class="meta">Such einen Ort oder tippe ihn auf der Karte an.</p>'}
-$('plQ').oninput=()=>{clearTimeout(plT);plC&&plC.abort();const q=$('plQ').value.trim();if(q.length<2){plList(q,[]);return}plList(q,null);plT=setTimeout(async()=>{plC=new AbortController();const c=map.getCenter();let H=[];try{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lang=de&limit=8&lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3),{signal:plC.signal});if(r.ok)H=((await r.json()).features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;return{n:String(p.name||[p.street,p.housenumber].filter(Boolean).join(' ')||q),sub:[KIND[p.osm_value],p.city&&p.city!==p.name?p.city:'',p.country].filter(Boolean).join(' · '),lat:+g[1],lng:+g[0],role:guessRole(p.osm_value)}})}catch(e){if(e.name==='AbortError')return}if($('plQ').value.trim()===q&&P)plList(q,H)},350)};
+$('plQ').oninput=()=>{clearTimeout(plT);plC&&plC.abort();const q=$('plQ').value.trim();if(q.length<2){plList(q,[]);return}plList(q,null);plT=setTimeout(async()=>{plC=new AbortController();const c=map.getCenter();let H=[];try{const r=await fetch('https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lang=de&limit=8&lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3),{signal:plC.signal});if(r.ok)H=((await r.json()).features||[]).map(f=>{const p=f.properties||{},g=f.geometry.coordinates;const n=phNm(p,q);return{n,sub:phSub(p,n),lat:+g[1],lng:+g[0],role:guessRole(p.osm_value)}})}catch(e){if(e.name==='AbortError')return}if($('plQ').value.trim()===q&&P)plList(q,H)},350)};
 $('plQ').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
 function plSet(p){if(!KA)return;KA.pl=cleanPl(p);if(!$('kaTi').value.trim()&&KA.pl.n!=='Punkt auf der Karte')$('kaTi').value=KA.pl.n;const st=KA.pl.id&&byId(KA.pl.id),ct=R2CAT[p.role||st&&st.role];if(ct&&!KA.ct&&!KA.c){KA.cat=ct;kaDraw()}plDraw()}
 $('plList').onclick=e=>{const b=e.target.closest('[data-pli]');if(!b)return;const p=PLH[+b.dataset.pli];dlgOff('plDlg');if(p)plSet(p)};
@@ -4110,18 +4166,23 @@ $('fdForm').onsubmit=e=>{e.preventDefault();if(!P||!HOST)return;const a=$('fdF')
   const nw=!P.find||!P.find.on;P.find=cleanFind({on:true,from:a,to:z,len:n});FM=0;dlgOff('fdDlg');tab='crew';save();toast(nw?'Terminsuche läuft – die Crew sieht sie bei ihren To-dos':'Gespeichert')};
 
 /* ---------- Zurück-Geste (Android) ----------
-   Ohne das hier schließt die Zurück-Geste die App sofort. Deshalb liegen ein paar Einträge auf Vorrat im Verlauf; jedes Zurück verbraucht einen und macht einen Schritt:
+   Ohne das hier schließt die Zurück-Geste die App sofort. Jedes Zurück macht stattdessen einen Schritt:
    offenes Fenster schließen → Kartenmodus beenden → Reise verlassen → auf der Hauptseite nachfragen.
-   Neue Einträge nur nach einer Berührung: Chrome überspringt Einträge, die eine Seite ohne Zutun des Nutzers anlegt. */
-const ANDR=/Android/i.test(navigator.userAgent),ZN=8;let zPos=(history.state&&history.state.zr)||0,zMute=0,zExit=false,zOut=0,zDirty='',zText=null;
-function zArm(){if(!ANDR||Date.now()<zOut)return;if(zExit){if($('cfDlg').classList.contains('show'))return;zExit=false}while(zPos<ZN)history.pushState({zr:++zPos},'')}
+   Weg 1 (ZCW): CloseWatcher, Chrome ab 126 und Firefox ab 149. Der Verlauf bleibt leer, und nur dann darf window.close() die App schließen.
+   Weg 2 (ältere Browser, Samsung Internet): ein paar Einträge auf Vorrat im Verlauf. Neue nur nach einer Berührung, sonst überspringt der Browser sie. Hier kann der Knopf die App nicht selbst schließen. */
+const ANDR=/Android/i.test(navigator.userAgent),ZN=8;let zPos=(history.state&&history.state.zr)||0,zMute=0,zExit=false,zOut=0,zDirty='',zText=null,zW=[],zEsc=0,zTick=false,zLast=0;const ZCW=ANDR&&'CloseWatcher'in window;
+/* Ein Wächter fängt genau ein Zurück ab. Einen darf die Seite immer haben, jeder weitere braucht eine Berührung */
+function zWatch(){if(zW.length>=ZN)return;let w;try{w=new CloseWatcher()}catch(e){return}zW.push(w);/* Ohne Berührung angelegte Wächter fasst der Browser zusammen und schließt sie gemeinsam: das zählt als ein Zurück */
+  w.onclose=()=>{zW=zW.filter(x=>x!==w);if(zTick)return;zTick=true;setTimeout(()=>{zTick=false;if(Date.now()-zEsc>60)zBack();if(!zExit&&!zW.length)zWatch()},0)}}
+const zFree=()=>{const L=zW;zW=[];for(const w of L){w.onclose=null;w.destroy()}};
+function zArm(){if(!ANDR||Date.now()<zOut)return;if(zExit){if($('cfDlg').classList.contains('show'))return;zExit=false}if(ZCW){if(Date.now()-zLast>250||!zW.length){zLast=Date.now();zWatch()}return}while(zPos<ZN)history.pushState({zr:++zPos},'')}
 /* Zum untersten Eintrag springen, damit das nächste Zurück die App wirklich schließt */
-function zBase(){if(!zPos)return;zMute++;history.go(-zPos);zPos=0}
+function zBase(){if(ZCW){zFree();return}if(!zPos)return;zMute++;history.go(-zPos);zPos=0}
 const zTop=()=>[...document.querySelectorAll('.dlg.show')].map((d,i)=>[d,+getComputedStyle(d).zIndex||0,i]).sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(x=>x[0])[0];
 const ZMUST=['nameDlg','loginDlg','verDlg'],ZFORM=['dlg','tripDlg','kaDlg','mealDlg','pollDlg','remDlg','legDlg','peDlg','brDlg','cqDlg','pfDlg','dietDlg','icDlg','avDlg','fdDlg','blDlg','bkDlg'];
 function zShut(d){const b=d.querySelector('[data-dx="'+d.id+'"]')||d.querySelector('button[id$="No"]');if(b)b.click();if(d.classList.contains('show'))d.classList.remove('show')}
 function zAskExit(){zExit=true;const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
-  askBox({v:cfIc('back'),t:app?'App schließen?':'Seite verlassen?',p:'Wenn du noch einmal zurückwischst, wird sie geschlossen.',ok:app?'App schließen':'Verlassen'},()=>{zOut=Date.now()+6000;zBase();setTimeout(()=>{window.close();if(!app)history.back();setTimeout(()=>{if(!document.hidden)toast('Wische jetzt noch einmal zurück')},500)},120)});zBase()}
+  askBox({v:cfIc('back'),t:app?'App schließen?':'Seite verlassen?',p:'Wenn du noch einmal zurückwischst, wird sie geschlossen.',ok:app?'App schließen':'Verlassen'},()=>{zOut=Date.now()+6000;zBase();const go=()=>{window.close();if(!app)history.back();setTimeout(()=>{if(!document.hidden)toast('Wische jetzt noch einmal zurück')},700)};if(ZCW)go();else setTimeout(go,120)});zBase()}
 /* Ein Schritt zurück: das Oberste zuerst */
 function zBack(){const d=zTop(),has=(i,c)=>$(i).classList.contains(c);
   if(d&&!ZMUST.includes(d.id)){if(d.id===zDirty&&ZFORM.includes(d.id)){askBox({v:cfIc('back'),t:'Eingaben verwerfen?',p:'Was du hier eingetragen hast, ist noch nicht gespeichert.',ok:'Verwerfen'},()=>{zDirty='';zShut(d)});return}zShut(d);return}
@@ -4132,8 +4193,9 @@ function zBack(){const d=zTop(),has=(i,c)=>$(i).classList.contains(c);
   if(has('sheet','show')){closeSheet();return}if(document.body.classList.contains('fs')){setFs(false);return}
   if(view==='trip'&&P){const go=()=>{zText=null;nEdit=null;showTrips();scrollTo(0,0)},x=zText;if(x&&x.isConnected&&x.offsetParent&&x.value.trim()&&x.value!==x.defaultValue){askBox({v:cfIc('back'),t:'Reise verlassen?',p:'Dein Text ist noch nicht gespeichert.',ok:'Verlassen'},go);return}go();return}
   zAskExit()}
-if(ANDR){for(const e of['pointerup','click','keydown'])addEventListener(e,()=>setTimeout(zArm,0),true);
-  addEventListener('popstate',e=>{const n=(e.state&&e.state.zr)||0;if(zMute){zMute--;zPos=n;return}const back=n<zPos;zPos=n;if(back)zBack()});
+if(ANDR){if(ZCW){addEventListener('keydown',e=>{if(e.key==='Escape')zEsc=Date.now()},true);zWatch()}
+  for(const e of['pointerup','click','keydown'])addEventListener(e,()=>setTimeout(zArm,0),true);
+  addEventListener('popstate',e=>{if(ZCW)return;const n=(e.state&&e.state.zr)||0;if(zMute){zMute--;zPos=n;return}const back=n<zPos;zPos=n;if(back)zBack()});
   /* Merken, ob in einem Fenster etwas eingetragen wurde */
   const mark=e=>{const x=e.target;if(!x.closest)return;const d=x.closest('.dlg');if(d){if(e.type!=='click'||(x.closest('button')&&!x.closest('button').id&&!x.closest('[data-dx]')))zDirty=d.id}else if(e.type==='input'&&x.id!=='q'&&/^(TEXTAREA|INPUT)$/.test(x.tagName))zText=x};
   addEventListener('input',mark,true);addEventListener('change',mark,true);addEventListener('click',mark,true);
