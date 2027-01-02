@@ -34,12 +34,12 @@ with sync_playwright() as pw:
       P.cohosts={'robin@example.com':0};P.coNames={'robin@example.com':'Robin'};P.find=cleanFind({on:true,from:'2027-08-01',to:'2027-08-31',len:5});P.free={Tom:cleanFree({y:['2027-08-05','2027-08-06','2027-08-07','2027-08-08','2027-08-09']})};save();render()})()""");h.wait_for_timeout(900)
     stand=lambda:X("JSON.stringify([P.stops.length,P.comments.length,P.polls.length,P.votes.length,P.tasks.length,P.meals.map(m=>m.id).sort(),Object.keys(P.cohosts),P.find&&P.find.on,P.start,P.end,T.trips.length])")
     def frage(n,auf,T_,halten,worte=(),bild=None):
-        auf();h.wait_for_timeout(450);v0=stand();da=h.is_visible('#cfDlg');t=(h.inner_text('#cfT')+' | '+h.inner_text('#cfP').replace('\n',' ')) if da else '';hb=h.evaluate("document.getElementById('cfOk').classList.contains('hb')")
+        auf();h.wait_for_timeout(750);v0=stand();da=h.is_visible('#cfDlg');t=(h.inner_text('#cfT')+' | '+h.inner_text('#cfP').replace('\n',' ')) if da else '';hb=h.evaluate("document.getElementById('cfOk').classList.contains('hb')")
         vorn=da and h.evaluate("(()=>{const r=document.getElementById('cfOk').getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return!!e&&!!e.closest('#cfOk')&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth})()")
         ok(n+': Fenster im App-Stil',da and vorn and T_ in t and all(w in t for w in worte) and hb==halten,t)
         if bild:h.screenshot(path=O+f't71_{bild}.png')
         h.click('#cfDlg .no');h.wait_for_timeout(350);ok(n+': Abbrechen ändert nichts',stand()==v0 and not h.is_visible('#cfDlg'))
-        auf();h.wait_for_timeout(450)
+        auf();h.wait_for_timeout(750)
         if halten:
             h.click('#cfOk');h.wait_for_timeout(300);ok(n+': kurzes Tippen reicht nicht',stand()==v0)
             r=h.locator('#cfOk').bounding_box();h.mouse.move(r['x']+r['width']/2,r['y']+r['height']/2);h.mouse.down();h.wait_for_timeout(1300);h.mouse.up();h.wait_for_timeout(1700)

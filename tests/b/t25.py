@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     h.goto(B+'host.html');h.wait_for_timeout(1200);login(h,'schmuel@example.com','geheim')
     h.click('[data-upload]');h.wait_for_timeout(800)
     h.click('#newTrip');h.fill('#tName','Skitrip Alpen');h.fill('#tStart','2027-02-10');h.fill('#tEnd','2027-02-14');h.evaluate("X('TD.rows=[];'+JSON.stringify('Robin|Mia'.split('|'))+'.forEach(tcAddName);tcDraw()')");h.click('#tOk');h.wait_for_timeout(800)
-    h.click('#setBtn');h.wait_for_timeout(200);h.fill('#tStart','2027-08-14');h.keyboard.press('Escape')
+    h.click('#setBtn');h.wait_for_timeout(200);h.fill('#tStart','2027-08-14');h.keyboard.press('Escape');h.wait_for_timeout(600);h.click('#cfOk');h.wait_for_timeout(400)
     print('host trips',trips(h))
     uA=share(h,'Lofoten');print('link A',uA);h.click('#sNo')
     h.locator('#shareDlg .box').screenshot(path=O+'k_share.png') if False else None

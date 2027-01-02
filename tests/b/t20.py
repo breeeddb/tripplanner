@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     h.click('#shareBtn');h.wait_for_timeout(400);url=h.input_value('#shareUrl');h.click('#sNo')
     # crew Jonas
     j=crew(b,url,'Jonas')
-    j.click('#todoBar');j.wait_for_timeout(300);print('jonas todos',[x.inner_text().split('\n')[1] for x in j.locator('#tdList .tdi').all()]);j.click('#tdClose')
+    j.click('#todoBar');j.wait_for_timeout(300);print('jonas todos',[x.inner_text().split('\n')[1] for x in j.locator('#tdList .tdi').all()]);j.locator('#todoDlg .dsx').click()
     j.click('[data-tab="route"]');j.wait_for_timeout(300)
     j.locator('#tl .vbar .vb.up').first.click();j.wait_for_timeout(400);print('jonas voted',j.locator('#tl .vbar').first.inner_text().replace('\n',' '))
     j.click('[data-tab="crew"]');j.wait_for_timeout(300);j.locator('.popt').nth(1).click();j.wait_for_timeout(400);print('jonas poll',[x.inner_text().replace('\n',' ') for x in j.locator('.popt').all()])

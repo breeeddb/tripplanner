@@ -44,7 +44,7 @@ with sync_playwright() as pw:
     f.goto(url);f.wait_for_timeout(2000);f.click('#nNames button >> nth=0');f.wait_for_timeout(300);f.click('#avNo');f.wait_for_timeout(500)
     print('todobar',f.is_visible('#todoBar'),f.inner_text('#todoBar'))
     f.click('#todoBar');f.wait_for_timeout(300);print('todos',[x.inner_text().split('\n')[1] for x in f.locator('#tdList .tdi').all()])
-    f.screenshot(path=O+'td1.png');f.click('#tdClose')
+    f.screenshot(path=O+'td1.png');f.locator('#todoDlg .dsx').click()
     # host sends ping to Robin
     h.click('[data-tab="crew"]');h.click('#remindBtn');h.wait_for_timeout(200);h.click('#rmWho [data-rw="Robin"]');h.check('#rmKinds input[value="notes"]');h.fill('#rmText','Bitte bis Sonntag alles durchsehen');h.locator('#remDlg').screenshot(path=O+'rem.png');h.click('#remForm .ok');h.wait_for_timeout(1000)
     print('host pings',h.inner_text('#pingList').replace('\n',' | '))

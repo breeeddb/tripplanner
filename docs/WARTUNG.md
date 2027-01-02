@@ -168,6 +168,8 @@ Wichtige Grundregeln im Code:
 - **Abzeichen** stehen in der Liste `ABZ`. Sie werden immer aus den Reisen berechnet und nicht in der Datenbank gespeichert. Ein neues Abzeichen ist eine neue Zeile dort.
 - **Zurück-Geste (nur Android):** `zBack()` macht einen Schritt zurück. Ausgelöst wird es über `CloseWatcher`, in älteren Browsern über Einträge im Verlauf. Wichtig: In der App nirgends `history.pushState` oder Seitenwechsel einbauen, sonst kann der Knopf „App schließen“ sie nicht mehr selbst schließen. Neue Fenster (`.dlg`) werden automatisch erkannt. Neue Kartenmodi oder Menüs dort eintragen. Formulare, bei denen Eingaben verloren gehen können, in `ZFORM` aufnehmen.
 - **Gemeinsam an- und abreisen:** `bat` eines eigenen Wegs zeigt auf einen Halt der Route oder auf einen Halt im Weg einer anderen Person. `branches()` hängt das gemeinsame Stück an: `own` sind die selbst eingetragenen Halte, `stops` der ganze Weg. Beim Ändern und Löschen immer nur `own` anfassen.
+- **Fenster (`.dlg`)** bekommen beim Start automatisch eine feste Kopfzeile mit X (`.dsh`) und eine feste Knopfleiste (`.dsf`). Am Handy sind sie Bottom Sheets mit Wischgeste. Ein neues Fenster braucht nur `<div class="dlg"><div class="box"><h2>…</h2>…<div class="btns">…</div></div></div>`. Der Abbrechen-Knopf trägt `data-dx="id"` oder eine id, die auf `No` endet. Formulare in `ZFORM` eintragen, dann fragt die App vor dem Verwerfen.
+- **Menüsymbole:** Die Bewegung steht im CSS unter `.tia[data-tab=…]` (Klasse setzt das Skript beim Drücken, höchstens 850 ms lang). **Tastatur:** `kbSee()` hält das Feld, in das geschrieben wird, sichtbar. Neue Textfelder werden automatisch erkannt.
 - Nach jeder Änderung `sh tools/make_host.sh` ausführen.
 
 ---
