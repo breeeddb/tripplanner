@@ -38,6 +38,8 @@ def build(site, config):
             shutil.copy(os.path.join(ROOT, extra), site)
     if os.path.isdir(os.path.join(ROOT, 'icons')):
         shutil.copytree(os.path.join(ROOT, 'icons'), os.path.join(site, 'icons'), dirs_exist_ok=True)
+    if os.path.isdir(os.path.join(ROOT, 'geo')):
+        shutil.copytree(os.path.join(ROOT, 'geo'), os.path.join(site, 'geo'), dirs_exist_ok=True)
     if os.path.isdir(os.path.join(ROOT, 'flags')):
         shutil.copytree(os.path.join(ROOT, 'flags'), os.path.join(site, 'flags'), dirs_exist_ok=True)
 

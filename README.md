@@ -19,6 +19,7 @@ Ausführliche Anleitung für Betrieb, Einrichtung und Änderungen: **[docs/WARTU
 | `sw.js` | Service Worker: macht die Seite als App installierbar und offline nutzbar. Bei Änderungen daran `VERSION` erhöhen. |
 | `manifest-crew.webmanifest`, `manifest-host.webmanifest`, `icons/` | App-Beschreibung und App-Symbole für „Tripplanner“ (Crew) und „Tripplanner Host“. |
 | `flags/` | Länderflaggen für die Patches in der Reisestatistik (flag-icons, MIT-Lizenz, lokal abgelegt). |
+| `geo/laender.json` | Länderumrisse für die Karte in der Reisestatistik (Natural Earth 1:50m, gemeinfrei, vereinfacht). Nach einer Änderung die Nummer hinter `?v=` in `geoLoad()` erhöhen. |
 | `tools/make_host.sh` | Erzeugt `host.html` aus `index.html`. |
 | `tests/` | Automatische Browser-Tests mit nachgebauter Datenbank. Anleitung in `tests/README.md`. |
 
